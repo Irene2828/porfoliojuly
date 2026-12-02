@@ -175,7 +175,10 @@ export default function Header() {
            the scale and pushes the header wider than the hero. */
         @media (min-width: 1700px) {
           .v2-theme .header-inner-wrapper {
-            max-width: 1267.2px !important;
+            /* 1267.2px matched the hero exactly; widened on large screens
+               (Iryna, 2026-12-02, mockup) to match the widened hero —
+               solved from measured rendered edges at 1920px. */
+            max-width: 1536px !important;
             padding: 0 1.76rem !important;
           }
         }
