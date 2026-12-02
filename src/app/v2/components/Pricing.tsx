@@ -17,13 +17,14 @@ const PLANS: Plan[] = [
   {
     name: 'Simple Website',
     price: '$1,800',
-    per: '/CAD',
+    per: 'CAD',
     desc: 'Small businesses and solo professionals who want a custom site without the template look.',
     scope: [
-      'Landing page or small business site — up to 5 pages',
+      'One-page landing page — from $1,800',
+            'Small business site, up to 5 pages — from $2,500',
       'Built with AI agents under my direction',
       'Custom UI/UX — no template',
-      'Modern, fast, easy to update and index',
+      'Modern, fast and easy to index',
       '1–3 revision rounds',
       'Tested on real devices',
       'Documented handoff — you own everything: code, domain, hosting, accounts',
@@ -34,7 +35,7 @@ const PLANS: Plan[] = [
   {
     name: 'Complex Website',
     price: '$6,000',
-    per: '/CAD',
+    per: 'CAD',
     desc: 'Medium-size businesses and complex niches where the site has to work as a system, not a brochure.',
     scope: [
       'Everything in Simple',
@@ -52,11 +53,10 @@ const PLANS: Plan[] = [
   {
     name: 'Chat Agent',
     price: '$3,000',
-    per: '/CAD',
+    per: 'CAD',
     desc: 'Businesses losing leads to repetitive questions they answer by hand.',
     scope: [
-      'Answers clients only from your approved content',
-      'Never invents answers',
+      'Answers only from your approved content — and hands over when it doesn’t know',
       'Hands over to a quote or booking request',
       'Tested against real customer questions',
       'Scoped to one product or service family first',
@@ -69,7 +69,7 @@ const PLANS: Plan[] = [
   {
     name: 'Workflows',
     price: '$1,500',
-    per: '/CAD each',
+    per: 'CAD each',
     desc: 'Businesses losing hours to manual routine.',
     scope: [
       'Automates repetitive business processes',
@@ -287,7 +287,7 @@ export default function Pricing() {
               <span className="pk-g">OR WORKFLOW?</span>
             </h2>
             <p>Start with a simple site, or build the system your business grows on.</p>
-            <a className="pk-btn-dark" href="mailto:iryna.herts@gmail.com">Contact Now</a>
+            <a className="pk-btn-dark" href="#contact">Talk through your business</a>
             <div className="pk-scroll-hint" aria-hidden="true">
               Scroll for all plans <span>&rarr;</span>
             </div>
@@ -340,7 +340,7 @@ export default function Pricing() {
       <div className="pk-strip">
         <DustStrip />
         <a className="pk-strip-bar" href="mailto:iryna.herts@gmail.com?subject=Audit">
-          <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build</span>
+          <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build within 30 days</span>
           <span className="pk-arr" aria-hidden="true">&rarr;</span>
         </a>
       </div>
