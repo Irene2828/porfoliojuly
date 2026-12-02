@@ -5,10 +5,13 @@ type PortfolioEnvironment = {
   localPreview?: string;
 };
 
-/** Fail closed on production and unknown hosted environments. */
-export function canViewPortfolio(env: PortfolioEnvironment): boolean {
-  if (env.vercelEnv === 'production') return false;
-  if (env.vercelEnv === 'preview') return true;
-  if (env.vercel === '1') return false;
-  return env.nodeEnv === 'development' || env.localPreview === '1';
+/**
+ * Opened by Iryna (2026-12-02): the holding page is retired and the
+ * portfolio serves in every environment, production included. The
+ * middleware still stamps X-Robots-Tag: noindex, nofollow on every
+ * response — live for anyone with the link, not indexed, until she
+ * says otherwise.
+ */
+export function canViewPortfolio(_env: PortfolioEnvironment): boolean {
+  return true;
 }
