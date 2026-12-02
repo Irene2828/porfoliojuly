@@ -202,9 +202,9 @@ export default function ClosingFooter() {
         <div className="cf-cols">
           <div className="cf-left">
             <h2 className="cf-h">
-              An outdated website or repetitive work is <span className="cf-q">slowing your business growth.</span>
+              Stop envisioning <span className="cf-q">how your website or automation should look.</span>
               <br />
-              <span className="cf-fix">Let&rsquo;s fix that.</span>
+              <span className="cf-fix">Let me start building <span className="cf-q">it for you now.</span></span>
             </h2>
             <div className="cf-cta-label">
               SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
