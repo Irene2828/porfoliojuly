@@ -14,7 +14,7 @@ const CARDS = [
     src: '/buyukrainian-desktop-flow.mp4',
     poster: '/assets/buyukrainian-desktop.jpg',
     name: 'BuyUkrainian',
-    outcome: 'A community map that runs on flows, not pages.',
+    outcome: 'An interactive map of stores selling products made in Ukraine.',
     result: '34 stores live across Canada.',
   },
   {
