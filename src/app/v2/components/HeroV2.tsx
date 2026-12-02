@@ -2850,6 +2850,55 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            needs and the text column starts below it. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
+          /* Mobile hero mockup (Iryna, 2026-12-02): portrait + signature to
+             the RIGHT side, headline / body to the LEFT, buttons stay
+             centred. Mobile only; desktop untouched. */
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-self: flex-end !important;
+            width: 100% !important;
+            /* The top-right decor frame stuck out 27px past the content's
+               right line (measured 433 vs 406 at 430px wide) — pull the
+               whole composition left so the frames end exactly on the
+               right line, same as the header. */
+            padding-right: 27px !important;
+            box-sizing: border-box !important;
+          }
+          html body #home#home.hero-freelance .hero-image-container {
+            transform-origin: right center !important;
+            margin-left: auto !important;
+            margin-right: 0 !important;
+          }
+          html body #home#home.hero-freelance .hero-text {
+            align-items: flex-start !important;
+            text-align: left !important;
+          }
+          html body #home#home.hero-freelance .hero-statement,
+          html body #home#home.hero-freelance .headline-mobile {
+            text-align: left !important;
+            align-self: flex-start !important;
+          }
+          html body #home#home.hero-freelance .hero-frame-paragraph {
+            text-align: left !important;
+            align-self: flex-start !important;
+          }
+          html body #home#home.hero-freelance .hero-body-mobile { text-align: left !important; }
+          html body #home#home.hero-freelance .hero-body-mobile-row,
+          html body #home#home.hero-freelance .hero-freelance-subline { text-align: left !important; }
+          /* The headline is one wrapping block whose lines kept
+             text-align: center from the websites rules — set the lines
+             themselves to the left. */
+          html body #home#home.hero-freelance .headline-mobile .headline-line,
+          html body #home#home.hero-freelance .headline-mobile .headline-line * { text-align: left !important; }
+          /* With the portrait on the right, the centred signature block
+             would spill past the right edge — anchor it to the portrait's
+             right edge instead (mobile only). */
+          html body #home#home.hero-freelance .hero-signature {
+            left: auto;
+            right: 0;
+            transform: none;
+          }
         }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
