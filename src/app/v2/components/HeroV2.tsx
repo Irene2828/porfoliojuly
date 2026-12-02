@@ -2790,9 +2790,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 450 !important;
           }
         }
+        /* Freelance headline: "websites & AI workflows" in brand peach
+           (Iryna, 2026-12-01). ID-scoped to outrank the white-forcing
+           headline rules on desktop and mobile. */
+        html body #home#home.hero-freelance .headline-websites-pink {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+        }
         /* Freelance hero primary CTA: Apple-style frosted white pill.
-           Size unified with the footer SEND MESSAGE button (.cf-btn):
-           54.625px tall, 12.5px / 600 / 0.2em, 34px horizontal padding.
+           Style only — size stays the hero button's original size from
+           the base rules (Iryna's call 2026-12-01: the unified large
+           size is kept for the footer SEND MESSAGE button only).
            ID-scoped so it also outranks the tablet-band .btn rule in
            HeroFreelanceResponsive.css. Transforms are intentionally left
            untouched so the >=1200px counter-scale keeps working. */
@@ -2806,19 +2814,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           border: 1px solid rgba(0, 0, 0, 0.06) !important;
           border-radius: 999px !important;
           box-shadow: none !important;
-          height: 54.625px !important;
-          padding: 0 34px !important;
-          font-size: 12.5px !important;
-          font-weight: 600 !important;
-          letter-spacing: 0.2em !important;
-          line-height: 1.65 !important;
         }
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-          font-size: 12.5px !important;
-          font-weight: 600 !important;
-          letter-spacing: 0.2em !important;
-          line-height: 1.65 !important;
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
         }
@@ -2874,11 +2872,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isFreelance ? (
                       <>
                         <span className="headline-line">
-                          <span className="headline-desktop-serif">Custom websites</span>{' '}
-                          <span className="headline-desktop-serif-normal">&amp;</span>
+                          <span className="headline-desktop-serif">Custom <span className="headline-websites-pink">websites</span></span>{' '}
+                          <span className="headline-desktop-serif-normal headline-websites-pink">&amp;</span>
                         </span>
                         <span className="headline-line">
-                          <span className="headline-desktop-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-desktop-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
                           <span className="headline-desktop-serif-normal">built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
                           <em className="headline-desktop-serif headline-websites-yours">yours.</em>
                         </span>
@@ -2953,9 +2951,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isFreelance ? (
                       <span className="headline-line">
                         <span className="headline-mobile-serif-normal headline-mobile-white">
-                          <span className="headline-mobile-serif">Custom websites</span>{' '}
-                          &amp;{' '}
-                          <span className="headline-mobile-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-mobile-serif">Custom <span className="headline-websites-pink">websites</span></span>{' '}
+                          <span className="headline-websites-pink">&amp;</span>{' '}
+                          <span className="headline-mobile-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
                           built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span>{' '}
                           <em className="headline-mobile-serif headline-mobile-white headline-websites-yours headline-freelance-italic">yours.</em>
                         </span>
