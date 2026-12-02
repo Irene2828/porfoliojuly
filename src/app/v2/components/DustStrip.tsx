@@ -31,11 +31,13 @@ export default function DustStrip() {
         .ds-pulse-1 { animation-delay: -1.3s; }
         .ds-pulse-2 { animation-delay: -2.6s; }
         .ds-pulse-3 { animation-delay: -3.4s; }
-        @keyframes ds-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+        @keyframes ds-pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.55); } }
         .ds-breathe { transform-origin: center; transform-box: fill-box; animation: ds-breathe 7s ease-in-out infinite; }
-        @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.12); opacity: 1; } }
-        .ds-drift { animation: ds-drift 36s ease-in-out infinite alternate; }
-        @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-10px, -6px); } }
+        @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 1; } }
+        .ds-drift { animation: ds-drift 24s ease-in-out infinite alternate; }
+                .ds-links { animation: ds-link 6s ease-in-out infinite alternate; }
+                        @keyframes ds-link { from { opacity: 0.45; } to { opacity: 1; } }
+        @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-18px, -10px); } }
         .ds-chip {
           position: absolute; display: flex; align-items: center; gap: 7px;
           padding: 6px 12px 7px; border-radius: 999px; pointer-events: none;
@@ -52,7 +54,7 @@ export default function DustStrip() {
           .ds-chip-antigravity { top: 48% !important; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .ds-pulse, .ds-breathe, .ds-drift { animation: none; }
+          .ds-pulse, .ds-breathe, .ds-drift, .ds-links { animation: none; }
         }
       `}</style>
       <svg className="ds-field" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -69,7 +71,7 @@ export default function DustStrip() {
           </radialGradient>
         </defs>
         <g className="ds-drift">
-          <g>
+          <g className="ds-links">
             <line className="ds-link" x1="120" y1="70" x2="300" y2="130" /><line className="ds-link" x1="300" y1="130" x2="470" y2="60" />
             <line className="ds-link" x1="300" y1="130" x2="430" y2="215" /><line className="ds-link" x1="470" y1="60" x2="660" y2="120" />
             <line className="ds-link" x1="430" y1="215" x2="660" y2="120" /><line className="ds-link" x1="430" y1="215" x2="610" y2="265" />
