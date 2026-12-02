@@ -1,0 +1,170 @@
+'use client';
+
+import { useState } from 'react';
+
+const FAQS = [
+  {
+    question: 'What Businesses Can Benefit From Working With You?',
+    answer:
+      'Small businesses and solo professionals who need a custom site without the template look, medium-size businesses whose site has to work as a system — and any business losing leads and hours to repetitive questions and manual routine.',
+  },
+  {
+    question: 'How Does Pricing Work?',
+    answer:
+      'Every price is a “from” price with a fixed scope. The final price is confirmed after you and I align on goals and design direction — before work starts, not after.',
+  },
+  {
+    question: 'Do I Own Everything?',
+    answer:
+      'Yes. Code, domain, hosting and accounts are yours from day one, and every build ends with a documented handoff.',
+  },
+  {
+    question: 'What Does The Chat Agent Answer From?',
+    answer:
+      'Only your approved content. It never invents answers — and when it doesn’t know, it hands over to a quote or booking request.',
+  },
+  {
+    question: 'Can Non-Technical Teams Work With You?',
+    answer:
+      'Yes. Sites come with a CMS you run yourself and a documented handoff. You set the direction — I take it from there.',
+  },
+];
+
+export default function Faq() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <section className="fq-section" aria-label="Frequently asked questions">
+      <style>{`
+        .fq-section {
+          --fq-bg: #EFE9E2;
+          --fq-panel: #F5F0E9;
+          --fq-ink: #12110F;
+          --fq-gray: #A79E92;
+          --fq-muted: #6F675C;
+          --fq-line: #E3DBCF;
+          --fq-line-soft: #EDE7DD;
+          /* The white from How I work above reaches into this section and
+             only becomes full beige in its second half (Iryna, 2026-12-01:
+             white goes much lower, till the second half of FAQ). */
+          background: linear-gradient(to bottom, #FFFFFF 0%, var(--fq-bg) 55%);
+          color: var(--fq-ink);
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          padding: clamp(64px, 7vw, 104px) 0 clamp(72px, 8vw, 110px);
+        }
+        .fq-wrap { max-width: 1460px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        .fq-head {
+          display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+          margin-bottom: clamp(30px, 4vw, 52px);
+        }
+        .fq-h {
+          margin: 0;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(36px, 4.2vw, 58px);
+          line-height: 1.08; font-weight: 500; letter-spacing: -0.01em;
+        }
+        .fq-h .fq-g { color: var(--fq-gray); }
+        /* Win over the global peach section-heading rules in index.css */
+        .v2-theme section.fq-section h2.fq-h {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          color: #12110F !important;
+          -webkit-text-fill-color: #12110F !important;
+        }
+        .v2-theme section.fq-section h2.fq-h * {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+        }
+        .v2-theme section.fq-section h2.fq-h .fq-g {
+          color: #A79E92 !important;
+          -webkit-text-fill-color: #A79E92 !important;
+        }
+        .fq-side {
+          flex: none; padding-bottom: 8px;
+          font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--fq-ink); text-decoration: none;
+          display: inline-flex; align-items: center; gap: 8px;
+        }
+        .fq-foot {
+          margin-top: clamp(26px, 3vw, 40px);
+          display: flex; justify-content: flex-end;
+        }
+        .fq-box { border: 1px solid var(--fq-line); border-radius: 18px; overflow: hidden; background: var(--fq-panel); }
+        .fq-hatch {
+          height: 52px;
+          background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(18,17,15,0.055) 9px 10px);
+        }
+        .fq-list { border-top: 1px solid var(--fq-line); border-bottom: 1px solid var(--fq-line); }
+        .fq-item { border-bottom: 1px solid var(--fq-line-soft); background: #F7F2EB; }
+        .fq-item:last-child { border-bottom: none; }
+        .fq-q {
+          width: 100%;
+          display: flex; align-items: center; justify-content: space-between; gap: 16px;
+          background: none; border: none; cursor: pointer; text-align: left;
+          font: inherit; font-size: 16.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--fq-ink);
+          padding: 21px 26px;
+        }
+        .fq-toggle {
+          flex: none; width: 26px; height: 26px; border-radius: 50%;
+          border: 1px solid var(--fq-line);
+          position: relative;
+        }
+        /* The plus/minus are drawn bars, not font glyphs (Iryna, 2026-12-02):
+           glyph ink sits off-centre in its em box, so the + always looked
+           slightly high in the circle. Bars centre exactly. */
+        .fq-bar {
+          position: absolute; left: 50%; top: 50%;
+          background: var(--fq-muted); border-radius: 1px;
+        }
+        .fq-bar-h { width: 10px; height: 1.6px; transform: translate(-50%, -50%); }
+        .fq-bar-v { width: 1.6px; height: 10px; transform: translate(-50%, -50%); }
+        .fq-a { display: none; padding: 0 26px 24px; }
+        .fq-item.fq-open .fq-a { display: block; }
+        .fq-a p { margin: 0; max-width: 880px; font-size: 14px; line-height: 1.6; color: var(--fq-muted); }
+        @media (max-width: 900px) {
+          .fq-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+          .fq-side { padding-bottom: 0; }
+          .fq-q { padding: 19px 20px; font-size: 15.5px; }
+          .fq-a { padding: 0 20px 22px; }
+        }
+      `}</style>
+      <div className="fq-wrap">
+        <div className="fq-head">
+          <h2 className="fq-h">
+            Questions, <span className="fq-g">answered</span>
+          </h2>
+        </div>
+
+        <div className="fq-box">
+          <div className="fq-hatch" aria-hidden="true" />
+          <div className="fq-list">
+            {FAQS.map((faq, i) => {
+              const open = openIndex === i;
+              return (
+                <div className={open ? 'fq-item fq-open' : 'fq-item'} key={faq.question}>
+                  <button
+                    className="fq-q"
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpenIndex(open ? null : i)}
+                  >
+                    <span>{faq.question}</span>
+                    <span className="fq-toggle" aria-hidden="true"><span className="fq-bar fq-bar-h" />{!open && <span className="fq-bar fq-bar-v" />}</span>
+                  </button>
+                  <div className="fq-a">
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="fq-hatch" aria-hidden="true" />
+        </div>
+
+        <div className="fq-foot">
+          <a className="fq-side" href="mailto:iryna.herts@gmail.com">
+            Still Have Questions? <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

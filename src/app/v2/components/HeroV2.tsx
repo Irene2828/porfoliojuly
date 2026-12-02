@@ -2790,6 +2790,154 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 450 !important;
           }
         }
+        /* Freelance headline: "websites & AI workflows" in brand peach
+           (Iryna, 2026-12-01). ID-scoped to outrank the white-forcing
+           headline rules on desktop and mobile. */
+        html body #home#home.hero-freelance .headline-websites-pink {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+        }
+        /* Freelance headline: ONE font for every word (Iryna, 2026-12-01).
+           The headline mixed Source Serif 4 and Cormorant Garamond spans;
+           at the same point size Cormorant reads smaller, so words looked
+           different heights. She loves the "websites &" look — that is
+           Cormorant — so every headline span now renders in Cormorant at
+           the shared size: uniform height, the smaller read. */
+        /* Signature under the portrait (Iryna, 2026-12-01 mockup): the
+           "One person directing AI…" line moves from the subline to under
+           her photo, set like a signature — serif italic, centred. */
+        html body #home#home.hero-freelance .hero-signature {
+          position: absolute;
+          top: calc(100% + 56px);
+          left: 50%;
+          transform: translateX(-50%);
+          width: 350px;
+          /* Both lines right-aligned under the portrait (Iryna, 2026-12-02).
+             She also tried anchoring the block to the circle's right edge
+             and rejected it the same day — the line breaks read weird;
+             the centred block is the version she kept. */
+          text-align: right;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
+          font-style: italic;
+          font-weight: 400;
+          font-size: 19.5px;
+          line-height: 1.5;
+          color: rgba(244, 241, 236, 0.85);
+          z-index: 3;
+        }
+        html body #home#home.hero-freelance .hero-signature-line { display: block; }
+        html body #home#home.hero-freelance .hero-signature-end {
+          display: block;
+          text-align: right;
+        }
+        /* Large screens (Iryna, 2026-12-02): the hero content sits too low
+           under the header at 1700px+. The container keeps its 0.88 scale
+           and shifts up — visually about 56px — so the headline and the
+           portrait start higher; smaller screens are untouched. */
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance > .hero-container {
+            transform: scale(0.88) translateY(-64px) !important;
+            /* Wider content on large screens (Iryna, 2026-12-02, mockup):
+               +15% over the 1584px step the base stylesheet applies here. */
+            max-width: 1822px !important;
+          }
+          /* A 10%-smaller headline was tried here (Iryna, 2026-12-02) and
+             not kept — she approved the widened layout with the original
+             headline size ("this version, go change live"). */
+        }
+        /* On mobile the stacked hero has no free band under the portrait,
+           so the image wrapper reserves the room the floating signature
+           needs and the text column starts below it. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
+          /* Mobile hero mockup (Iryna, 2026-12-02): portrait + signature to
+             the RIGHT side, headline / body to the LEFT, buttons stay
+             centred. Mobile only; desktop untouched. */
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-self: flex-end !important;
+            width: 100% !important;
+            /* The top-right decor frame stuck out 27px past the content's
+               right line (measured 433 vs 406 at 430px wide) — pull the
+               whole composition left so the frames end exactly on the
+               right line, same as the header. */
+            padding-right: 27px !important;
+            box-sizing: border-box !important;
+          }
+          html body #home#home.hero-freelance .hero-image-container {
+            transform-origin: right center !important;
+            margin-left: auto !important;
+            margin-right: 0 !important;
+          }
+          html body #home#home.hero-freelance .hero-text {
+            align-items: flex-start !important;
+            text-align: left !important;
+          }
+          html body #home#home.hero-freelance .hero-statement,
+          html body #home#home.hero-freelance .headline-mobile {
+            text-align: left !important;
+            align-self: flex-start !important;
+          }
+          html body #home#home.hero-freelance .hero-frame-paragraph {
+            text-align: left !important;
+            align-self: flex-start !important;
+          }
+          html body #home#home.hero-freelance .hero-body-mobile { text-align: left !important; }
+          html body #home#home.hero-freelance .hero-body-mobile-row,
+          html body #home#home.hero-freelance .hero-freelance-subline { text-align: left !important; }
+          /* The headline is one wrapping block whose lines kept
+             text-align: center from the websites rules — set the lines
+             themselves to the left. */
+          html body #home#home.hero-freelance .headline-mobile .headline-line,
+          html body #home#home.hero-freelance .headline-mobile .headline-line * { text-align: left !important; }
+          /* With the portrait on the right, the centred signature block
+             would spill past the right edge — anchor it to the portrait's
+             right edge instead (mobile only). */
+          html body #home#home.hero-freelance .hero-signature {
+            left: auto;
+            right: 0;
+            transform: none;
+          }
+        }
+        html body #home#home.hero-freelance .headline-desktop .headline-line *,
+        html body #home#home.hero-freelance .headline-mobile .headline-line * {
+          font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
+        /* Freelance hero primary CTA: brand peach gradient pill
+           (Iryna, 2026-12-01: gradient again, not frosted white).
+           Style only — size stays the hero button's original size from
+           the base rules (the unified large size is kept for the footer
+           SEND MESSAGE button only).
+           ID-scoped so it also outranks the tablet-band .btn rule in
+           HeroFreelanceResponsive.css. Transforms are intentionally left
+           untouched so the >=1200px counter-scale keeps working. */
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+          border: 1px solid rgba(0, 0, 0, 0.06) !important;
+          border-radius: 999px !important;
+          box-shadow: none !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary svg,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta svg {
+          stroke: #121316 !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
+          background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%) !important;
+          border-color: rgba(0, 0, 0, 0.06) !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+          box-shadow: none !important;
+        }
       `}</style>
     
 
@@ -2830,11 +2978,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isFreelance ? (
                       <>
                         <span className="headline-line">
-                          <span className="headline-desktop-serif">Custom websites</span>{' '}
-                          <span className="headline-desktop-serif-normal">&amp;</span>
+                          <span className="headline-desktop-serif">Custom <span className="headline-websites-pink">websites</span></span>{' '}
+                          <span className="headline-desktop-serif-normal headline-websites-pink">&amp;</span>
                         </span>
                         <span className="headline-line">
-                          <span className="headline-desktop-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-desktop-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
                           <span className="headline-desktop-serif-normal">built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
                           <em className="headline-desktop-serif headline-websites-yours">yours.</em>
                         </span>
@@ -2909,9 +3057,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isFreelance ? (
                       <span className="headline-line">
                         <span className="headline-mobile-serif-normal headline-mobile-white">
-                          <span className="headline-mobile-serif">Custom websites</span>{' '}
-                          &amp;{' '}
-                          <span className="headline-mobile-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-mobile-serif">Custom <span className="headline-websites-pink">websites</span></span>{' '}
+                          <span className="headline-websites-pink">&amp;</span>{' '}
+                          <span className="headline-mobile-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
                           built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span>{' '}
                           <em className="headline-mobile-serif headline-mobile-white headline-websites-yours headline-freelance-italic">yours.</em>
                         </span>
@@ -3148,6 +3296,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               </svg>
             </div>
 
+            {isFreelance ? (
+              <div className="hero-signature">
+                <span className="hero-signature-line">One person directing AI to solve your problem.</span>
+                <span className="hero-signature-end">End-to-end.</span>
+              </div>
+            ) : null}
 
           </div>
 

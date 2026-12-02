@@ -2,9 +2,11 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 import { canViewPortfolio } from './lib/portfolio-visibility';
 
-// Production remains on the holding page. Vercel previews and local development
-// render the portfolio. Local production builds require PORTFOLIO_LOCAL_PREVIEW=1.
-// This decision uses server environment values, never request headers or cookies.
+// The holding page was retired by Iryna on 2026-12-02: canViewPortfolio now
+// returns true in every environment, so the portfolio serves on production
+// too and the HOLDING_HTML branch below is dormant. Every served response
+// still carries X-Robots-Tag: noindex, nofollow — the site is live for
+// anyone with the link but not indexed, until she says otherwise.
 const HOLDING_HTML = `<!doctype html>
 <html lang="en">
 <head>

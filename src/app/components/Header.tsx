@@ -164,6 +164,24 @@ export default function Header() {
           }
         }
         .header-center-empty { display: flex; align-items: center; justify-content: center; }
+        /* Header width follows Header.css, which is built to match the hero
+           container exactly. Iryna asked for a narrower boutique header on
+           2026-12-01 and then for hero alignment on 2026-12-02 — the
+           alignment request wins, so the boutique override is gone.
+           One correction at ≥1700px: the page scales up there and the hero
+           counter-scales, so the header box must stay at the 1267.2px step
+           (its rendered width then equals the hero container's rendered
+           width); the Header.css ≥1700 step to 1393.92px double-applies
+           the scale and pushes the header wider than the hero. */
+        @media (min-width: 1700px) {
+          .v2-theme .header-inner-wrapper {
+            /* 1267.2px matched the hero exactly; widened on large screens
+               (Iryna, 2026-12-02, mockup) to match the widened hero —
+               solved from measured rendered edges at 1920px. */
+            max-width: 1536px !important;
+            padding: 0 1.76rem !important;
+          }
+        }
         `}</style>
       <div className="header-inner-wrapper">
         {/* Left side (Desktop): Name and Title */}
