@@ -1,123 +1,119 @@
-'use client';
+// Pricing strip background (Iryna, 2026-12-02): a quiet constellation —
+// dots and schema lines on the hero's dark, with chips naming the tools
+// she builds with. It replaces the cursor-stardust canvas: one effect,
+// not two. Motion is deliberately slow and low-contrast (nodes pulse on
+// a ~4s cycle, hub halos breathe on ~7s, the whole field drifts a few
+// pixels over half a minute) so the audit bar on top stays the focus.
+// Fully static under prefers-reduced-motion. Decorative only.
 
-import { useEffect, useRef } from 'react';
-
-// Band-local version of the hero's "magic dust" (see CursorTrail.tsx):
-// the same peach stardust particles — same colour, size, drift and fade —
-// spawned by mouse movement, but drawn on a canvas inside this band
-// instead of the full-viewport overlay. Static (no canvas animation)
-// on touch devices and under prefers-reduced-motion.
-
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  life: number;
-  maxLife: number;
-  size: number;
-}
+const CHIPS: { name: string; left: string; top: string; peach?: boolean; opt?: boolean }[] = [
+  { name: 'Claude Code', left: '8%', top: '30%', peach: true },
+  { name: 'Codex', left: '30%', top: '62%', opt: true },
+  { name: 'Antigravity', left: '63%', top: '26%', peach: true },
+  { name: 'Figma', left: '84%', top: '34%', opt: true },
+  { name: 'Muse', left: '12%', top: '74%' },
+  { name: 'Vercel', left: '38%', top: '84%', peach: true },
+  { name: 'Firebase', left: '60%', top: '76%', opt: true },
+  { name: 'Supabase', left: '80%', top: '72%', peach: true },
+  { name: 'Cloudflare', left: '47%', top: '33%', opt: true },
+];
 
 export default function DustStrip() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    // Accessibility / touch check: do not animate in those cases.
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
-    if (prefersReducedMotion || isTouchDevice) return;
-
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const band = canvas.parentElement;
-    if (!band) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let particles: Particle[] = [];
-    let animationFrameId: number;
-
-    const resizeCanvas = () => {
-      const rect = band.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.round(rect.width));
-      canvas.height = Math.max(1, Math.round(rect.height));
-    };
-    resizeCanvas();
-    const resizeObserver = new ResizeObserver(resizeCanvas);
-    resizeObserver.observe(band);
-
-    const spawnDust = (x: number, y: number, target: EventTarget | null) => {
-      const targetElement = target instanceof HTMLElement ? target : null;
-      const isInteractive = targetElement?.closest('a, button, [role="button"]');
-      const numParticles = isInteractive ? (Math.random() > 0.4 ? 2 : 1) : (Math.random() > 0.55 ? 1 : 0);
-      for (let i = 0; i < numParticles; i++) {
-        particles.push({
-          x: x + (Math.random() - 0.5) * 4,
-          y: y + (Math.random() - 0.5) * 4,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9 - 0.15, // Subtle gentle drift
-          life: 1,
-          maxLife: Math.random() * 25 + 18,
-          size: Math.random() > 0.5 ? 1.5 : 1.2, // Delicate 1.2px - 1.5px fine dust
-        });
-      }
-    };
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = band.getBoundingClientRect();
-      spawnDust(e.clientX - rect.left, e.clientY - rect.top, e.target);
-    };
-    band.addEventListener('mousemove', handleMouseMove);
-
-    // Animation loop — same render math as CursorTrail.
-    const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Brand peach color (#f2908f)
-      const baseColor = '242, 144, 143';
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life -= 1 / p.maxLife;
-
-        if (p.life > 0) {
-          const alpha = Math.min(0.72, Math.max(0, p.life * 0.72));
-          ctx.fillStyle = `rgba(${baseColor}, ${alpha})`;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      particles = particles.filter((p) => p.life > 0);
-      animationFrameId = requestAnimationFrame(render);
-    };
-    render();
-
-    return () => {
-      band.removeEventListener('mousemove', handleMouseMove);
-      resizeObserver.disconnect();
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
   return (
-    <canvas
-      ref={canvasRef}
-      className="pk-dust"
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        inset: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-      }}
-    />
+    <>
+      <style>{`
+        .ds-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .ds-node { fill: #e9e7e2; }
+        .ds-node-peach { fill: #f2908f; }
+        .ds-node-dim { fill: #8f8e8c; }
+        .ds-link { stroke: rgba(233, 231, 226, 0.13); stroke-width: 1; }
+        .ds-pulse { transform-origin: center; transform-box: fill-box; animation: ds-pulse 4.2s ease-in-out infinite; }
+        .ds-pulse-1 { animation-delay: -1.3s; }
+        .ds-pulse-2 { animation-delay: -2.6s; }
+        .ds-pulse-3 { animation-delay: -3.4s; }
+        @keyframes ds-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+        .ds-breathe { transform-origin: center; transform-box: fill-box; animation: ds-breathe 7s ease-in-out infinite; }
+        @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.12); opacity: 1; } }
+        .ds-drift { animation: ds-drift 36s ease-in-out infinite alternate; }
+        @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-10px, -6px); } }
+        .ds-chip {
+          position: absolute; display: flex; align-items: center; gap: 7px;
+          padding: 6px 12px 7px; border-radius: 999px; pointer-events: none;
+          background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #e8e6e1; font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap;
+        }
+        .ds-chip i { width: 5px; height: 5px; border-radius: 50%; background: #9d9b96; display: block; }
+        .ds-chip-peach i { background: #f2908f; }
+        @media (max-width: 900px) {
+          .ds-chip-opt { display: none; }
+          /* The audit bar wraps to three lines on mobile and reaches
+             ~40% of the strip height — the top chips move below it. */
+          .ds-chip-claude-code { top: 46% !important; }
+          .ds-chip-antigravity { top: 48% !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ds-pulse, .ds-breathe, .ds-drift { animation: none; }
+        }
+      `}</style>
+      <svg className="ds-field" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="ds-halo-w">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.20" />
+            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="ds-halo-p">
+            <stop offset="0%" stopColor="#f2908f" stopOpacity="0.26" />
+            <stop offset="55%" stopColor="#f2908f" stopOpacity="0.07" />
+            <stop offset="100%" stopColor="#f2908f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <g className="ds-drift">
+          <g>
+            <line className="ds-link" x1="120" y1="70" x2="300" y2="130" /><line className="ds-link" x1="300" y1="130" x2="470" y2="60" />
+            <line className="ds-link" x1="300" y1="130" x2="430" y2="215" /><line className="ds-link" x1="470" y1="60" x2="660" y2="120" />
+            <line className="ds-link" x1="430" y1="215" x2="660" y2="120" /><line className="ds-link" x1="430" y1="215" x2="610" y2="265" />
+            <line className="ds-link" x1="660" y1="120" x2="880" y2="80" /><line className="ds-link" x1="660" y1="120" x2="845" y2="215" />
+            <line className="ds-link" x1="610" y1="265" x2="845" y2="215" /><line className="ds-link" x1="880" y1="80" x2="1090" y2="140" />
+            <line className="ds-link" x1="845" y1="215" x2="1090" y2="140" /><line className="ds-link" x1="845" y1="215" x2="1060" y2="275" />
+            <line className="ds-link" x1="1090" y1="140" x2="1290" y2="70" /><line className="ds-link" x1="1090" y1="140" x2="1330" y2="215" />
+            <line className="ds-link" x1="1060" y1="275" x2="1330" y2="215" /><line className="ds-link" x1="120" y1="70" x2="90" y2="230" />
+            <line className="ds-link" x1="90" y1="230" x2="300" y2="130" /><line className="ds-link" x1="90" y1="230" x2="250" y2="300" />
+            <line className="ds-link" x1="250" y1="300" x2="430" y2="215" /><line className="ds-link" x1="1290" y1="70" x2="1400" y2="150" />
+            <line className="ds-link" x1="470" y1="60" x2="560" y2="180" /><line className="ds-link" x1="560" y1="180" x2="660" y2="120" />
+            <line className="ds-link" x1="560" y1="180" x2="430" y2="215" /><line className="ds-link" x1="980" y1="255" x2="845" y2="215" />
+            <line className="ds-link" x1="980" y1="255" x2="1090" y2="140" /><line className="ds-link" x1="980" y1="255" x2="1060" y2="275" />
+          </g>
+          <circle className="ds-breathe" cx="660" cy="120" r="86" fill="url(#ds-halo-w)" />
+          <circle className="ds-breathe" cx="1090" cy="140" r="98" fill="url(#ds-halo-p)" />
+          <circle cx="300" cy="130" r="56" fill="url(#ds-halo-w)" />
+          <g>
+            <circle className="ds-node-dim" cx="120" cy="70" r="2.4" /><circle className="ds-node ds-pulse" cx="300" cy="130" r="3.4" />
+            <circle className="ds-node" cx="470" cy="60" r="2.2" /><circle className="ds-node-dim ds-pulse ds-pulse-1" cx="430" cy="215" r="2.8" />
+            <circle className="ds-node" cx="560" cy="180" r="2" /><circle className="ds-node ds-pulse ds-pulse-2" cx="610" cy="265" r="2.6" />
+            <circle className="ds-node" cx="660" cy="120" r="5.2" /><circle className="ds-node-dim" cx="880" cy="80" r="2.3" />
+            <circle className="ds-node ds-pulse ds-pulse-3" cx="845" cy="215" r="3" /><circle className="ds-node-peach" cx="1090" cy="140" r="5.6" />
+            <circle className="ds-node-dim" cx="1290" cy="70" r="2.4" /><circle className="ds-node ds-pulse ds-pulse-1" cx="1330" cy="215" r="2.7" />
+            <circle className="ds-node" cx="1060" cy="275" r="2.2" /><circle className="ds-node-dim ds-pulse ds-pulse-2" cx="90" cy="230" r="2.5" />
+            <circle className="ds-node" cx="250" cy="300" r="2" /><circle className="ds-node-dim" cx="1400" cy="150" r="2.2" />
+            <circle className="ds-node-peach ds-pulse" cx="980" cy="255" r="2.6" />
+            <circle className="ds-node-dim" cx="180" cy="160" r="1.7" /><circle className="ds-node-dim" cx="760" cy="290" r="1.7" />
+            <circle className="ds-node-dim" cx="1180" cy="300" r="1.7" /><circle className="ds-node-dim" cx="540" cy="40" r="1.6" />
+            <circle className="ds-node-dim" cx="960" cy="45" r="1.6" /><circle className="ds-node-dim" cx="720" cy="200" r="1.6" />
+          </g>
+        </g>
+      </svg>
+      {CHIPS.map((c) => (
+        <span
+          key={c.name}
+          className={`ds-chip ds-chip-${c.name.toLowerCase().replace(/\s+/g, '-')}${c.peach ? ' ds-chip-peach' : ''}${c.opt ? ' ds-chip-opt' : ''}`}
+          style={{ left: c.left, top: c.top }}
+          aria-hidden="true"
+        >
+          <i />
+          {c.name}
+        </span>
+      ))}
+    </>
   );
 }
