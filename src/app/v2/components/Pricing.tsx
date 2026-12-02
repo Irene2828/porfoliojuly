@@ -243,7 +243,9 @@ export default function Pricing() {
         .pk-strip {
           position: relative;
           margin-top: clamp(36px, 4vw, 56px);
-          height: 200px;
+          /* Taller since 2026-12-02: the strip now carries the
+          constellation tech-world background (see DustStrip). */
+          height: 320px;
           overflow: hidden;
           background: #121316;
         }
@@ -268,7 +270,7 @@ export default function Pricing() {
           /* Narrower cards (Iryna, 2026-12-02): the next card peeks into
              view, so the row reads as scrollable at a glance. */
           .pk-card { flex-basis: min(320px, 78vw); }
-          .pk-strip { height: 170px; }
+          .pk-strip { height: 300px; }
           .pk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
           .pk-dot {
             width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
