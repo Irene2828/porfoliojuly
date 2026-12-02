@@ -13,7 +13,7 @@ export default function HowIWork() {
           --hw-ink: #12110F;
           --hw-gray: #A79E92;
           /* Solid white; the blend into beige happens inside the FAQ
-             section below (white reaches into its second half). */
+          section below (white reaches into its second half). */
           background: #FFFFFF;
           color: var(--hw-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
@@ -44,6 +44,22 @@ export default function HowIWork() {
           color: #A79E92 !important;
           -webkit-text-fill-color: #A79E92 !important;
         }
+        .hw-intro { margin-top: clamp(26px, 3vw, 38px); max-width: 780px; }
+        .hw-intro-lead {
+          font-size: clamp(19px, 1.55vw, 22.5px);
+          font-weight: 500;
+          line-height: 1.5;
+          letter-spacing: -0.01em;
+          color: var(--hw-ink);
+        }
+        .hw-intro-lead span { display: block; }
+        .hw-intro-sub {
+          margin-top: 18px;
+          font-size: 17px;
+          line-height: 1.6;
+          color: #6F675C;
+          max-width: 700px;
+        }
         .hw-steps {
           margin-top: clamp(36px, 4.5vw, 60px);
           display: grid;
@@ -73,6 +89,16 @@ export default function HowIWork() {
         <h2 className="hw-h">
           How I <span className="hw-g">work</span>
         </h2>
+        <div className="hw-intro">
+          <p className="hw-intro-lead">
+            <span>I don&rsquo;t type code. I direct the agents.</span>
+            <span>I don&rsquo;t draw screens by hand anymore. I direct the agents.</span>
+            <span>And I don&rsquo;t wait to be told what to build. I come prepared, suggest what would work best, and make sure your vision becomes a working product.</span>
+          </p>
+          <p className="hw-intro-sub">
+            For people who could do it themselves — if their hands weren&rsquo;t full. Or who tried AI and got something far from what they actually wanted. I close that gap.
+          </p>
+        </div>
         <div className="hw-steps">
           {STEPS.map((step) => (
             <div className="hw-step" key={step.num}>
