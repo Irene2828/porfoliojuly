@@ -2812,9 +2812,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           left: 50%;
           transform: translateX(-50%);
           width: 350px;
-          /* Both lines right-aligned under the portrait (Iryna, 2026-12-02 —
-             her final word after first saying left; the block stays centred
-             on the portrait, the text ends at its right edge). */
+          /* Both lines right-aligned under the portrait (Iryna, 2026-12-02).
+             She also tried anchoring the block to the circle's right edge
+             and rejected it the same day — the line breaks read weird;
+             the centred block is the version she kept. */
           text-align: right;
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-style: italic;
@@ -2828,6 +2829,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-freelance .hero-signature-end {
           display: block;
           text-align: right;
+        }
+        /* Large screens (Iryna, 2026-12-02): the hero content sits too low
+           under the header at 1700px+. The container keeps its 0.88 scale
+           and shifts up — visually about 56px — so the headline and the
+           portrait start higher; smaller screens are untouched. */
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance > .hero-container {
+            transform: scale(0.88) translateY(-64px) !important;
+            /* Wider content on large screens (Iryna, 2026-12-02, mockup):
+               +15% over the 1584px step the base stylesheet applies here. */
+            max-width: 1822px !important;
+          }
+          /* A 10%-smaller headline was tried here (Iryna, 2026-12-02) and
+             not kept — she approved the widened layout with the original
+             headline size ("this version, go change live"). */
         }
         /* On mobile the stacked hero has no free band under the portrait,
            so the image wrapper reserves the room the floating signature
