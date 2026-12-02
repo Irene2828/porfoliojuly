@@ -6,16 +6,16 @@
 // pixels over half a minute) so the audit bar on top stays the focus.
 // Fully static under prefers-reduced-motion. Decorative only.
 
-const CHIPS: { name: string; left: string; top: string; peach?: boolean; opt?: boolean }[] = [
-  { name: 'Claude Code', left: '8%', top: '30%', peach: true },
-  { name: 'Codex', left: '30%', top: '62%', opt: true },
-  { name: 'Antigravity', left: '63%', top: '26%', peach: true },
-  { name: 'Figma', left: '84%', top: '34%', opt: true },
-  { name: 'Muse', left: '12%', top: '74%' },
-  { name: 'Vercel', left: '38%', top: '84%', peach: true },
-  { name: 'Firebase', left: '60%', top: '76%', opt: true },
-  { name: 'Supabase', left: '80%', top: '72%', peach: true },
-  { name: 'Cloudflare', left: '47%', top: '33%', opt: true },
+const CHIPS: { name: string; left: string; top: string; peach?: boolean; opt?: boolean; dx: number; dy: number; fx: number; fy: number; ax: number; ay: number; dur: number; delay: number }[] = [
+  { name: 'Claude Code', left: '8%', top: '30%', peach: true, dx: 10, dy: 6, fx: -150, fy: -30, ax: 95, ay: 28, dur: 19, delay: 0 },
+  { name: 'Codex', left: '30%', top: '62%', opt: true, dx: -8, dy: 8, fx: 0, fy: 130, ax: -75, ay: -32, dur: 21, delay: -8 },
+  { name: 'Antigravity', left: '63%', top: '26%', peach: true, dx: 12, dy: -4, fx: 160, fy: -40, ax: -85, ay: 36, dur: 18, delay: -4 },
+  { name: 'Figma', left: '84%', top: '34%', opt: true, dx: -10, dy: 6, fx: 170, fy: 10, ax: -100, ay: 22, dur: 22, delay: -13 },
+  { name: 'Muse', left: '12%', top: '74%', dx: 8, dy: -6, fx: -140, fy: 40, ax: 85, ay: -26, dur: 20, delay: -6 },
+  { name: 'Vercel', left: '38%', top: '84%', peach: true, dx: -6, dy: -8, fx: 60, fy: 120, ax: 100, ay: -20, dur: 17, delay: -11 },
+  { name: 'Firebase', left: '60%', top: '76%', opt: true, dx: 10, dy: 4, fx: 40, fy: 130, ax: -90, ay: -28, dur: 23, delay: -15 },
+  { name: 'Supabase', left: '80%', top: '72%', peach: true, dx: -12, dy: -4, fx: 160, fy: 50, ax: -105, ay: -22, dur: 19, delay: -9 },
+  { name: 'Cloudflare', left: '47%', top: '33%', opt: true, dx: 6, dy: 8, fx: -40, fy: -120, ax: 75, ay: 32, dur: 21, delay: -17 },
 ];
 
 
@@ -73,7 +73,18 @@ export default function DustStrip() {
           34% { opacity: var(--o, 0.3); transform: translate(-50%, -56%); }
           46%, 88% { opacity: 0; }
         }
+        @keyframes ds-chip-move {
+          0% { opacity: 0; transform: translate(0, 0); }
+          5% { opacity: 1; }
+          38% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+          47% { opacity: 0; transform: translate(var(--fx), var(--fy)); }
+          51% { opacity: 0; transform: translate(var(--ax), var(--ay)); }
+          60% { opacity: 1; transform: translate(var(--ax), var(--ay)); }
+          88% { opacity: 1; transform: translate(calc(var(--ax) * 0.92), calc(var(--ay) * 0.92)); }
+          97%, 100% { opacity: 0; transform: translate(0, 0); }
+        }
         .ds-chip {
+          animation: ds-chip-move var(--cd, 20s) ease-in-out infinite; animation-delay: var(--cl, 0s);
           position: absolute; display: flex; align-items: center; gap: 7px;
           padding: 6px 12px 7px; border-radius: 999px; pointer-events: none;
           background: rgba(255, 255, 255, 0.055); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -94,7 +105,7 @@ export default function DustStrip() {
           .ds-chip-antigravity { top: 48% !important; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .ds-pulse, .ds-breathe, .ds-drift, .ds-links { animation: none; }
+          .ds-pulse, .ds-breathe, .ds-drift, .ds-links, .ds-chip { animation: none; }
           .ds-word { animation: none; opacity: 0.18; }
         }
       `}</style>
@@ -150,7 +161,7 @@ export default function DustStrip() {
         <span
           key={c.name}
           className={`ds-chip ds-chip-${c.name.toLowerCase().replace(/\s+/g, '-')}${c.peach ? ' ds-chip-peach' : ''}${c.opt ? ' ds-chip-opt' : ''}`}
-          style={{ left: c.left, top: c.top }}
+          style={{ left: c.left, top: c.top, ['--dx' as string]: `${c.dx}px`, ['--dy' as string]: `${c.dy}px`, ['--fx' as string]: `${c.fx}px`, ['--fy' as string]: `${c.fy}px`, ['--ax' as string]: `${c.ax}px`, ['--ay' as string]: `${c.ay}px`, ['--cd' as string]: `${c.dur}s`, ['--cl' as string]: `${c.delay}s` } as React.CSSProperties}
           aria-hidden="true"
         >
           <i />
