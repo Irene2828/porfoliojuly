@@ -2812,7 +2812,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           left: 50%;
           transform: translateX(-50%);
           width: 350px;
-          text-align: center;
+          /* Both lines right-aligned under the portrait (Iryna, 2026-12-02 —
+             her final word after first saying left; the block stays centred
+             on the portrait, the text ends at its right edge). */
+          text-align: right;
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-style: italic;
           font-weight: 400;
@@ -2822,18 +2825,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           z-index: 3;
         }
         html body #home#home.hero-freelance .hero-signature-line { display: block; }
-        /* "End-to-end." closes the signature, right-aligned (Iryna, 2026-12-01). */
         html body #home#home.hero-freelance .hero-signature-end {
           display: block;
           text-align: right;
         }
-        /* On mobile both signature lines are left-aligned (Iryna, 2026-12-02).
-           The stacked mobile hero has no free band under the portrait, so
-           the image wrapper reserves the room the floating signature needs
-           and the text column starts below it. */
+        /* On mobile the stacked hero has no free band under the portrait,
+           so the image wrapper reserves the room the floating signature
+           needs and the text column starts below it. */
         @media (max-width: 820px) {
-          html body #home#home.hero-freelance .hero-signature { text-align: left; }
-          html body #home#home.hero-freelance .hero-signature-end { text-align: left; }
           html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
         }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
