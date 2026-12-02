@@ -18,6 +18,29 @@ const CHIPS: { name: string; left: string; top: string; peach?: boolean; opt?: b
   { name: 'Cloudflare', left: '47%', top: '33%', opt: true },
 ];
 
+
+/* Floating decision words (Iryna, 2026-12-02): the vocabulary a client
+   has to navigate — UX, SEO, site map — drifting in and out between the
+   chips, so the strip itself says "this is a lot to choose between".
+   Each word fades in, rises a few pixels and fades out on its own cycle;
+   staggered delays mean they swap places instead of sitting still. */
+const WORDS: { text: string; left: string; top: string; size: number; peak: number; dur: number; delay: number; opt?: boolean }[] = [
+  { text: 'AI', left: '46%', top: '42%', size: 22, peak: 0.5, dur: 11, delay: 0 },
+  { text: 'UX', left: '24%', top: '56%', size: 19, peak: 0.42, dur: 12, delay: -6 },
+  { text: 'SEO', left: '70%', top: '58%', size: 15, peak: 0.32, dur: 9, delay: -3 },
+  { text: 'Site map', left: '58%', top: '90%', size: 12.5, peak: 0.3, dur: 13, delay: -8 },
+  { text: 'CMS', left: '20%', top: '92%', size: 13, peak: 0.26, dur: 10, delay: -5 },
+  { text: 'UI', left: '93%', top: '84%', size: 14, peak: 0.3, dur: 8, delay: -2 },
+  { text: 'API', left: '4%', top: '14%', size: 14, peak: 0.28, dur: 9, delay: -4, opt: true },
+  { text: 'Hosting', left: '90%', top: '12%', size: 12, peak: 0.26, dur: 12, delay: -7, opt: true },
+  { text: 'Analytics', left: '68%', top: '44%', size: 12.5, peak: 0.3, dur: 10, delay: -1, opt: true },
+  { text: 'Checkout', left: '8%', top: '50%', size: 12.5, peak: 0.28, dur: 11, delay: -9, opt: true },
+  { text: 'Wireframe', left: '88%', top: '52%', size: 12.5, peak: 0.26, dur: 13, delay: -5, opt: true },
+  { text: 'Prototype', left: '30%', top: '38%', size: 12.5, peak: 0.3, dur: 9, delay: -2, opt: true },
+  { text: 'Content', left: '52%', top: '58%', size: 12, peak: 0.26, dur: 12, delay: -10, opt: true },
+  { text: 'Brand', left: '74%', top: '92%', size: 13, peak: 0.28, dur: 10, delay: -6, opt: true },
+];
+
 export default function DustStrip() {
   return (
     <>
@@ -35,9 +58,21 @@ export default function DustStrip() {
         .ds-breathe { transform-origin: center; transform-box: fill-box; animation: ds-breathe 7s ease-in-out infinite; }
         @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 1; } }
         .ds-drift { animation: ds-drift 24s ease-in-out infinite alternate; }
-                .ds-links { animation: ds-link 6s ease-in-out infinite alternate; }
-                        @keyframes ds-link { from { opacity: 0.45; } to { opacity: 1; } }
+        .ds-links { animation: ds-link 6s ease-in-out infinite alternate; }
+        @keyframes ds-link { from { opacity: 0.45; } to { opacity: 1; } }
         @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-18px, -10px); } }
+        .ds-word {
+          position: absolute; transform: translate(-50%, -50%);
+          font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase;
+          color: #ffffff; white-space: nowrap; pointer-events: none; opacity: 0;
+          animation: ds-word var(--dd, 10s) ease-in-out infinite; animation-delay: var(--dl, 0s);
+        }
+        @keyframes ds-word {
+          0%, 100% { opacity: 0; transform: translate(-50%, -44%); }
+          10% { opacity: var(--o, 0.3); }
+          34% { opacity: var(--o, 0.3); transform: translate(-50%, -56%); }
+          46%, 88% { opacity: 0; }
+        }
         .ds-chip {
           position: absolute; display: flex; align-items: center; gap: 7px;
           padding: 6px 12px 7px; border-radius: 999px; pointer-events: none;
@@ -48,6 +83,11 @@ export default function DustStrip() {
         .ds-chip-peach i { background: #f2908f; }
         @media (max-width: 900px) {
           .ds-chip-opt { display: none; }
+          .ds-word-opt { display: none; }
+          /* On mobile the top chips drop to mid-strip — UX and SEO move
+             clear of them. */
+          .ds-word-ux { left: 31% !important; top: 64% !important; }
+          .ds-word-seo { left: 76% !important; top: 40% !important; }
           /* The audit bar wraps to three lines on mobile and reaches
              ~40% of the strip height — the top chips move below it. */
           .ds-chip-claude-code { top: 46% !important; }
@@ -55,6 +95,7 @@ export default function DustStrip() {
         }
         @media (prefers-reduced-motion: reduce) {
           .ds-pulse, .ds-breathe, .ds-drift, .ds-links { animation: none; }
+          .ds-word { animation: none; opacity: 0.18; }
         }
       `}</style>
       <svg className="ds-field" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -114,6 +155,16 @@ export default function DustStrip() {
         >
           <i />
           {c.name}
+        </span>
+      ))}
+      {WORDS.map((w) => (
+        <span
+          key={w.text}
+          className={`ds-word ds-word-${w.text.toLowerCase().replace(/\s+/g, '-')}${w.opt ? ' ds-word-opt' : ''}`}
+          style={{ left: w.left, top: w.top, fontSize: w.size, ['--o' as string]: w.peak, ['--dd' as string]: `${w.dur}s`, ['--dl' as string]: `${w.delay}s` } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          {w.text}
         </span>
       ))}
     </>
