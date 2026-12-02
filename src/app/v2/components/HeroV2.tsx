@@ -2797,6 +2797,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
         }
+        /* Freelance headline: ONE font for every word (Iryna, 2026-12-01).
+           The headline mixed Source Serif 4 and Cormorant Garamond spans;
+           at the same point size Cormorant reads smaller, so words looked
+           different heights. She loves the "websites &" look — that is
+           Cormorant — so every headline span now renders in Cormorant at
+           the shared size: uniform height, the smaller read. */
+        html body #home#home.hero-freelance .headline-desktop .headline-line *,
+        html body #home#home.hero-freelance .headline-mobile .headline-line * {
+          font-family: 'Cormorant Garamond', Georgia, serif !important;
+        }
         /* Freelance hero primary CTA: Apple-style frosted white pill.
            Style only — size stays the hero button's original size from
            the base rules (Iryna's call 2026-12-01: the unified large

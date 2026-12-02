@@ -66,8 +66,10 @@ export default function ClosingFooter() {
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
           margin: 0;
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
-          font-weight: 400;
+          /* Section-heading font (Iryna, 2026-12-01): same sans as the
+             Pricing / FAQ / How I work headings, not the hero serif. */
+          font-family: var(--font-body);
+          font-weight: 500;
           font-size: clamp(34px, 3.6vw, 51px);
           line-height: 1.22;
           color: #f4f1ec;
@@ -76,6 +78,9 @@ export default function ClosingFooter() {
           display: block;
           width: fit-content;
           margin-top: 0.95em;
+          /* The accent line keeps the hero serif italic + peach underline. */
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
+          font-weight: 400;
           font-style: italic;
           color: #fff;
           border-bottom: 2px solid #e2a58c;
@@ -133,24 +138,24 @@ export default function ClosingFooter() {
         .cf-status-success { color: #a8d5a2; }
         .cf-status-error { color: #f0a3a3; }
         .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; }
-        .cf-email-text { color: #f4f1ec; }
         .cf-copy {
           background: none; border: none; padding: 0; cursor: pointer;
           font: inherit; font-size: 14px;
-          color: #f4f1ec; text-decoration: underline; text-underline-offset: 3px;
+          /* Subtle, not clean white (Iryna, 2026-12-01): same muted tone
+             as the "Prefer email?" text around it. */
+          color: #9d9b96; text-decoration: underline; text-underline-offset: 3px;
         }
+        .cf-copy:hover { color: #c9c7c2; }
         .cf-bottom {
           margin-top: clamp(64px, 7vw, 96px);
           border-top: 1px solid rgba(244,241,236,0.14);
           padding: 26px 0 30px;
-          display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+          /* Only the LinkedIn icon + © line, right side (Iryna, 2026-12-01). */
+          display: flex; justify-content: flex-end; align-items: center; gap: 14px; flex-wrap: wrap;
           font-size: 11.5px; letter-spacing: 0.22em; color: #8a8883; font-weight: 500;
         }
-        .cf-bottom .cf-brand { color: #c9c7c2; }
-        .cf-bottom .cf-brand span { letter-spacing: 0.08em; text-transform: none; color: #8a8883; }
-        .cf-nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; }
-        .cf-nav a { color: #8a8883; text-decoration: none; }
-        .cf-nav a:hover { color: #c9c7c2; }
+        .cf-li { color: #8a8883; display: inline-flex; }
+        .cf-li:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; }
@@ -206,7 +211,6 @@ export default function ClosingFooter() {
               ) : null}
               <div className="cf-alt">
                 Prefer email?{' '}
-                <span className="cf-email-text">iryna@irynasheremeta.com</span>{' '}
                 <button className="cf-copy" type="button" onClick={copyEmail}>
                   {copied ? 'Copied' : 'Copy email'}
                 </button>
@@ -215,20 +219,18 @@ export default function ClosingFooter() {
           </div>
         </div>
         <div className="cf-bottom">
-          <div className="cf-brand">
-            IRYNA SHEREMETA <span>/ Product Designer &amp; Builder /</span>
-          </div>
-          <nav className="cf-nav" aria-label="Footer">
-            <a
-              href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
-              target="_blank"
-              rel="noreferrer"
-            >
-              LinkedIn
-            </a>
-          </nav>
+          <a
+            className="cf-li"
+            href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z" />
+            </svg>
+          </a>
           <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
-          <div>MONTREAL</div>
         </div>
       </div>
     </footer>

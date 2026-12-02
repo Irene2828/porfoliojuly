@@ -10,10 +10,12 @@ export default function HowIWork() {
     <section className="hw-section" id="how-it-works" aria-label="How I work">
       <style>{`
         .hw-section {
-          --hw-bg: #FFFFFF;
           --hw-ink: #12110F;
           --hw-gray: #A79E92;
-          background: var(--hw-bg);
+          /* Gentle blend into the beige FAQ below (Iryna, 2026-12-01):
+             white through the steps, fading to the FAQ beige #EFE9E2
+             across the last stretch so there is no hard edge. */
+          background: linear-gradient(to bottom, #FFFFFF 55%, #EFE9E2 100%);
           color: var(--hw-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
