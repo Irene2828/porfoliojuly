@@ -174,7 +174,7 @@ export default function Pricing() {
           display: flex; flex-direction: column;
           transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .pk-card:first-child { background: var(--pk-card); }
+        /* No card is white at rest (Iryna, 2026-12-01) — white is hover only. */
         .pk-card:hover, .pk-card:focus-within { background: var(--pk-card); }
         @media (prefers-reduced-motion: reduce) {
           .pk-card { transition: none; }

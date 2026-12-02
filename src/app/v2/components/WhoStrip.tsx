@@ -59,7 +59,8 @@ export default function WhoStrip() {
           font-weight: 600;
         }
         .ws-own {
-          margin-top: 20px;
+          /* Double spacing above the ownership line (Iryna, 2026-12-01). */
+          margin-top: 40px;
           padding: 0 clamp(20px, 3.5vw, 52px);
           text-align: center;
           font-size: 16.5px;

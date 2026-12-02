@@ -57,13 +57,18 @@ export default function ClosingFooter() {
           -webkit-font-smoothing: antialiased;
         }
         .cf-wrap {
-          /* Boutique width (Iryna, 2026-12-01): narrower than the 1460px
-             section standard, same as the header. */
-          max-width: 1200px;
+          /* Same container as the hero (max-width 1440px, 32px sides), so
+             the footer's left column starts exactly where the hero's left
+             content starts (Iryna, 2026-12-01). The boutique narrowing
+             lives on .cf-cols / .cf-bottom inside it. */
+          max-width: 1440px;
           margin: 0 auto;
-          padding: clamp(72px, 8vw, 104px) clamp(20px, 3.5vw, 52px) 0;
+          padding: clamp(72px, 8vw, 104px) 32px 0;
         }
-        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); }
+        /* The hero's legacy container sits ~86-91px further right than a
+           plain 1440px container at desktop widths; this offset aligns the
+           footer block's left edge with the hero's left content edge. */
+        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); max-width: 1136px; margin-left: clamp(0px, 6vw, 92px); }
         .cf-left { flex: 1.15; }
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
@@ -154,6 +159,8 @@ export default function ClosingFooter() {
         }
         .cf-copy:hover { color: #c9c7c2; }
         .cf-bottom {
+          max-width: 1136px;
+          margin-left: clamp(0px, 6vw, 92px);
           margin-top: clamp(64px, 7vw, 96px);
           border-top: 1px solid rgba(244,241,236,0.14);
           padding: 26px 0 30px;
@@ -165,7 +172,8 @@ export default function ClosingFooter() {
         .cf-li:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         @media (max-width: 900px) {
-          .cf-cols { flex-direction: column; }
+          .cf-cols { flex-direction: column; margin-left: 0; }
+          .cf-bottom { margin-left: 0; }
           .cf-right { padding-top: 0; }
           .cf-cta-label { margin-top: 36px; }
           .cf-btn { width: 100%; min-width: 0; }
