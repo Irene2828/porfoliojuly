@@ -2845,10 +2845,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              not kept — she approved the widened layout with the original
              headline size ("this version, go change live"). */
         }
+        /* Both hero body sentences share one weight (Iryna, 2026-12-02):
+                   "Strategy, design and build." was 450 while the sentence above
+                              it is 350 on desktop — same family and size, now same weight. */
+                                      html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+                                                font-weight: 350 !important;
+                                                        }
         /* On mobile the stacked hero has no free band under the portrait,
            so the image wrapper reserves the room the floating signature
            needs and the text column starts below it. */
         @media (max-width: 820px) {
+          /* Mobile lead sentence is 400 — the subline matches it. */
+                    html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+                                font-weight: 400 !important;
+                                          }
           html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
           /* Mobile hero mockup (Iryna, 2026-12-02): portrait + signature to
              the RIGHT side, headline / body to the LEFT, buttons stay
@@ -2882,6 +2892,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-frame-paragraph {
             text-align: left !important;
             align-self: flex-start !important;
+                        /* Wider body lines (Iryna, 2026-12-02): the base rule caps the
+                                       paragraph at 90.75% of the column (width AND max-width); full
+                                                      width lets about one more word fit on each line, matching
+                                                                     the headline's width. */
+                                                                                 width: 100% !important;
+                                                                                             max-width: 100% !important;
           }
           html body #home#home.hero-freelance .hero-body-mobile { text-align: left !important; }
           html body #home#home.hero-freelance .hero-body-mobile-row,
