@@ -2846,19 +2846,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              headline size ("this version, go change live"). */
         }
         /* Both hero body sentences share one weight (Iryna, 2026-12-02):
-                   "Strategy, design and build." was 450 while the sentence above
-                              it is 350 on desktop — same family and size, now same weight. */
-                                      html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
-                                                font-weight: 350 !important;
-                                                        }
+           "Strategy, design and build." was 450 while the sentence above
+           it is 350 on desktop — same family and size, now same weight. */
+        html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          font-weight: 350 !important;
+        }
         /* On mobile the stacked hero has no free band under the portrait,
            so the image wrapper reserves the room the floating signature
            needs and the text column starts below it. */
         @media (max-width: 820px) {
           /* Mobile lead sentence is 400 — the subline matches it. */
-                    html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
-                                font-weight: 400 !important;
-                                          }
+          html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            font-weight: 400 !important;
+          }
           html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
           /* Mobile hero mockup (Iryna, 2026-12-02): portrait + signature to
              the RIGHT side, headline / body to the LEFT, buttons stay
@@ -2874,10 +2874,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                right line, same as the header. */
             padding-right: 27px !important;
             box-sizing: border-box !important;
-            /* Half the empty band above the portrait (Iryna, 2026-12-02):
-               the base mobile padding-top is 89.6px, which left ~98px of
-               empty dark between the fixed header and the portrait. */
-          padding-top: 44.8px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -2896,12 +2892,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-frame-paragraph {
             text-align: left !important;
             align-self: flex-start !important;
-                        /* Wider body lines (Iryna, 2026-12-02): the base rule caps the
-                                       paragraph at 90.75% of the column (width AND max-width); full
-                                                      width lets about one more word fit on each line, matching
-                                                                     the headline's width. */
-                                                                                 width: 100% !important;
-                                                                                             max-width: 100% !important;
+            /* Wider body lines (Iryna, 2026-12-02): the base rule caps the
+               paragraph at 90.75% of the column (width AND max-width); full
+               width lets about one more word fit on each line, matching
+               the headline's width. */
+            width: 100% !important;
+            max-width: 100% !important;
           }
           html body #home#home.hero-freelance .hero-body-mobile { text-align: left !important; }
           html body #home#home.hero-freelance .hero-body-mobile-row,
@@ -2915,12 +2911,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              would spill past the right edge — anchor it to the portrait's
              right edge instead (mobile only). */
           html body #home#home.hero-freelance .hero-signature {
-            left: auto;        
-            /* Ends at the decor frame's right edge, not the circle's
-               (Iryna, 2026-12-02): the top-right frame overhangs the
-               portrait container by 27px rendered; the container is
-               scaled 0.8, so the offset is -27 / 0.8 = -34 in CSS px. */
-            right: -34px;
+            left: auto;
+            right: 0;
             transform: none;
           }
         }
