@@ -57,7 +57,9 @@ export default function ClosingFooter() {
           -webkit-font-smoothing: antialiased;
         }
         .cf-wrap {
-          max-width: 1460px;
+          /* Boutique width (Iryna, 2026-12-01): narrower than the 1460px
+             section standard, same as the header. */
+          max-width: 1200px;
           margin: 0 auto;
           padding: clamp(72px, 8vw, 104px) clamp(20px, 3.5vw, 52px) 0;
         }
