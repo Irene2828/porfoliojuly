@@ -1,6 +1,6 @@
 const STEPS = [
   { num: '01', text: 'Talk through your business.' },
-  { num: '02', text: 'I come with a prototype.' },
+  { num: '02', text: 'After we align, I come with a prototype.' },
   { num: '03', text: 'Build.' },
   { num: '04', text: 'Handoff — you own everything (code, domain, hosting, accounts).' },
 ];
