@@ -164,15 +164,20 @@ export default function Header() {
           }
         }
         .header-center-empty { display: flex; align-items: center; justify-content: center; }
-        /* v2 homepage: boutique width for the header (Iryna, 2026-12-01:
-           narrower than the 1460px section standard), side padding
-           clamp(20px, 3.5vw, 52px). Scoped to .v2-theme so other pages
-           keep the legacy hero-matched width. */
-        .v2-theme .header-inner-wrapper {
-          max-width: 1200px !important;
-          margin: 0 auto;
-          padding: 0 clamp(20px, 3.5vw, 52px) !important;
-          box-sizing: border-box;
+        /* Header width follows Header.css, which is built to match the hero
+           container exactly. Iryna asked for a narrower boutique header on
+           2026-12-01 and then for hero alignment on 2026-12-02 — the
+           alignment request wins, so the boutique override is gone.
+           One correction at ≥1700px: the page scales up there and the hero
+           counter-scales, so the header box must stay at the 1267.2px step
+           (its rendered width then equals the hero container's rendered
+           width); the Header.css ≥1700 step to 1393.92px double-applies
+           the scale and pushes the header wider than the hero. */
+        @media (min-width: 1700px) {
+          .v2-theme .header-inner-wrapper {
+            max-width: 1267.2px !important;
+            padding: 0 1.76rem !important;
+          }
         }
         `}</style>
       <div className="header-inner-wrapper">
