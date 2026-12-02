@@ -41,6 +41,20 @@ const WORDS: { text: string; left: string; top: string; size: number; peak: numb
   { text: 'Brand', left: '74%', top: '92%', size: 13, peak: 0.28, dur: 10, delay: -6, opt: true },
 ];
 
+/* Question marks (Iryna, 2026-12-02): the strip is for people who
+   question AI — every tool and term raises a "?", and she is the one
+   deep in it who answers. Marks fade in and out beside chips and words
+   on their own cycles. */
+const MARKS: { left: string; top: string; size: number; peak: number; dur: number; delay: number; peach?: boolean; opt?: boolean }[] = [
+  { left: '21%', top: '21%', size: 17, peak: 0.55, dur: 9, delay: -2 },
+  { left: '54%', top: '35%', size: 15, peak: 0.45, dur: 11, delay: -5, peach: true },
+  { left: '77%', top: '19%', size: 19, peak: 0.5, dur: 10, delay: -7 },
+  { left: '27%', top: '67%', size: 14, peak: 0.42, dur: 8, delay: -1 },
+  { left: '70%', top: '86%', size: 16, peak: 0.48, dur: 12, delay: -4, peach: true },
+  { left: '95%', top: '62%', size: 14, peak: 0.4, dur: 9, delay: -6, opt: true },
+  { left: '36%', top: '48%', size: 13, peak: 0.38, dur: 13, delay: -9, opt: true },
+  { left: '6%', top: '58%', size: 15, peak: 0.42, dur: 10, delay: -3, opt: true },
+];
 export default function DustStrip() {
   return (
     <>
@@ -83,6 +97,12 @@ export default function DustStrip() {
           88% { opacity: 1; transform: translate(calc(var(--ax) * 0.92), calc(var(--ay) * 0.92)); }
           97%, 100% { opacity: 0; transform: translate(0, 0); }
         }
+        .ds-qm {
+          position: absolute; transform: translate(-50%, -50%);
+          font-weight: 300; color: #ffffff; pointer-events: none; opacity: 0;
+          animation: ds-word var(--dd, 10s) ease-in-out infinite; animation-delay: var(--dl, 0s);
+        }
+        .ds-qm-peach { color: #f2908f; }
         .ds-chip {
           animation: ds-chip-move var(--cd, 20s) ease-in-out infinite; animation-delay: var(--cl, 0s);
           position: absolute; display: flex; align-items: center; gap: 7px;
@@ -94,7 +114,8 @@ export default function DustStrip() {
         .ds-chip-peach i { background: #f2908f; }
         @media (max-width: 900px) {
           .ds-chip-opt { display: none; }
-          .ds-word-opt { display: none; }
+                    .ds-word-opt { display: none; }
+          .ds-qm-opt { display: none; }
           /* On mobile the top chips drop to mid-strip — UX and SEO move
              clear of them. */
           .ds-word-ux { left: 31% !important; top: 64% !important; }
@@ -107,6 +128,7 @@ export default function DustStrip() {
         @media (prefers-reduced-motion: reduce) {
           .ds-pulse, .ds-breathe, .ds-drift, .ds-links, .ds-chip { animation: none; }
           .ds-word { animation: none; opacity: 0.18; }
+          .ds-qm { animation: none; opacity: 0.3; }
         }
       `}</style>
       <svg className="ds-field" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -176,6 +198,16 @@ export default function DustStrip() {
           aria-hidden="true"
         >
           {w.text}
+        </span>
+      ))}
+      {MARKS.map((m, i) => (
+        <span
+          key={i}
+          className={`ds-qm${m.peach ? ' ds-qm-peach' : ''}${m.opt ? ' ds-qm-opt' : ''}`}
+          style={{ left: m.left, top: m.top, fontSize: m.size, ['--o' as string]: m.peak, ['--dd' as string]: `${m.dur}s`, ['--dl' as string]: `${m.delay}s` } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          ?
         </span>
       ))}
     </>
