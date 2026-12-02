@@ -85,7 +85,8 @@ export default function ClosingFooter() {
           font-weight: inherit;
           font-style: normal;
           color: inherit;
-          border-bottom: 2px solid #e2a58c;
+          /* Same pink as "websites" in the hero headline (Iryna, 2026-12-01). */
+          border-bottom: 2px solid #f2908f;
           padding-bottom: 2px;
         }
         .cf-cta-label {

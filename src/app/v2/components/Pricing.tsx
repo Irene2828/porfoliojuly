@@ -166,8 +166,9 @@ export default function Pricing() {
           scroll-snap-align: start;
           /* Like the reference mockup (Iryna, 2026-12-01): only the first
              card is solid white; the rest sit translucent over the beige
-             and turn white on hover / focus. */
-          background: rgba(255, 255, 255, 0.45);
+             and turn white on hover / focus. 0.45 still read as white on
+             the live preview, so the beige shows through clearly at 0.28. */
+          background: rgba(255, 255, 255, 0.28);
           border-radius: 24px;
           padding: 14px;
           display: flex; flex-direction: column;
