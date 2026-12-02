@@ -48,7 +48,7 @@ export default function ClosingFooter() {
   }
 
   return (
-    <footer className="cf-footer">
+    <footer className="cf-footer" id="contact">
       <style>{`
         .cf-footer {
           background: #121316;
@@ -189,7 +189,9 @@ export default function ClosingFooter() {
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; }
-          .cf-bottom { margin-left: 0; }
+          /* Mobile: the LinkedIn icon and © line sit centred, not at the
+             right edge (Iryna, 2026-12-02). Desktop keeps them right. */
+          .cf-bottom { margin-left: 0; justify-content: center; }
           /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
              close to "Let's fix that." — ×3 air was 156px, she asked 20% less
              → 125px. */
