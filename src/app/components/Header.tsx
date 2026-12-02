@@ -197,8 +197,8 @@ export default function Header() {
 
         {/* Right side (Desktop): Nav links */}
         <nav className="header-nav header-nav-desktop" style={{ marginLeft: 'auto', marginRight: '0', justifyContent: 'flex-end', alignItems: 'center' }}>
-          <a href="/" className={`nav-link${pathname === '/' ? ' active' : ''}`}>WEBSITES</a>
-          <a href="/tools" className={`nav-link${pathname === '/tools' ? ' active' : ''}`}>TOOLS &amp; AUTOMATIONS</a>
+          <a href="/websites" className={`nav-link${pathname === '/websites' ? ' active' : ''}`}>CUSTOM WEBSITES</a>
+          <a href="/tools" className={`nav-link${pathname === '/tools' ? ' active' : ''}`}>AUTOMATIONS</a>
           <a href="/about" className={`nav-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
           <a 
             href="mailto:iryna@irynasheremeta.com" 
@@ -243,8 +243,8 @@ export default function Header() {
           <div className="header-drawer-content" onClick={(e) => e.stopPropagation()}>
             <button className="drawer-close-btn" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">&times;</button>
             <div className="drawer-nav-links">
-              <a href="/" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/' ? ' active' : ''}`}>WEBSITES</a>
-              <a href="/tools" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/tools' ? ' active' : ''}`}>TOOLS &amp; AUTOMATIONS</a>
+              <a href="/websites" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/websites' ? ' active' : ''}`}>CUSTOM WEBSITES</a>
+              <a href="/tools" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/tools' ? ' active' : ''}`}>AUTOMATIONS</a>
               <a href="/about" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
               <a 
                 href="mailto:iryna@irynasheremeta.com" 

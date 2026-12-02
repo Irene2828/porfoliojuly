@@ -1,42 +1,41 @@
 import type { Metadata } from 'next';
+import './portfolio-home.css';
 import Header from './components/Header';
 import HeroV2 from './v2/components/HeroV2';
 import ProjectsV2 from './v2/components/ProjectsV2';
 import ServicesV2 from './v2/components/ServicesV2';
 import HowItWorks from './v2/components/HowItWorks';
 import ProcessSection from './v2/components/ProcessSection';
-import BridalAiHomepageShowcase from './v2/components/BridalAiHomepageShowcase';
 import PackagesSection from './v2/components/PackagesSection';
 import FaqSection from './v2/components/FaqSection';
 import Footer from './components/Footer';
 import ClientWrapper from './components/ClientWrapper';
 
 export const metadata: Metadata = {
-  title: 'Iryna Sheremeta — Custom Websites for Businesses',
-  description:
-    'Custom websites designed and built around your business: research first, then a site that explains what you do, builds trust, and turns visitors into inquiries. Montreal, working remotely across Canada.',
-  alternates: {
-    canonical: 'https://www.irynasheremeta.com/',
-  },
+  title: 'Iryna Sheremeta — Custom Websites & AI Workflows',
+  description: 'Custom websites and AI workflows, built around one business: yours. Strategy, design and build — from problem to solution.',
+  alternates: { canonical: 'https://www.irynasheremeta.com/' },
   openGraph: {
-    title: 'Iryna Sheremeta — Custom Websites for Businesses',
-    description:
-      'Custom websites designed and built around your business — research first, no templates, no WordPress.',
+    title: 'Iryna Sheremeta — Custom Websites & AI Workflows',
+    description: 'Websites that turn visitors into inquiries, and AI workflows that take the admin off your plate.',
     url: 'https://www.irynasheremeta.com/',
     type: 'website',
   },
 };
 
 export default function HomePage() {
+
   return (
     <ClientWrapper>
-      <div className="v2-theme">
+      <div className="v2-theme portfolio-home">
         <Header />
-        <HeroV2 variant="websites" />
-        <ServicesV2 websitesOnly />
+        <HeroV2 variant="freelance" />
 
-        {/* Recent projects: BuyUkrainian, Isabelle Guertin, Terry Fox poster tool */}
+        <ServicesV2 />
+
+        {/* Cases Section */}
         <section id="cases-section" className="cases-section-wrapper" style={{ padding: '5.1rem 0 0 0', backgroundColor: '#ffffff' }}>
+           {/* Frame starting under subline with dot matrix pattern */}
           <div className="cases-section-frame"
             style={{
               backgroundColor: '#ffffff',
@@ -46,26 +45,27 @@ export default function HomePage() {
             }}
           >
             <div style={{ width: '100%', margin: '0', padding: '0' }}>
-              <ProjectsV2 recentProjects />
+              <ProjectsV2 excludeProjectIds={['v2-4']} />
             </div>
           </div>
         </section>
 
-        {/* How I build (3 simple steps process) */}
-        <HowItWorks variant="websites" />
+        {/* How It Works (3 simple steps process) */}
+        <HowItWorks />
 
-        {/* Client feedback — Isabelle Guertin's review */}
-        <ProcessSection variant="websites" />
-
-        <BridalAiHomepageShowcase />
+        {/* Process Section */}
+        <ProcessSection />
 
         <div id="packages" style={{ scrollMarginTop: '88px' }}>
-          <PackagesSection mode="website" variant="websites" />
+          <style>{`#packages > section + section { padding-top: 5.1rem !important; }`}</style>
+          <PackagesSection mode="website" />
+          <PackagesSection mode="ai" />
         </div>
 
-        <FaqSection variant="websites" />
+        <FaqSection />
 
-        <Footer variant="ticker" />
+        {/* Minimal subtle footer */}
+        <Footer />
       </div>
     </ClientWrapper>
   );

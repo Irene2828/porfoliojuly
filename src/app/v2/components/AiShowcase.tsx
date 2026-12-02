@@ -296,36 +296,6 @@ export default function AiShowcase() {
           ))}
         </div>
         <motion.p
-          className="faq-subline faq-body-copy"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.45 }}
-          transition={{ duration: 0.68, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          style={{ fontSize: 'var(--text-body)', fontWeight: 300, lineHeight: 'var(--lh-body)', margin: '0 auto 0.75rem auto', textAlign: 'center', maxWidth: '52ch' }}
-        >
-          Or take the Terry Fox poster tool.
-        </motion.p>
-        <motion.p
-          className="faq-subline faq-body-copy"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.45 }}
-          transition={{ duration: 0.68, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          style={{ fontSize: 'var(--text-body)', lineHeight: 'var(--lh-body)', margin: '0 auto 1.25rem auto', textAlign: 'left', maxWidth: '70ch' }}
-        >
-          Ask AI to generate the posters, and it drifts: spacing off, brand rules broken, fonts it doesn’t have. And you can’t expect every volunteer to know how to direct AI until it behaves.
-        </motion.p>
-        <motion.p
-          className="faq-subline faq-body-copy"
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.45 }}
-          transition={{ duration: 0.68, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          style={{ fontSize: 'var(--text-body)', lineHeight: 'var(--lh-body)', margin: '0 auto 1.25rem auto', textAlign: 'left', maxWidth: '70ch' }}
-        >
-          I build for deterministic output: rules, logic, and a human in charge. A custom solution, built around the problem — and it scales to the next problem, and the next.
-        </motion.p>
-        <motion.p
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.45 }}

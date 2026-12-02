@@ -1,18 +1,20 @@
 'use client';
 
 import '@/app/components/Hero.css';
+import './HeroFreelanceResponsive.css';
 import { openContact } from '@/app/components/ContactModal';
 import heroImage from '@/app/assets/new_me.jpg';
 
-export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'hire' | 'websites' | 'tools' } = {}) {
+export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'hire' | 'websites' | 'tools' | 'freelance' } = {}) {
   const isHire = variant === 'hire';
   const isWebsites = variant === 'websites';
   const isTools = variant === 'tools';
+  const isFreelance = variant === 'freelance';
   const heroVisualSrc = isTools ? '/assets/poster-tool/01-details-and-download.png' : heroImage.src;
   const heroVisualAlt = isTools ? 'Terry Fox Foundation poster generator' : 'Iryna Sheremeta';
     
   return (
-    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : 'section hero-section'} id="home" style={{ backgroundColor: '#121316', background: '#121316' }}>
+    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={{ backgroundColor: '#121316', background: '#121316' }}>
       {/* Off-black matte theme rules */}
       <style>{`
         .hero-section,
@@ -139,6 +141,33 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           width: 100%;
           height: 100%;
           background: transparent !important;
+        }
+        .hero-freelance .hero-freelance-microcopy {
+          margin: 0.75rem 0 0;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: 0.82rem;
+          font-weight: 300;
+          line-height: 1.55;
+          letter-spacing: 0.015em;
+          color: rgba(255, 255, 255, 0.68);
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.68);
+          text-align: center;
+          width: 100%;
+        }
+        .hero-freelance .headline-desktop,
+        .hero-freelance .headline-mobile {
+          max-width: 100% !important;
+        }
+        .hero-freelance .headline-desktop .headline-line,
+        .hero-freelance .headline-mobile .headline-line {
+          white-space: normal !important;
+          overflow-wrap: normal !important;
+        }
+        @media (max-width: 900px) {
+          .hero-freelance .hero-freelance-microcopy {
+            margin-top: 0.75rem;
+            font-size: 0.82rem;
+          }
         }
         .hero-tools .headline-line {
           white-space: normal !important;
@@ -2322,6 +2351,445 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             border-top-width: 1.5px;
           }
         }
+
+        /* Freelance hero refinements: keep the supporting line matched to its lead,
+           stack the microcopy under CTA 1, and give tablets a narrower editorial column. */
+        .hero-freelance .hero-frame-paragraph .hero-body-lead,
+        .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          color: rgba(255, 255, 255, 0.72) !important;
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+        }
+        .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          font-family: inherit !important;
+          font-size: inherit !important;
+          font-style: normal !important;
+          font-weight: 600 !important;
+          letter-spacing: inherit !important;
+          line-height: inherit !important;
+          display: inline-block !important;
+          margin-top: 0.24em !important;
+        }
+        .hero-freelance .headline-freelance-italic {
+          font-style: italic !important;
+        }
+        .hero-freelance .headline-freelance-punctuation,
+        .hero-freelance .headline-freelance-dash {
+          color: rgba(255, 255, 255, 0.94) !important;
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+          font-style: normal !important;
+        }
+        .hero-freelance .headline-freelance-dash {
+          display: inline-block !important;
+          transform: none !important;
+          margin-inline: 0.02em !important;
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-websites-yours {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+          font-style: italic !important;
+        }
+        .hero-freelance .hero-primary-cta-stack {
+          display: flex !important;
+          flex: 0 0 auto !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          justify-content: flex-start !important;
+        }
+        .hero-freelance .hero-primary-cta-stack .hero-freelance-microcopy {
+          width: 100% !important;
+          margin: 0.75rem 0 0 !important;
+          text-align: center !important;
+          align-self: center !important;
+        }
+        .hero-freelance .hero-ctas-outside {
+          align-items: flex-start !important;
+        }
+        .hero-freelance .hero-ctas-outside > .btn-secondary-stacked {
+          align-self: flex-start !important;
+          margin-top: 0.25rem !important;
+        }
+        @media (min-width: 1201px) {
+          .hero-freelance .hero-frame-paragraph .hero-body-lead,
+          .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            color: rgba(255, 255, 255, 0.94) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+          }
+          .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            font-weight: 350 !important;
+          }
+          /* The freelance headline is intentionally one touch quieter than the main hero. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(64.553px, 5.80977vw, 82.633px) !important;
+          }
+        }
+        @media (max-width: 900px) {
+          .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            font-weight: 400 !important;
+          }
+          .hero-freelance .hero-ctas-outside {
+            align-items: center !important;
+          }
+          .hero-freelance .hero-ctas-outside > .btn-secondary-stacked {
+            align-self: center !important;
+            margin-top: 0 !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 1200px) {
+          /* Tablet freelance hero: use the desktop relationship at a tablet scale. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-container {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+            align-items: center !important;
+            justify-content: normal !important;
+            gap: clamp(1rem, 3vw, 2.5rem) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            transform: none !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-content {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+            order: initial !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            align-self: center !important;
+            align-items: flex-start !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-copy-motion,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-name-group,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-text {
+            width: 100% !important;
+            max-width: 100% !important;
+            align-items: flex-start !important;
+            text-align: left !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            align-self: flex-start !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement .headline-desktop,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement .headline-mobile,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement .headline-line {
+            width: 100% !important;
+            max-width: 100% !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph {
+            text-align: left !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside {
+            width: 100% !important;
+            max-width: 100% !important;
+            justify-content: flex-start !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            order: initial !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+            flex: none !important;
+            align-self: center !important;
+            justify-content: center !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            align-items: center !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph {
+            font-size: 1.07343rem !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-lead,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            color: rgba(255, 255, 255, 0.94) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+            font-weight: 350 !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+          /* Portrait tablets: anchor both columns to the headline frame. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-content {
+            align-self: flex-start !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            align-self: flex-start !important;
+            margin-top: clamp(3rem, calc(543px - 55vw), 8rem) !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          /* Landscape tablets: lift the image so its frame centers on the headline, not the body copy. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            align-self: flex-start !important;
+            margin-top: -3rem !important;
+          }
+        }
+        @media (min-width: 1201px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-freelance-microcopy {
+            font-size: 0.902rem !important;
+          }
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-desktop-serif,
+        html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-desktop-serif-normal,
+        html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-mobile-serif,
+        html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-mobile-serif-normal {
+          font-family: 'Source Serif 4', Georgia, serif !important;
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+          /* Keep the portrait tablet image centered against the copy frame. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-container {
+            transform: scale(0.56) !important;
+            transform-origin: center center !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          /* The wider tablet image has no mobile scale to compound, so use a direct 70% scale. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-container {
+            width: min(100%, 300px) !important;
+            height: 300px !important;
+            margin: 0 auto !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-container {
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          /* The wider tablet image has no mobile scale to compound, so use a direct 70% scale. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-container {
+            transform: scale(0.7) !important;
+            transform-origin: center center !important;
+          }
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-freelance-italic {
+          font-style: italic !important;
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-freelance-dash {
+          color: rgba(255, 255, 255, 0.94) !important;
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+          font-style: normal !important;
+          transform: none !important;
+          margin-inline: 0.02em !important;
+        }
+        @media (min-width: 901px) {
+          /* Freelance-only final spacing: 10% more headline leading and support-line separation. */
+          html body #home.hero-section.hero-websites.hero-freelance .headline-desktop,
+          html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-line {
+            line-height: 0.935 !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            margin-top: 0.264em !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 1200px) {
+          /* Tablet freelance hero: 10% smaller body copy and CTA 2 label matched to CTA 1. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph {
+            font-size: 0.966087rem !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+            font-size: 0.72rem !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-body-mobile,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-body-mobile-text,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-body-mobile-row,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-body-mobile-row .hero-body-lead {
+            font-size: 14.04px !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+            font-size: 0.78rem !important;
+          }
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-websites-yours,
+        html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-websites-yours {
+          color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
+          font-style: italic !important;
+        }
+        html body #home.hero-section.hero-websites.hero-freelance .headline-websites-yours::after {
+          content: '' !important;
+          position: absolute !important;
+          left: 7% !important;
+          right: 1% !important;
+          bottom: -0.12em !important;
+          height: 0.08em !important;
+          border-top: 2px solid #f2908f !important;
+          border-radius: 50% !important;
+          opacity: 0.9 !important;
+          transform: rotate(-3deg) !important;
+          transform-origin: left center !important;
+          pointer-events: none !important;
+        }
+        @media (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .headline-websites-yours::after {
+            bottom: -0.14em !important;
+            border-top-width: 1.5px !important;
+          }
+        }
+
+        /* Final freelance hero contract: three intentional layout bands only.
+           Desktop keeps the two-column composition, tablets use the same composition
+           inside one centered frame, and mobile gets a bounded wrapping headline. */
+        html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          font-weight: 450 !important;
+        }
+        @media (min-width: 1201px) {
+          /* Desktop-only request: reduce the freelance headline by 10%. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(58.098px, 5.228793vw, 74.37px) !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 1200px) {
+          /* Tablets: copy and portrait are one centered, balanced frame. */
+          html body #home.hero-section.hero-websites.hero-freelance > .hero-container {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr) !important;
+            align-items: center !important;
+            justify-content: center !important;
+            column-gap: clamp(1.25rem, 4vw, 3rem) !important;
+            width: min(1120px, calc(100% - clamp(2rem, 8vw, 5rem))) !important;
+            max-width: 1120px !important;
+            margin-inline: auto !important;
+            padding: 0 !important;
+            transform: none !important;
+            box-sizing: border-box !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-content {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+            width: auto !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            align-self: center !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-copy-motion,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-name-group,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-text {
+            width: auto !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-ctas-outside {
+            width: auto !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            align-self: stretch !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-desktop {
+            display: flex !important;
+            flex-direction: column !important;
+            width: auto !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            font-size: clamp(2.5rem, 6.25vw, 4.2rem) !important;
+            line-height: 0.95 !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile {
+            display: none !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-line {
+            display: block !important;
+            width: auto !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            white-space: normal !important;
+            overflow-wrap: break-word !important;
+            line-height: 0.95 !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph {
+            font-size: clamp(0.95rem, 1.5vw, 1.08rem) !important;
+            text-align: left !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-image-wrapper {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            height: auto !important;
+            min-height: clamp(240px, 34vw, 360px) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            align-self: center !important;
+            justify-self: stretch !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transform: none !important;
+            box-sizing: border-box !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-container {
+            width: min(100%, 300px) !important;
+            height: auto !important;
+            aspect-ratio: 1 / 1 !important;
+            max-width: 300px !important;
+            max-height: 300px !important;
+            margin: 0 auto !important;
+            transform: none !important;
+            transform-origin: center center !important;
+          }
+        }
+        @media (max-width: 600px) {
+          /* Mobile: stop the freelance headline from sizing itself to its long text. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-content,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-copy-motion,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-name-group,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-text,
+          html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile,
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-line {
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile {
+            width: 100% !important;
+            max-width: 100% !important;
+            align-self: stretch !important;
+            /* Preserve italic descenders; width and wrapping constrain the text. */
+            overflow: visible !important;
+            white-space: normal !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-line {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            align-self: stretch !important;
+            white-space: normal !important;
+            overflow-wrap: break-word !important;
+            word-break: normal !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-mobile-serif-normal {
+            display: block !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            white-space: normal !important;
+            overflow-wrap: break-word !important;
+          }
+          html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+            margin-top: 0.288em !important;
+            font-weight: 450 !important;
+          }
+        }
       `}</style>
     
 
@@ -2359,6 +2827,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       <span className="headline-line">
                         <span className="headline-desktop-serif-normal">Repetitive work, turned into a tool your team runs in a minute.</span>
                       </span>
+                    ) : isFreelance ? (
+                      <>
+                        <span className="headline-line">
+                          <span className="headline-desktop-serif">Custom websites</span>{' '}
+                          <span className="headline-desktop-serif-normal">&amp;</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="headline-desktop-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-desktop-serif-normal">built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
+                          <em className="headline-desktop-serif headline-websites-yours">yours.</em>
+                        </span>
+                      </>
                     ) : (
                       <>
                         <span className="headline-line">
@@ -2372,7 +2852,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         </span>
                       </>
                     )}
-                    {!isWebsites && !isTools && (
+                    {!isWebsites && !isTools && !isFreelance && (
                       <span className="headline-line">
                         {isHire ? (
                           <>
@@ -2426,6 +2906,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       <span className="headline-line">
                         <span className="headline-mobile-serif-normal headline-mobile-white">Repetitive work, turned into a tool your team runs in a minute.</span>
                       </span>
+                    ) : isFreelance ? (
+                      <span className="headline-line">
+                        <span className="headline-mobile-serif-normal headline-mobile-white">
+                          <span className="headline-mobile-serif">Custom websites</span>{' '}
+                          &amp;{' '}
+                          <span className="headline-mobile-serif">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span>{' '}
+                          <em className="headline-mobile-serif headline-mobile-white headline-websites-yours headline-freelance-italic">yours.</em>
+                        </span>
+                      </span>
                     ) : (
                       <>
                         <span className="headline-line">
@@ -2452,7 +2942,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="headline-mobile-serif-normal">solution.</span>
                         </span>
                       </>
-                    ) : isWebsites || isTools ? null : (
+                    ) : isWebsites || isTools || isFreelance ? null : (
                       <>
                         <span className="headline-line">
                           <span className="headline-mobile-serif-normal">Built for one</span>
@@ -2497,6 +2987,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         <span className="hero-body-mobile-text hero-body-light">Got a report, a form, or a follow-up that eats your week? I build the tool that does it the same way every time, so you don’t have to.</span>
                       </span>
                     </>
+                  ) : isFreelance ? (
+                    <>
+                      <span className="hero-body-desktop">
+                        <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
+                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span><br />
+                          <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
+                        </span>
+                      </span>
+                      <span className="hero-body-mobile">
+                        <span className="hero-body-mobile-text hero-body-light">
+                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span>
+                          <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
+                        </span>
+                      </span>
+                    </>
                   ) : (
                     <>
                       <span className="hero-body-desktop">
@@ -2524,20 +3029,37 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   marginTop: '3.9rem' 
                 }}
               >
-                <a
-                  href="#contact"
-                  onClick={(e) => { e.preventDefault(); openContact(); }}
-                  className="btn prefooter-btn-primary face-cta"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', ...(isHire ? { minWidth: '272px' } : {}) }}
-                >
-                  <span className="hero-cta-label">{isHire ? 'GET IN TOUCH' : isWebsites ? 'TELL ME ABOUT YOUR WEBSITE' : isTools ? 'TELL ME ABOUT YOUR ROUTINE' : 'SEND YOUR PROBLEM MY WAY'}</span>
-                  <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href={isTools ? '#two-tools-one-app' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                {isFreelance ? (
+                  <div className="hero-primary-cta-stack">
+                    <a
+                      href="#contact"
+                      onClick={(e) => { e.preventDefault(); openContact(); }}
+                      className="btn prefooter-btn-primary face-cta"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
+                    >
+                      <span className="hero-cta-label">TALK THROUGH YOUR BUSINESS</span>
+                      <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </a>
+                  </div>
+                ) : (
+                  <a
+                    href="#contact"
+                    onClick={(e) => { e.preventDefault(); openContact(); }}
+                    className="btn prefooter-btn-primary face-cta"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', ...(isHire ? { minWidth: '272px' } : {}) }}
+                  >
+                    <span className="hero-cta-label">{isHire ? 'GET IN TOUCH' : isWebsites ? 'TELL ME ABOUT YOUR WEBSITE' : isTools ? 'TELL ME ABOUT YOUR ROUTINE' : 'SEND YOUR PROBLEM MY WAY'}</span>
+                    <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </a>
+                )}
+                <a href={isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'SEE HOW I WORK' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
                 </a>
               </div>
             </div>

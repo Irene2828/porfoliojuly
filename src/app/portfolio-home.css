@@ -1,0 +1,12 @@
+/* Requested section colors for the former freelance page, now the homepage. */
+html body .v2-theme.portfolio-home #expertise .services-heading-title,
+html body .v2-theme.portfolio-home #cases .cases-header-block h2,
+html body .v2-theme.portfolio-home #cases .cases-header-block h2 span {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
+html body .v2-theme.portfolio-home #expertise .services-col-left a[href="#packages"],
+html body .v2-theme.portfolio-home #expertise .services-col-left a[href="#packages"] span {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}

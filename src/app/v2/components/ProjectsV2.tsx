@@ -21,6 +21,7 @@ interface ProjectsV2Props {
   initialProjects?: any[];
   showWorkflowAutomations?: boolean;
   recentProjects?: boolean;
+  excludeProjectIds?: string[];
 }
 
 function DeviceVideo({ src, poster, alt }: { src: string; poster: string; alt: string }) {
@@ -69,7 +70,7 @@ function DevicePair({ desktopSrc, desktopVideoSrc, phoneImgSrc, phoneVideoSrc, a
   );
 }
 
-export default function ProjectsV2({ initialProjects = [], showWorkflowAutomations = true, recentProjects = false }: ProjectsV2Props) {
+export default function ProjectsV2({ initialProjects = [], showWorkflowAutomations = true, recentProjects = false, excludeProjectIds = [] }: ProjectsV2Props) {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
   const HOVER_MEDIA: Record<string, { staticSrc: string; hoverSrc: string }> = {};
@@ -205,14 +206,15 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
   ];
 
   const [projectsList, setProjectsList] = useState(initialProjectsData);
+  const visibleProjects = projectsList.filter((project) => !excludeProjectIds.includes(project.id));
   const caseGroups = [
     { id: 'internal-tools', label: 'Internal apps' },
     { id: 'websites', label: 'Websites' },
     { id: 'workflow-automations', label: 'Workflow automations' },
   ].filter((group) => showWorkflowAutomations || group.id !== 'workflow-automations')
-    .map((group) => ({ ...group, projects: projectsList.filter((p) => TAB_CASE_IDS[group.id as keyof typeof TAB_CASE_IDS].includes(p.id)) }));
+    .map((group) => ({ ...group, projects: visibleProjects.filter((p) => TAB_CASE_IDS[group.id as keyof typeof TAB_CASE_IDS].includes(p.id)) }));
   const visibleGroups = recentProjects
-    ? [{ id: 'recent', label: '', projects: ['v2-2', 'v2-3'].map((id) => projectsList.find((p) => p.id === id)).filter((p): p is (typeof projectsList)[number] => Boolean(p)) }]
+    ? [{ id: 'recent', label: '', projects: ['v2-2', 'v2-3'].map((id) => visibleProjects.find((p) => p.id === id)).filter((p): p is (typeof projectsList)[number] => Boolean(p)) }]
     : caseGroups;
   const homepageProjectCopy: Record<string, { title?: string; teaser: string }> = {
     'v2-3': {
@@ -264,6 +266,33 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
     }
   }, [projectsList.length]);
 
+  const TerryFoxModalStory = () => (
+    <div className="terry-fox-modal-story" style={{ width: '100%', maxWidth: '900px', margin: '0 auto 3rem', color: 'var(--color-text, #20232a)' }}>
+      <p className="terry-fox-modal-kicker">Case study · Terry Fox Foundation · Internal tool</p>
+      <h2>One good solution, turned into a tool the whole team runs</h2>
+      <p className="terry-fox-modal-lead">The Foundation’s run shirts change every season — a city list comes off, a line in another language goes on. Every change used to wait in a designer’s queue. Now the team makes the change themselves, in about a minute, and the original artwork cannot be damaged doing it.</p>
+
+      <h3>The old way</h3>
+      <p>A designer opens Illustrator. A ten-minute change takes days, because it waits behind everything else a designer has to do.</p>
+
+      <h3>The agent way</h3>
+      <p>First, my AI assistant did one shirt under my direction — the Mumbai edition: city list removed, “Finish It” added in Marathi, the original artwork proven untouched, path by path. Fast and right — but it needed me in the loop.</p>
+
+      <h3>The tool way</h3>
+      <p>That one correct solution, frozen into a web tool. Pick the design, choose the changes, run. No agent, no AI account, no design software — and the same result every time.</p>
+
+      <div className="terry-fox-modal-principles">
+        <p><strong>Text only goes where it fits.</strong> New text lands in a free gap, or exactly where an element was removed in the same run. An occupied place is refused — with the reason in plain words, not a broken layout.</p>
+        <p><strong>Fitted by the real letter shapes.</strong> Type is measured by its actual ink, set in the Foundation’s own font, and adjusted under the finished preview — bigger, smaller, higher, lower — inside limits it cannot cross.</p>
+        <p><strong>The original is copied, never edited.</strong> Every run states what was removed, what was added, and that the kept artwork is unchanged — print-ready PDF out.</p>
+        <p><strong>Change has a door, too.</strong> A new design, a new field, something the tool can’t do yet — a link at the bottom of the page emails me the request, with the run attached. The tool does repetition; the agent does change.</p>
+      </div>
+
+      <p className="terry-fox-modal-emphasis">AI generates. <em>This tool reproduces.</em></p>
+      <p>AI built it — nobody needs AI to run it. The same pattern fits any document a team remakes every week: listing sheets, menus, offer letters, product cards. The expertise stays in the tool; the repetition goes away.</p>
+    </div>
+  );
+
   const renderProjectContent = (project: any, isModal = false) => (
     <div 
       className={`page-section-divider page-section-divider-work cinematic-section ${isModal ? 'modal-view' : 'preview-view'} ${project.id === 'v2-2' && !isModal ? 'guertin-theme' : ''}`}
@@ -276,6 +305,7 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
         statsTitle={project.statsTitle}
         annotations={project.stats}
       >
+        {isModal && project.id === 'v2-1' && <TerryFoxModalStory />}
         {project.demoUrl && (
           <div style={{ textAlign: 'center', margin: '0.5rem 0 0' }}>
             <a
@@ -498,7 +528,7 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
   }, [projectsList.length]);
 
   return (
-    <section className={`projects-section${recentProjects ? ' recent-projects-layout' : ''}`} id="cases" style={{ position: 'relative', width: '100%', margin: '0 auto', padding: '1rem 0 2rem 0' }}>
+    <section className={`projects-section${recentProjects ? ' recent-projects-layout' : ''}${excludeProjectIds.length ? ' freelance-cases-layout' : ''}`} id="cases" style={{ position: 'relative', width: '100%', margin: '0 auto', padding: '1rem 0 2rem 0' }}>
       <style>{`
         .cases-grid-container {
           display: flex !important;
@@ -1010,6 +1040,85 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
         .recent-projects-tool-link:hover {
           color: #000000;
         }
+        .terry-fox-modal-story {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: var(--text-body);
+          line-height: 1.65;
+        }
+        .terry-fox-modal-story .terry-fox-modal-kicker {
+          margin: 0 0 1rem;
+          font-size: var(--text-label);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: rgba(0, 0, 0, 0.58);
+        }
+        .terry-fox-modal-story h2 {
+          margin: 0 0 1.5rem;
+          font-family: var(--font-heading), Georgia, serif;
+          font-size: clamp(2rem, 4vw, 3.5rem);
+          font-weight: 400;
+          line-height: 1.05;
+          letter-spacing: -0.025em;
+          color: #20232a;
+        }
+        .terry-fox-modal-story h3 {
+          margin: 2.5rem 0 0.5rem;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: var(--text-lead);
+          font-weight: 600;
+          line-height: 1.25;
+          color: #20232a;
+        }
+        .terry-fox-modal-story p {
+          margin: 0 0 1.25rem;
+        }
+        .terry-fox-modal-story .terry-fox-modal-lead {
+          font-size: var(--text-lead);
+          line-height: 1.55;
+        }
+        .terry-fox-modal-story .terry-fox-modal-principles {
+          margin: 2.5rem 0;
+        }
+        .terry-fox-modal-story .terry-fox-modal-principles p {
+          margin-bottom: 1.15rem;
+        }
+        .terry-fox-modal-story .terry-fox-modal-emphasis {
+          margin-top: 2.5rem;
+          font-size: var(--text-lead);
+          font-weight: 600;
+        }
+        @media (min-width: 901px) {
+          .freelance-cases-layout .cases-grid-container {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            column-gap: 5rem !important;
+            row-gap: 10rem !important;
+            align-items: start !important;
+          }
+          .freelance-cases-layout .cases-grid-item {
+            width: 100% !important;
+            justify-self: stretch !important;
+          }
+          .freelance-cases-layout .case-group + .case-group {
+            margin-top: 7.28rem !important;
+          }
+          .freelance-cases-layout .terry-fox-case-item {
+            margin-top: -3.64rem !important;
+          }
+          .freelance-cases-layout .preview-item-container {
+            width: 100% !important;
+            max-width: 100% !important;
+            transform: scale(0.8) !important;
+            transform-origin: top center !important;
+            margin-bottom: -20% !important;
+          }
+          .freelance-cases-layout .preview-item-container .case-pair,
+          .freelance-cases-layout .preview-item-container .case-desktop-frame {
+            width: 100% !important;
+            max-width: 100% !important;
+            transform: none !important;
+          }
+        }
       `}</style>
       
       
@@ -1085,7 +1194,7 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
             return (
               <motion.div 
                 key={`${project.id}-${idx}`}
-                className="cases-grid-item"
+                className={`cases-grid-item${project.id === 'v2-1' ? ' terry-fox-case-item' : ''}`}
                 initial={{ opacity: 0, y: 36, scale: 0.965 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.2 }}

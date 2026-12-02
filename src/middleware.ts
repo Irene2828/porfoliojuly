@@ -1,18 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-// HOLDING PAGE — the whole portfolio is under development.
-// Every route shows this page (including /hire, /freelance and /admin)
-// until this file is reverted. Revert: restore the previous version of
-// this file (`git checkout src/middleware.ts`) and redeploy — that brings
-// back the next-auth GitHub gate for /admin. Nothing else was changed.
-//
-// NOTE (27.11.2026): the previous version wrapped this in next-auth's
-// withAuth. That made every request fail with next-auth's "Server error —
-// There is a problem with the server configuration" page, because the
-// project's next-auth config (NEXTAUTH_URL / secret) is not set in the
-// Vercel env — the old gate only ran on /admin, so nobody noticed. The
-// holding page needs no auth at all, so withAuth is deliberately NOT
-// used here. Do not re-add it without setting the next-auth env vars.
+import { canViewPortfolio } from './lib/portfolio-visibility';
+
+// Production remains on the holding page. Vercel previews and local development
+// render the portfolio. Local production builds require PORTFOLIO_LOCAL_PREVIEW=1.
+// This decision uses server environment values, never request headers or cookies.
 const HOLDING_HTML = `<!doctype html>
 <html lang="en">
 <head>
@@ -78,6 +70,16 @@ const HOLDING_HTML = `<!doctype html>
 </html>`;
 
 export function middleware(req: NextRequest) {
+  if (canViewPortfolio({
+    vercelEnv: process.env.VERCEL_ENV,
+    nodeEnv: process.env.NODE_ENV,
+    vercel: process.env.VERCEL,
+    localPreview: process.env.PORTFOLIO_LOCAL_PREVIEW,
+  })) {
+    const response = NextResponse.next();
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
+  }
   const { pathname } = req.nextUrl;
   if (pathname.startsWith('/_next/') || pathname === '/favicon.ico') {
     return NextResponse.next();
