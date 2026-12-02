@@ -57,9 +57,9 @@ export default function ClosingFooter() {
           -webkit-font-smoothing: antialiased;
         }
         .cf-wrap {
-          max-width: 1440px;
+          max-width: 1460px;
           margin: 0 auto;
-          padding: clamp(72px, 8vw, 104px) clamp(20px, 9.7vw, 140px) 0;
+          padding: clamp(72px, 8vw, 104px) clamp(20px, 3.5vw, 52px) 0;
         }
         .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); }
         .cf-left { flex: 1.15; }
@@ -73,6 +73,9 @@ export default function ClosingFooter() {
           color: #f4f1ec;
         }
         .cf-h .cf-fix {
+          display: block;
+          width: fit-content;
+          margin-top: 0.95em;
           font-style: italic;
           color: #fff;
           border-bottom: 2px solid #e2a58c;
@@ -109,17 +112,22 @@ export default function ClosingFooter() {
         .cf-field input::placeholder, .cf-field textarea::placeholder { color: rgba(244,241,236,0.38); }
         .cf-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
         .cf-btn {
-          margin-top: 8px;
-          display: inline-block;
-          background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%);
-          color: #191919;
+          margin: 8px auto 0;
+          display: block;
+          width: 78%;
+          min-width: 340px;
+          background: rgba(255, 255, 255, 0.8);
+          -webkit-backdrop-filter: blur(14px) saturate(180%);
+          backdrop-filter: blur(14px) saturate(180%);
+          color: #121316;
           font: inherit;
           font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
-          padding: 17px 34px;
-          border: none;
+          padding: 16px 34px;
+          border: 1px solid rgba(0, 0, 0, 0.06);
           border-radius: 999px;
           cursor: pointer;
         }
+        .cf-btn:hover { background: rgba(255, 255, 255, 0.92); }
         .cf-btn[disabled] { opacity: 0.65; cursor: default; }
         .cf-status { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
         .cf-status-success { color: #a8d5a2; }
@@ -148,6 +156,7 @@ export default function ClosingFooter() {
           .cf-cols { flex-direction: column; }
           .cf-right { padding-top: 0; }
           .cf-cta-label { margin-top: 36px; }
+          .cf-btn { width: 100%; min-width: 0; }
         }
       `}</style>
       <div className="cf-wrap">
@@ -164,8 +173,6 @@ export default function ClosingFooter() {
           </div>
           <div className="cf-right">
             <p className="cf-intro">
-              <b>Send me a message.</b>
-              <br />
               Tell me what you need built or fixed. I read and reply to every message myself.
             </p>
             <form className="cf-form" onSubmit={handleSubmit}>

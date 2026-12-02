@@ -1,3 +1,5 @@
+import DustStrip from './DustStrip';
+
 interface Plan {
   name: string;
   price: string;
@@ -135,12 +137,14 @@ export default function Pricing() {
         .pk-btn-dark {
           display: inline-flex; align-items: center; justify-content: center;
           margin-top: 28px;
-          background: var(--pk-ink); color: #fff;
+          background: transparent; color: var(--pk-ink);
+          border: 1px solid var(--pk-ink);
           font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
           text-decoration: none;
           padding: 12px 26px;
           border-radius: 999px;
         }
+        .pk-btn-dark:hover { background: rgba(18, 17, 15, 0.04); }
         .pk-scroll-hint {
           margin-top: 34px;
           font-size: 13px; font-weight: 500; color: var(--pk-gray);
@@ -194,19 +198,22 @@ export default function Pricing() {
         .pk-card-btn {
           display: flex; align-items: center; justify-content: center;
           margin-top: 16px;
-          background: var(--pk-ink); color: #fff;
+          background: transparent; color: var(--pk-ink);
+          border: 1px solid var(--pk-ink);
           font-size: 14.5px; font-weight: 600; text-decoration: none;
           padding: 14px 20px; border-radius: 999px;
         }
+        .pk-card-btn:hover { background: rgba(18, 17, 15, 0.04); }
         .pk-strip {
           position: relative;
           margin-top: clamp(36px, 4vw, 56px);
           height: 200px;
           overflow: hidden;
+          background: #121316;
         }
-        .pk-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
         .pk-strip-bar {
           position: absolute; left: 50%; top: 22px; transform: translateX(-50%);
+          z-index: 2;
           width: min(1180px, calc(100% - 40px));
           display: flex; align-items: center; justify-content: center; gap: 10px;
           background: rgba(243, 238, 230, 0.55);
@@ -286,8 +293,7 @@ export default function Pricing() {
       </div>
 
       <div className="pk-strip">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/pricing-strip.jpg" alt="" />
+        <DustStrip />
         <a className="pk-strip-bar" href="mailto:iryna.herts@gmail.com?subject=Audit">
           <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build</span>
           <span className="pk-arr" aria-hidden="true">&rarr;</span>

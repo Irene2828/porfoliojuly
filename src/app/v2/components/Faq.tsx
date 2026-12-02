@@ -80,6 +80,10 @@ export default function Faq() {
           font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--fq-ink); text-decoration: none;
           display: inline-flex; align-items: center; gap: 8px;
         }
+        .fq-foot {
+          margin-top: clamp(26px, 3vw, 40px);
+          display: flex; justify-content: flex-end;
+        }
         .fq-box { border: 1px solid var(--fq-line); border-radius: 18px; overflow: hidden; background: var(--fq-panel); }
         .fq-hatch {
           height: 52px;
@@ -116,9 +120,6 @@ export default function Faq() {
           <h2 className="fq-h">
             Questions, <span className="fq-g">answered</span>
           </h2>
-          <a className="fq-side" href="mailto:iryna.herts@gmail.com">
-            Still Have Questions? <span aria-hidden="true">&rarr;</span>
-          </a>
         </div>
 
         <div className="fq-box">
@@ -145,6 +146,12 @@ export default function Faq() {
             })}
           </div>
           <div className="fq-hatch" aria-hidden="true" />
+        </div>
+
+        <div className="fq-foot">
+          <a className="fq-side" href="mailto:iryna.herts@gmail.com">
+            Still Have Questions? <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>

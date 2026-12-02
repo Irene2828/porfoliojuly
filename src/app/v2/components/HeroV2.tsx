@@ -2790,6 +2790,50 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 450 !important;
           }
         }
+        /* Freelance hero primary CTA: Apple-style frosted white pill.
+           Size unified with the footer SEND MESSAGE button (.cf-btn):
+           54.625px tall, 12.5px / 600 / 0.2em, 34px horizontal padding.
+           ID-scoped so it also outranks the tablet-band .btn rule in
+           HeroFreelanceResponsive.css. Transforms are intentionally left
+           untouched so the >=1200px counter-scale keeps working. */
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
+          background: rgba(255, 255, 255, 0.8) !important;
+          -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+          backdrop-filter: blur(14px) saturate(180%) !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+          border: 1px solid rgba(0, 0, 0, 0.06) !important;
+          border-radius: 999px !important;
+          box-shadow: none !important;
+          height: 54.625px !important;
+          padding: 0 34px !important;
+          font-size: 12.5px !important;
+          font-weight: 600 !important;
+          letter-spacing: 0.2em !important;
+          line-height: 1.65 !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
+          font-size: 12.5px !important;
+          font-weight: 600 !important;
+          letter-spacing: 0.2em !important;
+          line-height: 1.65 !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary svg,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta svg {
+          stroke: #121316 !important;
+        }
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
+          background: rgba(255, 255, 255, 0.92) !important;
+          border-color: rgba(0, 0, 0, 0.06) !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+          box-shadow: none !important;
+        }
       `}</style>
     
 
