@@ -38,7 +38,7 @@ export default function Faq() {
       <style>{`
         .fq-section {
           --fq-bg: #EFE9E2;
-          --fq-panel: #F5F0E9;
+          --fq-panel: #FFFFFF;
           --fq-ink: #12110F;
           --fq-gray: #A79E92;
           --fq-muted: #6F675C;
@@ -93,7 +93,7 @@ export default function Faq() {
           background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(18,17,15,0.055) 9px 10px);
         }
         .fq-list { border-top: 1px solid var(--fq-line); border-bottom: 1px solid var(--fq-line); }
-        .fq-item { border-bottom: 1px solid var(--fq-line-soft); background: #F7F2EB; }
+        .fq-item { border-bottom: 1px solid var(--fq-line-soft); background: #FFFFFF; }
         .fq-item:last-child { border-bottom: none; }
         .fq-q {
           width: 100%;
