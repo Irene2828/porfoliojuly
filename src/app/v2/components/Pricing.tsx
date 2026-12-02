@@ -1,0 +1,283 @@
+interface Plan {
+  name: string;
+  price: string;
+  per: string;
+  desc: string;
+  scope: string[];
+  note: string;
+  subject: string;
+}
+
+const PLANS: Plan[] = [
+  {
+    name: 'Simple Website',
+    price: '$1,800',
+    per: '/CAD',
+    desc: 'Small businesses and solo professionals who want a custom site without the template look.',
+    scope: [
+      'Landing page or small business site — up to 5 pages',
+      'Built with AI agents under my direction',
+      'Custom UI/UX — no template',
+      'Modern, fast, easy to update and index',
+      '1–3 revision rounds',
+      'Tested on real devices',
+      'Documented handoff — you own everything: code, domain, hosting, accounts',
+    ],
+    note: 'One-page landing from $1,800 · up to 5 pages from $2,500. Final price confirmed after you and I align on goals and design direction.',
+    subject: 'Simple%20Website',
+  },
+  {
+    name: 'Complex Website',
+    price: '$6,000',
+    per: '/CAD',
+    desc: 'Medium-size businesses and complex niches where the site has to work as a system, not a brochure.',
+    scope: [
+      'Everything in Simple',
+      'Full site architecture',
+      'SEO and structured data',
+      'Design system',
+      'CMS you run yourself',
+      'More than two languages',
+      'Site-health check — performance, accessibility, indexing — documented at handoff',
+      'Scoped as extras: store integration, customer accounts, bookings, payments',
+    ],
+    note: 'From $6,000 CAD. Final price confirmed once you and I align on goals, content volume and design direction.',
+    subject: 'Complex%20Website',
+  },
+  {
+    name: 'Chat Agent',
+    price: '$3,000',
+    per: '/CAD',
+    desc: 'Businesses losing leads to repetitive questions they answer by hand.',
+    scope: [
+      'Answers clients only from your approved content',
+      'Never invents answers',
+      'Hands over to a quote or booking request',
+      'Tested against real customer questions',
+      'Scoped to one product or service family first',
+      'Runs on your accounts',
+      'Documented handoff',
+    ],
+    note: 'From $3,000 CAD.',
+    subject: 'Chat%20Agent',
+  },
+  {
+    name: 'Workflows',
+    price: '$1,500',
+    per: '/CAD each',
+    desc: 'Businesses losing hours to manual routine.',
+    scope: [
+      'Automates repetitive business processes',
+      'Follow-ups, intake, documents, reporting',
+      'Built and tested on your real process',
+      'Human approval on anything customers see',
+      'Documented at handoff',
+    ],
+    note: 'From $1,500 CAD each.',
+    subject: 'Workflow',
+  },
+];
+
+export default function Pricing() {
+  return (
+    <section className="pk-section" aria-label="Pricing">
+      <style>{`
+        .pk-section {
+          --pk-bg: #EFE9E2;
+          --pk-card: #FFFFFF;
+          --pk-ink: #12110F;
+          --pk-gray: #A79E92;
+          --pk-muted: #6F675C;
+          --pk-line-soft: #EDE7DD;
+          background: var(--pk-bg);
+          color: var(--pk-ink);
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          padding: clamp(48px, 6vw, 88px) 0 0;
+        }
+        .pk-wrap { max-width: 1460px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        .pk-grid {
+          display: grid;
+          grid-template-columns: minmax(300px, 470px) minmax(0, 1fr);
+          gap: clamp(28px, 4vw, 64px);
+          align-items: start;
+        }
+        .pk-intro { padding-top: clamp(6px, 2vw, 26px); }
+        .pk-h {
+          margin: 0;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(40px, 4.4vw, 62px);
+          line-height: 1.05;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+        }
+        .pk-h .pk-g { color: var(--pk-gray); }
+        /* Win over the global peach section-heading rules in index.css */
+        .v2-theme section.pk-section h2.pk-h {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          color: #12110F !important;
+          -webkit-text-fill-color: #12110F !important;
+        }
+        .v2-theme section.pk-section h2.pk-h * {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+        }
+        .v2-theme section.pk-section h2.pk-h .pk-g {
+          color: #A79E92 !important;
+          -webkit-text-fill-color: #A79E92 !important;
+        }
+        .pk-intro p {
+          margin: 22px 0 0;
+          max-width: 320px;
+          font-size: 15.5px;
+          line-height: 1.5;
+          color: var(--pk-muted);
+        }
+        .pk-btn-dark {
+          display: inline-flex; align-items: center; justify-content: center;
+          margin-top: 28px;
+          background: var(--pk-ink); color: #fff;
+          font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+          text-decoration: none;
+          padding: 12px 26px;
+          border-radius: 999px;
+        }
+        .pk-scroll-hint {
+          margin-top: 34px;
+          font-size: 13px; font-weight: 500; color: var(--pk-gray);
+          display: flex; align-items: center; gap: 8px;
+        }
+        .pk-track {
+          display: flex;
+          gap: 22px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding: 4px 4px 18px;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .pk-track::-webkit-scrollbar { display: none; }
+        .pk-track:focus-visible { outline: 2px solid var(--pk-ink); outline-offset: 4px; border-radius: 24px; }
+        .pk-card {
+          flex: 0 0 356px;
+          scroll-snap-align: start;
+          background: var(--pk-card);
+          border-radius: 24px;
+          padding: 14px;
+          display: flex; flex-direction: column;
+        }
+        .pk-card-top {
+          border: 1px solid var(--pk-line-soft);
+          border-radius: 17px;
+          padding: 22px 22px 20px;
+        }
+        .pk-card-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+        .pk-price-row { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+        .pk-price-from { font-size: 13px; font-weight: 600; color: var(--pk-muted); }
+        .pk-price { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+        .pk-price-per { font-size: 13.5px; font-weight: 500; color: var(--pk-ink); }
+        .pk-card-desc { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--pk-muted); }
+        .pk-scope-label {
+          margin: 22px 4px 0;
+          font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pk-gray);
+        }
+        .pk-scope { list-style: none; margin: 12px 4px 0; padding: 0; }
+        .pk-scope li {
+          position: relative;
+          padding: 7px 0 7px 18px;
+          font-size: 14.5px; line-height: 1.45; letter-spacing: -0.01em;
+        }
+        .pk-scope li::before { content: "•"; position: absolute; left: 2px; top: 7px; font-size: 14px; }
+        .pk-card-note {
+          margin: auto 4px 0; padding-top: 18px;
+          font-size: 12.5px; line-height: 1.55; color: var(--pk-muted);
+        }
+        .pk-card-btn {
+          display: flex; align-items: center; justify-content: center;
+          margin-top: 16px;
+          background: var(--pk-ink); color: #fff;
+          font-size: 14.5px; font-weight: 600; text-decoration: none;
+          padding: 14px 20px; border-radius: 999px;
+        }
+        .pk-strip {
+          position: relative;
+          margin-top: clamp(36px, 4vw, 56px);
+          height: 200px;
+          overflow: hidden;
+        }
+        .pk-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; display: block; }
+        .pk-strip-bar {
+          position: absolute; left: 50%; top: 22px; transform: translateX(-50%);
+          width: min(1180px, calc(100% - 40px));
+          display: flex; align-items: center; justify-content: center; gap: 10px;
+          background: rgba(243, 238, 230, 0.55);
+          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+          border-radius: 12px;
+          padding: 13px 20px;
+          font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--pk-ink);
+          text-decoration: none; text-align: center;
+        }
+        .pk-strip-bar .pk-arr { font-weight: 600; }
+        @media (max-width: 900px) {
+          .pk-grid { grid-template-columns: 1fr; }
+          .pk-intro p { max-width: 420px; }
+          .pk-card { flex-basis: min(356px, 84vw); }
+          .pk-strip { height: 170px; }
+        }
+      `}</style>
+      <div className="pk-wrap">
+        <div className="pk-grid">
+          <div className="pk-intro">
+            <h2 className="pk-h">
+              CUSTOM SITE, AGENT
+              <br />
+              <span className="pk-g">OR WORKFLOW?</span>
+            </h2>
+            <p>Start with a simple site, or build the system your business grows on.</p>
+            <a className="pk-btn-dark" href="mailto:iryna.herts@gmail.com">Contact Now</a>
+            <div className="pk-scroll-hint" aria-hidden="true">
+              Scroll for all plans <span>&rarr;</span>
+            </div>
+          </div>
+
+          <div className="pk-track" tabIndex={0} aria-label="Plans, scroll horizontally">
+            {PLANS.map((plan) => (
+              <article className="pk-card" key={plan.name}>
+                <div className="pk-card-top">
+                  <div className="pk-card-name">{plan.name}</div>
+                  <div className="pk-price-row">
+                    <span className="pk-price-from">From</span>
+                    <span className="pk-price">{plan.price}</span>
+                    <span className="pk-price-per">{plan.per}</span>
+                  </div>
+                  <p className="pk-card-desc">{plan.desc}</p>
+                </div>
+                <div className="pk-scope-label">Scope</div>
+                <ul className="pk-scope">
+                  {plan.scope.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="pk-card-note">{plan.note}</p>
+                <a
+                  className="pk-card-btn"
+                  href={`mailto:iryna.herts@gmail.com?subject=${plan.subject}`}
+                >
+                  Get Started
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="pk-strip">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/pricing-strip.jpg" alt="" />
+        <a className="pk-strip-bar" href="mailto:iryna.herts@gmail.com?subject=Audit">
+          <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build</span>
+          <span className="pk-arr" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  );
+}

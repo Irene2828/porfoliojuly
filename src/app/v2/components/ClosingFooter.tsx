@@ -1,0 +1,213 @@
+'use client';
+
+import { useState } from 'react';
+
+type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
+
+export default function ClosingFooter() {
+  const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
+  const [copied, setCopied] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get('name') ?? ''),
+      email: String(data.get('email') ?? ''),
+      message: String(data.get('message') ?? ''),
+      company: String(data.get('company') ?? ''),
+    };
+    setStatus({ kind: 'sending', message: 'Sending…' });
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (res.ok && json.ok) {
+        form.reset();
+        setStatus({ kind: 'success', message: 'Message sent. I read and reply to every message myself.' });
+      } else {
+        setStatus({ kind: 'error', message: json.error || 'Could not send. Please try again or email me directly.' });
+      }
+    } catch {
+      setStatus({ kind: 'error', message: 'Could not send. Please try again or email me directly.' });
+    }
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText('iryna.herts@gmail.com');
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <footer className="cf-footer">
+      <style>{`
+        .cf-footer {
+          background: #121316;
+          color: #f4f1ec;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          -webkit-font-smoothing: antialiased;
+        }
+        .cf-wrap {
+          max-width: 1440px;
+          margin: 0 auto;
+          padding: clamp(72px, 8vw, 104px) clamp(20px, 9.7vw, 140px) 0;
+        }
+        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); }
+        .cf-left { flex: 1.15; }
+        .cf-right { flex: 1; padding-top: 14px; }
+        .cf-h {
+          margin: 0;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
+          font-weight: 400;
+          font-size: clamp(34px, 3.6vw, 51px);
+          line-height: 1.22;
+          color: #f4f1ec;
+        }
+        .cf-h .cf-fix {
+          font-style: italic;
+          color: #fff;
+          border-bottom: 2px solid #e2a58c;
+          padding-bottom: 2px;
+        }
+        .cf-cta-label {
+          margin-top: 52px;
+          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: #e8b096;
+        }
+        .cf-cta-label .cf-arr { margin-left: 8px; }
+        .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
+        .cf-intro b { color: #fff; font-weight: 600; }
+        .cf-form { margin-top: 38px; }
+        .cf-field { margin-bottom: 26px; }
+        .cf-field label {
+          display: block;
+          font-size: 11px; letter-spacing: 0.22em; font-weight: 600; color: #9d9b96;
+          margin-bottom: 9px;
+        }
+        .cf-field input, .cf-field textarea {
+          width: 100%;
+          background: transparent;
+          border: none;
+          border-bottom: 1px solid rgba(244,241,236,0.28);
+          border-radius: 0;
+          padding: 0 0 10px;
+          font: inherit;
+          font-size: 16px;
+          color: #f4f1ec;
+          outline: none;
+          resize: none;
+        }
+        .cf-field input:focus, .cf-field textarea:focus { border-bottom-color: rgba(244,241,236,0.65); }
+        .cf-field input::placeholder, .cf-field textarea::placeholder { color: rgba(244,241,236,0.38); }
+        .cf-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .cf-btn {
+          margin-top: 8px;
+          display: inline-block;
+          background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%);
+          color: #191919;
+          font: inherit;
+          font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
+          padding: 17px 34px;
+          border: none;
+          border-radius: 999px;
+          cursor: pointer;
+        }
+        .cf-btn[disabled] { opacity: 0.65; cursor: default; }
+        .cf-status { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
+        .cf-status-success { color: #a8d5a2; }
+        .cf-status-error { color: #f0a3a3; }
+        .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; }
+        .cf-copy {
+          background: none; border: none; padding: 0; cursor: pointer;
+          font: inherit; font-size: 14px;
+          color: #f4f1ec; text-decoration: underline; text-underline-offset: 3px;
+        }
+        .cf-bottom {
+          margin-top: clamp(64px, 7vw, 96px);
+          border-top: 1px solid rgba(244,241,236,0.14);
+          padding: 26px 0 30px;
+          display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+          font-size: 11.5px; letter-spacing: 0.22em; color: #8a8883; font-weight: 500;
+        }
+        .cf-bottom .cf-brand { color: #c9c7c2; }
+        .cf-bottom .cf-brand span { letter-spacing: 0.08em; text-transform: none; color: #8a8883; }
+        @media (max-width: 900px) {
+          .cf-cols { flex-direction: column; }
+          .cf-right { padding-top: 0; }
+          .cf-cta-label { margin-top: 36px; }
+        }
+      `}</style>
+      <div className="cf-wrap">
+        <div className="cf-cols">
+          <div className="cf-left">
+            <h2 className="cf-h">
+              An outdated website or repetitive work is slowing your business growth.
+              <br />
+              <span className="cf-fix">Let&rsquo;s fix that.</span>
+            </h2>
+            <div className="cf-cta-label">
+              SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
+            </div>
+          </div>
+          <div className="cf-right">
+            <p className="cf-intro">
+              <b>Send me a message.</b>
+              <br />
+              Tell me what you need built or fixed. I read and reply to every message myself.
+            </p>
+            <form className="cf-form" onSubmit={handleSubmit}>
+              <div className="cf-field">
+                <label htmlFor="cf-name">YOUR NAME</label>
+                <input id="cf-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
+              </div>
+              <div className="cf-field">
+                <label htmlFor="cf-email">YOUR EMAIL</label>
+                <input id="cf-email" name="email" type="email" placeholder="Your email" autoComplete="email" required />
+              </div>
+              <div className="cf-field">
+                <label htmlFor="cf-message">MESSAGE</label>
+                <textarea id="cf-message" name="message" placeholder="Message" rows={3} required />
+              </div>
+              <input
+                className="cf-honeypot"
+                type="text"
+                name="company"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+              <button className="cf-btn" type="submit" disabled={status.kind === 'sending'}>
+                SEND MESSAGE
+              </button>
+              {status.kind === 'success' || status.kind === 'error' ? (
+                <div className={`cf-status cf-status-${status.kind}`} role="status">
+                  {status.message}
+                </div>
+              ) : null}
+              <div className="cf-alt">
+                Prefer email?{' '}
+                <button className="cf-copy" type="button" onClick={copyEmail}>
+                  {copied ? 'Copied' : 'Copy email'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div className="cf-bottom">
+          <div className="cf-brand">
+            IRYNA SHEREMETA <span>/ Product Designer &amp; Builder /</span>
+          </div>
+          <div>MONTREAL</div>
+        </div>
+      </div>
+    </footer>
+  );
+}
