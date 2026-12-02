@@ -164,6 +164,16 @@ export default function Header() {
           }
         }
         .header-center-empty { display: flex; align-items: center; justify-content: center; }
+        /* v2 homepage: align header content with the section standard
+           (max-width 1460px, side padding clamp(20px, 3.5vw, 52px)) used by
+           WhoStrip / Pricing / Faq / HowIWork / ProofStrip. Scoped to .v2-theme
+           so other pages keep the legacy hero-matched width. */
+        .v2-theme .header-inner-wrapper {
+          max-width: 1460px !important;
+          margin: 0 auto;
+          padding: 0 clamp(20px, 3.5vw, 52px) !important;
+          box-sizing: border-box;
+        }
         `}</style>
       <div className="header-inner-wrapper">
         {/* Left side (Desktop): Name and Title */}
