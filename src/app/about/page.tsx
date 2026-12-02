@@ -1,9 +1,8 @@
 import React from 'react';
 import Header from '../components/Header';
-import Footer from '../components/Footer';
 import ClientWrapper from '../components/ClientWrapper';
 import AboutStories from './AboutStories';
-import AboutCtaButton from './AboutCtaButton';
+import ClosingFooter from '../v2/components/ClosingFooter';
 import './page.css';
 
 export const metadata = {
@@ -19,19 +18,9 @@ export default function AboutPage() {
 
         <main>
           <AboutStories />
-
-          <div className="about-cta-section prefooter-section">
-            <h2 className="about-cta-text">
-              <span className="about-cta-lead">Need your problem solved by someone who gets business, design and tech?</span>{' '}
-              <span className="about-cta-highlight" style={{ display: 'block' }}>I’d love to help.</span>
-            </h2>
-            <div className="prefooter-cta-container">
-              <AboutCtaButton />
-            </div>
-          </div>
         </main>
 
-        <Footer />
+        <ClosingFooter />
       </div>
     </ClientWrapper>
   );
