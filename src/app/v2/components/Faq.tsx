@@ -44,7 +44,10 @@ export default function Faq() {
           --fq-muted: #6F675C;
           --fq-line: #E3DBCF;
           --fq-line-soft: #EDE7DD;
-          background: var(--fq-bg);
+          /* The white from How I work above reaches into this section and
+             only becomes full beige in its second half (Iryna, 2026-12-01:
+             white goes much lower, till the second half of FAQ). */
+          background: linear-gradient(to bottom, #FFFFFF 0%, var(--fq-bg) 55%);
           color: var(--fq-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;

@@ -2807,18 +2807,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
         }
-        /* Freelance hero primary CTA: Apple-style frosted white pill.
+        /* Freelance hero primary CTA: brand peach gradient pill
+           (Iryna, 2026-12-01: gradient again, not frosted white).
            Style only — size stays the hero button's original size from
-           the base rules (Iryna's call 2026-12-01: the unified large
-           size is kept for the footer SEND MESSAGE button only).
+           the base rules (the unified large size is kept for the footer
+           SEND MESSAGE button only).
            ID-scoped so it also outranks the tablet-band .btn rule in
            HeroFreelanceResponsive.css. Transforms are intentionally left
            untouched so the >=1200px counter-scale keeps working. */
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
-          background: rgba(255, 255, 255, 0.8) !important;
-          -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
-          backdrop-filter: blur(14px) saturate(180%) !important;
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
           border: 1px solid rgba(0, 0, 0, 0.06) !important;
@@ -2836,7 +2835,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
-          background: rgba(255, 255, 255, 0.92) !important;
+          background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%) !important;
           border-color: rgba(0, 0, 0, 0.06) !important;
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;

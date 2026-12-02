@@ -67,9 +67,10 @@ export default function ClosingFooter() {
         .cf-h {
           margin: 0;
           /* Section-heading font (Iryna, 2026-12-01): same sans as the
-             Pricing / FAQ / How I work headings, not the hero serif. */
+             Pricing / FAQ / How I work headings, not the hero serif.
+             One touch less bold: 400. */
           font-family: var(--font-body);
-          font-weight: 500;
+          font-weight: 400;
           font-size: clamp(34px, 3.6vw, 51px);
           line-height: 1.22;
           color: #f4f1ec;
@@ -78,11 +79,12 @@ export default function ClosingFooter() {
           display: block;
           width: fit-content;
           margin-top: 0.95em;
-          /* The accent line keeps the hero serif italic + peach underline. */
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
-          font-weight: 400;
-          font-style: italic;
-          color: #fff;
+          /* Same as the headline sentence (Iryna, 2026-12-01): same sans,
+             same weight, no italic serif. Peach underline stays. */
+          font-family: inherit;
+          font-weight: inherit;
+          font-style: normal;
+          color: inherit;
           border-bottom: 2px solid #e2a58c;
           padding-bottom: 2px;
         }
@@ -121,9 +123,9 @@ export default function ClosingFooter() {
           display: block;
           width: 78%;
           min-width: 340px;
-          background: rgba(255, 255, 255, 0.8);
-          -webkit-backdrop-filter: blur(14px) saturate(180%);
-          backdrop-filter: blur(14px) saturate(180%);
+          /* Brand peach gradient, same as the hero CTA (Iryna, 2026-12-01:
+             gradient again, not frosted white). Size stays large. */
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
           color: #121316;
           font: inherit;
           font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
@@ -132,12 +134,13 @@ export default function ClosingFooter() {
           border-radius: 999px;
           cursor: pointer;
         }
-        .cf-btn:hover { background: rgba(255, 255, 255, 0.92); }
+        .cf-btn:hover { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
         .cf-btn[disabled] { opacity: 0.65; cursor: default; }
         .cf-status { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
         .cf-status-success { color: #a8d5a2; }
         .cf-status-error { color: #f0a3a3; }
-        .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; }
+        /* Centred under the SEND MESSAGE button above it (Iryna, 2026-12-01). */
+        .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; text-align: center; }
         .cf-copy {
           background: none; border: none; padding: 0; cursor: pointer;
           font: inherit; font-size: 14px;
