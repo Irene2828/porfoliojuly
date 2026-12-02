@@ -73,7 +73,8 @@ export default function ClosingFooter() {
              One touch less bold: 400. */
           font-family: var(--font-body);
           font-weight: 400;
-          font-size: clamp(34px, 3.6vw, 51px);
+          /* 10% smaller than the original clamp(34px, 3.6vw, 51px) (Iryna, 2026-12-01). */
+          font-size: clamp(30.6px, 3.24vw, 45.9px);
           line-height: 1.22;
           color: #f4f1ec;
         }

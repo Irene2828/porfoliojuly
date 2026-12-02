@@ -2803,17 +2803,29 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            different heights. She loves the "websites &" look — that is
            Cormorant — so every headline span now renders in Cormorant at
            the shared size: uniform height, the smaller read. */
-        /* "One person directing AI…" as its own subtle italic row
-           (Iryna, 2026-12-01): serif italic, muted, a touch of air above. */
-        html body #home#home.hero-freelance .hero-subline-italic {
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
-          font-style: italic !important;
-          font-weight: 400 !important;
-          color: rgba(244, 241, 236, 0.6) !important;
+        /* Signature under the portrait (Iryna, 2026-12-01 mockup): the
+           "One person directing AI…" line moves from the subline to under
+           her photo, set like a signature — serif italic, centred. */
+        html body #home#home.hero-freelance .hero-signature {
+          position: absolute;
+          top: calc(100% + 56px);
+          left: 50%;
+          transform: translateX(-50%);
+          width: 350px;
+          text-align: center;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
+          font-style: italic;
+          font-weight: 400;
+          font-size: 19.5px;
+          line-height: 1.5;
+          color: rgba(244, 241, 236, 0.85);
+          z-index: 3;
         }
-        html body #home#home.hero-freelance .hero-body-desktop .hero-subline-italic {
-          display: inline-block;
-          margin-top: 7px;
+        html body #home#home.hero-freelance .hero-signature-line { display: block; }
+        /* "End-to-end." closes the signature, right-aligned (Iryna, 2026-12-01). */
+        html body #home#home.hero-freelance .hero-signature-end {
+          display: block;
+          text-align: right;
         }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
@@ -3055,15 +3067,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
                           <span className="hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span><br />
-                          <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span><br />
-                          <span className="hero-body-lead hero-freelance-subline hero-subline-italic">One person directing AI to solve a problem. End-to-end.</span>
+                          <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
                           <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span>
                           <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
-                          <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline hero-subline-italic">One person directing AI to solve a problem. End-to-end.</span>
                         </span>
                       </span>
                     </>
@@ -3213,6 +3223,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               </svg>
             </div>
 
+            {isFreelance ? (
+              <div className="hero-signature">
+                <span className="hero-signature-line">One person directing AI to solve your problem.</span>
+                <span className="hero-signature-end">End-to-end.</span>
+              </div>
+            ) : null}
 
           </div>
 
