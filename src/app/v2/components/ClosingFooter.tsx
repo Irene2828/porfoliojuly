@@ -83,6 +83,12 @@ export default function ClosingFooter() {
           line-height: 1.22;
           color: #f4f1ec;
         }
+        /* Apple-style quiet tail on dark (mockup, Iryna, 2026-12-02): only
+           the last part of the sentence sits in a quiet tone, the rest
+           stays full white. The tone is alpha 0.55, not lower — over the
+           #131417 background it resolves to about #8f8e8c, a measured
+           contrast of 5.6:1, which passes WCAG AA (4.5:1) at any size. */
+        .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -171,6 +177,16 @@ export default function ClosingFooter() {
         .cf-li { color: #8a8883; display: inline-flex; }
         .cf-li:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
+        /* Large screens (mockup, Iryna, 2026-12-02): the contact section
+           widens with the hero and header — the wrap spans the full layout
+           width and the columns take the same wide box, so the left edge
+           stays on the hero headline's line and the form reaches the
+           hero's right edge. Solved from measured rendered edges. */
+        @media (min-width: 1700px) {
+          .cf-wrap { max-width: 1745px; padding-left: 0; padding-right: 0; }
+          .cf-cols { max-width: 1480px; margin-left: 133px; }
+          .cf-bottom { max-width: 1480px; margin-left: 133px; }
+        }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; }
           .cf-bottom { margin-left: 0; }
@@ -183,7 +199,7 @@ export default function ClosingFooter() {
         <div className="cf-cols">
           <div className="cf-left">
             <h2 className="cf-h">
-              An outdated website or repetitive work is slowing your business growth.
+              An outdated website or repetitive work is <span className="cf-q">slowing your business growth.</span>
               <br />
               <span className="cf-fix">Let&rsquo;s fix that.</span>
             </h2>
