@@ -16,7 +16,7 @@ const FAQS = [
   {
     question: 'Do I Own Everything?',
     answer:
-      'Yes. Code, domain, hosting and accounts are yours from day one, and every build ends with a documented handoff.',
+      'Yes. Code, domain, hosting and accounts are yours, and every build ends with a documented handoff.',
   },
   {
     question: 'What Does The Chat Agent Answer From?',
@@ -26,7 +26,7 @@ const FAQS = [
   {
     question: 'Can Non-Technical Teams Work With You?',
     answer:
-      'Yes. Sites come with a CMS you run yourself and a documented handoff. You set the direction — I take it from there.',
+      'Yes. Complex sites come with a CMS you run yourself and a documented handoff. You set the direction — I take it from there.',
   },
 ];
 
