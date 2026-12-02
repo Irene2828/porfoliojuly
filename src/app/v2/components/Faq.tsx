@@ -114,9 +114,7 @@ export default function Faq() {
       <div className="fq-wrap">
         <div className="fq-head">
           <h2 className="fq-h">
-            What Are The Most Frequently
-            <br />
-            <span className="fq-g">Asked Questions?</span>
+            Questions, <span className="fq-g">answered</span>
           </h2>
           <a className="fq-side" href="mailto:iryna.herts@gmail.com">
             Still Have Questions? <span aria-hidden="true">&rarr;</span>

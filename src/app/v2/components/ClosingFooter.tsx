@@ -39,7 +39,7 @@ export default function ClosingFooter() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText('iryna.herts@gmail.com');
+      await navigator.clipboard.writeText('iryna@irynasheremeta.com');
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -125,6 +125,7 @@ export default function ClosingFooter() {
         .cf-status-success { color: #a8d5a2; }
         .cf-status-error { color: #f0a3a3; }
         .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; }
+        .cf-email-text { color: #f4f1ec; }
         .cf-copy {
           background: none; border: none; padding: 0; cursor: pointer;
           font: inherit; font-size: 14px;
@@ -139,6 +140,10 @@ export default function ClosingFooter() {
         }
         .cf-bottom .cf-brand { color: #c9c7c2; }
         .cf-bottom .cf-brand span { letter-spacing: 0.08em; text-transform: none; color: #8a8883; }
+        .cf-nav { display: flex; gap: 22px; flex-wrap: wrap; align-items: baseline; }
+        .cf-nav a { color: #8a8883; text-decoration: none; }
+        .cf-nav a:hover { color: #c9c7c2; }
+        .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; }
           .cf-right { padding-top: 0; }
@@ -194,6 +199,7 @@ export default function ClosingFooter() {
               ) : null}
               <div className="cf-alt">
                 Prefer email?{' '}
+                <span className="cf-email-text">iryna@irynasheremeta.com</span>{' '}
                 <button className="cf-copy" type="button" onClick={copyEmail}>
                   {copied ? 'Copied' : 'Copy email'}
                 </button>
@@ -205,6 +211,20 @@ export default function ClosingFooter() {
           <div className="cf-brand">
             IRYNA SHEREMETA <span>/ Product Designer &amp; Builder /</span>
           </div>
+          <nav className="cf-nav" aria-label="Footer">
+            <a href="/websites">CUSTOM WEBSITES</a>
+            <a href="/tools">AUTOMATIONS</a>
+            <a href="/about">ABOUT</a>
+            <a href="mailto:iryna@irynasheremeta.com">CONTACT</a>
+            <a
+              href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+          </nav>
+          <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
           <div>MONTREAL</div>
         </div>
       </div>

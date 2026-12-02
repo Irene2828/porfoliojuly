@@ -1,20 +1,71 @@
-const R = 2400;
-const STAGE_W = 1440;
-const STAGE_H = 545;
-const TOP_Y = 96;
-const CARD_W = 180;
-const CARD_H = 252;
-const ANGLES = [-22, -14.7, -7.3, 0, 7.3, 14.7, 22];
+'use client';
 
-function cardStyle(deg: number) {
+import { useEffect, useRef } from 'react';
+
+const R = 3500;
+const STAGE_W = 1440;
+const STAGE_H = 460;
+const TOP_Y = 96;
+const CARD_W = 240;
+const ANGLES = [-7, 0, 7];
+
+const CARDS = [
+  {
+    src: '/buyukrainian-desktop-flow.mp4',
+    poster: '/assets/buyukrainian-desktop.jpg',
+    name: 'BuyUkrainian',
+    outcome: 'A community map that runs on flows, not pages.',
+    result: '34 stores live across Canada.',
+  },
+  {
+    src: '/isabelle-desktop-flow.mp4',
+    poster: '/isabelle-mobile-static.png',
+    name: 'R. Guertin & Associés',
+    outcome: 'A site that sounds like her, and brings her clients.',
+    result: 'Calls every day from new clients — sometimes three a day.',
+  },
+  {
+    src: '/terry-fox-flow.mp4',
+    poster: '/terry-fox-desktop-static.png',
+    name: 'Terry Fox Foundation',
+    outcome: 'Custom posters in seconds, not days.',
+    result: 'Hours of repetitive work became custom posters in seconds.',
+  },
+];
+
+function slotStyle(deg: number) {
   const th = (deg * Math.PI) / 180;
   const x = STAGE_W / 2 + R * Math.sin(th);
   const y = TOP_Y + R * (1 - Math.cos(th));
   return {
-    left: `${((x - CARD_W / 2) / STAGE_W) * 100}%`,
-    top: `${(y / STAGE_H) * 100}%`,
-    transform: `rotate(${deg}deg)`,
+    left: `${(((x - CARD_W / 2) / STAGE_W) * 100).toFixed(3)}%`,
+    top: `${((y / STAGE_H) * 100).toFixed(3)}%`,
   } as const;
+}
+
+function TrioVideo({ src, poster }: { src: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    v.play().catch(() => {});
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+    />
+  );
 }
 
 export default function ArcCarousel() {
@@ -25,26 +76,63 @@ export default function ArcCarousel() {
           background: #ffffff;
           overflow: hidden;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          -webkit-font-smoothing: antialiased;
         }
         .ac-stage {
           position: relative;
-          width: min(1440px, 100%);
+          width: min(1760px, 100%);
           margin: 0 auto;
-          aspect-ratio: 1440 / 545;
+          aspect-ratio: 1440 / 460;
         }
         .ac-track {
           position: absolute;
           inset: 0;
           animation: acDrift 11s ease-in-out infinite alternate;
         }
-        .ac-card {
+        .ac-slot {
           position: absolute;
-          width: 12.5%;
-          aspect-ratio: 180 / 252;
-          border-radius: 18px;
-          background: #d8d8db;
+          width: 16.667%;
         }
-        .ac-card-alt { background: #cdced2; }
+        .ac-card {
+          width: 100%;
+          aspect-ratio: 16 / 10.5;
+          border-radius: 12px;
+          background: #d8d8db;
+          overflow: hidden;
+        }
+        .ac-card video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .ac-cap {
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(340px, 23.6vw);
+          margin: 16px 0 0;
+          text-align: center;
+        }
+        .ac-cap-name {
+          font-size: 17px;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+          color: #12110F;
+          line-height: 1.35;
+        }
+        .ac-cap-outcome {
+          margin-top: 5px;
+          font-size: 15px;
+          line-height: 1.45;
+          color: #12110F;
+        }
+        .ac-cap-result {
+          margin-top: 3px;
+          font-size: 15px;
+          line-height: 1.45;
+          color: #6F675C;
+        }
         @keyframes acDrift {
           from { transform: translateX(0); }
           to { transform: translateX(-12px); }
@@ -52,16 +140,46 @@ export default function ArcCarousel() {
         @media (prefers-reduced-motion: reduce) {
           .ac-track { animation: none; }
         }
+        @media (max-width: 760px) {
+          .ac-stage { aspect-ratio: auto; }
+          .ac-track {
+            position: static;
+            animation: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 48px;
+            padding: 64px 20px 8px;
+          }
+          .ac-slot {
+            position: static;
+            width: min(240px, 72vw);
+          }
+          .ac-cap {
+            left: auto;
+            transform: none;
+            width: auto;
+            margin: 16px -24px 0;
+          }
+        }
       `}</style>
       <div className="ac-stage">
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
-            <div
-              key={deg}
-              className={i % 2 ? 'ac-card ac-card-alt' : 'ac-card'}
-              style={cardStyle(deg)}
-              aria-hidden="true"
-            />
+            <div key={deg} className="ac-slot" style={slotStyle(deg)}>
+              <div
+                className="ac-card"
+                style={{ transform: `rotate(${deg}deg)` }}
+                aria-hidden="true"
+              >
+                <TrioVideo src={CARDS[i].src} poster={CARDS[i].poster} />
+              </div>
+              <div className="ac-cap">
+                <div className="ac-cap-name">{CARDS[i].name}</div>
+                <div className="ac-cap-outcome">{CARDS[i].outcome}</div>
+                <div className="ac-cap-result">{CARDS[i].result}</div>
+              </div>
+            </div>
           ))}
         </div>
       </div>

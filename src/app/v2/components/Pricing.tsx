@@ -223,6 +223,21 @@ export default function Pricing() {
           .pk-card { flex-basis: min(356px, 84vw); }
           .pk-strip { height: 170px; }
         }
+        /* Desktop: intro on top, all four plans side by side — no scroll, nothing cropped */
+        @media (min-width: 1024px) {
+          .pk-grid { grid-template-columns: 1fr; }
+          .pk-intro p { max-width: 520px; }
+          .pk-scroll-hint { display: none; }
+          .pk-track {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+            overflow: visible;
+            scroll-snap-type: none;
+            padding: 4px 0 0;
+          }
+          .pk-card { flex: none; }
+        }
       `}</style>
       <div className="pk-wrap">
         <div className="pk-grid">
