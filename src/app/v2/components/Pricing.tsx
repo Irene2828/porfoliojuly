@@ -1,3 +1,6 @@
+"use client";
+
+import { useRef, useState } from 'react';
 import DustStrip from './DustStrip';
 
 interface Plan {
@@ -81,6 +84,28 @@ const PLANS: Plan[] = [
 ];
 
 export default function Pricing() {
+  /* Mobile card dots (Iryna, 2026-12-02): the track reports which card is
+     in view; tapping a dot scrolls to that card. */
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeCard, setActiveCard] = useState(0);
+  const cardStep = () => {
+    const t = trackRef.current;
+    const card = t?.querySelector<HTMLElement>('.pk-card');
+    return card ? card.offsetWidth + 22 : 0;
+  };
+  const handleTrackScroll = () => {
+    const t = trackRef.current;
+    const step = cardStep();
+    if (!t || !step) return;
+    setActiveCard(Math.max(0, Math.min(PLANS.length - 1, Math.round(t.scrollLeft / step))));
+  };
+  const goToCard = (i: number) => {
+    const t = trackRef.current;
+    const step = cardStep();
+    if (!t || !step) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
+  };
   return (
     <section className="pk-section" aria-label="Pricing">
       <style>{`
@@ -234,11 +259,22 @@ export default function Pricing() {
           text-decoration: none; text-align: center;
         }
         .pk-strip-bar .pk-arr { font-weight: 600; }
+        /* Dots exist only on mobile, where they signal the card row scrolls. */
+        .pk-dots { display: none; }
         @media (max-width: 900px) {
           .pk-grid { grid-template-columns: 1fr; }
           .pk-intro p { max-width: 420px; }
-          .pk-card { flex-basis: min(356px, 84vw); }
+          /* Narrower cards (Iryna, 2026-12-02): the next card peeks into
+             view, so the row reads as scrollable at a glance. */
+          .pk-card { flex-basis: min(320px, 78vw); }
           .pk-strip { height: 170px; }
+          .pk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+          .pk-dot {
+            width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+            background: rgba(18, 17, 15, 0.22); cursor: pointer;
+            transition: background-color 0.3s ease, width 0.3s ease;
+          }
+          .pk-dot-on { background: var(--pk-ink); width: 22px; }
         }
       `}</style>
       <div className="pk-wrap">
@@ -256,7 +292,7 @@ export default function Pricing() {
             </div>
           </div>
 
-          <div className="pk-track" tabIndex={0} aria-label="Plans, scroll horizontally">
+          <div className="pk-track" tabIndex={0} aria-label="Plans, scroll horizontally" ref={trackRef} onScroll={handleTrackScroll}>
             {PLANS.map((plan) => (
               <article className="pk-card" key={plan.name}>
                 <div className="pk-card-top">
@@ -282,6 +318,19 @@ export default function Pricing() {
                   Get Started
                 </a>
               </article>
+            ))}
+          </div>
+
+          <div className="pk-dots">
+            {PLANS.map((plan, i) => (
+              <button
+                key={plan.name}
+                type="button"
+                className={`pk-dot${i === activeCard ? ' pk-dot-on' : ''}`}
+                aria-label={`Show ${plan.name}`}
+                aria-current={i === activeCard}
+                onClick={() => goToCard(i)}
+              />
             ))}
           </div>
         </div>
