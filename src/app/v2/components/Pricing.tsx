@@ -314,9 +314,9 @@ export default function Pricing() {
                 <p className="pk-card-note">{plan.note}</p>
                 <a
                   className="pk-card-btn"
-                  href={`mailto:iryna.herts@gmail.com?subject=${plan.subject}`}
+                  href="#contact"
                 >
-                  Get Started
+                  Let’s discuss your project
                 </a>
               </article>
             ))}
