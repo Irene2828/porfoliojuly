@@ -190,8 +190,11 @@ export default function ClosingFooter() {
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; }
           .cf-bottom { margin-left: 0; }
+          /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
+             close to "Let's fix that." — ×3 air was 156px, she asked 20% less
+             → 125px. */
+          .cf-cta-label { margin-top: 125px; }
           .cf-right { padding-top: 0; }
-          .cf-cta-label { margin-top: 36px; }
           .cf-btn { width: 100%; min-width: 0; }
         }
       `}</style>
