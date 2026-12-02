@@ -10,7 +10,7 @@ export default function HowIWork() {
     <section className="hw-section" id="how-it-works" aria-label="How I work">
       <style>{`
         .hw-section {
-          --hw-bg: #EFE9E2;
+          --hw-bg: #FFFFFF;
           --hw-ink: #12110F;
           --hw-gray: #A79E92;
           background: var(--hw-bg);

@@ -219,10 +219,6 @@ export default function ClosingFooter() {
             IRYNA SHEREMETA <span>/ Product Designer &amp; Builder /</span>
           </div>
           <nav className="cf-nav" aria-label="Footer">
-            <a href="/websites">CUSTOM WEBSITES</a>
-            <a href="/tools">AUTOMATIONS</a>
-            <a href="/about">ABOUT</a>
-            <a href="mailto:iryna@irynasheremeta.com">CONTACT</a>
             <a
               href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
               target="_blank"
