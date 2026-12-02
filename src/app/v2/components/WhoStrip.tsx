@@ -1,7 +1,6 @@
 const TECH = [
   "Next.js",
   "React",
-  "Vite",
   "Tailwind CSS",
   "Framer Motion",
   "Vercel",
