@@ -217,15 +217,15 @@ export default function ClosingFooter() {
             <form className="cf-form" onSubmit={handleSubmit}>
               <div className="cf-field">
                 <label htmlFor="cf-name">YOUR NAME</label>
-                <input id="cf-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
+                <input id="cf-name" name="name" type="text" autoComplete="name" required />
               </div>
               <div className="cf-field">
                 <label htmlFor="cf-email">YOUR EMAIL</label>
-                <input id="cf-email" name="email" type="email" placeholder="Your email" autoComplete="email" required />
+                <input id="cf-email" name="email" type="email" autoComplete="email" required />
               </div>
               <div className="cf-field">
                 <label htmlFor="cf-message">MESSAGE</label>
-                <textarea id="cf-message" name="message" placeholder="Message" rows={3} required />
+                <textarea id="cf-message" name="message" rows={3} required />
               </div>
               <input
                 className="cf-honeypot"

@@ -105,9 +105,17 @@ export default function Faq() {
         .fq-toggle {
           flex: none; width: 26px; height: 26px; border-radius: 50%;
           border: 1px solid var(--fq-line);
-          display: inline-flex; align-items: center; justify-content: center;
-          font-size: 16px; font-weight: 500; line-height: 1; color: var(--fq-muted);
+          position: relative;
         }
+        /* The plus/minus are drawn bars, not font glyphs (Iryna, 2026-12-02):
+           glyph ink sits off-centre in its em box, so the + always looked
+           slightly high in the circle. Bars centre exactly. */
+        .fq-bar {
+          position: absolute; left: 50%; top: 50%;
+          background: var(--fq-muted); border-radius: 1px;
+        }
+        .fq-bar-h { width: 10px; height: 1.6px; transform: translate(-50%, -50%); }
+        .fq-bar-v { width: 1.6px; height: 10px; transform: translate(-50%, -50%); }
         .fq-a { display: none; padding: 0 26px 24px; }
         .fq-item.fq-open .fq-a { display: block; }
         .fq-a p { margin: 0; max-width: 880px; font-size: 14px; line-height: 1.6; color: var(--fq-muted); }
@@ -139,7 +147,7 @@ export default function Faq() {
                     onClick={() => setOpenIndex(open ? null : i)}
                   >
                     <span>{faq.question}</span>
-                    <span className="fq-toggle" aria-hidden="true">{open ? '−' : '+'}</span>
+                    <span className="fq-toggle" aria-hidden="true"><span className="fq-bar fq-bar-h" />{!open && <span className="fq-bar fq-bar-v" />}</span>
                   </button>
                   <div className="fq-a">
                     <p>{faq.answer}</p>
