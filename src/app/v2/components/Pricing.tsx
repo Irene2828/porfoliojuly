@@ -212,7 +212,8 @@ export default function Pricing() {
         .pk-card-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
         .pk-price-row { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
         .pk-price-from { font-size: 13px; font-weight: 600; color: var(--pk-muted); }
-        .pk-price { font-size: 44px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+        /* One touch down in size (mockup, Iryna, 2026-12-02): 44px → 40px. */
+        .pk-price { font-size: 40px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
         .pk-price-per { font-size: 13.5px; font-weight: 500; color: var(--pk-ink); }
         .pk-card-desc { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--pk-muted); }
         .pk-scope-label {
