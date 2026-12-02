@@ -4,29 +4,29 @@ import { useState } from 'react';
 
 const FAQS = [
   {
-    question: 'What Businesses Can Benefit From Working With You?',
+    question: 'Can’t I just do this myself with AI?',
     answer:
-      'Small businesses and solo professionals who need a custom site without the template look, medium-size businesses whose site has to work as a system — and any business losing leads and hours to repetitive questions and manual routine.',
+      'You can — and many of my clients tried. What they got was close, but not what they saw in their head: generic where it should sound like them, pretty where it should bring inquiries. Or they simply had no hours left to direct it. That’s where I come in: judgement, taste, testing, and a result I stand behind. My AI tools are my cost, included in the fee.',
   },
   {
-    question: 'How Does Pricing Work?',
+    question: 'How fast is this, and what happens after launch?',
     answer:
-      'Every price is a “from” price with a fixed scope. The final price is confirmed after you and I align on goals and design direction — before work starts, not after.',
+      'First version in days, not weeks, so you react to a working thing while changes are still cheap. After launch: fixes and new features per request, or on a monthly care plan.',
   },
   {
-    question: 'Do I Own Everything?',
+    question: 'What do you need from me to start?',
     answer:
-      'Yes. Code, domain, hosting and accounts are yours, and every build ends with a documented handoff.',
+      'A short call, or a voice note. No brief to write. Missing copy or files? I write them.',
   },
   {
-    question: 'What Does The Chat Agent Answer From?',
+    question: 'I already generated a draft. Can you fix it and launch it?',
     answer:
-      'Only your approved content. It never invents answers — and when it doesn’t know, it hands over to a quote or booking request.',
+      'Yes. I’ll tell you honestly whether a polish is enough or it needs rebuilding.',
   },
   {
-    question: 'Can Non-Technical Teams Work With You?',
+    question: 'Who owns it, and can I update it myself?',
     answer:
-      'Yes. Complex sites come with a CMS you run yourself and a documented handoff. You set the direction — I take it from there.',
+      'You own the code, domain, hosting and accounts, with a documented handoff. Complex sites come with a CMS you run yourself.',
   },
 ];
 
