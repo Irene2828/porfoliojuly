@@ -21,7 +21,7 @@ const PLANS: Plan[] = [
     desc: 'Small businesses and solo professionals who want a custom site without the template look.',
     scope: [
       'One-page landing page — from $1,800',
-            'Small business site, up to 5 pages — from $2,500',
+      'Small business site, up to 5 pages — from $2,500',
       'Built with AI agents under my direction',
       'Custom UI/UX — no template',
       'Modern, fast and easy to index',
@@ -191,7 +191,7 @@ export default function Pricing() {
           scroll-snap-align: start;
           /* Cards rest translucent over the beige; the card currently
              in view in the track is solid white (Iryna, 2026-12-02). */
-             background: rgba(255, 255, 255, 0.28);
+          background: rgba(255, 255, 255, 0.28);
           border-radius: 24px;
           padding: 14px;
           display: flex; flex-direction: column;
@@ -200,6 +200,7 @@ export default function Pricing() {
         .pk-card-on, .pk-card:focus-within { background: var(--pk-card); }
         @media (prefers-reduced-motion: reduce) {
           .pk-card { transition: none; }
+        }
         .pk-card-top {
           border: 1px solid var(--pk-line-soft);
           border-radius: 17px;
@@ -240,7 +241,7 @@ export default function Pricing() {
           position: relative;
           margin-top: clamp(36px, 4vw, 56px);
           /* Taller since 2026-12-02: the strip now carries the
-          constellation tech-world background (see DustStrip). */
+             constellation tech-world background (see DustStrip). */
           height: 320px;
           overflow: hidden;
           background: #121316;
