@@ -2803,6 +2803,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            different heights. She loves the "websites &" look — that is
            Cormorant — so every headline span now renders in Cormorant at
            the shared size: uniform height, the smaller read. */
+        /* "One person directing AI…" as its own subtle italic row
+           (Iryna, 2026-12-01): serif italic, muted, a touch of air above. */
+        html body #home#home.hero-freelance .hero-subline-italic {
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          font-style: italic !important;
+          font-weight: 400 !important;
+          color: rgba(244, 241, 236, 0.6) !important;
+        }
+        html body #home#home.hero-freelance .hero-body-desktop .hero-subline-italic {
+          display: inline-block;
+          margin-top: 7px;
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
@@ -3044,14 +3056,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
                           <span className="hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span><br />
                           <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span><br />
-                          <span className="hero-body-lead hero-freelance-subline">One person directing AI to solve a problem. End-to-end.</span>
+                          <span className="hero-body-lead hero-freelance-subline hero-subline-italic">One person directing AI to solve a problem. End-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
                           <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span>
                           <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
-                          <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">One person directing AI to solve a problem. End-to-end.</span>
+                          <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline hero-subline-italic">One person directing AI to solve a problem. End-to-end.</span>
                         </span>
                       </span>
                     </>

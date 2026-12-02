@@ -90,7 +90,7 @@ export default function ClosingFooter() {
         }
         .cf-cta-label {
           margin-top: 52px;
-          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: #e8b096;
+          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: #f2908f;
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
         .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
