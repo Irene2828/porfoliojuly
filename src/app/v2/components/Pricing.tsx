@@ -189,21 +189,17 @@ export default function Pricing() {
         .pk-card {
           flex: 0 0 356px;
           scroll-snap-align: start;
-          /* Like the reference mockup (Iryna, 2026-12-01): only the first
-             card is solid white; the rest sit translucent over the beige
-             and turn white on hover / focus. 0.45 still read as white on
-             the live preview, so the beige shows through clearly at 0.28. */
-          background: rgba(255, 255, 255, 0.28);
+          /* Cards rest translucent over the beige; the card currently
+             in view in the track is solid white (Iryna, 2026-12-02). */
+             background: rgba(255, 255, 255, 0.28);
           border-radius: 24px;
           padding: 14px;
           display: flex; flex-direction: column;
           transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        /* No card is white at rest (Iryna, 2026-12-01) — white is hover only. */
-        .pk-card:hover, .pk-card:focus-within { background: var(--pk-card); }
+        .pk-card-on, .pk-card:focus-within { background: var(--pk-card); }
         @media (prefers-reduced-motion: reduce) {
           .pk-card { transition: none; }
-        }
         .pk-card-top {
           border: 1px solid var(--pk-line-soft);
           border-radius: 17px;
@@ -254,7 +250,7 @@ export default function Pricing() {
           z-index: 2;
           width: min(1180px, calc(100% - 40px));
           display: flex; align-items: center; justify-content: center; gap: 10px;
-          background: rgba(243, 238, 230, 0.55);
+          background: rgba(252, 252, 251, 0.78);
           -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
           border-radius: 12px;
           padding: 13px 20px;
@@ -296,8 +292,8 @@ export default function Pricing() {
           </div>
 
           <div className="pk-track" tabIndex={0} aria-label="Plans, scroll horizontally" ref={trackRef} onScroll={handleTrackScroll}>
-            {PLANS.map((plan) => (
-              <article className="pk-card" key={plan.name}>
+            {PLANS.map((plan, i) => (
+              <article className={i === activeCard ? 'pk-card pk-card-on' : 'pk-card'} key={plan.name}>
                 <div className="pk-card-top">
                   <div className="pk-card-name">{plan.name}</div>
                   <div className="pk-price-row">
