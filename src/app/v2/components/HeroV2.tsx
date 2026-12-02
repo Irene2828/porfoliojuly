@@ -2873,7 +2873,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                whole composition left so the frames end exactly on the
                right line, same as the header. */
             padding-right: 27px !important;
-              padding-top: 24px !important;
+              padding-top: 40px !important;
             box-sizing: border-box !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
