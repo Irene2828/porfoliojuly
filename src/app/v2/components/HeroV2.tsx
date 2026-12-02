@@ -2827,6 +2827,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           display: block;
           text-align: right;
         }
+        /* On mobile both signature lines are left-aligned (Iryna, 2026-12-02).
+           The stacked mobile hero has no free band under the portrait, so
+           the image wrapper reserves the room the floating signature needs
+           and the text column starts below it. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-signature { text-align: left; }
+          html body #home#home.hero-freelance .hero-signature-end { text-align: left; }
+          html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
