@@ -68,7 +68,7 @@ export default function ClosingFooter() {
         /* The hero's legacy container sits ~86-91px further right than a
            plain 1440px container at desktop widths; this offset aligns the
            footer block's left edge with the hero's left content edge. */
-        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); max-width: 1136px; margin-left: clamp(0px, 6vw, 92px); }
+        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); max-width: 1136px; margin-left: clamp(0px, calc(6vw - 7px), 85px); }
         .cf-left { flex: 1.15; }
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
@@ -88,13 +88,13 @@ export default function ClosingFooter() {
           width: fit-content;
           margin-top: 0.95em;
           /* Same as the headline sentence (Iryna, 2026-12-01): same sans,
-             same weight, no italic serif. Peach underline stays. */
+             same weight, no italic serif. */
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
           color: inherit;
-          /* Same pink as "websites" in the hero headline (Iryna, 2026-12-01). */
-          border-bottom: 2px solid #f2908f;
+          /* Underline removed (Iryna, 2026-12-02). */
+          border-bottom: none;
           padding-bottom: 2px;
         }
         .cf-cta-label {
@@ -160,7 +160,7 @@ export default function ClosingFooter() {
         .cf-copy:hover { color: #c9c7c2; }
         .cf-bottom {
           max-width: 1136px;
-          margin-left: clamp(0px, 6vw, 92px);
+          margin-left: clamp(0px, calc(6vw - 7px), 85px);
           margin-top: clamp(64px, 7vw, 96px);
           border-top: 1px solid rgba(244,241,236,0.14);
           padding: 26px 0 30px;
