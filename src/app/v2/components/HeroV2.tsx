@@ -2874,6 +2874,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                right line, same as the header. */
             padding-right: 27px !important;
             box-sizing: border-box !important;
+            /* Half the empty band above the portrait (Iryna, 2026-12-02):
+               the base mobile padding-top is 89.6px, which left ~98px of
+               empty dark between the fixed header and the portrait. */
+          padding-top: 44.8px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -2911,8 +2915,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              would spill past the right edge — anchor it to the portrait's
              right edge instead (mobile only). */
           html body #home#home.hero-freelance .hero-signature {
-            left: auto;
-            right: 0;
+            left: auto;        
+            /* Ends at the decor frame's right edge, not the circle's
+               (Iryna, 2026-12-02): the top-right frame overhangs the
+               portrait container by 27px rendered; the container is
+               scaled 0.8, so the offset is -27 / 0.8 = -34 in CSS px. */
+            right: -34px;
             transform: none;
           }
         }
