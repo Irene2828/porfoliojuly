@@ -164,10 +164,19 @@ export default function Pricing() {
         .pk-card {
           flex: 0 0 356px;
           scroll-snap-align: start;
-          background: var(--pk-card);
+          /* Like the reference mockup (Iryna, 2026-12-01): only the first
+             card is solid white; the rest sit translucent over the beige
+             and turn white on hover / focus. */
+          background: rgba(255, 255, 255, 0.45);
           border-radius: 24px;
           padding: 14px;
           display: flex; flex-direction: column;
+          transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pk-card:first-child { background: var(--pk-card); }
+        .pk-card:hover, .pk-card:focus-within { background: var(--pk-card); }
+        @media (prefers-reduced-motion: reduce) {
+          .pk-card { transition: none; }
         }
         .pk-card-top {
           border: 1px solid var(--pk-line-soft);
