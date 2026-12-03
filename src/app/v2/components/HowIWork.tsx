@@ -90,11 +90,6 @@ export default function HowIWork() {
           How I <span className="hw-g">work</span>
         </h2>
         <div className="hw-intro">
-          <p className="hw-intro-lead">
-            <span>I don&rsquo;t type code. I direct the agents.</span>
-            <span>I don&rsquo;t draw screens by hand anymore. I direct the agents.</span>
-            <span>And I don&rsquo;t wait to be told what to build. I come prepared, suggest what would work best, and make sure your vision becomes a working product.</span>
-          </p>
           <p className="hw-intro-sub">
             For people who could do it themselves — if their hands weren&rsquo;t full. Or who tried AI and got something far from what they actually wanted. I close that gap.
           </p>
