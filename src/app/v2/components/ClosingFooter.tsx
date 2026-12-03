@@ -92,11 +92,10 @@ export default function ClosingFooter() {
            contrast of 5.6:1, which passes WCAG AA (4.5:1) at any size. */
         .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
         .cf-h .cf-fix-word { color: #f4f1ec; }
-        .cf-h .cf-sub {
-          display: block;
-          margin-top: 0.4em;
-          color: rgba(244, 241, 236, 0.55);
-        }
+        /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
+           comma, on its own row but inside the same paragraph - inline,
+           no block gap. */
+        .cf-h .cf-sub { color: rgba(244, 241, 236, 0.55); }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -257,8 +256,7 @@ export default function ClosingFooter() {
             <h2 className="cf-h">
               Stop envisioning <span className="cf-q">how your website or automation should look.</span>
               <br />
-              <span className="cf-fix">Let me build it for you.</span>
-              <span className="cf-sub">End-to-end.</span>
+              <span className="cf-fix">Let me build it for you,<br /><span className="cf-sub">end-to-end.</span></span>
             </h2>
           </div>
           <div className="cf-right">
