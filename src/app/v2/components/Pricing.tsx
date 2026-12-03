@@ -247,7 +247,7 @@ export default function Pricing() {
           background: #121316;
         }
         .pk-strip-bar {
-          position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+          position: absolute; left: 50%; top: 44px; transform: translateX(-50%);
           z-index: 2;
           width: min(1180px, calc(100% - 40px));
           display: flex; align-items: center; justify-content: center; gap: 10px;
