@@ -30,14 +30,15 @@
 
 .about-hero-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(42px, 5vw, 60px);
+  font-size: clamp(45px, 5.2vw, 74px);
   font-weight: 500;
-  letter-spacing: -0.01em;
-  color: #f2908f; -webkit-text-fill-color: #f2908f;
+  letter-spacing: -0.015em;
+  color: #ffffff; -webkit-text-fill-color: #ffffff;
   margin-bottom: 16px;
-  line-height: 1.2;
+  line-height: 1.1;
 }
 
+.about-hero-title-accent { color: #f2908f; -webkit-text-fill-color: #f2908f; }
 .about-hero-desc {
   font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(16px, 1.21vw, 17.6px);
@@ -408,7 +409,7 @@
    ======================================================== */
 @media (max-width: 767px) {
   .about-hero-interactive {
-    padding: 100px 16px 40px;
+    padding: 100px 24px 40px;
     min-height: auto;
   }
 
@@ -420,8 +421,8 @@
 
   .about-hero-desc,
   .about-hero-cta-note {
-    width: 82%;
-    max-width: 82%;
+    width: 100%;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
