@@ -263,6 +263,10 @@ export default function Pricing() {
         .pk-strip-bar .pk-arr { font-weight: 600; }
         /* Dots exist only on mobile, where they signal the card row scrolls. */
         .pk-dots { display: none; }
+        .pk-own {
+          margin-top: 46px; text-align: center;
+          font-size: 16.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--pk-ink);
+        }
         @media (max-width: 900px) {
           .pk-grid { grid-template-columns: 1fr; }
           .pk-intro p { max-width: 420px; }
@@ -336,6 +340,7 @@ export default function Pricing() {
             ))}
           </div>
         </div>
+        <div className="pk-own">You own everything: code, domain, hosting, accounts.</div>
       </div>
 
       <div className="pk-strip">
