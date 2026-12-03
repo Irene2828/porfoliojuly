@@ -162,8 +162,8 @@ export default function Pricing() {
         .pk-btn-dark {
           display: inline-flex; align-items: center; justify-content: center;
           margin-top: 28px;
-          background: transparent; color: var(--pk-ink);
-          border: 1px solid var(--pk-ink);
+          background: #ffffff; color: var(--pk-ink);
+          border: 1px solid rgba(23, 22, 20, 0.14);
           font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
           text-decoration: none;
           padding: 12px 26px;
