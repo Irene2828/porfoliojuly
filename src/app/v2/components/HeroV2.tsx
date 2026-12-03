@@ -3028,6 +3028,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             translate: 34px 0 !important;
           }
         }
+                /* Large screens (1600+): hero content slightly smaller so it sits
+           against the hero viewport the way it does at 1440 (Iryna, 2026-12-03).
+           Content only - the hero section height and layout are untouched. */
+        @media (min-width: 1600px) {
+          html body #home#home.hero-freelance .hero-copy-motion {
+            scale: 0.94 !important;
+          }
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            scale: 0.94 !important;
+          }
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
