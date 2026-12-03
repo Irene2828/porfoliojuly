@@ -68,7 +68,7 @@ export default function ClosingFooter() {
         /* The hero's legacy container sits ~86-91px further right than a
            plain 1440px container at desktop widths; this offset aligns the
            footer block's left edge with the hero's left content edge. */
-        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); max-width: 1136px; margin-left: clamp(0px, calc(6vw - 7px), 85px); }
+        .cf-cols { display: flex; gap: clamp(48px, 7.6vw, 110px); max-width: none; margin-left: calc(8vw - 32px); margin-right: calc(8vw - 32px); }
         .cf-left { flex: 1.15; }
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
@@ -104,8 +104,9 @@ export default function ClosingFooter() {
           padding-bottom: 2px;
         }
         .cf-cta-label {
-          margin-top: 52px;
-          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: #f2908f;
+          margin-top: 0;
+          margin-bottom: 20px;
+          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: rgba(244,241,236,0.55);
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
         .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
@@ -165,8 +166,9 @@ export default function ClosingFooter() {
         }
         .cf-copy:hover { color: #c9c7c2; }
         .cf-bottom {
-          max-width: 1136px;
-          margin-left: clamp(0px, calc(6vw - 7px), 85px);
+          max-width: none;
+          margin-left: calc(8vw - 32px);
+          margin-right: calc(8vw - 32px);
           margin-top: clamp(64px, 7vw, 96px);
           border-top: 1px solid rgba(244,241,236,0.14);
           padding: 26px 0 30px;
@@ -188,10 +190,10 @@ export default function ClosingFooter() {
           .cf-bottom { max-width: 1480px; margin-left: 133px; }
         }
         @media (max-width: 900px) {
-          .cf-cols { flex-direction: column; margin-left: 0; }
+          .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
              right edge (Iryna, 2026-12-02). Desktop keeps them right. */
-          .cf-bottom { margin-left: 0; justify-content: center; }
+          .cf-bottom { margin-left: 0; margin-right: 0; justify-content: center; }
           /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
              close to "Let's fix that." — ×3 air was 156px, she asked 20% less
              → 125px. */
@@ -208,11 +210,11 @@ export default function ClosingFooter() {
               <br />
               <span className="cf-fix">Let me start building <span className="cf-q">it for you now.</span></span>
             </h2>
+          </div>
+          <div className="cf-right">
             <div className="cf-cta-label">
               SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
             </div>
-          </div>
-          <div className="cf-right">
             <p className="cf-intro">
               Tell me what you need built or fixed. I read and reply to every message myself.
             </p>
