@@ -647,5 +647,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-chip { animation: none !important; 
+  .story-chip { animation: none !important; } 
               }
