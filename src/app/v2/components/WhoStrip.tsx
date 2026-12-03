@@ -85,7 +85,6 @@ export default function WhoStrip() {
           ))}
         </div>
       </div>
-      <div className="ws-own">You own everything: code, domain, hosting, accounts.</div>
     </section>
   );
 }
