@@ -2873,8 +2873,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                whole composition left so the frames end exactly on the
                right line, same as the header. */
             padding-right: 27px !important;
-              padding-top: 40px !important;
             box-sizing: border-box !important;
+            /* Half the empty band above the portrait (Iryna, 2026-12-02):
+               the base mobile padding-top is 89.6px, which left ~98px of
+               empty dark between the fixed header and the portrait. */
+            padding-top: 40px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -2913,7 +2916,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              right edge instead (mobile only). */
           html body #home#home.hero-freelance .hero-signature {
             left: auto;
-            right: 0;
+            /* Ends at the decor frame's right edge, not the circle's
+               (Iryna, 2026-12-02): the top-right frame overhangs the
+               portrait container by 27px rendered; the container is
+               scaled 0.8, so the offset is -27 / 0.8 = -34 in CSS px. */
+            right: -34px;
             transform: none;
           }
         }
@@ -2929,6 +2936,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
           margin-top: 0 !important;
+        }
+        /* Desktop counter-scale (Iryna, 2026-12-02): at >=1200px the hero
+           container renders at scale(0.88), so the caption-matching size
+           must be pre-divided by 0.88 to LAND at a true 15px on screen;
+           at >=1700px the extra 1.1 lift changes the factor to 0.88*1.1. */
+        @media (min-width: 1200px) {
+          html body #home#home.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-freelance .hero-frame-paragraph * {
+            font-size: calc(15px / 0.88) !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-freelance .hero-frame-paragraph * {
+            font-size: calc(15px / (0.88 * 1.1)) !important;
+          }
         }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
