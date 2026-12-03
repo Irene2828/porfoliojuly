@@ -109,7 +109,7 @@ export default function ClosingFooter() {
           font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: rgba(244,241,236,0.55);
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
-        .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
+        .cf-intro { font-size: 17.5px; line-height: 1.6; color: #f2908f; max-width: 460px; margin: 0; }
         .cf-intro b { color: #fff; font-weight: 600; }
         .cf-form { margin-top: 38px; }
         .cf-field { margin-bottom: 26px; }
@@ -185,9 +185,9 @@ export default function ClosingFooter() {
            stays on the hero headline's line and the form reaches the
            hero's right edge. Solved from measured rendered edges. */
         @media (min-width: 1700px) {
-          .cf-wrap { max-width: 1745px; padding-left: 0; padding-right: 0; }
-          .cf-cols { max-width: 1480px; margin-left: 133px; }
-          .cf-bottom { max-width: 1480px; margin-left: 133px; }
+          .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
+          .cf-cols { max-width: none; margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
+          .cf-bottom { max-width: none; margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
