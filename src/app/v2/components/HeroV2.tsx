@@ -2859,7 +2859,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
             font-weight: 400 !important;
           }
-          html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 96px !important; }
+          html body #home#home.hero-freelance .hero-image-wrapper { margin-bottom: 72px !important; }
           /* Mobile hero mockup (Iryna, 2026-12-02): portrait + signature to
              the RIGHT side, headline / body to the LEFT, buttons stay
              centred. Mobile only; desktop untouched. */
