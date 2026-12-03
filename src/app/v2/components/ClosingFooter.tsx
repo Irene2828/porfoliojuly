@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import DustStrip from './DustStrip';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
@@ -49,6 +50,7 @@ export default function ClosingFooter() {
 
   return (
     <footer className="cf-footer" id="contact">
+      <div className="cf-magic-full" aria-hidden="true"><DustStrip /></div>
       <style>{`
         .cf-footer {
           background: #121316;
@@ -202,6 +204,18 @@ export default function ClosingFooter() {
           .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
           .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
+        /* Constellation flows through the whole contact section
+           (Iryna, 2026-12-03): no divider - the field fades in gradually
+           from transparent so there is no hard edge. The same field was
+           removed from the pricing strip, which stays clean dark. */
+        .cf-footer { position: relative; }
+        .cf-magic-full {
+          position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 26%, black 74%);
+          mask-image: linear-gradient(to bottom, transparent 26%, black 74%);
+        }
+        .cf-wrap { position: relative; }
+        .cf-bottom { border-top: none; }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
