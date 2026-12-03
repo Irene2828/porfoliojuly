@@ -189,8 +189,8 @@ export default function ClosingFooter() {
            stays on the hero headline's line and the form reaches the
            hero's right edge. Solved from measured rendered edges. */
         @media (min-width: 821px) and (max-width: 1499px) {
-          .cf-cols { margin-left: max(0px, calc(50vw - 637.44px)); margin-right: max(0px, calc(50vw - 637.44px)); }
-          .cf-bottom { margin-left: max(0px, calc(50vw - 637.44px)); margin-right: max(0px, calc(50vw - 637.44px)); }
+          .cf-cols { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
+          .cf-bottom { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
         }
         @media (min-width: 1500px) and (max-width: 1699px) {
           .cf-cols { margin-left: 81px; margin-right: 81px; }
@@ -198,8 +198,8 @@ export default function ClosingFooter() {
         }
         @media (min-width: 1700px) {
           .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
-          .cf-cols { max-width: none; margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
-          .cf-bottom { max-width: none; margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
+          .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
+          .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
