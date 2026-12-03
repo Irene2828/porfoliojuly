@@ -3354,6 +3354,41 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             display: none !important;
           }
         }
+        /* Inner content frame (Iryna, 2026-12-03): the headline's left
+           inset and the portrait's right inset are EQUAL at every desktop
+           width, stepped ~60px in from the header frame - one inner frame
+           inside the wider header frame. Text side: +50 below 1700 (at
+           1700+ it already sits on the frame). Portrait side: per-zone
+           baked translate, calibrated at zone centres against the live
+           geometry (logo + 60 = target inset). */
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance .hero-text { translate: 110px 0 !important; }
+          html body #home#home.hero-freelance .hero-ctas { translate: 110px 0 !important; }
+        }
+        @media (min-width: 1200px) and (max-width: 1300px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 91px 0 !important; }
+        }
+        @media (min-width: 1301px) and (max-width: 1380px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 48px 0 !important; }
+        }
+        @media (min-width: 1381px) and (max-width: 1480px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 21px 0 !important; }
+        }
+        @media (min-width: 1481px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 38px 0 !important; }
+        }
+        @media (min-width: 1700px) and (max-width: 1799px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 130px 0 !important; }
+        }
+        @media (min-width: 1800px) and (max-width: 1899px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 88px 0 !important; }
+        }
+        @media (min-width: 1900px) and (max-width: 2047px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 37px 0 !important; }
+        }
+        @media (min-width: 2048px) {
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: 3px 0 !important; }
+        }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
             top: 0 !important;
