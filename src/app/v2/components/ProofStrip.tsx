@@ -15,9 +15,12 @@ export default function ProofStrip() {
           -webkit-font-smoothing: antialiased;
         }
         .pf-wrap {
-          max-width: 1460px;
+          max-width: 1584px;
           margin: 0 auto;
           padding: 6px clamp(20px, 3.5vw, 52px) clamp(52px, 5vw, 72px);
+        }
+        @media (max-width: 1699px) {
+          .pf-wrap { max-width: 1267.2px; padding: 6px 28.16px clamp(52px, 5vw, 72px); }
         }
         .pf-grid {
           display: grid;
