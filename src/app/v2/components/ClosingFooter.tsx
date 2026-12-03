@@ -89,6 +89,7 @@ export default function ClosingFooter() {
            #131417 background it resolves to about #8f8e8c, a measured
            contrast of 5.6:1, which passes WCAG AA (4.5:1) at any size. */
         .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
+        .cf-h .cf-fix-word { color: #f4f1ec; }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -220,7 +221,7 @@ export default function ClosingFooter() {
             <h2 className="cf-h">
               Stop envisioning <span className="cf-q">how your website or automation should look.</span>
               <br />
-              <span className="cf-fix">Let me start building <span className="cf-q">it for you now.</span></span>
+              <span className="cf-fix">Let me start building <span className="cf-fix-word">it.</span></span>
             </h2>
           </div>
           <div className="cf-right">

@@ -215,6 +215,8 @@ export default function Header() {
 
         {/* Right side (Desktop): Nav links */}
         <nav className="header-nav header-nav-desktop" style={{ marginLeft: 'auto', marginRight: '0', justifyContent: 'flex-end', alignItems: 'center' }}>
+          <a href="/#cases" className={`nav-link${pathname === '/' ? ' active' : ''}`}>CASES</a>
+          <a href="/#expertise" className="nav-link">SERVICES</a>
           <a href="/about" className={`nav-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
           <a 
             href="mailto:iryna@irynasheremeta.com" 

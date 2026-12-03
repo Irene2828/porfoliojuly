@@ -245,7 +245,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         .headline-desktop-accent,
         .headline-mobile-accent {
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
           font-weight: 400 !important;
           background: none !important;
           -webkit-background-clip: border-box !important;
@@ -253,13 +253,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
           display: inline-block !important;
-          letter-spacing: -0.01em !important;
+          letter-spacing: 0.015em !important;
         }
         .headline-desktop-serif,
         .headline-mobile-serif {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: italic !important;
-          font-weight: 400 !important;
+          font-weight: 500 !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
           letter-spacing: -0.01em !important;
@@ -2398,7 +2398,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         .hero-freelance .hero-primary-cta-stack .hero-freelance-microcopy {
           width: 100% !important;
           margin: 0.75rem 0 0 !important;
-          text-align: center !important;
+          text-align: left !important;
           align-self: center !important;
         }
         .hero-freelance .hero-ctas-outside {
@@ -2955,6 +2955,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: -0.182px !important;
           }
         }
+        /* Desktop freelance body: 10% larger with slightly more open
+           tracking. Mobile and tablet body rules remain unchanged. */
+        @media (min-width: 1200px) {
+          html body #home#home.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-freelance .hero-frame-paragraph * {
+            font-size: calc(15px / 0.88 * 1.1) !important;
+            letter-spacing: 0.01em !important;
+          }
+        }
         /* Desktop: portrait block lifted toward the header, signature
            20% closer to the portrait (Iryna, 2026-12-02). */
         @media (min-width: 1200px) and (max-width: 1440px) {
@@ -3077,6 +3086,247 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #121316 !important;
           box-shadow: none !important;
         }
+        /* Keep the supporting line clearly separated from the lead sentence
+           at every responsive size. Desktop signature text ends on the
+           portrait's right edge. */
+        html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          margin-top: 1.2rem !important;
+        }
+        html body #home#home.hero-freelance .hero-signature {
+          top: calc(100% + 28px) !important;
+          letter-spacing: 0.02em !important;
+          width: max-content !important;
+          max-width: none !important;
+          white-space: nowrap !important;
+        }
+        @media (min-width: 821px) {
+          html body #home#home.hero-freelance .hero-signature {
+            top: calc(100% + 22.5px) !important;
+            left: 0 !important;
+            right: auto !important;
+            width: 100% !important;
+            transform: none !important;
+            text-align: center !important;
+          }
+          html body #home#home.hero-freelance .hero-signature-end {
+            text-align: center !important;
+          }
+        }
+        /* Desktop only: bring the complete copy/CTA block halfway toward the
+           left edge of the hero frame, keeping its internal alignment intact. */
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance .hero-copy-motion {
+            translate: -50px 0 !important;
+          }
+        }
+        /* Bring the portrait/signature composition halfway closer to the
+           site's right edge. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            padding-right: 13.5px !important;
+          }
+        }
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            translate: 46px 0 !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            translate: 55px 0 !important;
+          }
+        }
+        /* Laptop band: preserve the desktop headline's authored rows instead
+           of letting the 901–1200px tablet rules reflow them inline. */
+        @media (min-width: 901px) and (max-width: 1099px) {
+          /* Match the portrait's right edge to the tablet header brand's
+             2rem right gutter; mobile keeps its separate centered treatment. */
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            justify-content: flex-end !important;
+            align-items: center !important;
+            padding-right: 2rem !important;
+            padding-left: 0 !important;
+            translate: clamp(0px, 10vw, 108px) 0 !important;
+          }
+          html body #home#home.hero-freelance .headline-desktop {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0 !important;
+            width: 100% !important;
+          }
+          html body #home#home.hero-freelance .headline-desktop .headline-line {
+            display: block !important;
+            white-space: nowrap !important;
+            line-height: 0.921 !important;
+          }
+          html body #home#home.hero-freelance .hero-signature {
+            width: max-content !important;
+            max-width: none !important;
+            white-space: nowrap !important;
+            left: auto !important;
+            right: 0 !important;
+            text-align: center !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 1099px) {
+          html body #home#home.hero-freelance .hero-signature-line {
+            font-size: 13.44px !important;
+          }
+        }
+        /* Keep the long portrait caption elegant and centered at every size. */
+        html body #home#home.hero-freelance .hero-signature {
+          left: 0 !important;
+          right: auto !important;
+          width: 100% !important;
+          max-width: none !important;
+          transform: none !important;
+          text-align: center !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-line {
+          display: block !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
+          font-style: italic !important;
+          font-weight: 500 !important;
+          font-size: 16.8px !important;
+          letter-spacing: 0.015em !important;
+          position: relative !important;
+          left: 50% !important;
+          width: 300px !important;
+          max-width: 300px !important;
+          margin: 0 !important;
+          transform: translateX(-50%) !important;
+          white-space: normal !important;
+          text-align: center !important;
+          line-height: 23.1px !important;
+        }
+        .hero-caption-tablet-break { display: none; }
+        @media (min-width: 601px) and (max-width: 1099px) {
+          html body #home#home.hero-freelance .hero-signature-line {
+            font-size: 13.44px !important;
+          }
+          .hero-caption-tablet-break { display: inline; }
+        }
+        /* Lift the image/caption composition above mobile while preserving
+           each breakpoint's existing horizontal placement. */
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 0 -20% !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: clamp(0px, 10vw, 108px) -20% !important;
+          }
+        }
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 46px -20% !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 55px -20% !important;
+          }
+        }
+        /* The earlier percentage was relative to the small image wrapper.
+           Use the hero viewport so the requested lift is visibly consistent. */
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 0 -20vh !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: clamp(0px, 10vw, 108px) -20vh !important;
+          }
+        }
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 46px -20vh !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            translate: 55px -20vh !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateY(-10vh) !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateX(clamp(0px, 10vw, 108px)) translateY(-10vh) !important;
+          }
+        }
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateX(46px) translateY(-10vh) !important;
+          }
+        }
+        @media (min-width: 1100px) and (max-width: 1199px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateY(-5vh) !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateX(55px) translateY(-10vh) !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+            transform: translateX(clamp(0px, 10vw, 108px)) translateY(0) !important;
+            margin-top: 0 !important;
+            top: 4rem !important;
+          }
+        }
+        html body #home#home.hero-freelance .hero-signature-arch {
+          position: absolute !important;
+          left: 50% !important;
+          bottom: calc(100% + 18px) !important;
+          top: auto !important;
+          width: 300px !important;
+          transform: translateX(-50%) !important;
+          display: flex !important;
+          align-items: flex-end !important;
+          justify-content: center !important;
+          gap: 0.55em !important;
+          white-space: nowrap !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif !important;
+          font-size: 16.8px !important;
+          font-style: italic !important;
+          font-weight: 500 !important;
+          letter-spacing: 0.015em !important;
+          color: rgba(244, 241, 236, 0.9) !important;
+          z-index: 4 !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(1) {
+          transform: rotate(-18deg) translateY(12px) !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(2) {
+          transform: translateY(-1px) !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(3) {
+          transform: translateY(-13px) !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(4) {
+          transform: translateY(-1px) !important;
+        }
+        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(5) {
+          transform: rotate(18deg) translateY(12px) !important;
+        }
+        @media (min-width: 601px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            top: 0 !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            top: 4rem !important;
+          }
+        }
       `}</style>
     
 
@@ -3122,7 +3372,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         </span>
                         <span className="headline-line">
                           <span className="headline-desktop-serif headline-websites-pink">AI solutions</span><span className="headline-freelance-punctuation">,</span>{' '}
-                          <span className="headline-desktop-serif-normal">built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
+                          <span className="headline-desktop-serif-normal">built around</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="headline-desktop-serif-normal">one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
                           <em className="headline-desktop-serif headline-websites-yours">yours.</em>
                         </span>
                       </>
@@ -3278,14 +3531,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span><br />
-                          <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
+                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin</span><br />
+                          <span className="hero-body-lead">off your plate.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
                           <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span>
-                          <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
                         </span>
                       </span>
                     </>
@@ -3313,7 +3565,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   justifyContent: 'flex-start', 
                   alignItems: 'center', 
                   gap: '1.5rem', 
-                  marginTop: '3.9rem' 
+                  marginTop: '3.51rem'
                 }}
               >
                 {isFreelance ? (
@@ -3362,9 +3614,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
             {isFreelance ? (
-              <div className="hero-signature">
-                <span className="hero-signature-line">One person directing AI to solve your problem.</span>
-                <span className="hero-signature-end">End-to-end.</span>
+              <div className="hero-signature hero-signature-arch" aria-label="Strategy, Design, Build">
+                <span>Strategy</span><span aria-hidden="true">·</span><span>Design</span><span aria-hidden="true">·</span><span>Build</span>
               </div>
             ) : null}
 
