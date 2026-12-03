@@ -148,8 +148,8 @@ export default function ArcCarousel() {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 48px;
-            padding: 64px 20px 8px;
+            gap: 96px;
+            padding: 64px 20px 96px;
           }
           .ac-slot {
             position: static;
