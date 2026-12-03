@@ -53,7 +53,7 @@ export default function Faq() {
           -webkit-font-smoothing: antialiased;
           padding: clamp(64px, 7vw, 104px) 0 clamp(72px, 8vw, 110px);
         }
-        .fq-wrap { max-width: 1460px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        .fq-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         .fq-head {
           display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
           margin-bottom: clamp(30px, 4vw, 52px);
