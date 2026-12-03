@@ -2955,6 +2955,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: -0.182px !important;
           }
         }
+        /* Desktop: portrait block lifted toward the header, signature
+           20% closer to the portrait (Iryna, 2026-12-02). */
+        @media (min-width: 821px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            margin-top: -76px !important;
+          }
+          html body #home#home.hero-freelance .hero-signature {
+            top: calc(100% + 45px);
+          }
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
