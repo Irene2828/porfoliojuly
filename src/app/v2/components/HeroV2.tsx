@@ -3378,16 +3378,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-image-wrapper { translate: 38px 0 !important; }
         }
         @media (min-width: 1700px) and (max-width: 1799px) {
-          html body #home#home.hero-freelance .hero-image-wrapper { translate: 130px 0 !important; }
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: -119px 0 !important; }
         }
         @media (min-width: 1800px) and (max-width: 1899px) {
-          html body #home#home.hero-freelance .hero-image-wrapper { translate: 88px 0 !important; }
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: -162px 0 !important; }
         }
         @media (min-width: 1900px) and (max-width: 2047px) {
-          html body #home#home.hero-freelance .hero-image-wrapper { translate: 37px 0 !important; }
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: -219px 0 !important; }
         }
         @media (min-width: 2048px) {
-          html body #home#home.hero-freelance .hero-image-wrapper { translate: 3px 0 !important; }
+          html body #home#home.hero-freelance .hero-image-wrapper { translate: -252px 0 !important; }
         }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
