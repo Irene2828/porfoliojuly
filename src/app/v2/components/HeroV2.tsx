@@ -2927,6 +2927,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           line-height: 1.45 !important;
           letter-spacing: -0.011em !important;
         }
+        html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
+          margin-top: 0 !important;
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
