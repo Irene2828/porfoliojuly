@@ -45,7 +45,7 @@ const MARKS: { left: string; top: string; size: number; peak: number; dur: numbe
   { left: '36%', top: '48%', size: 13, peak: 0.38, dur: 13, delay: -9, opt: true },
   { left: '6%', top: '58%', size: 15, peak: 0.42, dur: 10, delay: -3, opt: true },
 ];
-export default function DustStrip() {
+export default function DustStrip({ words = true }: { words?: boolean }) {
   return (
     <>
       <style>{`
@@ -155,7 +155,7 @@ export default function DustStrip() {
       </g>
     </g>
   </svg>
-  {WORDS.map((w) => (
+  {words && WORDS.map((w) => (
     <span
       key={w.text}
       className={`ds-word ds-word-${w.text.toLowerCase().replace(/\s+/g, '-')}${w.opt ? ' ds-word-opt' : ''}`}
