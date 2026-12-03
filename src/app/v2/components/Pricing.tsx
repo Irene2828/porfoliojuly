@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from 'react';
-import DustStrip from './DustStrip';
 
 interface Plan {
   name: string;
@@ -345,7 +344,6 @@ export default function Pricing() {
       </div>
 
       <div className="pk-strip">
-        <DustStrip />
         <a className="pk-strip-bar" href="mailto:iryna.herts@gmail.com?subject=Audit">
           <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build within 30 days</span>
           <span className="pk-arr" aria-hidden="true">&rarr;</span>
