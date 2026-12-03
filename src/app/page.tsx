@@ -13,12 +13,12 @@ import ClosingFooter from './v2/components/ClosingFooter';
 import ClientWrapper from './components/ClientWrapper';
 
 export const metadata: Metadata = {
-  title: 'Iryna Sheremeta — Custom Websites & AI Workflows',
-  description: 'Custom websites and AI workflows, built around one business: yours. Strategy, design and build — from problem to solution.',
+  title: 'Iryna Sheremeta — Custom Websites & AI Solutions',
+  description: 'Custom websites and AI solutions, built around one business: yours. Strategy, design and build — from problem to solution.',
   alternates: { canonical: 'https://www.irynasheremeta.com/' },
   openGraph: {
-    title: 'Iryna Sheremeta — Custom Websites & AI Workflows',
-    description: 'Websites that turn visitors into inquiries, and AI workflows that take the admin off your plate.',
+    title: 'Iryna Sheremeta — Custom Websites & AI Solutions',
+    description: 'Websites that turn visitors into inquiries, and AI solutions that take the admin off your plate.',
     url: 'https://www.irynasheremeta.com/',
     type: 'website',
   },
