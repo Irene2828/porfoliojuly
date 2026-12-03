@@ -2980,6 +2980,35 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             top: calc(100% + 45px);
           }
         }
+                /* Hero CTA on the headline line + portrait column closer on wide screens
+           (Iryna, 2026-12-03). Hero only - the header and every other section
+           keep the shared frame. The CTA is counter-scaled from its right edge,
+           which pushed it off the headline line; translate puts it back. */
+        @media (min-width: 1200px) and (max-width: 1440px) {
+          html body #home#home.hero-freelance .hero-primary-cta-stack .face-cta {
+            translate: calc((100vw - 1440px) * 0.494) 0 !important;
+          }
+        }
+        @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            translate: -60px 0 !important;
+          }
+        }
+        @media (min-width: 1700px) and (max-width: 1999px) {
+          html body #home#home.hero-freelance .hero-primary-cta-stack .face-cta {
+            translate: calc((100vw - 1920px) * 0.408) 0 !important;
+          }
+        }
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            translate: -110px 0 !important;
+          }
+        }
+        @media (min-width: 2000px) {
+          html body #home#home.hero-freelance .hero-primary-cta-stack .face-cta {
+            translate: 34px 0 !important;
+          }
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
