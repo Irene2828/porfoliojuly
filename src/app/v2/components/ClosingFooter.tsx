@@ -141,7 +141,7 @@ export default function ClosingFooter() {
           min-width: 340px;
           /* Brand peach gradient, same as the hero CTA (Iryna, 2026-12-01:
              gradient again, not frosted white). Size stays large. */
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
+          background: #f2908f;
           color: #121316;
           font: inherit;
           font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
@@ -156,7 +156,7 @@ export default function ClosingFooter() {
         .cf-status-success { color: #a8d5a2; }
         .cf-status-error { color: #f0a3a3; }
         /* Centred under the SEND MESSAGE button above it (Iryna, 2026-12-01). */
-        .cf-alt { margin-top: 22px; font-size: 14px; color: #9d9b96; text-align: center; }
+        .cf-alt { margin-top: 22px; font-size: 14px; letter-spacing: 0.04em; color: #9d9b96; text-align: center; }
         .cf-copy {
           background: none; border: none; padding: 0; cursor: pointer;
           font: inherit; font-size: 14px;
@@ -173,7 +173,7 @@ export default function ClosingFooter() {
           border-top: 1px solid rgba(244,241,236,0.14);
           padding: 26px 0 30px;
           /* Only the LinkedIn icon + © line, right side (Iryna, 2026-12-01). */
-          display: flex; justify-content: flex-end; align-items: center; gap: 14px; flex-wrap: wrap;
+          display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
           font-size: 11.5px; letter-spacing: 0.22em; color: #8a8883; font-weight: 500;
         }
         .cf-li { color: #8a8883; display: inline-flex; }
