@@ -190,8 +190,8 @@ export default function ClosingFooter() {
           .cf-bottom { max-width: none; margin-left: 133px; margin-right: 133px; }
         }
         @media (min-width: 2000px) {
-          .cf-cols { margin-left: calc((50vw - 851px) / 1.1); margin-right: calc((50vw - 851px) / 1.1); }
-          .cf-bottom { margin-left: calc((50vw - 851px) / 1.1); margin-right: calc((50vw - 851px) / 1.1); }
+          .cf-cols { margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
+          .cf-bottom { margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
