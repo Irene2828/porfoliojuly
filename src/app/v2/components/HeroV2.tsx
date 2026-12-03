@@ -3267,13 +3267,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span><br />
+                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span><br />
                           <span className="hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI workflows that take the admin off your plate.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span>
                           <span className="hero-body-mobile-row hero-body-lead hero-freelance-subline">Strategy, design and build.</span>
                         </span>
                       </span>
