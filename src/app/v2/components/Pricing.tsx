@@ -122,7 +122,7 @@ export default function Pricing() {
           -webkit-font-smoothing: antialiased;
           padding: clamp(48px, 6vw, 88px) 0 0;
         }
-        .pk-wrap { max-width: 1460px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        .pk-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         .pk-grid {
           display: grid;
           grid-template-columns: minmax(300px, 470px) minmax(0, 1fr);
