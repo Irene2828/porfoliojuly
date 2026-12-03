@@ -48,7 +48,7 @@ const structuredData = {
       founder: { '@id': 'https://www.irynasheremeta.com/#person' },
       areaServed: 'Canada',
       description:
-        'Custom websites, internal tools and AI workflows for small businesses — from problem to solution.',
+        'Custom websites, internal tools and AI solutions for small businesses — from problem to solution.',
     },
   ],
 };
