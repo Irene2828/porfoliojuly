@@ -3314,6 +3314,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           letter-spacing: 0.06em !important;
           fill: rgba(244, 241, 236, 0.92) !important;
         }
+        /* Mobile: the arc label under the portrait runs 20% smaller
+           (Iryna, 2026-12-03). */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-arc-text {
+            font-size: 12px !important;
+          }
+        }
         /* Mobile: the portrait + arc group sits ~50% lower in the hero
            (Iryna, 2026-12-03). */
         @media (max-width: 820px) {
@@ -3338,6 +3345,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
           mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
           opacity: 0.5;
+        }
+        /* Mobile hero: no dots in the decor (Iryna, 2026-12-03) - on the
+           narrow screen the field's slice scaling blows the nodes up into
+           blobs; lines only. Desktop keeps its dots. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-magic .ds-field circle {
+            display: none !important;
+          }
         }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
