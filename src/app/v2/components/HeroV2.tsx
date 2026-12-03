@@ -2790,7 +2790,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 450 !important;
           }
         }
-        /* Freelance headline: "websites & AI workflows" in brand peach
+        /* Freelance headline: "websites & AI solutions" in brand peach
            (Iryna, 2026-12-01). ID-scoped to outrank the white-forcing
            headline rules on desktop and mobile. */
         html body #home#home.hero-freelance .headline-websites-pink {
@@ -2990,6 +2990,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
         }
         @media (min-width: 1200px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance .hero-text,
+          html body #home#home.hero-freelance .hero-ctas {
+            translate: 60px 0 !important;
+          }
           html body #home#home.hero-freelance .hero-image-wrapper {
             translate: -60px 0 !important;
           }
@@ -3000,12 +3004,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
         }
         @media (min-width: 1700px) {
+          html body #home#home.hero-freelance .hero-text,
+          html body #home#home.hero-freelance .hero-ctas {
+            translate: 110px 0 !important;
+          }
           html body #home#home.hero-freelance .hero-image-wrapper {
             translate: -110px 0 !important;
           }
         }
         @media (min-width: 2000px) {
           html body #home#home.hero-freelance .hero-primary-cta-stack .face-cta {
+            translate: 34px 0 !important;
+          }
+          html body #home#home.hero-freelance .hero-ctas .btn-secondary-stacked {
             translate: 34px 0 !important;
           }
         }
@@ -3091,7 +3102,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="headline-desktop-serif-normal headline-websites-pink">&amp;</span>
                         </span>
                         <span className="headline-line">
-                          <span className="headline-desktop-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-desktop-serif headline-websites-pink">AI solutions</span><span className="headline-freelance-punctuation">,</span>{' '}
                           <span className="headline-desktop-serif-normal">built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span></span>{' '}
                           <em className="headline-desktop-serif headline-websites-yours">yours.</em>
                         </span>
@@ -3168,7 +3179,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         <span className="headline-mobile-serif-normal headline-mobile-white">
                           <span className="headline-mobile-serif">Custom <span className="headline-websites-pink">websites</span></span>{' '}
                           <span className="headline-websites-pink">&amp;</span>{' '}
-                          <span className="headline-mobile-serif headline-websites-pink">AI workflows</span><span className="headline-freelance-punctuation">,</span>{' '}
+                          <span className="headline-mobile-serif headline-websites-pink">AI solutions</span><span className="headline-freelance-punctuation">,</span>{' '}
                           built around one business <span className="headline-dash headline-freelance-dash">&mdash;</span>{' '}
                           <em className="headline-mobile-serif headline-mobile-white headline-websites-yours headline-freelance-italic">yours.</em>
                         </span>
