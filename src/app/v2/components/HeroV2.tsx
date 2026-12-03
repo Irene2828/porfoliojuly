@@ -2820,7 +2820,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-style: italic;
           font-weight: 400;
-          font-size: 19.5px;
+          font-size: 20.5px;
           line-height: 1.5;
           color: rgba(244, 241, 236, 0.85);
           z-index: 3;
@@ -2932,7 +2932,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-size: 15px !important;
           font-weight: 400 !important;
           line-height: 1.45 !important;
-          letter-spacing: -0.011em !important;
+          letter-spacing: -0.176px !important;
         }
         html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
           margin-top: 0 !important;
@@ -2945,12 +2945,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-freelance .hero-frame-paragraph * {
             font-size: calc(15px / 0.88) !important;
+            letter-spacing: -0.2px !important;
           }
         }
         @media (min-width: 1700px) {
           html body #home#home.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-freelance .hero-frame-paragraph * {
             font-size: calc(15px / (0.88 * 1.1)) !important;
+            letter-spacing: -0.182px !important;
           }
         }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
