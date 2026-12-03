@@ -3282,40 +3282,41 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             top: 4rem !important;
           }
         }
+        /* Curved label around the portrait (Iryna's idea; even arc fix
+           2026-12-03): ONE SVG textPath on a circular arc concentric with
+           the portrait - every letter follows the same curve, no per-word
+           rotations. The box is 144% of the portrait, centred on it. */
         html body #home#home.hero-freelance .hero-signature-arch {
           position: absolute !important;
           left: 50% !important;
-          bottom: calc(100% + 18px) !important;
-          top: auto !important;
-          width: 300px !important;
-          transform: translateX(-50%) !important;
-          display: flex !important;
-          align-items: flex-end !important;
-          justify-content: center !important;
-          gap: 0.55em !important;
-          white-space: nowrap !important;
-          font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif !important;
-          font-size: 16.8px !important;
-          font-style: italic !important;
-          font-weight: 500 !important;
-          letter-spacing: 0.015em !important;
-          color: rgba(244, 241, 236, 0.9) !important;
+          top: 50% !important;
+          bottom: auto !important;
+          width: 144% !important;
+          aspect-ratio: 1 / 1 !important;
+          transform: translate(-50%, -50%) !important;
+          pointer-events: none !important;
           z-index: 4 !important;
         }
-        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(1) {
-          transform: rotate(-18deg) translateY(12px) !important;
+        html body #home#home.hero-freelance .hero-signature-arch svg {
+          display: block !important;
+          width: 100% !important;
+          height: 100% !important;
+          overflow: visible !important;
         }
-        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(2) {
-          transform: translateY(-1px) !important;
+        html body #home#home.hero-freelance .hero-arc-text {
+          font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif !important;
+          font-size: 15px !important;
+          font-style: italic !important;
+          font-weight: 500 !important;
+          letter-spacing: 0.06em !important;
+          fill: rgba(244, 241, 236, 0.92) !important;
         }
-        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(3) {
-          transform: translateY(-13px) !important;
-        }
-        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(4) {
-          transform: translateY(-1px) !important;
-        }
-        html body #home#home.hero-freelance .hero-signature-arch span:nth-child(5) {
-          transform: rotate(18deg) translateY(12px) !important;
+        /* Mobile: the portrait + arc group sits ~50% lower in the hero
+           (Iryna, 2026-12-03). */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-image-wrapper {
+            margin-top: 70px !important;
+          }
         }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
@@ -3615,7 +3616,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             )}
             {isFreelance ? (
               <div className="hero-signature hero-signature-arch" aria-label="Strategy, Design, Build">
-                <span>Strategy</span><span aria-hidden="true">·</span><span>Design</span><span aria-hidden="true">·</span><span>Build</span>
+                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                  <defs>
+                    <path id="hero-arc-top" d="M 14,100 A 86,86 0 0 1 186,100" fill="none" />
+                  </defs>
+                  <text className="hero-arc-text">
+                    <textPath href="#hero-arc-top" startOffset="50%" textAnchor="middle">Strategy · Design · Build</textPath>
+                  </text>
+                </svg>
               </div>
             ) : null}
 
