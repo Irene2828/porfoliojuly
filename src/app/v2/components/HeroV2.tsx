@@ -549,7 +549,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary-outline.btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary-outline {
-            background: #f2908f !important;
+            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
             height: 3.25rem !important; /* -10% from 3.612rem */
             width: auto !important;
             padding: 0 1.88rem !important; /* -10% from 2.088rem */
@@ -616,7 +616,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: 0.08em !important;
             height: 3.01rem !important;
             padding: 0 1.74rem !important;
-            background: #f2908f !important;
+            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
             border: 1px solid #ffffff !important;
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
@@ -638,7 +638,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary:hover,
           .v2-theme .hero-ctas-outside .btn-primary-outline:hover,
           .hero-ctas-outside .btn-primary-outline:hover {
-            background: #f49c9b !important;
+            background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%) !important;
             border-color: #ffffff !important;
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
@@ -2920,7 +2920,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                (Iryna, 2026-12-02): the top-right frame overhangs the
                portrait container by 27px rendered; the container is
                scaled 0.8, so the offset is -27 / 0.8 = -34 in CSS px. */
-            right: -34px;
+            right: 0;
             transform: none;
           }
         }
@@ -2969,7 +2969,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            untouched so the >=1200px counter-scale keeps working. */
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
-          background: #f2908f !important;
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
           border: 1px solid rgba(0, 0, 0, 0.06) !important;
@@ -3272,85 +3272,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         {/* Right side (now visually Right): Image with Concentric Geometric Rings & Hugging Labels */}
         <div className="hero-image-wrapper">
           <div className="hero-image-container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="hero-image-brackets"></div>
-            <div className="hero-image-brackets-left"></div>
             {isTools ? (
               <div className="hero-image hero-tools-image-space" aria-hidden="true" />
             ) : (
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
-            <div className="hero-dot-overlay"></div>
-
-            {/* Geometric square shapes: Bottom-Left of Image */}
-            <div 
-              className="hero-shape-bottom-left" 
-              aria-hidden="true" 
-              style={{ 
-                position: 'absolute', 
-                bottom: '-35px', 
-                left: '-45px', 
-                width: '200px', 
-                height: '200px', 
-                pointerEvents: 'none', 
-                zIndex: 1 
-              }}
-            >
-              <svg 
-                width="200" 
-                height="200" 
-                viewBox="0 0 200 200" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ 
-                  width: '100%', 
-                  height: '100%',
-                  maskImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.35) 100%)',
-                  WebkitMaskImage: 'linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 60%, rgba(0, 0, 0, 0.35) 100%)'
-                }}
-              >
-                {/* Outer Rectangle - Dashed lower line under image */}
-                <rect x="6" y="6" width="188" height="188" stroke="rgba(255, 255, 255, 0.45)" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.35" />
-                {/* Inner Rectangle - Solid, Pale subtle stroke matching top solid line */}
-                <rect x="36" y="36" width="128" height="128" stroke="rgba(247, 214, 208, 0.45)" strokeWidth="1.2" strokeOpacity="0.4" />
-              </svg>
-            </div>
-
-            {/* Geometric square shapes: Top-Right of Image (Mirror looking) */}
-            <div 
-              className="hero-shape-top-right" 
-              aria-hidden="true" 
-              style={{ 
-                position: 'absolute', 
-                top: '-35px', 
-                right: '-45px', 
-                width: '200px', 
-                height: '200px', 
-                pointerEvents: 'none', 
-                zIndex: 1 
-              }}
-            >
-              <svg 
-                width="200" 
-                height="200" 
-                viewBox="0 0 200 200" 
-                fill="none" 
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ 
-                  width: '100%', 
-                  height: '100%',
-                  maskImage: 'linear-gradient(315deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.15) 100%)',
-                  WebkitMaskImage: 'linear-gradient(315deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 60%, rgba(0, 0, 0, 0.15) 100%)'
-                }}
-              >
-                {/* Outer Rectangle - Lined (solid), Pale subtle stroke */}
-                <rect x="6" y="6" width="188" height="188" stroke="rgba(247, 214, 208, 0.45)" strokeWidth="1.2" strokeOpacity="0.4" />
-                {/* Middle Rectangle - Dashed, Pale subtle stroke */}
-                <rect x="36" y="36" width="128" height="128" stroke="rgba(255, 255, 255, 0.45)" strokeWidth="1.2" strokeDasharray="4 4" strokeOpacity="0.35" />
-                {/* Inner Rectangle - Lined (solid), Pale subtle stroke */}
-                <rect x="66" y="66" width="68" height="68" stroke="rgba(247, 214, 208, 0.35)" strokeWidth="1.2" strokeOpacity="0.3" />
-              </svg>
-            </div>
-
             {isFreelance ? (
               <div className="hero-signature">
                 <span className="hero-signature-line">One person directing AI to solve your problem.</span>
