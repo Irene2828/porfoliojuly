@@ -69,7 +69,7 @@ export default function EditorialStatement({ variant = 'default' }: { variant?: 
             justify-content: center;
             height: 3.01rem !important;
             padding: 0 1.74rem !important;
-            background: #f2908f !important;
+            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
             border: 1px solid #ffffff !important;
@@ -103,7 +103,7 @@ export default function EditorialStatement({ variant = 'default' }: { variant?: 
           }
           /* Primary CTA: matching About Me hovered pill button style (#d6b792, border-radius: 40px) */
           .prefooter-section .prefooter-btn-primary.face-cta {
-            background: #f2908f !important;
+            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
             border: 1px solid #ffffff !important;
             border-radius: 40px !important;
             color: #000000 !important;
@@ -167,7 +167,7 @@ export default function EditorialStatement({ variant = 'default' }: { variant?: 
             }
             .prefooter-section .prefooter-btn-primary.face-cta,
             .prefooter-btn-primary {
-              background: #f2908f !important;
+              background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
               height: 3.25rem !important; /* -10% from 3.612rem */
               width: auto !important;
               padding: 0 1.88rem !important; /* -10% from 2.088rem */
