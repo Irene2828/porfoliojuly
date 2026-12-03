@@ -2980,7 +2980,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             top: calc(100% + 45px);
           }
         }
-                /* Hero CTA on the headline line + portrait column closer on wide screens
+                /* Mobile headline: every word one size - the smallest value the
+           headline already uses (Iryna, 2026-12-03). The pink spans carried
+           a 1.08em bump on mobile only; desktop is uniform already. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .headline-mobile .headline-line * {
+            font-size: 1em !important;
+          }
+        }
+        /* Hero CTA on the headline line + portrait column closer on wide screens
            (Iryna, 2026-12-03). Hero only - the header and every other section
            keep the shared frame. The CTA is counter-scaled from its right edge,
            which pushed it off the headline line; translate puts it back. */
