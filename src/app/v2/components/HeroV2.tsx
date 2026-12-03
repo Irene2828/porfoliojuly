@@ -3321,18 +3321,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: 12px !important;
           }
         }
-        /* Mobile: the portrait + arc group sits ~50% lower in the hero
-           (Iryna, 2026-12-03). */
+        /* Mobile: the portrait + arc is ONE frame, centred between the
+           header and the headline - equal distance above and below
+           (Iryna, 2026-12-03): the gaps measured 86 / 21, both are now
+           ~53. The content margin below mirrors the same shift. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 70px !important;
+            margin-top: 38px !important;
           }
         }
-        /* Mobile: headline lifts 50% closer to the portrait group
-           (Iryna, 2026-12-03): the gap was 139px, now ~69px. */
+        /* Mobile: paired with the wrapper margin above - together they
+           centre the portrait frame between header and headline. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-content {
-            margin-top: -70px !important;
+            margin-top: -38px !important;
           }
         }
         /* Hero constellation - variant B "quiet whisper" (Iryna,
