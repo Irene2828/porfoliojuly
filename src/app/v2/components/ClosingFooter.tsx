@@ -222,6 +222,16 @@ export default function ClosingFooter() {
         @media (max-width: 820px) {
           .cf-magic-full .ds-word { display: none !important; }
           .cf-magic-full .ds-field circle { display: none !important; }
+          .cf-magic-full .ds-qm { display: none !important; }
+          /* The field lives only in the top band of the section on
+             mobile (Iryna, 2026-12-03): the top lines are fine, but
+             nothing may cross the form fields below. */
+          .cf-magic-full {
+            height: 36%;
+            bottom: auto;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 55%, transparent 98%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 55%, transparent 98%);
+          }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
