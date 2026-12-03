@@ -549,7 +549,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary-outline.btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary-outline {
-            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
+            background: #f2908f !important;
             height: 3.25rem !important; /* -10% from 3.612rem */
             width: auto !important;
             padding: 0 1.88rem !important; /* -10% from 2.088rem */
@@ -616,7 +616,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: 0.08em !important;
             height: 3.01rem !important;
             padding: 0 1.74rem !important;
-            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
+            background: #f2908f !important;
             border: 1px solid #ffffff !important;
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
@@ -638,7 +638,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary:hover,
           .v2-theme .hero-ctas-outside .btn-primary-outline:hover,
           .hero-ctas-outside .btn-primary-outline:hover {
-            background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%) !important;
+            background: #f49c9b !important;
             border-color: #ffffff !important;
             color: #000000 !important;
             -webkit-text-fill-color: #000000 !important;
@@ -2967,7 +2967,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            untouched so the >=1200px counter-scale keeps working. */
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
+          background: #f2908f !important;
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
           border: 1px solid rgba(0, 0, 0, 0.06) !important;
