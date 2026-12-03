@@ -2917,6 +2917,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transform: none;
           }
         }
+        /* Hero body in the case-caption style (Iryna, 2026-12-02): same
+           typography as the ArcCarousel outcome line — 15px / 400 / 1.45 /
+           -0.011em — while the hero's own colours stay untouched. */
+        html body #home#home.hero-freelance .hero-frame-paragraph,
+        html body #home#home.hero-freelance .hero-frame-paragraph * {
+          font-size: 15px !important;
+          font-weight: 400 !important;
+          line-height: 1.45 !important;
+          letter-spacing: -0.011em !important;
+        }
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
           font-family: 'Cormorant Garamond', Georgia, serif !important;
