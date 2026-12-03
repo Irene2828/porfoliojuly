@@ -216,6 +216,13 @@ export default function ClosingFooter() {
         }
         .cf-wrap { position: relative; }
         .cf-bottom { border-top: none; }
+        /* Mobile contact: no letters, no dots in the field (Iryna,
+           2026-12-03) - they distract on the narrow screen; the lines
+           and question marks stay. Desktop keeps everything. */
+        @media (max-width: 820px) {
+          .cf-magic-full .ds-word { display: none !important; }
+          .cf-magic-full .ds-field circle { display: none !important; }
+        }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
