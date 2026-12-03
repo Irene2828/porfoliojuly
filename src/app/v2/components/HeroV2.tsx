@@ -3318,6 +3318,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             margin-top: 70px !important;
           }
         }
+        /* Mobile: headline lifts 50% closer to the portrait group
+           (Iryna, 2026-12-03): the gap was 139px, now ~69px. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-content {
+            margin-top: -70px !important;
+          }
+        }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
             top: 0 !important;
