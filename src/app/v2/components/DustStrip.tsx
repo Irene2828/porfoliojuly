@@ -62,6 +62,7 @@ export default function DustStrip() {
         .ds-breathe { transform-origin: center; transform-box: fill-box; animation: ds-breathe 7s ease-in-out infinite; }
         @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 1; } }
         .ds-drift { animation: ds-drift 24s ease-in-out infinite alternate; }
+
         .ds-links { animation: ds-link 6s ease-in-out infinite alternate; }
         @keyframes ds-link { from { opacity: 0.45; } to { opacity: 1; } }
         @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-18px, -10px); } }
@@ -78,3 +79,102 @@ export default function DustStrip() {
           46%, 88% { opacity: 0; }
         }
         
+
+    .ds-qm {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-weight: 300;
+      color: #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      animation: ds-word var(--dd, 10s) ease-in-out infinite;
+      animation-delay: var(--dl, 0s);
+    }
+    .ds-qm-peach { color: #f2908f; }
+
+    @media (max-width: 900px) {
+      .ds-word-opt { display: none; }
+      .ds-qm-opt { display: none; }
+      /* Mobile positions for UX and SEO. */
+      .ds-word-ux { left: 31% !important; top: 64% !important; }
+      .ds-word-seo { left: 76% !important; top: 40% !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ds-pulse, .ds-breathe, .ds-drift, .ds-links { animation: none; }
+      .ds-word { animation: none; opacity: 0.18; }
+      .ds-qm { animation: none; opacity: 0.3; }
+    }
+  `}</style>
+
+  <svg className="ds-field" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="ds-halo-w" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#ffffff" stopOpacity="0.20" />
+        <stop offset="55%" stopColor="#ffffff" stopOpacity="0.06" />
+        <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="ds-halo-p" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#f2908f" stopOpacity="0.26" />
+        <stop offset="55%" stopColor="#f2908f" stopOpacity="0.07" />
+        <stop offset="100%" stopColor="#f2908f" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <g className="ds-drift">
+      <g className="ds-links">
+        <line className="ds-link" x1="120" y1="70" x2="300" y2="130" /><line className="ds-link" x1="300" y1="130" x2="470" y2="60" />
+        <line className="ds-link" x1="300" y1="130" x2="430" y2="215" /><line className="ds-link" x1="470" y1="60" x2="660" y2="120" />
+        <line className="ds-link" x1="430" y1="215" x2="660" y2="120" /><line className="ds-link" x1="430" y1="215" x2="610" y2="265" />
+        <line className="ds-link" x1="660" y1="120" x2="880" y2="80" /><line className="ds-link" x1="660" y1="120" x2="845" y2="215" />
+        <line className="ds-link" x1="610" y1="265" x2="845" y2="215" /><line className="ds-link" x1="880" y1="80" x2="1090" y2="140" />
+        <line className="ds-link" x1="845" y1="215" x2="1090" y2="140" /><line className="ds-link" x1="845" y1="215" x2="1060" y2="275" />
+        <line className="ds-link" x1="1090" y1="140" x2="1290" y2="70" /><line className="ds-link" x1="1090" y1="140" x2="1330" y2="215" />
+        <line className="ds-link" x1="1060" y1="275" x2="1330" y2="215" /><line className="ds-link" x1="120" y1="70" x2="90" y2="230" />
+        <line className="ds-link" x1="90" y1="230" x2="300" y2="130" /><line className="ds-link" x1="90" y1="230" x2="250" y2="300" />
+        <line className="ds-link" x1="250" y1="300" x2="430" y2="215" /><line className="ds-link" x1="1290" y1="70" x2="1400" y2="150" />
+        <line className="ds-link" x1="470" y1="60" x2="560" y2="180" /><line className="ds-link" x1="560" y1="180" x2="660" y2="120" />
+        <line className="ds-link" x1="560" y1="180" x2="430" y2="215" /><line className="ds-link" x1="980" y1="255" x2="845" y2="215" />
+        <line className="ds-link" x1="980" y1="255" x2="1090" y2="140" /><line className="ds-link" x1="980" y1="255" x2="1060" y2="275" />
+      </g>
+      <circle className="ds-breathe" cx="660" cy="120" r="86" fill="url(#ds-halo-w)" />
+      <circle className="ds-breathe" cx="1090" cy="140" r="98" fill="url(#ds-halo-p)" />
+      <circle cx="300" cy="130" r="56" fill="url(#ds-halo-w)" />
+      <g>
+        <circle className="ds-node-dim" cx="120" cy="70" r="2.4" /><circle className="ds-node ds-pulse" cx="300" cy="130" r="3.4" />
+        <circle className="ds-node" cx="470" cy="60" r="2.2" /><circle className="ds-node-dim ds-pulse ds-pulse-1" cx="430" cy="215" r="2.8" />
+        <circle className="ds-node" cx="560" cy="180" r="2" /><circle className="ds-node ds-pulse ds-pulse-2" cx="610" cy="265" r="2.6" />
+        <circle className="ds-node" cx="660" cy="120" r="5.2" /><circle className="ds-node-dim" cx="880" cy="80" r="2.3" />
+        <circle className="ds-node ds-pulse ds-pulse-3" cx="845" cy="215" r="3" /><circle className="ds-node-peach" cx="1090" cy="140" r="5.6" />
+        <circle className="ds-node-dim" cx="1290" cy="70" r="2.4" /><circle className="ds-node ds-pulse ds-pulse-1" cx="1330" cy="215" r="2.7" />
+        <circle className="ds-node" cx="1060" cy="275" r="2.2" /><circle className="ds-node-dim ds-pulse ds-pulse-2" cx="90" cy="230" r="2.5" />
+        <circle className="ds-node" cx="250" cy="300" r="2" /><circle className="ds-node-dim" cx="1400" cy="150" r="2.2" />
+        <circle className="ds-node-peach ds-pulse" cx="980" cy="255" r="2.6" />
+        <circle className="ds-node-dim" cx="180" cy="160" r="1.7" /><circle className="ds-node-dim" cx="760" cy="290" r="1.7" />
+        <circle className="ds-node-dim" cx="1180" cy="300" r="1.7" /><circle className="ds-node-dim" cx="540" cy="40" r="1.6" />
+        <circle className="ds-node-dim" cx="960" cy="45" r="1.6" /><circle className="ds-node-dim" cx="720" cy="200" r="1.6" />
+      </g>
+    </g>
+  </svg>
+  {WORDS.map((w) => (
+    <span
+      key={w.text}
+      className={`ds-word ds-word-${w.text.toLowerCase().replace(/\s+/g, '-')}${w.opt ? ' ds-word-opt' : ''}`}
+      style={{ left: w.left, top: w.top, fontSize: w.size, ['--o' as string]: w.peak, ['--dd' as string]: `${w.dur}s`, ['--dl' as string]: `${w.delay}s` } as React.CSSProperties}
+      aria-hidden="true"
+    >
+      {w.text}
+    </span>
+  ))}
+  {MARKS.map((m, i) => (
+    <span
+      key={i}
+      className={`ds-qm${m.peach ? ' ds-qm-peach' : ''}${m.opt ? ' ds-qm-opt' : ''}`}
+      style={{ left: m.left, top: m.top, fontSize: m.size, ['--o' as string]: m.peak, ['--dd' as string]: `${m.dur}s`, ['--dl' as string]: `${m.delay}s` } as React.CSSProperties}
+      aria-hidden="true"
+    >
+      ?
+    </span>
+  ))}
+  </>
+);
+}
