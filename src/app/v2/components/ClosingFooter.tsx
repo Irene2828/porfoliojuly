@@ -188,6 +188,14 @@ export default function ClosingFooter() {
            width and the columns take the same wide box, so the left edge
            stays on the hero headline's line and the form reaches the
            hero's right edge. Solved from measured rendered edges. */
+        @media (min-width: 821px) and (max-width: 1499px) {
+          .cf-cols { margin-left: max(0px, calc(50vw - 637.44px)); margin-right: max(0px, calc(50vw - 637.44px)); }
+          .cf-bottom { margin-left: max(0px, calc(50vw - 637.44px)); margin-right: max(0px, calc(50vw - 637.44px)); }
+        }
+        @media (min-width: 1500px) and (max-width: 1699px) {
+          .cf-cols { margin-left: 81px; margin-right: 81px; }
+          .cf-bottom { margin-left: 81px; margin-right: 81px; }
+        }
         @media (min-width: 1700px) {
           .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
           .cf-cols { max-width: none; margin-left: calc((50vw - 814px) / 1.1); margin-right: calc((50vw - 814px) / 1.1); }
