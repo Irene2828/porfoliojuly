@@ -143,7 +143,7 @@ export default function ContactModal() {
           display: flex; align-items: center; justify-content: center;
           width: fit-content; min-width: 272px; max-width: 100%;
           margin: 1.35rem auto 0; height: 3.01rem; padding: 0 1.74rem;
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
+          background: #f2908f;
           color: #000000; -webkit-text-fill-color: #000000;
           border: 1px solid #ffffff; border-radius: 40px;
           font-family: var(--font-label), 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
