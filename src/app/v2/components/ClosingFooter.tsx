@@ -141,7 +141,7 @@ export default function ClosingFooter() {
           min-width: 340px;
           /* Brand peach gradient, same as the hero CTA (Iryna, 2026-12-01:
              gradient again, not frosted white). Size stays large. */
-          background: #f2908f;
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
           color: #121316;
           font: inherit;
           font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
