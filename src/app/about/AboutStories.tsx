@@ -54,7 +54,7 @@ export default function AboutStories() {
   return (
     <div className="about-hero-interactive" ref={containerRef}>
       <div className="about-hero-intro">
-        <h1 className="about-hero-title">My Story</h1>
+        <h1 className="about-hero-title">How I got here: <span className="about-hero-title-accent">my story</span></h1>
         <p className="about-hero-desc">
           Everything I’ve studied (social sciences) or done professionally — fashion design and brand management, web design, building products with AI — reflects how I approach the problems I solve for businesses and professionals: from identifying the problem and shaping the vision for solving it, to choosing the tools and executing it beautifully — until it feels right for the business, and leaves it better.
         </p>
