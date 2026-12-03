@@ -2957,6 +2957,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         /* Desktop: portrait block lifted toward the header, signature
            20% closer to the portrait (Iryna, 2026-12-02). */
+        @media (min-width: 1200px) and (max-width: 1440px) {
+          html body #home#home.hero-freelance .hero-text {
+            transform: translateX(calc((100vw - 1440px) * 0.494));
+          }
+        }
+        @media (min-width: 1700px) and (max-width: 1999px) {
+          html body #home#home.hero-freelance .hero-text {
+            transform: translateX(calc((100vw - 1920px) * 0.408));
+          }
+        }
         @media (min-width: 2000px) {
           html body #home#home.hero-freelance .hero-text {
             transform: translateX(34px);
