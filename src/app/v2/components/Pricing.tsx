@@ -123,6 +123,8 @@ export default function Pricing() {
           padding: clamp(48px, 6vw, 88px) 0 0;
         }
         .pk-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        @media (max-width: 1699px) {
+          .pk-wrap { max-width: 1267.2px; padding: 0 28.16px; }
         .pk-grid {
           display: grid;
           grid-template-columns: minmax(300px, 470px) minmax(0, 1fr);
