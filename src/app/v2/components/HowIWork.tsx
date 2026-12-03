@@ -13,7 +13,7 @@ export default function HowIWork() {
           --hw-ink: #12110F;
           --hw-gray: #A79E92;
           /* Solid white; the blend into beige happens inside the FAQ
-          section below (white reaches into its second half). */
+             section below (white reaches into its second half). */
           background: #FFFFFF;
           color: var(--hw-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
@@ -21,7 +21,10 @@ export default function HowIWork() {
           padding: clamp(64px, 7vw, 100px) 0;
           scroll-margin-top: 88px;
         }
-        .hw-wrap { max-width: 1460px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        .hw-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        @media (max-width: 1699px) {
+          .hw-wrap { max-width: 1267.2px; padding: 0 28.16px; }
+        }
         .hw-h {
           margin: 0;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
