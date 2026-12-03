@@ -1,5 +1,6 @@
 'use client';
 
+import DustStrip from './DustStrip';
 import '@/app/components/Hero.css';
 import './HeroFreelanceResponsive.css';
 import { openContact } from '@/app/components/ContactModal';
@@ -3282,10 +3283,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             top: 4rem !important;
           }
         }
-        /* Curved label around the portrait (Iryna's idea; even arc fix
-           2026-12-03): ONE SVG textPath on a circular arc concentric with
-           the portrait - every letter follows the same curve, no per-word
-           rotations. The box is 144% of the portrait, centred on it. */
+        /* Curved label UNDER the portrait (Iryna's idea; even arc fix
+           2026-12-03, flipped under the image the same day - over the top
+           it read as a crown): ONE SVG textPath on the bottom circular
+           arc, concentric with the portrait - every letter follows the
+           same curve, no per-word rotations. The box is 144% of the
+           portrait, centred on it. */
         html body #home#home.hero-freelance .hero-signature-arch {
           position: absolute !important;
           left: 50% !important;
@@ -3324,6 +3327,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-content {
             margin-top: -70px !important;
           }
+        }
+        /* Hero constellation - variant B "quiet whisper" (Iryna,
+           2026-12-03): the footer's field across the whole hero at half
+           strength, gathering toward the bottom - the page opens and
+           closes with the same motif. */
+        html body #home#home.hero-freelance { position: relative !important; }
+        html body #home#home.hero-freelance .hero-magic {
+          position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
+          mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
+          opacity: 0.5;
         }
         @media (min-width: 601px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
@@ -3625,10 +3639,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               <div className="hero-signature hero-signature-arch" aria-label="Strategy, Design, Build">
                 <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
                   <defs>
-                    <path id="hero-arc-top" d="M 14,100 A 86,86 0 0 1 186,100" fill="none" />
+                    <path id="hero-arc-bottom" d="M 14,100 A 86,86 0 0 0 186,100" fill="none" />
                   </defs>
                   <text className="hero-arc-text">
-                    <textPath href="#hero-arc-top" startOffset="50%" textAnchor="middle">Strategy · Design · Build</textPath>
+                    <textPath href="#hero-arc-bottom" startOffset="50%" textAnchor="middle">Strategy · Design · Build</textPath>
                   </text>
                 </svg>
               </div>
@@ -3645,6 +3659,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           </div>
         ) : null}
       </div>
+      <div className="hero-magic" aria-hidden="true"><DustStrip words={false} /></div>
       <div className="hero-bottom-hairline-line"></div>
     </section>
   );
