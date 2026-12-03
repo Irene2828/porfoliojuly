@@ -106,9 +106,13 @@ export default function ClosingFooter() {
         .cf-cta-label {
           margin-top: 0;
           margin-bottom: 20px;
-          font-size: 13px; letter-spacing: 0.26em; font-weight: 600; color: rgba(244,241,236,0.55);
+          font-size: 13px; letter-spacing: 0.26em; font-weight: 600;
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
+          -webkit-background-clip: text; background-clip: text;
+          -webkit-text-fill-color: transparent; color: transparent;
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
+        .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
         .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
         .cf-intro b { color: #fff; font-weight: 600; }
         .cf-form { margin-top: 38px; }
