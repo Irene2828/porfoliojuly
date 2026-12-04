@@ -7,6 +7,17 @@ import { useEffect } from 'react';
 // state only exists when JS is on (html.rv-on), so no-JS or a failed
 // script never leaves a section invisible. prefers-reduced-motion
 // disables the whole system.
+//
+// Perf fix (2026-12-03, same evening): the first cut made plain
+// scrolling laggy. Two causes removed - (1) the testimonial's blur
+// variant animated a CSS filter over a full-width section, which
+// forces per-frame repaint while it is on screen; it is now a pure
+// opacity fade. (2) Revealed sections kept their transition (and a
+// promoted layer) forever; each section now gets .rv-done after its
+// reveal, which strips the transition for good. Sections also
+// pre-reveal 18% of a viewport before they enter, over a shorter
+// 14px travel - content is never seen sliding mid-scroll, which is
+// what read as "lag" even at full frame rate.
 export default function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
@@ -15,26 +26,62 @@ export default function ScrollReveal() {
       return;
     }
     root.classList.add('rv-on');
+    const pending = new Set(els);
+    const reveal = (el: HTMLElement, instant: boolean) => {
+      el.classList.add('is-in');
+      if (instant) {
+        el.classList.add('rv-done');
+      } else {
+        window.setTimeout(() => el.classList.add('rv-done'), 1250);
+      }
+      pending.delete(el);
+      io.unobserve(el);
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
+            reveal(e.target as HTMLElement, false);
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0, rootMargin: '0px 0px 18% 0px' }
     );
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    /* Jump safety: a teleport scroll (End key, anchor jump, fast fling)
+       can carry a section past the viewport without the observer ever
+       seeing it intersect - it would stay invisible. A passive,
+       rAF-throttled scroll check marks anything already above the
+       viewport as shown, instantly and off-screen. */
+    let ticking = false;
+    const sweep = () => {
+      pending.forEach((el) => {
+        if (el.getBoundingClientRect().bottom < 0) {
+          reveal(el, true);
+        }
+      });
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        sweep();
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    sweep();
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
   return (
     <style>{`
       html.rv-on [data-reveal] {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(14px);
         transition:
           opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
           transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
@@ -44,18 +91,15 @@ export default function ScrollReveal() {
         opacity: 1;
         transform: none;
       }
-      /* Distinct variant (Iryna, 2026-12-03): the testimonial arrives as a
-         soft focus pull - blur and fade, no rise - so not every section
+      /* Distinct variant (Iryna, 2026-12-03): the testimonial simply
+         materialises - a slow pure fade, no rise - so not every section
          moves the same way. */
-      html.rv-on [data-reveal="blur"] {
+      html.rv-on [data-reveal="fade"] {
         transform: none;
-        filter: blur(10px);
-        transition:
-          opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-          filter 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1);
       }
-      html.rv-on [data-reveal="blur"].is-in {
-        filter: blur(0);
+      html.rv-on [data-reveal].rv-done {
+        transition: none;
       }
       @media (prefers-reduced-motion: reduce) {
         html.rv-on [data-reveal] {
