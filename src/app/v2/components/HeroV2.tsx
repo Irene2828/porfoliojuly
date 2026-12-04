@@ -3333,6 +3333,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: 14.586px !important;
           }
         }
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-portrait-caption {
+            font-size: 13.5252px !important; /* mobile only: +2% over the 13.26px base (Iryna, 2026-12-04) */
+          }
+        }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
            2026-12-03, flipped under the image the same day - over the top
            it read as a crown): ONE SVG textPath on the bottom circular
