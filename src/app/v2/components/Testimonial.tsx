@@ -1,6 +1,6 @@
 export default function Testimonial() {
   return (
-    <section className="tm-section" aria-label="Client testimonial">
+    <section className="tm-section" aria-label="Client testimonial" data-reveal="blur">
       <style>{`
         .tm-section {
           background: #ffffff;
