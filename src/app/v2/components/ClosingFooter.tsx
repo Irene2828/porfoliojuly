@@ -187,6 +187,8 @@ export default function ClosingFooter() {
         }
         .cf-li { color: #8a8883; display: inline-flex; }
         .cf-li:hover { color: #c9c7c2; }
+        .cf-lab { color: #8a8883; letter-spacing: 0.22em; }
+        .cf-lab:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
            widens with the hero and header — the wrap spans the full layout
@@ -286,6 +288,7 @@ export default function ClosingFooter() {
             </svg>
           </a>
           <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
+          <a className="cf-lab" href="/lab">Build Lab &#8599;</a>
         </div>
       </div>
     </footer>
