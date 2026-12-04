@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import DustStrip from './DustStrip';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
@@ -50,7 +49,6 @@ export default function ClosingFooter() {
 
   return (
     <footer className="cf-footer" id="contact">
-      <div className="cf-magic-full" aria-hidden="true"><DustStrip /></div>
       <style>{`
         .cf-footer {
           background: #121316;
@@ -208,35 +206,7 @@ export default function ClosingFooter() {
           .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
           .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
-        /* Constellation flows through the whole contact section
-           (Iryna, 2026-12-03): no divider - the field fades in gradually
-           from transparent so there is no hard edge. The same field was
-           removed from the pricing strip, which stays clean dark. */
-        .cf-footer { position: relative; }
-        .cf-magic-full {
-          position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-          -webkit-mask-image: linear-gradient(to bottom, transparent 26%, black 74%);
-          mask-image: linear-gradient(to bottom, transparent 26%, black 74%);
-        }
-        .cf-wrap { position: relative; }
         .cf-bottom { border-top: none; }
-        /* Mobile contact: no letters, no dots in the field (Iryna,
-           2026-12-03) - they distract on the narrow screen; the lines
-           and question marks stay. Desktop keeps everything. */
-        @media (max-width: 820px) {
-          .cf-magic-full .ds-word { display: none !important; }
-          .cf-magic-full .ds-field circle { display: none !important; }
-          .cf-magic-full .ds-qm { display: none !important; }
-          /* The field lives only in the top band of the section on
-             mobile (Iryna, 2026-12-03): the top lines are fine, but
-             nothing may cross the form fields below. */
-          .cf-magic-full {
-            height: 36%;
-            bottom: auto;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 55%, transparent 98%);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 55%, transparent 98%);
-          }
-        }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
