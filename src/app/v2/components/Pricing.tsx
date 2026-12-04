@@ -80,6 +80,21 @@ const PLANS: Plan[] = [
     note: 'From $1,500 CAD each.',
     subject: 'Workflow',
   },
+  {
+    name: 'Embedded Product Builder',
+    price: 'Hourly',
+    per: 'or monthly',
+    desc: 'Founders taking a product from zero to one — who need a builder-designer inside the team, not an agency outside it.',
+    scope: [
+      'Part-time or full-pace — set by what the project needs',
+      'Agile cycles: build → test → fix → launch → learn → fix',
+      'Product thinking, design and build — one person, end-to-end',
+      'Weekly demos — you react to working product, not mockups',
+      'Pause or stop at the end of any month',
+    ],
+    note: 'Hourly rate or a flat monthly pace — set by what your project needs. Month to month, no long contract.',
+    subject: 'Embedded%20Product%20Builder',
+  },
 ];
 
 export default function Pricing() {
@@ -304,7 +319,7 @@ export default function Pricing() {
                 <div className="pk-card-top">
                   <div className="pk-card-name">{plan.name}</div>
                   <div className="pk-price-row">
-                    <span className="pk-price-from">From</span>
+                    {plan.price.startsWith('$') ? <span className="pk-price-from">From</span> : null}
                     <span className="pk-price">{plan.price}</span>
                     <span className="pk-price-per">{plan.per}</span>
                   </div>
