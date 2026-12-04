@@ -250,7 +250,7 @@ export default function ClosingFooter() {
           .cf-btn { width: 100%; min-width: 0; }
         }
       `}</style>
-      <div className="cf-wrap" data-reveal>
+      <div className="cf-wrap">
         <div className="cf-cols">
           <div className="cf-left">
             <h2 className="cf-h">
