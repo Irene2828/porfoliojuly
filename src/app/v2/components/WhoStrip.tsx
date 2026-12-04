@@ -16,7 +16,7 @@ const TECH = [
 
 export default function WhoStrip() {
   return (
-    <section className="ws-section" aria-label="Tools and ownership">
+    <section className="ws-section" aria-label="Tools and ownership" data-reveal>
       <style>{`
         .ws-section {
           background: #ffffff;
