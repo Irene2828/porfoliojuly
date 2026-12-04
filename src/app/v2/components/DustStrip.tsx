@@ -61,11 +61,15 @@ export default function DustStrip({ words = true }: { words?: boolean }) {
         @keyframes ds-pulse { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 1; transform: scale(1.55); } }
         .ds-breathe { transform-origin: center; transform-box: fill-box; animation: ds-breathe 7s ease-in-out infinite; }
         @keyframes ds-breathe { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.22); opacity: 1; } }
-        .ds-drift { animation: ds-drift 24s ease-in-out infinite alternate; }
+        /* Breathing field (Iryna, 2026-12-03): the whole network slowly
+           squeezes and releases - figures drawn by the lines compress
+           and decompress around the field centre. The existing 24s
+           drift carries the scale swing. */
+        .ds-drift { animation: ds-drift 24s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
 
         .ds-links { animation: ds-link 6s ease-in-out infinite alternate; }
         @keyframes ds-link { from { opacity: 0.45; } to { opacity: 1; } }
-        @keyframes ds-drift { from { transform: translate(0, 0); } to { transform: translate(-18px, -10px); } }
+        @keyframes ds-drift { from { transform: translate(0, 0) scale(1.008, 0.994); } to { transform: translate(-18px, -10px) scale(0.976, 1.012); } }
         .ds-word {
           position: absolute; transform: translate(-50%, -50%);
           font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase;
