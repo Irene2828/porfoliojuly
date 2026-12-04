@@ -1,6 +1,5 @@
 'use client';
 
-import DustStrip from './DustStrip';
 import '@/app/components/Hero.css';
 import './HeroFreelanceResponsive.css';
 import { openContact } from '@/app/components/ContactModal';
@@ -3312,7 +3311,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-style: italic !important;
           font-weight: 500 !important;
           letter-spacing: 0.06em !important;
-          fill: rgba(244, 241, 236, 0.92) !important;
+          fill: var(--header-title-color) !important;
         }
         /* Mobile: the arc label under the portrait runs 20% smaller
            (Iryna, 2026-12-03). */
@@ -3336,57 +3335,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-content {
             margin-top: -38px !important;
           }
-        }
-        /* Hero constellation - variant B "quiet whisper" (Iryna,
-           2026-12-03): the footer's field across the whole hero at half
-           strength, gathering toward the bottom - the page opens and
-           closes with the same motif. */
-        html body #home#home.hero-freelance { position: relative !important; }
-        html body #home#home.hero-freelance .hero-magic {
-          position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-          -webkit-mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
-          mask-image: linear-gradient(to bottom, transparent 22%, black 88%);
-          opacity: 0.5;
-        }
-        /* Mobile hero: no dots in the decor (Iryna, 2026-12-03) - on the
-           narrow screen the field's slice scaling blows the nodes up into
-           blobs; lines only. Desktop keeps its dots. */
-        @media (max-width: 820px) {
-          html body #home#home.hero-freelance .hero-magic .ds-field circle {
-            display: none !important;
-          }
-        }
-        /* Desktop strengths (Iryna, 2026-12-03): on desktop the curved
-           arc label is replaced by three dash bullets under the portrait -
-           Strategy / Design / Build land one by one as the hero loads.
-           Mobile keeps the curved arc. */
-        .hero-strengths { display: none; }
-        @media (min-width: 821px) {
-          .hero-signature-arch { display: none !important; }
-          .hero-strengths {
-            display: flex; flex-direction: column; gap: 7px;
-            position: absolute; top: calc(100% + 18px); left: 50%;
-            transform: translateX(-50%); z-index: 3;
-          }
-          .hero-strength {
-            display: inline-flex; align-items: center; gap: 9px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
-            color: var(--header-brand-color, #e2e4e9);
-            opacity: 0;
-            animation: hero-strength-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-          }
-          .hero-strength-1 { animation-delay: 1.05s; }
-          .hero-strength-2 { animation-delay: 1.35s; }
-          .hero-strength-3 { animation-delay: 1.65s; }
-          .hero-strength-dash { width: 17px; height: 2px; border-radius: 1px; background: currentColor; }
-          @keyframes hero-strength-in {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-          }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .hero-strength { animation: none; opacity: 1; }
         }
 
         /* Inner content frame (Iryna, 2026-12-03): the headline's left
@@ -3638,12 +3586,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners who could do it themselves — if their hands weren’t full. Or who tried AI and got something far from what they wanted.</span>
+                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin</span><br />
+                          <span className="hero-body-lead">off your plate.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">For owners who could do it themselves — if their hands weren’t full. Or who tried AI and got something far from what they wanted.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span>
                         </span>
                       </span>
                     </>
@@ -3731,13 +3680,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                 </svg>
               </div>
             ) : null}
-            {isFreelance ? (
-              <div className="hero-strengths" aria-hidden="true">
-                <span className="hero-strength hero-strength-1"><span className="hero-strength-dash" /><span>Strategy</span></span>
-                <span className="hero-strength hero-strength-2"><span className="hero-strength-dash" /><span>Design</span></span>
-                <span className="hero-strength hero-strength-3"><span className="hero-strength-dash" /><span>Build</span></span>
-              </div>
-            ) : null}
 
           </div>
 
@@ -3750,7 +3692,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           </div>
         ) : null}
       </div>
-      <div className="hero-magic" aria-hidden="true"><DustStrip words={false} /></div>
       <div className="hero-bottom-hairline-line"></div>
     </section>
   );
