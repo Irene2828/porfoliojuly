@@ -10,6 +10,7 @@ import Pricing from './v2/components/Pricing';
 import HowIWork from './v2/components/HowIWork';
 import Faq from './v2/components/Faq';
 import ClosingFooter from './v2/components/ClosingFooter';
+import ScrollReveal from './v2/components/ScrollReveal';
 import ClientWrapper from './components/ClientWrapper';
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function HomePage() {
   return (
     <ClientWrapper>
       <div className="v2-theme portfolio-home">
+        <ScrollReveal />
         <Header />
         <HeroV2 variant="freelance" />
 
