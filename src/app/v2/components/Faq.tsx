@@ -34,7 +34,7 @@ export default function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="fq-section" aria-label="Frequently asked questions">
+    <section className="fq-section" aria-label="Frequently asked questions" data-reveal>
       <style>{`
         .fq-section {
           --fq-bg: #EFE9E2;
