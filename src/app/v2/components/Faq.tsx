@@ -163,8 +163,8 @@ export default function Faq() {
         </div>
 
         <div className="fq-foot">
-          <a className="fq-side" href="mailto:iryna.herts@gmail.com">
-            Still Have Questions? <span aria-hidden="true">&rarr;</span>
+          <a className="fq-side" href="#contact-form">
+            Ask me a question <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>

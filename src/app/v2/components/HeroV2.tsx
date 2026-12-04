@@ -3282,6 +3282,57 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             top: 4rem !important;
           }
         }
+        html body #home#home.hero-freelance .hero-body-lead-secondary {
+          display: inline-block !important;
+          margin-top: 0.5em !important;
+        }
+        html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-desktop,
+        html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-desktop * {
+          color: var(--header-title-color) !important;
+          -webkit-text-fill-color: var(--header-title-color) !important;
+        }
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-body-lead-secondary {
+            display: block !important;
+            margin-top: 0.5em !important;
+          }
+        }
+        @media (min-width: 1100px) {
+          html body #home#home.hero-freelance .hero-frame-paragraph {
+            font-size: calc(1.395rem * 0.756) !important;
+          }
+          html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-desktop,
+          html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-desktop .hero-body-row,
+          html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-desktop * {
+            font-size: inherit !important;
+          }
+        }
+        /* Freelance hero caption: match the muted role line in the header,
+           centred directly beneath the portrait. */
+        html body #home#home.hero-freelance .hero-portrait-caption {
+          position: absolute !important;
+          top: calc(100% + 12px) !important;
+          left: 50% !important;
+          width: max-content !important;
+          max-width: calc(100vw - 2rem) !important;
+          transform: translateX(-50%) !important;
+          color: var(--header-title-color, rgba(201, 206, 214, 0.77)) !important;
+          -webkit-text-fill-color: var(--header-title-color, rgba(201, 206, 214, 0.77)) !important;
+          font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+          font-size: 13.26px !important;
+          font-weight: 400 !important;
+          letter-spacing: 0.03em !important;
+          line-height: 1.2 !important;
+          text-align: center !important;
+          white-space: nowrap !important;
+          z-index: 4 !important;
+          pointer-events: none !important;
+        }
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance .hero-portrait-caption {
+            font-size: 14.586px !important;
+          }
+        }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
            2026-12-03, flipped under the image the same day - over the top
            it read as a crown): ONE SVG textPath on the bottom circular
@@ -3380,6 +3431,101 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 901px) and (max-width: 1099px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
             top: 4rem !important;
+          }
+        }
+        /* Keep the non-mobile 901–1099px portrait inside the hero frame's
+           right grid cell. Earlier positioning tweaks could compound their
+           translate/transform values and push the image beyond the frame. */
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-image-wrapper {
+            position: relative !important;
+            top: auto !important;
+            right: auto !important;
+            bottom: auto !important;
+            left: auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            align-self: center !important;
+            justify-self: center !important;
+            transform: none !important;
+            translate: 0 0 !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-image-wrapper > .hero-image-container {
+            width: min(100%, 300px) !important;
+            max-width: 300px !important;
+            height: auto !important;
+            aspect-ratio: 1 / 1 !important;
+            max-height: 300px !important;
+            margin: 0 auto !important;
+            transform: scale(0.7) !important;
+            transform-origin: center center !important;
+          }
+        }
+        /* Give the middle widths one predictable composition. The portrait
+           occupies its own grid space, so no viewport-height lifts or
+           separate image scaling can clip it behind the header. */
+        @media (min-width: 601px) and (max-width: 900px) {
+          html body #home#home.hero-freelance > .hero-container {
+            row-gap: 28px !important;
+          }
+          html body #home#home.hero-freelance > .hero-container > .hero-image-wrapper {
+            grid-column: 1 !important;
+            grid-row: 1 !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            top: auto !important;
+            right: auto !important;
+            transform: none !important;
+            translate: 0 0 !important;
+            justify-self: center !important;
+            align-self: center !important;
+          }
+          html body #home#home.hero-freelance > .hero-container > .hero-image-wrapper > .hero-image-container {
+            width: clamp(138px, 18vw, 162px) !important;
+            height: clamp(138px, 18vw, 162px) !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 auto !important;
+            transform: none !important;
+            scale: 1 !important;
+          }
+          html body #home#home.hero-freelance > .hero-container > .hero-content {
+            grid-column: 1 !important;
+            grid-row: 2 !important;
+            margin: 0 !important;
+            transform: none !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-image-wrapper {
+            grid-column: 2 !important;
+            grid-row: 1 !important;
+            min-height: 0 !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            top: auto !important;
+            right: auto !important;
+            transform: none !important;
+            translate: 0 0 !important;
+            align-self: start !important;
+            justify-self: center !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance > .hero-container > .hero-image-wrapper > .hero-image-container {
+            width: clamp(145px, 14vw, 168px) !important;
+            height: clamp(145px, 14vw, 168px) !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 auto !important;
+            transform: none !important;
+            scale: 1 !important;
           }
         }
       `}</style>
@@ -3586,13 +3732,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin</span><br />
-                          <span className="hero-body-lead">off your plate.</span>
+                          <span className="hero-body-lead">Tired of templates? Or of routine work eating your week?</span><br />
+                          <span className="hero-body-lead hero-body-lead-secondary">You hand me the problem &mdash; I design and build the solution, end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">Tired of templates? Or of routine work eating your week?<br /><span className="hero-body-lead-secondary">You hand me the problem &mdash; I design and build the solution, end-to-end.</span></span>
                         </span>
                       </span>
                     </>
@@ -3631,7 +3777,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       className="btn prefooter-btn-primary face-cta"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                     >
-                      <span className="hero-cta-label">TALK THROUGH YOUR BUSINESS</span>
+                      <span className="hero-cta-label">TELL ME WHAT YOU NEED BUILT</span>
                       <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
@@ -3668,19 +3814,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             ) : (
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
-            {isFreelance ? (
-              <div className="hero-signature hero-signature-arch" aria-label="Strategy, Design, Build">
-                <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-                  <defs>
-                    <path id="hero-arc-bottom" d="M 14,100 A 86,86 0 0 0 186,100" fill="none" />
-                  </defs>
-                  <text className="hero-arc-text">
-                    <textPath href="#hero-arc-bottom" startOffset="50%" textAnchor="middle">Strategy · Design · Build</textPath>
-                  </text>
-                </svg>
-              </div>
-            ) : null}
-
+            {isFreelance ? <div className="hero-portrait-caption">Strategy. Design. Build.</div> : null}
           </div>
 
           <span className="hero-hover-surface" aria-hidden="true"></span>

@@ -51,7 +51,7 @@ export default function ScrollReveal() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0, rootMargin: '0px' }
     );
     els.forEach((el) => io.observe(el));
     /* Jump safety: a teleport scroll (End key, anchor jump, fast fling)
@@ -62,7 +62,7 @@ export default function ScrollReveal() {
     let ticking = false;
     const sweep = () => {
       pending.forEach((el) => {
-        if (el.getBoundingClientRect().bottom < 0) {
+        if (el.getBoundingClientRect().top < window.innerHeight) {
           reveal(el, true);
         }
       });
@@ -79,6 +79,7 @@ export default function ScrollReveal() {
     sweep();
     return () => {
       io.disconnect();
+      root.classList.remove('rv-on');
       window.removeEventListener('scroll', onScroll);
     };
   }, []);

@@ -1,7 +1,7 @@
 const PROOFS = [
-  { phrase: 'Hours to seconds', label: 'Terry Fox Foundation' },
-  { phrase: 'Calls every day', label: 'Isabelle Guertin' },
   { phrase: '34 stores live', label: 'BuyUkrainian' },
+  { phrase: 'Calls every day', label: 'Isabelle Guertin' },
+  { phrase: 'Hours to seconds', label: 'Terry Fox Foundation' },
 ];
 
 export default function ProofStrip() {

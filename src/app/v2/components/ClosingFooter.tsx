@@ -120,7 +120,7 @@ export default function ClosingFooter() {
         .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
         .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
         .cf-intro b { color: #fff; font-weight: 600; }
-        .cf-form { margin-top: 38px; }
+        .cf-form { margin-top: 38px; scroll-margin-top: 96px; }
         .cf-field { margin-bottom: 26px; }
         .cf-field label {
           display: block;
@@ -206,7 +206,6 @@ export default function ClosingFooter() {
           .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
           .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
-        .cf-bottom { border-top: none; }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
@@ -236,7 +235,7 @@ export default function ClosingFooter() {
             <p className="cf-intro">
               Tell me what you need built or fixed. I read and reply to every message myself.
             </p>
-            <form className="cf-form" onSubmit={handleSubmit}>
+            <form className="cf-form" id="contact-form" onSubmit={handleSubmit}>
               <div className="cf-field">
                 <label htmlFor="cf-name">YOUR NAME</label>
                 <input id="cf-name" name="name" type="text" autoComplete="name" required />

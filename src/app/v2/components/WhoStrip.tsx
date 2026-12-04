@@ -1,22 +1,17 @@
-const TECH = [
-  "Next.js",
-  "React",
-  "Tailwind CSS",
-  "Framer Motion",
-  "Vercel",
-  "Cloudflare",
-  "Supabase",
-  "Firebase",
-  "Stripe",
-  "Resend",
-  "OpenAI",
-  "Gemini",
-  "Anthropic",
+const SKILLS = [
+  "Product strategy",
+  "UX/UI design",
+  "Spec-driven development",
+  "AI agent design",
+  "Workflow automation",
+  "Process design",
+  "Custom websites",
+  "Product platforms",
 ];
 
 export default function WhoStrip() {
   return (
-    <section className="ws-section" aria-label="Tools and ownership">
+    <section className="ws-section" aria-label="What I do">
       <style>{`
         .ws-section {
           background: #ffffff;
@@ -27,7 +22,7 @@ export default function WhoStrip() {
           border-bottom: 1px solid #e7e2da;
           padding: 26px 0 30px;
         }
-        /* Text ticker (Iryna, 2026-12-01): the tools I use as one scrolling
+        /* Text ticker (Iryna, 2026-12-01): the skills I bring as one scrolling
            line of names — no chips, no pills. */
         .ws-ticker {
           overflow: hidden;
@@ -71,11 +66,11 @@ export default function WhoStrip() {
           .ws-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
         }
       `}</style>
-      <div className="ws-ticker" aria-label={`Built with ${TECH.join(", ")}`}>
+      <div className="ws-ticker" aria-label={`Skills: ${SKILLS.join(", ")}`}>
         <div className="ws-track">
           {[0, 1].map((copy) => (
             <span key={copy} style={{ display: "inline-flex" }} aria-hidden={copy === 1}>
-              {TECH.map((name) => (
+              {SKILLS.map((name) => (
                 <span className="ws-item" key={`${copy}-${name}`}>
                   {name}
                   <span className="ws-dot">&middot;</span>

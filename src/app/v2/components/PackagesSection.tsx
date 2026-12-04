@@ -542,7 +542,7 @@ export default function PackagesSection({ onCtaClick, mode = 'website', variant 
 
         <div className="packages-cta-wrap">
           <a href={isTools ? 'mailto:iryna@irynasheremeta.com?subject=Tools%20%26%20automations' : isAi ? 'mailto:iryna@irynasheremeta.com?subject=AI%20product%20packages' : 'mailto:iryna@irynasheremeta.com?subject=Website%20packages'} className="packages-btn-primary" onClick={(e) => { e.preventDefault(); onCtaClick?.(); openContact(isTools ? 'Tools & automations' : isAi ? 'AI product packages' : 'Website packages'); }}>
-            <span style={{ letterSpacing: '0.08em' }}>{isTools ? 'TELL ME ABOUT YOUR ROUTINE' : isWebsites ? 'TELL ME ABOUT YOUR WEBSITE' : 'EMAIL ME YOUR PROBLEM'}</span>
+            <span style={{ letterSpacing: '0.08em' }}>{isTools ? 'TELL ME ABOUT YOUR ROUTINE' : isWebsites ? 'TELL ME ABOUT YOUR WEBSITE' : 'TELL ME ABOUT YOUR AI PRODUCT'}</span>
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>

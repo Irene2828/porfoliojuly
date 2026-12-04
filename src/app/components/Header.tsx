@@ -5,16 +5,7 @@ import { usePathname } from 'next/navigation';
 import './Header.css';
 
 export default function Header() {
-  const [copied, setCopied] = useState(false);
   const pathname = usePathname();
-
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigator.clipboard.writeText('iryna@irynasheremeta.com');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -81,11 +72,6 @@ export default function Header() {
         .nav-link.active::after,
         .drawer-link.active::after {
           transform: scaleX(1);
-        }
-        .v2-theme .premium-header .header-nav-desktop a[href^="mailto:"] svg,
-        .v2-theme .premium-header .drawer-nav-links a[href^="mailto:"] svg,
-        .premium-header a[href^="mailto:"] svg {
-          stroke: #e2e4e9 !important;
         }
         @media (max-width: 900px) {
           .premium-header {
@@ -215,22 +201,10 @@ export default function Header() {
 
         {/* Right side (Desktop): Nav links */}
         <nav className="header-nav header-nav-desktop" style={{ marginLeft: 'auto', marginRight: '0', justifyContent: 'flex-end', alignItems: 'center' }}>
-          <a href="/#cases" className={`nav-link${pathname === '/' ? ' active' : ''}`}>CASES</a>
-          <a href="/#expertise" className="nav-link">SERVICES</a>
+          <a href="/#selected-work" className={`nav-link${pathname === '/' ? ' active' : ''}`}>CASES</a>
+          <a href="/#packages" className="nav-link">SERVICES</a>
           <a href="/about" className={`nav-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
-          <a 
-            href="mailto:iryna@irynasheremeta.com" 
-            onClick={handleCopyEmail} 
-            className="nav-link"
-            style={{ 
-              color: copied ? '#f2908f' : undefined,
-              display: 'inline-flex',
-              alignItems: 'center',
-              cursor: 'pointer'
-            }}
-          >
-            <span>{copied ? 'COPIED ✓' : 'CONTACT'}</span>
-          </a>
+          <a href={pathname === '/' ? '#contact-form' : '/#contact-form'} className="nav-link">CONTACT</a>
         </nav>
       </div>
 
@@ -262,32 +236,7 @@ export default function Header() {
             <button className="drawer-close-btn" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">&times;</button>
             <div className="drawer-nav-links">
               <a href="/about" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
-              <a 
-                href="mailto:iryna@irynasheremeta.com" 
-                onClick={(e) => { handleCopyEmail(e); setIsMenuOpen(false); }} 
-                className="drawer-link"
-                style={{ 
-                  color: copied ? '#f2908f' : undefined,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px'
-                }}
-              >
-                <span>{copied ? 'COPIED ✓' : 'CONTACT'}</span>
-                <svg 
-                  width="17" 
-                  height="12" 
-                  viewBox="0 0 22 15" 
-                  fill="none" 
-                  stroke="#e2e4e9" 
-                  strokeWidth="1.6" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                >
-                  <rect x="1" y="1" width="20" height="13" rx="1.5"></rect>
-                  <polyline points="1.5 2.5 11 9 20.5 2.5"></polyline>
-                </svg>
-              </a>
+              <a href={pathname === '/' ? '#contact-form' : '/#contact-form'} onClick={() => setIsMenuOpen(false)} className="drawer-link">CONTACT</a>
             </div>
           </div>
         </div>

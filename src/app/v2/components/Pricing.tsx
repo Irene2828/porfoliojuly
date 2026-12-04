@@ -10,6 +10,7 @@ interface Plan {
   scope: string[];
   note: string;
   subject: string;
+  cta: string;
 }
 
 const PLANS: Plan[] = [
@@ -30,6 +31,7 @@ const PLANS: Plan[] = [
     ],
     note: 'One-page landing from $1,800 · up to 5 pages from $2,500. Final price confirmed after you and I align on goals and design direction.',
     subject: 'Simple%20Website',
+    cta: 'Ask about a simple website',
   },
   {
     name: 'Complex Website',
@@ -48,6 +50,7 @@ const PLANS: Plan[] = [
     ],
     note: 'From $6,000 CAD. Final price confirmed once you and I align on goals, content volume and design direction.',
     subject: 'Complex%20Website',
+    cta: 'Ask about a complex website',
   },
   {
     name: 'Chat Agent',
@@ -64,6 +67,7 @@ const PLANS: Plan[] = [
     ],
     note: 'From $3,000 CAD.',
     subject: 'Chat%20Agent',
+    cta: 'Ask about a chat agent',
   },
   {
     name: 'Workflows',
@@ -79,6 +83,7 @@ const PLANS: Plan[] = [
     ],
     note: 'From $1,500 CAD each.',
     subject: 'Workflow',
+    cta: 'Ask about a workflow',
   },
   {
     name: 'Embedded Product Builder',
@@ -94,6 +99,7 @@ const PLANS: Plan[] = [
     ],
     note: 'Hourly rate or a flat monthly pace — set by what your project needs. Month to month, no long contract.',
     subject: 'Embedded%20Product%20Builder',
+    cta: 'Ask about product building',
   },
 ];
 
@@ -121,7 +127,7 @@ export default function Pricing() {
     t.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
   };
   return (
-    <section className="pk-section" aria-label="Pricing" data-reveal>
+    <section className="pk-section" aria-label="Pricing">
       <style>{`
         .pk-section {
           --pk-bg: #EFE9E2;
@@ -307,13 +313,19 @@ export default function Pricing() {
               <span className="pk-g">OR WORKFLOW?</span>
             </h2>
             <p>Start with a simple site, or build the system your business grows on.</p>
-            <a className="pk-btn-dark" href="#contact">Talk through your business</a>
+            <a className="pk-btn-dark" href="#contact-form">Tell me what you need built</a>
             <div className="pk-scroll-hint" aria-hidden="true">
-              Scroll for all plans <span>&rarr;</span>
+              Scroll for ways to work with me <span>&rarr;</span>
             </div>
           </div>
 
-          <div className="pk-track" tabIndex={0} aria-label="Plans, scroll horizontally" ref={trackRef} onScroll={handleTrackScroll}>
+          <div
+            className="pk-track"
+            tabIndex={0}
+            aria-label="Plans, scroll horizontally"
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+          >
             {PLANS.map((plan, i) => (
               <article className={i === activeCard ? 'pk-card pk-card-on' : 'pk-card'} key={plan.name}>
                 <div className="pk-card-top">
@@ -334,9 +346,9 @@ export default function Pricing() {
                 <p className="pk-card-note">{plan.note}</p>
                 <a
                   className="pk-card-btn"
-                  href="#contact"
+                  href="#contact-form"
                 >
-                  Let’s discuss your project
+                  {plan.cta}
                 </a>
               </article>
             ))}
@@ -359,8 +371,8 @@ export default function Pricing() {
       </div>
 
       <div className="pk-strip">
-        <a className="pk-strip-bar" href="mailto:iryna.herts@gmail.com?subject=Audit">
-          <span>Not sure where to start? Start with an audit — $350 CAD, fully credited toward your build within 30 days</span>
+        <a className="pk-strip-bar" href="#contact-form">
+          <span>Not sure where to start? Ask about a $350 CAD audit — fully credited toward your build within 30 days</span>
           <span className="pk-arr" aria-hidden="true">&rarr;</span>
         </a>
       </div>

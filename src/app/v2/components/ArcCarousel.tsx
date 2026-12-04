@@ -70,13 +70,18 @@ function TrioVideo({ src, poster }: { src: string; poster: string }) {
 
 export default function ArcCarousel() {
   return (
-    <section className="ac-section" aria-label="Selected work">
+    <section className="ac-section" id="selected-work" aria-label="Selected work">
       <style>{`
         .ac-section {
           background: #ffffff;
           overflow: hidden;
+          padding-bottom: 0;
+          scroll-margin-top: 70px;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
+        }
+        @media (min-width: 761px) and (max-width: 1100px) {
+          .ac-section { padding-bottom: 68px; }
         }
         .ac-stage {
           position: relative;
@@ -141,6 +146,7 @@ export default function ArcCarousel() {
           .ac-track { animation: none; }
         }
         @media (max-width: 760px) {
+          .ac-section { padding-bottom: 0; }
           .ac-stage { aspect-ratio: auto; }
           .ac-track {
             position: static;
@@ -149,7 +155,7 @@ export default function ArcCarousel() {
             flex-direction: column;
             align-items: center;
             gap: 96px;
-            padding: 64px 20px 96px;
+            padding: 64px 20px 48px;
           }
           .ac-slot {
             position: static;
