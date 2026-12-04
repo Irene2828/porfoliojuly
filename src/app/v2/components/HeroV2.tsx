@@ -2933,7 +2933,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-size: 15px !important;
           font-weight: 400 !important;
           line-height: 1.45 !important;
-          letter-spacing: -0.176px !important;
+          letter-spacing: -0.136px !important;
         }
         html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
           margin-top: 0 !important;
@@ -2962,7 +2962,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-freelance .hero-frame-paragraph * {
             font-size: calc(15px / 0.88 * 1.1) !important;
-            letter-spacing: 0.01em !important;
+            letter-spacing: 0.014em !important;
           }
         }
         /* Desktop: portrait block lifted toward the header, signature
@@ -3356,6 +3356,39 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             display: none !important;
           }
         }
+        /* Desktop strengths (Iryna, 2026-12-03): on desktop the curved
+           arc label is replaced by three dash bullets under the portrait -
+           Strategy / Design / Build land one by one as the hero loads.
+           Mobile keeps the curved arc. */
+        .hero-strengths { display: none; }
+        @media (min-width: 821px) {
+          .hero-signature-arch { display: none !important; }
+          .hero-strengths {
+            display: flex; flex-direction: column; gap: 7px;
+            position: absolute; top: calc(100% + 18px); left: 50%;
+            transform: translateX(-50%); z-index: 3;
+          }
+          .hero-strength {
+            display: inline-flex; align-items: center; gap: 9px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 13px; font-weight: 500; letter-spacing: 0.05em;
+            color: var(--header-brand-color, #e2e4e9);
+            opacity: 0;
+            animation: hero-strength-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          }
+          .hero-strength-1 { animation-delay: 1.05s; }
+          .hero-strength-2 { animation-delay: 1.35s; }
+          .hero-strength-3 { animation-delay: 1.65s; }
+          .hero-strength-dash { width: 17px; height: 2px; border-radius: 1px; background: currentColor; }
+          @keyframes hero-strength-in {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .hero-strength { animation: none; opacity: 1; }
+        }
+
         /* Inner content frame (Iryna, 2026-12-03): the headline's left
            inset and the portrait's right inset are EQUAL at every desktop
            width, stepped ~60px in from the header frame - one inner frame
@@ -3605,13 +3638,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin</span><br />
-                          <span className="hero-body-lead">off your plate.</span>
+                          <span className="hero-body-lead">For owners who could do it themselves — if their hands weren’t full. Or who tried AI and got something far from what they wanted.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">A website that turns visitors into inquiries, and AI solutions that take the admin off your plate.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners who could do it themselves — if their hands weren’t full. Or who tried AI and got something far from what they wanted.</span>
                         </span>
                       </span>
                     </>
@@ -3697,6 +3729,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <textPath href="#hero-arc-bottom" startOffset="50%" textAnchor="middle">Strategy · Design · Build</textPath>
                   </text>
                 </svg>
+              </div>
+            ) : null}
+            {isFreelance ? (
+              <div className="hero-strengths" aria-hidden="true">
+                <span className="hero-strength hero-strength-1"><span className="hero-strength-dash" /><span>Strategy</span></span>
+                <span className="hero-strength hero-strength-2"><span className="hero-strength-dash" /><span>Design</span></span>
+                <span className="hero-strength hero-strength-3"><span className="hero-strength-dash" /><span>Build</span></span>
               </div>
             ) : null}
 
