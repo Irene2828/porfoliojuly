@@ -121,7 +121,7 @@ export default function Pricing() {
     t.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
   };
   return (
-    <section className="pk-section" aria-label="Pricing">
+    <section className="pk-section" aria-label="Pricing" data-reveal>
       <style>{`
         .pk-section {
           --pk-bg: #EFE9E2;
