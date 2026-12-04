@@ -6,7 +6,7 @@ const PROOFS = [
 
 export default function ProofStrip() {
   return (
-    <section className="pf-section" aria-label="Results">
+    <section className="pf-section" aria-label="Results" data-reveal>
       <style>{`
         .pf-section {
           background: #ffffff;
