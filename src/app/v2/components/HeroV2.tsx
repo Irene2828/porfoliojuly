@@ -3737,13 +3737,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">Tired of templates? Or of routine work eating your week?</span><br />
-                          <span className="hero-body-lead hero-body-lead-secondary">You hand me the problem &mdash; I design and build the solution, end-to-end.</span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business.</span><br />
+                          <span className="hero-body-lead hero-body-lead-secondary">Hand me the problem &mdash; I design and build the finished solution, end to end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">Tired of templates? Or of routine work eating your week?<br /><span className="hero-body-lead-secondary">You hand me the problem &mdash; I design and build the solution, end-to-end.</span></span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business.<br /><span className="hero-body-lead-secondary">Hand me the problem &mdash; I design and build the finished solution, end to end.</span></span>
                         </span>
                       </span>
                     </>
