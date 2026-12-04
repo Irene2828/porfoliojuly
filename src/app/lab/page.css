@@ -1,0 +1,156 @@
+/* Build Lab page — dark theme matching the homepage and About page (#121316) */
+.lab-page-wrapper {
+  background-color: #121316 !important;
+  color: rgba(255, 255, 255, 0.85);
+  min-height: 100vh;
+  font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hero — same pattern as the About page hero */
+.lab-hero {
+  width: 100%;
+  padding: 120px 24px 0;
+}
+
+.lab-hero-intro {
+  width: 100%;
+  max-width: 621px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.lab-hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(45px, 5.2vw, 74px);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.lab-hero-desc {
+  font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(16px, 1.21vw, 17.6px);
+  line-height: 1.7;
+  color: rgba(201, 206, 214, 0.7) !important;
+  -webkit-text-fill-color: rgba(201, 206, 214, 0.7) !important;
+  max-width: 621px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Concept list */
+.lab-list {
+  max-width: 1210px;
+  margin: 0 auto;
+  padding: 72px 24px 110px;
+}
+
+.lab-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding: 48px 0;
+  border-top: 1px solid rgba(244, 241, 236, 0.14);
+}
+
+.lab-card:first-child {
+  padding-top: 8px;
+  border-top: none;
+}
+
+.lab-card-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.lab-card-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9d9b96;
+  margin-bottom: 12px;
+}
+
+/* High-specificity selector: beats the index.css rule that paints every
+   .v2-theme section h2 peach (the packages-section headings use the
+   same escape). Card titles stay off-white, sans, 600. */
+.v2-theme .lab-card h2.lab-card-title {
+  font-family: var(--font-heading), 'Plus Jakarta Sans', sans-serif !important;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 600 !important;
+  line-height: 1.2;
+  letter-spacing: -0.01em !important;
+  color: #f4f1ec !important;
+  -webkit-text-fill-color: #f4f1ec !important;
+  margin: 0 0 14px;
+}
+
+.lab-card-idea {
+  font-size: 17.5px;
+  line-height: 1.55;
+  color: rgba(244, 241, 236, 0.92);
+  margin: 0 0 10px;
+}
+
+.lab-card-built {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(201, 206, 214, 0.75);
+  margin: 0;
+}
+
+.lab-card-rule {
+  width: 28px;
+  height: 2px;
+  background: #f2908f;
+  margin: 22px 0 14px;
+}
+
+.lab-card-detail {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(201, 206, 214, 0.55);
+  margin: 0 0 18px;
+}
+
+.lab-card-link {
+  font-size: 14px;
+  color: #f4f1ec;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.lab-card-link:hover {
+  color: #f2908f;
+}
+
+@media (max-width: 820px) {
+  .lab-hero {
+    padding-top: 96px;
+  }
+
+  .lab-list {
+    padding: 48px 24px 84px;
+  }
+
+  .lab-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 40px 0;
+  }
+
+  .lab-card:first-child {
+    padding-top: 4px;
+  }
+}
