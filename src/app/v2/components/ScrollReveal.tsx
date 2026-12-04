@@ -15,9 +15,9 @@ import { useEffect } from 'react';
 // opacity fade. (2) Revealed sections kept their transition (and a
 // promoted layer) forever; each section now gets .rv-done after its
 // reveal, which strips the transition for good. Sections also
-// pre-reveal 18% of a viewport before they enter, over a shorter
-// 14px travel - content is never seen sliding mid-scroll, which is
-// what read as "lag" even at full frame rate. Sections with their
+// travel is a short 16px and sections trigger as they actually
+// enter (12% visible) - an earlier pre-reveal tuning finished the
+// motion before sections were seen, which read as "no motion". Sections with their
 // own perpetual motion inside (the tools ticker, the case carousel,
 // the footer constellation) are deliberately NOT marked data-reveal:
 // a transitioning ancestor over an infinitely animating subtree
@@ -51,7 +51,7 @@ export default function ScrollReveal() {
           }
         }
       },
-      { threshold: 0, rootMargin: '0px 0px 18% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
     );
     els.forEach((el) => io.observe(el));
     /* Jump safety: a teleport scroll (End key, anchor jump, fast fling)
@@ -87,7 +87,7 @@ export default function ScrollReveal() {
     <style>{`
       html.rv-on [data-reveal] {
         opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(16px);
         transition:
           opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
           transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
