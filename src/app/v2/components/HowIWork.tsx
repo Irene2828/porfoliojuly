@@ -7,7 +7,7 @@ const STEPS = [
 
 export default function HowIWork() {
   return (
-    <section className="hw-section" id="how-it-works" aria-label="How I work">
+    <section className="hw-section" id="how-it-works" aria-label="How I work" data-reveal>
       <style>{`
         .hw-section {
           --hw-ink: #12110F;
