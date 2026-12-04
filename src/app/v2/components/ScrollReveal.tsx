@@ -17,7 +17,13 @@ import { useEffect } from 'react';
 // reveal, which strips the transition for good. Sections also
 // pre-reveal 18% of a viewport before they enter, over a shorter
 // 14px travel - content is never seen sliding mid-scroll, which is
-// what read as "lag" even at full frame rate.
+// what read as "lag" even at full frame rate. Sections with their
+// own perpetual motion inside (the tools ticker, the case carousel,
+// the footer constellation) are deliberately NOT marked data-reveal:
+// a transitioning ancestor over an infinitely animating subtree
+// forces full-section repaint for the whole transition - that was
+// the "stuck at the hero" fight, since the ticker sits right below
+// it. Reveals live only on calm sections.
 export default function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
