@@ -70,7 +70,7 @@ function TrioVideo({ src, poster }: { src: string; poster: string }) {
 
 export default function ArcCarousel() {
   return (
-    <section className="ac-section" aria-label="Selected work" data-reveal>
+    <section className="ac-section" aria-label="Selected work">
       <style>{`
         .ac-section {
           background: #ffffff;
