@@ -1,0 +1,95 @@
+import AutomationVideo from './AutomationVideo';
+
+/* Automation demo section (chart row 25, 2026-12-04): sits between
+   Isabelle's testimonial and the pricing section. No data-reveal on
+   purpose — ScrollReveal's own rule excludes sections with perpetual
+   motion inside (the autoplaying video): a transitioning ancestor over
+   an animating subtree forces full-section repaint for the whole
+   transition. The section simply sits still, like the case carousel. */
+export default function AutomationDemo() {
+  return (
+    <section className="av-section" aria-label="Business automation demo">
+      <style>{`
+        .av-section {
+          --av-ink: #12110F;
+          --av-muted: #4A4A4F;
+          background: #FFFFFF;
+          color: var(--av-ink);
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          -webkit-font-smoothing: antialiased;
+          padding: clamp(64px, 7vw, 100px) 0;
+        }
+        .av-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
+        @media (max-width: 1699px) {
+          .av-wrap { max-width: 1267.2px; padding: 0 28.16px; }
+        }
+        .av-h {
+          margin: 0;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(36px, 4.2vw, 58px);
+          line-height: 1.08;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+        }
+        /* Win over the global peach section-heading rules in index.css */
+        .v2-theme section.av-section h2.av-h {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          color: #12110F !important;
+          -webkit-text-fill-color: #12110F !important;
+        }
+        .v2-theme section.av-section h2.av-h * {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+        }
+        .av-frame {
+          margin: clamp(34px, 4vw, 54px) auto 0;
+          max-width: 1080px;
+          aspect-ratio: 16 / 9;
+          /* The recording's own ground, sampled from the file, so the
+             frame and the picture read as one surface. */
+          background: #F4F4EF;
+          border: 1px solid rgba(18, 17, 15, 0.10);
+          border-radius: 18px;
+          overflow: hidden;
+        }
+        .av-frame video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+        .av-copy {
+          margin: clamp(28px, 3.4vw, 44px) auto 0;
+          max-width: 760px;
+          text-align: center;
+        }
+        .av-lead {
+          margin: 0;
+          font-size: 17.5px;
+          line-height: 1.6;
+          font-weight: 500;
+          color: var(--av-ink);
+        }
+        .av-sub {
+          margin: 10px 0 0;
+          font-size: 16.5px;
+          line-height: 1.65;
+          color: var(--av-muted);
+        }
+        @media (max-width: 640px) {
+          .av-lead { font-size: 16.5px; }
+          .av-sub { font-size: 15.5px; }
+        }
+      `}</style>
+      <div className="av-wrap">
+        <h2 className="av-h">What business automation looks like?</h2>
+        <div className="av-frame">
+          <AutomationVideo />
+        </div>
+        <div className="av-copy">
+          <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
+          <p className="av-sub">I audit your routine and build it for you to own and run in the background. While you focus on more strategic tasks.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
