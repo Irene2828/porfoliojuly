@@ -156,6 +156,16 @@
   margin: 0 0 18px;
 }
 
+/* Built-with credit line: closes each card, quieter than the detail
+   copy, same silver family. Sentence case — it is a credit, not a tag. */
+.lab-card-builtwith {
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: rgba(201, 206, 214, 0.55);
+  margin: 0 0 18px;
+}
+
 .lab-card-link {
   font-size: 14px;
   color: #f4f1ec;
