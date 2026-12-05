@@ -2,6 +2,7 @@ import React from 'react';
 import Header from '../components/Header';
 import ClientWrapper from '../components/ClientWrapper';
 import ClosingFooter from '../v2/components/ClosingFooter';
+import LabVideo from './LabVideo';
 import './page.css';
 
 export const metadata = {
@@ -13,21 +14,63 @@ export const metadata = {
 type LabConcept = {
   name: string;
   label: string;
+  meta?: string;
   idea: string;
   built: string;
   detail: string;
   image: string;
   imageAlt: string;
+  video?: string;
+  mediaPosition?: string;
+  videoStartAt?: number;
   link?: string;
   linkLabel?: string;
 };
 
-/* Copy and assets are reused from the portfolio itself: the concepts
-   from the AI showcase (src/app/v2/components/BridalAiHomepageShowcase.tsx),
-   BuyUkrainian from the homepage case and the full case on /hire.
-   Nothing here is client work — the shipped product is labelled
-   "Live product · Community", the rest are labelled Concept. */
+/* The three AI cases are adapted from Iryna's AI-Portfolio project
+   (Irene2828/AI-Portfolio — the PROJECTS array in LandingPage.tsx and
+   the three case-study modals): her questions, her built lines, her
+   decision details. They are labelled Concept / Prototype — not client
+   work, and no metrics are claimed. BuyUkrainian copy comes from the
+   homepage case and the full case on /hire; it is the one shipped
+   product here, labelled "Live product · Community". */
 const CONCEPTS: LabConcept[] = [
+  {
+    name: 'Reducing decision fatigue',
+    label: 'Concept / Prototype',
+    meta: 'Agentic UI/UX · Intent-led UX · Streaming discovery',
+    idea: 'Can streaming start with intent instead of endless browsing?',
+    built: 'An intent-first streaming prototype: no search bar — an intake field and mood chips suggest titles based on how the evening feels, while the catalog stays visible underneath.',
+    detail: 'A perception prototype, not a live AI system: the 80/20 split is a deliberate architectural choice — mood chips answer instantly, no LLM — so the interaction has to feel right before any AI is added.',
+    image: '/lab/decision-fatigue-poster.jpg',
+    imageAlt: 'Intent-first streaming prototype — a “What’s the feeling?” intake with mood chips over a familiar title backdrop',
+    video: '/lab/decision-fatigue.mp4',
+  },
+  {
+    name: 'The conversational storefront',
+    label: 'Concept / Prototype',
+    meta: 'AI Shopping Concierge · AI Commerce · AI-assisted checkout',
+    idea: 'Can conversational intent guide the store without replacing the catalog?',
+    built: 'A storefront prototype with an embedded style advisor: the assistant suggests products, asks for a missing size inline, updates the cart, and keeps the visual catalog on screen the whole time.',
+    detail: '“The model gets flexibility. The cart gets rules.” A missing size becomes an inline choice — no modal, no lost intent.',
+    image: '/lab/conversational-storefront-poster.png',
+    imageAlt: 'Conversational storefront prototype — a sneaker catalog with an embedded style advisor panel',
+    video: '/lab/conversational-storefront.mp4',
+    videoStartAt: 5,
+  },
+  {
+    name: 'Monetizing travel intent',
+    label: 'Concept / Prototype',
+    meta: 'Affiliate UI/UX · Affiliate UX · Conversion trust',
+    idea: 'Can affiliate UI earn redirect trust inside the reading flow?',
+    built: 'A mobile-first travel widget that appears mid-article: map pins reveal the matching hotel card, dates and booking stay inside the widget, and the redirect is the last step, not the first.',
+    detail: 'The hotel visual appears before the reader taps, searches, or commits — image, map context, and price cues build desire first, so booking feels like a natural next step instead of a cold form.',
+    image: '/lab/travel-intent-poster.jpg',
+    imageAlt: 'Travel widget prototype — a Bali map with price pins and hotel cards inside an article',
+    video: '/lab/travel-intent.mp4',
+    mediaPosition: '50% 45%',
+    videoStartAt: 8,
+  },
   {
     name: 'BuyUkrainian.ca',
     label: 'Live product · Community',
@@ -38,37 +81,6 @@ const CONCEPTS: LabConcept[] = [
     imageAlt: 'BuyUkrainian.ca — interactive map of stores selling products made in Ukraine',
     link: 'https://buyukrainian.ca',
     linkLabel: 'View the live product',
-  },
-  {
-    name: 'Atelier Camille',
-    label: 'Concept',
-    idea: 'A website for a custom bridal atelier — the test case from my homepage: what AI generates on its own, and what changes when someone directs it.',
-    built: 'A complete atelier homepage, designed and built end to end. On the homepage it runs as a silent scroll recording, beside the generic AI-generated version of the same brief.',
-    detail: 'The decision: same brief, two outcomes, side by side — so the difference is visible, not claimed.',
-    image: '/bridal-homepage/atelier-camille-homepage-poster.jpg',
-    imageAlt: 'Atelier Camille custom bridal atelier website homepage',
-  },
-  {
-    name: 'Petit Sourire',
-    label: 'Concept',
-    idea: 'A children\u2019s dental clinic that makes parents feel calm before the first visit.',
-    built: 'A working concept site for the clinic, live and clickable — a real build, not a mockup.',
-    detail: 'Built around one decision: every screen answers a parent\u2019s worry before it asks for a booking — calm first, conversion second.',
-    image: '/bridal-homepage/petit-sourire-concept-hero.png',
-    imageAlt: 'Petit Sourire children\u2019s dental clinic concept homepage',
-    link: 'https://petit-sourire.vercel.app',
-    linkLabel: 'View the concept',
-  },
-  {
-    name: 'SlowBurn Smokehouse',
-    label: 'Concept',
-    idea: 'A Kingston smokehouse that sells the ritual of low & slow, not just a menu.',
-    built: 'A working concept site for the smokehouse, live and clickable — a real build, not a mockup.',
-    detail: 'The decision: lead with the ritual — fire, time, patience — and let the menu come second.',
-    image: '/bridal-homepage/slowburn-smokehouse-concept-hero.png',
-    imageAlt: 'SlowBurn Smokehouse BBQ concept homepage',
-    link: 'https://slowburn-smokehouse.vercel.app',
-    linkLabel: 'View the concept',
   },
 ];
 
@@ -88,11 +100,19 @@ export default function LabPage() {
             </div>
           </div>
 
-          <section className="lab-list" aria-label="Live product, concepts and prototypes">
+          <section className="lab-list" aria-label="Concepts, prototypes and one live product">
             {CONCEPTS.map((concept) => (
               <article className="lab-card" key={concept.name}>
                 <div className="lab-card-media">
-                  {concept.link ? (
+                  {concept.video ? (
+                    <LabVideo
+                      src={concept.video}
+                      poster={concept.image}
+                      label={concept.imageAlt}
+                      position={concept.mediaPosition}
+                      startAt={concept.videoStartAt}
+                    />
+                  ) : concept.link ? (
                     <a href={concept.link} target="_blank" rel="noreferrer">
                       <img src={concept.image} alt={concept.imageAlt} loading="lazy" />
                     </a>
@@ -103,6 +123,7 @@ export default function LabPage() {
                 <div className="lab-card-body">
                   <span className="lab-card-label">{concept.label}</span>
                   <h2 className="lab-card-title">{concept.name}</h2>
+                  {concept.meta ? <p className="lab-card-meta">{concept.meta}</p> : null}
                   <p className="lab-card-idea">{concept.idea}</p>
                   <p className="lab-card-built">{concept.built}</p>
                   <div className="lab-card-rule" aria-hidden="true" />
