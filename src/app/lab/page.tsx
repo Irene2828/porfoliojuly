@@ -18,6 +18,7 @@ type LabConcept = {
   idea: string;
   built: string;
   detail: string;
+  builtWith: string;
   image: string;
   imageAlt: string;
   video?: string;
@@ -43,6 +44,7 @@ const CONCEPTS: LabConcept[] = [
     idea: 'Can streaming start with intent instead of endless browsing?',
     built: 'An intent-first streaming prototype: no search bar — an intake field and mood chips suggest titles based on how the evening feels, while the catalog stays visible underneath.',
     detail: 'A perception prototype, not a live AI system: the 80/20 split is a deliberate architectural choice — mood chips answer instantly, no LLM — so the interaction has to feel right before any AI is added.',
+    builtWith: 'Designed & built in Antigravity · React · Motion · OKLCH colour system',
     image: '/lab/decision-fatigue-poster.jpg',
     imageAlt: 'Intent-first streaming prototype — a “What’s the feeling?” intake with mood chips over a familiar title backdrop',
     video: '/lab/decision-fatigue.mp4',
@@ -55,6 +57,7 @@ const CONCEPTS: LabConcept[] = [
     idea: 'Can conversational intent guide the store without replacing the catalog?',
     built: 'A storefront prototype with an embedded style advisor: the assistant suggests products, asks for a missing size inline, updates the cart, and keeps the visual catalog on screen the whole time.',
     detail: '“The model gets flexibility. The cart gets rules.” A missing size becomes an inline choice — no modal, no lost intent.',
+    builtWith: 'Designed & built in Antigravity · React · Motion · OpenAI API structured actions',
     image: '/lab/conversational-storefront-poster.png',
     imageAlt: 'Conversational storefront prototype — a sneaker catalog with an embedded style advisor panel',
     video: '/lab/conversational-storefront.mp4',
@@ -68,6 +71,7 @@ const CONCEPTS: LabConcept[] = [
     idea: 'Can affiliate UI earn redirect trust inside the reading flow?',
     built: 'A mobile-first travel widget that appears mid-article: map pins reveal the matching hotel card, dates and booking stay inside the widget, and the redirect is the last step, not the first.',
     detail: 'The hotel visual appears before the reader taps, searches, or commits — image, map context, and price cues build desire first, so booking feels like a natural next step instead of a cold form.',
+    builtWith: 'Designed & built in Antigravity · React · Motion · Stay22-inspired in-article widget',
     image: '/lab/travel-intent-poster.jpg',
     imageAlt: 'Travel widget prototype — a Bali map with price pins and hotel cards inside an article',
     video: '/lab/travel-intent.mp4',
@@ -81,6 +85,7 @@ const CONCEPTS: LabConcept[] = [
     idea: 'Ukrainian-made products are sold in stores all across Canada, but there was no one place to find them.',
     built: 'An interactive map of stores selling products made in Ukraine — 34 stores live across Canada, and anyone can add a missing one.',
     detail: 'A directory like this dies without fresh data — so the real product is not the map. It is the flows that keep the map alive.',
+    builtWith: 'Designed & built with Codex · Antigravity · Figma · React · Supabase',
     image: '/assets/buyukrainian-desktop.jpg',
     imageAlt: 'BuyUkrainian.ca — interactive map of stores selling products made in Ukraine',
     mediaAspect: '1440 / 900',
@@ -133,6 +138,7 @@ export default function LabPage() {
                   <p className="lab-card-built">{concept.built}</p>
                   <div className="lab-card-rule" aria-hidden="true" />
                   <p className="lab-card-detail">{concept.detail}</p>
+                  <p className="lab-card-builtwith">{concept.builtWith}</p>
                   {concept.link ? (
                     <a className="lab-card-link" href={concept.link} target="_blank" rel="noreferrer">
                       {concept.linkLabel ?? 'View the concept'} <span aria-hidden="true">&#8599;</span>
