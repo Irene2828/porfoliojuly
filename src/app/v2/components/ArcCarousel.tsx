@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import CaseStudyModal from './CaseStudyModal';
+import { CASE_STUDIES } from './caseStudyContent';
 
 const R = 3500;
 const STAGE_W = 1440;
@@ -67,6 +69,18 @@ function TrioVideo({ src, poster }: { src: string; poster: string }) {
 }
 
 export default function ArcCarousel() {
+  /* Case-study reader (chart row 27): the whole case screen is the
+     trigger; closing returns focus to the screen that opened it. */
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const closeStudy = () => {
+    const i = openIdx;
+    setOpenIdx(null);
+    if (i !== null) {
+      requestAnimationFrame(() => triggerRefs.current[i]?.focus());
+    }
+  };
+
   return (
     <section className="ac-section" id="selected-work" aria-label="Selected work">
       <style>{`
@@ -108,6 +122,50 @@ export default function ArcCarousel() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+        }
+        /* The card is a <button>: reset the native chrome so it renders
+           exactly like the div it replaces, and let it read as a trigger. */
+        button.ac-card {
+          appearance: none;
+          -webkit-appearance: none;
+          border: 0;
+          padding: 0;
+          margin: 0;
+          font: inherit;
+          color: inherit;
+          display: block;
+          position: relative;
+          cursor: pointer;
+        }
+        button.ac-card:focus-visible {
+          outline: 2px solid #f2908f;
+          outline-offset: 3px;
+        }
+        .ac-card-chip {
+          position: absolute;
+          left: 50%;
+          bottom: 10px;
+          transform: translateX(-50%) translateY(4px);
+          background: #121316;
+          color: #f4f1ec;
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+          line-height: 1;
+          padding: 7px 12px;
+          border-radius: 999px;
+          white-space: nowrap;
+          opacity: 0;
+          transition: opacity 0.25s ease, transform 0.25s ease;
+          pointer-events: none;
+        }
+        .ac-card:hover .ac-card-chip,
+        .ac-card:focus-visible .ac-card-chip {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ac-card-chip { transition: none; }
         }
         .ac-cap {
           position: relative;
@@ -177,13 +235,21 @@ export default function ArcCarousel() {
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
             <div key={deg} className="ac-slot" style={slotStyle(deg)}>
-              <div
+              <button
+                type="button"
                 className="ac-card"
                 style={{ transform: `rotate(${deg}deg)` }}
-                aria-hidden="true"
+                aria-label={CASE_STUDIES[i].ariaLabel}
+                onClick={() => setOpenIdx(i)}
+                ref={(el) => {
+                  triggerRefs.current[i] = el;
+                }}
               >
                 <TrioVideo src={CARDS[i].src} poster={CARDS[i].poster} />
-              </div>
+                <span className="ac-card-chip" aria-hidden="true">
+                  Read the case study
+                </span>
+              </button>
               <div className="ac-cap">
                 <div className="ac-cap-name">{CARDS[i].name}</div>
                 <div className="ac-cap-outcome">{CARDS[i].outcome}</div>
@@ -193,6 +259,10 @@ export default function ArcCarousel() {
           ))}
         </div>
       </div>
+      <CaseStudyModal
+        study={openIdx !== null ? CASE_STUDIES[openIdx] : null}
+        onClose={closeStudy}
+      />
     </section>
   );
 }
