@@ -50,7 +50,7 @@ export default function HomePage() {
 
         <Faq />
 
-        <ClosingFooter showCommunityNote />
+        <ClosingFooter />
       </div>
     </ClientWrapper>
   );
