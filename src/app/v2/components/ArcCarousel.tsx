@@ -7,16 +7,13 @@ const STAGE_W = 1440;
 const STAGE_H = 460;
 const TOP_Y = 96;
 const CARD_W = 240;
-const ANGLES = [-7, 0, 7];
+/* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
+   moved to Build Lab as a community product. The pair sits at ±3.5° —
+   the same ~187px inter-card gap the trio had — so the spacing rhythm
+   of the section is unchanged. */
+const ANGLES = [-3.5, 3.5];
 
 const CARDS = [
-  {
-    src: '/buyukrainian-desktop-flow.mp4',
-    poster: '/assets/buyukrainian-desktop.jpg',
-    name: 'BuyUkrainian',
-    outcome: 'An interactive map of stores selling products made in Ukraine.',
-    result: '34 stores live across Canada.',
-  },
   {
     src: '/isabelle-desktop-flow.mp4',
     poster: '/isabelle-mobile-static.png',
@@ -144,6 +141,12 @@ export default function ArcCarousel() {
         }
         @media (prefers-reduced-motion: reduce) {
           .ac-track { animation: none; }
+        }
+        /* Small screens and portrait tablets: the stacked cases sit
+           straight — the arc incline is a desktop-only gesture
+           (Iryna, 2026-12-04). Desktop geometry is untouched. */
+        @media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+          .ac-card { transform: none !important; }
         }
         @media (max-width: 760px) {
           .ac-section { padding-bottom: 0; }
