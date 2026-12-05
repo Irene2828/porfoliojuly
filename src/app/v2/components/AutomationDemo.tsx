@@ -26,11 +26,12 @@ export default function AutomationDemo() {
         .av-h {
           margin: 0;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(36px, 4.2vw, 58px);
+          font-size: clamp(28.8px, 3.36vw, 46.4px);
           line-height: 1.08;
           font-weight: 500;
           letter-spacing: -0.01em;
         }
+        .av-h .av-g { color: #A79E92; }
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.av-section h2.av-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
@@ -40,9 +41,13 @@ export default function AutomationDemo() {
         .v2-theme section.av-section h2.av-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
+        .v2-theme section.av-section h2.av-h .av-g {
+          color: #A79E92 !important;
+          -webkit-text-fill-color: #A79E92 !important;
+        }
         .av-frame {
           margin: clamp(34px, 4vw, 54px) auto 0;
-          max-width: 1080px;
+          max-width: 864px;
           aspect-ratio: 16 / 9;
           /* The recording's own ground, sampled from the file, so the
              frame and the picture read as one surface. */
@@ -81,13 +86,13 @@ export default function AutomationDemo() {
         }
       `}</style>
       <div className="av-wrap">
-        <h2 className="av-h">What business automation looks like?</h2>
+        <h2 className="av-h">Tired of repetitive <span className="av-g">work</span> that can be <span className="av-g">automated</span>?</h2>
         <div className="av-frame">
           <AutomationVideo />
         </div>
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
-          <p className="av-sub">I audit your routine and build it for you to own and run in the background. While you focus on more strategic tasks.</p>
+          <p className="av-sub">I audit your routine and build it <em>for you to own and run in the background.</em> While you focus on more strategic tasks.</p>
         </div>
       </div>
     </section>

@@ -4,14 +4,15 @@ import { useEffect, useRef } from 'react';
 
 const R = 3500;
 const STAGE_W = 1440;
-const STAGE_H = 460;
+const STAGE_H = 390;
 const TOP_Y = 96;
 const CARD_W = 240;
 /* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
    moved to Build Lab as a community product. The pair sits at ±3.5° —
    the same ~187px inter-card gap the trio had — so the spacing rhythm
    of the section is unchanged. */
-const ANGLES = [-3.5, 3.5];
+/* Match the two proof columns below: 25% and 75% of the stage width. */
+const ANGLES = [-5.9, 5.9];
 
 const CARDS = [
   {
@@ -84,7 +85,7 @@ export default function ArcCarousel() {
           position: relative;
           width: min(1760px, 100%);
           margin: 0 auto;
-          aspect-ratio: 1440 / 460;
+          aspect-ratio: 1440 / 390;
         }
         .ac-track {
           position: absolute;

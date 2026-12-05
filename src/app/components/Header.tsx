@@ -8,6 +8,7 @@ export default function Header() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isCasesActive, setIsCasesActive] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +27,24 @@ export default function Header() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  useEffect(() => {
+    if (pathname !== '/') {
+      setIsCasesActive(false);
+      return;
+    }
+
+    const casesSection = document.getElementById('selected-work');
+    if (!casesSection || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsCasesActive(entry.isIntersecting),
+      { rootMargin: '-20% 0px -55% 0px', threshold: 0 },
+    );
+    observer.observe(casesSection);
+
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <header className={`premium-header ${isScrolled ? 'header-scrolled' : ''}`}>
@@ -201,7 +220,7 @@ export default function Header() {
 
         {/* Right side (Desktop): Nav links */}
         <nav className="header-nav header-nav-desktop" style={{ marginLeft: 'auto', marginRight: '0', justifyContent: 'flex-end', alignItems: 'center' }}>
-          <a href="/#selected-work" className={`nav-link${pathname === '/' ? ' active' : ''}`}>CASES</a>
+          <a href="/#selected-work" className={`nav-link${isCasesActive ? ' active' : ''}`}>CASES</a>
           <a href="/#packages" className="nav-link">SERVICES</a>
           <a href="/about" className={`nav-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
           <a href={pathname === '/' ? '#contact-form' : '/#contact-form'} className="nav-link">CONTACT</a>

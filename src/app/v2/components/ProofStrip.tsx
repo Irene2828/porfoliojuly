@@ -18,7 +18,7 @@ export default function ProofStrip() {
         .pf-wrap {
           max-width: 1584px;
           margin: 0 auto;
-          padding: 6px clamp(20px, 3.5vw, 52px) clamp(52px, 5vw, 72px);
+          padding: 26px clamp(20px, 3.5vw, 52px) clamp(52px, 5vw, 72px);
         }
         @media (max-width: 1699px) {
           .pf-wrap { max-width: 1267.2px; padding: 6px 28.16px clamp(52px, 5vw, 72px); }
@@ -31,6 +31,9 @@ export default function ProofStrip() {
           text-align: center;
           padding: 10px 24px;
         }
+        /* Match each result to the center of its case visual above. */
+        .pf-item:first-child { transform: translateX(clamp(-52px, -3.7vw, -24px)); }
+        .pf-item:nth-child(2) { transform: translateX(clamp(14px, 2vw, 28px)); }
         .pf-item + .pf-item {
           border-left: 1px solid #e7e2da;
         }
@@ -49,7 +52,10 @@ export default function ProofStrip() {
         }
         @media (max-width: 760px) {
           .pf-grid { grid-template-columns: 1fr; }
+          .pf-wrap { padding-top: 6px; }
           .pf-item { padding: 18px 12px; }
+          .pf-item:first-child,
+          .pf-item:nth-child(2) { transform: none; }
           .pf-item + .pf-item {
             border-left: none;
             border-top: 1px solid #e7e2da;

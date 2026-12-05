@@ -8,7 +8,7 @@ import './page.css';
 export const metadata = {
   title: 'Build Lab — Iryna Sheremeta',
   description:
-    'Concepts, prototypes and small tools I build to test an idea before it becomes a product.',
+    "Concepts, prototypes and apps I build outside of work - whether it's out of own curiosity or to support a community.",
 };
 
 type LabConcept = {
@@ -21,6 +21,7 @@ type LabConcept = {
   image: string;
   imageAlt: string;
   video?: string;
+  mediaAspect?: string;
   mediaPosition?: string;
   videoStartAt?: number;
   link?: string;
@@ -45,6 +46,7 @@ const CONCEPTS: LabConcept[] = [
     image: '/lab/decision-fatigue-poster.jpg',
     imageAlt: 'Intent-first streaming prototype — a “What’s the feeling?” intake with mood chips over a familiar title backdrop',
     video: '/lab/decision-fatigue.mp4',
+    mediaAspect: '1280 / 700',
   },
   {
     name: 'The conversational storefront',
@@ -57,6 +59,7 @@ const CONCEPTS: LabConcept[] = [
     imageAlt: 'Conversational storefront prototype — a sneaker catalog with an embedded style advisor panel',
     video: '/lab/conversational-storefront.mp4',
     videoStartAt: 5,
+    mediaAspect: '1120 / 562',
   },
   {
     name: 'Monetizing travel intent',
@@ -70,6 +73,7 @@ const CONCEPTS: LabConcept[] = [
     video: '/lab/travel-intent.mp4',
     mediaPosition: '50% 45%',
     videoStartAt: 8,
+    mediaAspect: '648 / 1150',
   },
   {
     name: 'BuyUkrainian.ca',
@@ -79,6 +83,7 @@ const CONCEPTS: LabConcept[] = [
     detail: 'A directory like this dies without fresh data — so the real product is not the map. It is the flows that keep the map alive.',
     image: '/assets/buyukrainian-desktop.jpg',
     imageAlt: 'BuyUkrainian.ca — interactive map of stores selling products made in Ukraine',
+    mediaAspect: '1440 / 900',
     link: 'https://buyukrainian.ca',
     linkLabel: 'View the live product',
   },
@@ -95,7 +100,7 @@ export default function LabPage() {
             <div className="lab-hero-intro">
               <h1 className="lab-hero-title">Build Lab</h1>
               <p className="lab-hero-desc">
-                Concepts, prototypes and small tools I build to test an idea before it becomes a product.
+                Concepts, prototypes and apps I build outside of work - whether it's out of own curiosity or to support a community.
               </p>
             </div>
           </div>
@@ -103,7 +108,7 @@ export default function LabPage() {
           <section className="lab-list" aria-label="Concepts, prototypes and one live product">
             {CONCEPTS.map((concept) => (
               <article className="lab-card" key={concept.name}>
-                <div className="lab-card-media">
+                <div className="lab-card-media" style={{ aspectRatio: concept.mediaAspect ?? '4 / 3' }}>
                   {concept.video ? (
                     <LabVideo
                       src={concept.video}
