@@ -142,6 +142,12 @@ export default function ArcCarousel() {
         @media (prefers-reduced-motion: reduce) {
           .ac-track { animation: none; }
         }
+        /* Small screens and portrait tablets: the stacked cases sit
+           straight — the arc incline is a desktop-only gesture
+           (Iryna, 2026-12-04). Desktop geometry is untouched. */
+        @media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
+          .ac-card { transform: none !important; }
+        }
         @media (max-width: 760px) {
           .ac-section { padding-bottom: 0; }
           .ac-stage { aspect-ratio: auto; }
