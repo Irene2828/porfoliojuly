@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
-export default function ClosingFooter({ showCommunityNote = false }: { showCommunityNote?: boolean }) {
+export default function ClosingFooter() {
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
@@ -187,24 +187,7 @@ export default function ClosingFooter({ showCommunityNote = false }: { showCommu
         }
         .cf-li { color: #8a8883; display: inline-flex; }
         .cf-li:hover { color: #c9c7c2; }
-        .cf-lab { color: #8a8883; letter-spacing: 0.22em; }
-        .cf-lab:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
-        /* Homepage only (Iryna, 2026-12-04): one quiet pointer to the
-           community product, which now lives in Build Lab — muted and
-           small, in the footer's own tones. Not a client case. */
-        .cf-community {
-          max-width: none;
-          margin-left: calc(8vw - 32px);
-          margin-right: calc(8vw - 32px);
-          margin-top: clamp(64px, 7vw, 96px);
-          text-align: center;
-          font-size: 13.5px;
-          letter-spacing: 0.02em;
-        }
-        .cf-community a { color: #9d9b96; text-decoration: none; }
-        .cf-community a:hover { color: #c9c7c2; }
-        .cf-community + .cf-bottom { margin-top: 26px; }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
            widens with the hero and header — the wrap spans the full layout
            width and the columns take the same wide box, so the left edge
@@ -213,25 +196,21 @@ export default function ClosingFooter({ showCommunityNote = false }: { showCommu
         @media (min-width: 821px) and (max-width: 1499px) {
           .cf-cols { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
           .cf-bottom { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
-          .cf-community { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
         }
         @media (min-width: 1500px) and (max-width: 1699px) {
           .cf-cols { margin-left: 81px; margin-right: 81px; }
           .cf-bottom { margin-left: 81px; margin-right: 81px; }
-          .cf-community { margin-left: 81px; margin-right: 81px; }
         }
         @media (min-width: 1700px) {
           .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
           .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
           .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
-          .cf-community { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
           /* Mobile: the LinkedIn icon and © line sit centred, not at the
              right edge (Iryna, 2026-12-02). Desktop keeps them right. */
           .cf-bottom { margin-left: 0; margin-right: 0; justify-content: center; }
-          .cf-community { margin-left: 0; margin-right: 0; }
           /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
              close to "Let's fix that." — ×3 air was 156px, she asked 20% less
              → 125px. */
@@ -294,11 +273,6 @@ export default function ClosingFooter({ showCommunityNote = false }: { showCommu
             </form>
           </div>
         </div>
-        {showCommunityNote ? (
-          <div className="cf-community">
-            <a href="/lab">Also built for my community</a>
-          </div>
-        ) : null}
         <div className="cf-bottom">
           <a
             className="cf-li"
@@ -312,7 +286,6 @@ export default function ClosingFooter({ showCommunityNote = false }: { showCommu
             </svg>
           </a>
           <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
-          <a className="cf-lab" href="/lab">Build Lab &#8599;</a>
         </div>
       </div>
     </footer>
