@@ -1,5 +1,6 @@
+/* Two stats (Iryna, 2026-12-04): the BuyUkrainian stat left with the
+   case — it now lives in Build Lab as a community product. */
 const PROOFS = [
-  { phrase: '34 stores live', label: 'BuyUkrainian' },
   { phrase: 'Calls every day', label: 'Isabelle Guertin' },
   { phrase: 'Hours to seconds', label: 'Terry Fox Foundation' },
 ];
@@ -24,7 +25,7 @@ export default function ProofStrip() {
         }
         .pf-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
         }
         .pf-item {
           text-align: center;
