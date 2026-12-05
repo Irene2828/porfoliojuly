@@ -6,6 +6,7 @@ import WhoStrip from './v2/components/WhoStrip';
 import ArcCarousel from './v2/components/ArcCarousel';
 import ProofStrip from './v2/components/ProofStrip';
 import Testimonial from './v2/components/Testimonial';
+import AutomationDemo from './v2/components/AutomationDemo';
 import Pricing from './v2/components/Pricing';
 import HowIWork from './v2/components/HowIWork';
 import Faq from './v2/components/Faq';
@@ -41,6 +42,8 @@ export default function HomePage() {
         <ProofStrip />
 
         <Testimonial />
+
+        <AutomationDemo />
 
         <div id="packages" style={{ scrollMarginTop: '88px' }}>
           <Pricing />
