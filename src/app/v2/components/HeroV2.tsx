@@ -3335,7 +3335,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-portrait-caption {
-            font-size: 13.5252px !important; /* mobile only: +2% over the 13.26px base (Iryna, 2026-12-04) */
+            font-size: 13.931px !important; /* mobile only: +2% then +3% over the 13.26px base (Iryna, 2026-12-04) */
           }
         }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
