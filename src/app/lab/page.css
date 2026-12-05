@@ -63,7 +63,8 @@
   border-top: none;
 }
 
-.lab-card-media img {
+.lab-card-media img,
+.lab-card-media video {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -93,6 +94,15 @@
   color: #f4f1ec !important;
   -webkit-text-fill-color: #f4f1ec !important;
   margin: 0 0 14px;
+}
+
+.lab-card-meta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(201, 206, 214, 0.5);
+  margin: -6px 0 14px;
 }
 
 .lab-card-idea {
