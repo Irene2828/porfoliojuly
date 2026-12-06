@@ -4034,7 +4034,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               </svg>
             ) : null}
             {isFreelance ? (
-              <div className="hero-watermark-words" ref={wmRef}>
+              /* Decorative watermark words (WCAG 2.2 AA, chart row 38):
+                 pure decoration at 12% opacity — hidden from assistive
+                 tech so they don't read as stray words. */
+              <div className="hero-watermark-words" ref={wmRef} aria-hidden="true">
                 <span className="hero-wm hero-wm-strategy">strategy</span>
                 <span className="hero-wm hero-wm-design">design</span>
                 <span className="hero-wm hero-wm-build">build</span>
