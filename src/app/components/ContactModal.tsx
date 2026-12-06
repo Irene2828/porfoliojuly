@@ -19,12 +19,21 @@ export default function ContactModal() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
   const firstFieldRef = useRef<HTMLInputElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const doneRef = useRef<HTMLButtonElement | null>(null);
+  /* Focus return (WCAG 2.2 AA, chart row 38): remember what opened the
+     dialog and give focus back to it on close. */
+  const openerRef = useRef<HTMLElement | null>(null);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    setOpen(false);
+    openerRef.current?.focus();
+  }, []);
 
   useEffect(() => {
     const handler = (e: Event) => {
       const detail = (e as CustomEvent<{ subject?: string }>).detail;
+      openerRef.current = document.activeElement as HTMLElement | null;
       setSubject(detail?.subject);
       setStatus('idle');
       setError('');
@@ -39,7 +48,28 @@ export default function ContactModal() {
     document.body.style.overflow = 'hidden';
     const t = setTimeout(() => firstFieldRef.current?.focus(), 60);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') {
+        close();
+        return;
+      }
+      /* Focus trap (WCAG 2.2 AA, chart row 38): Tab cycles inside the
+         panel, like the case-study modal. */
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input:not([tabindex="-1"]), select, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -48,6 +78,15 @@ export default function ContactModal() {
       clearTimeout(t);
     };
   }, [open, close]);
+
+  /* After a successful send the form unmounts; move focus to the Done
+     button so keyboard users aren't dropped back at the document top. */
+  useEffect(() => {
+    if (open && status === 'sent') {
+      const t = setTimeout(() => doneRef.current?.focus(), 60);
+      return () => clearTimeout(t);
+    }
+  }, [open, status]);
 
   if (!open) return null;
 
@@ -184,7 +223,7 @@ export default function ContactModal() {
         .contact-modal-sent p { margin: 0 0 1.6rem; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.65); }
       `}</style>
 
-      <div className="contact-modal-panel">
+      <div className="contact-modal-panel" ref={panelRef}>
         <button type="button" className="contact-modal-close" aria-label="Close" onClick={close}>
           ✕
         </button>
@@ -195,7 +234,7 @@ export default function ContactModal() {
               Message <em>sent.</em>
             </h3>
             <p>Thank you — I read every message myself and will get back to you soon.</p>
-            <button type="button" className="contact-modal-submit" onClick={close}>
+            <button type="button" className="contact-modal-submit" onClick={close} ref={doneRef}>
               <span>Done</span>
             </button>
           </div>
@@ -252,7 +291,7 @@ export default function ContactModal() {
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
               />
-              {status === 'error' ? <p className="contact-modal-error">{error}</p> : null}
+              {status === 'error' ? <p className="contact-modal-error" role="alert">{error}</p> : null}
               <button type="submit" className="contact-modal-submit" disabled={status === 'sending'}>
                 <span>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
               </button>
