@@ -1,16 +1,26 @@
-/* Case-study modal texts — verbatim from Iryna's chart row 27
-   («Завдання», 2026-12-05). Do not edit the wording here.
+/* Case-study modal texts. The facts, decisions and results are the
+   approved row 27 texts («Завдання», 2026-12-05); chart row 34
+   (2026-12-06) restructured them into scannable bullets — Challenge /
+   Decision / Result — because users do not read paragraph blocks.
+   Every bullet traces to the original approved text or the homepage
+   captions: no invented numbers, quotes or claims.
    The draft proof layer was removed 2026-12-05 (chart row 30):
    no placeholder text ships in the reader.
    The Isabelle client quote was removed from the modal 2026-12-05
-   (chart row 31): it already lives on the main page in the testimonial,
-   so the modal ends with the "What changed" result instead. */
+   (chart row 31): it already lives on the main page in the testimonial. */
+
+export interface CaseStudySection {
+  label: string;
+  bullets: string[];
+}
 
 export interface CaseStudy {
   id: string;
   title: string;
   ariaLabel: string;
-  paragraphs: string[];
+  builtWith?: string;
+  lead: string;
+  sections: CaseStudySection[];
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -18,35 +28,66 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'isabelle',
     title: 'Isabelle Guertin',
     ariaLabel: 'Read the Isabelle Guertin case study',
-    paragraphs: [
-      "Built with: React + Vite (prerendered static site) · Tailwind CSS · Cloudflare Pages · Resend for the contact form.",
-      "The hardest decision was not how to modernize the site. It was what had to carry over.",
-      "Isabelle was continuing a practice she had led with her father, now on her own. The old WordPress site looked and felt dated. We did not know its SEO results, and she never claimed they were strong. Still, we wanted the legacy domain to carry its weight into the new site on the new platform. She needed a new foundation to grow from — not a louder brand, not marketing fluff, and not promises a regulated profession cannot make.",
-      "We had one call. Total. I came prepared from a brief description of her needs and showed her a live sketch she could react to — not polished, not finished, just clear enough for her to say “that's it, keep going” or “no, totally no.” Going through the prototype, she felt I understood her tone of voice, her positioning, and what the site had to do. Then I kept building.",
-      "She worked on copy that was truly hers. I built a simple comment feature into the preview so she could point at the exact place, say what to add, remove, or change, and be sure I received it in context. No design tool, no technical account, no string of calls to explain where a correction belonged.",
-      "My job was to anticipate what her first independent site needed, suggest what was possible, and implement only what she wanted: her expertise, her services, her promise. Honest and professional. Clear information architecture, a modern converting flow, nothing extra — and yes, a lot of text, because in her market the text is the trust.",
-      "Underneath, the build had to let the legacy domain carry its weight into the new platform: old URLs redirected to the new pages, while the new site became fast, responsive, and modern in every way.",
-      "I also made the site readable to AI search, not only to Google: structured data for the practice, the person, and her services; bilingual pages with clear language signals; AI crawlers explicitly allowed; and an llms.txt so assistants can understand who she is, what she does, and when to recommend her. On launch day, she was found through ChatGPT by someone describing the problem, not typing her name.",
-      "The same rule shaped the details: do not cut proof just to make the page shorter. Make it scannable.",
-      "One client review was very long. Cutting it would have removed the proof of how Isabelle works and the problems she solved. So the main highlight sits on top, with the full comment scrollable underneath. Fast to scan; complete for anyone who needs the evidence.",
-      "Her old About page had the same problem: a lot of important text, impossible to scan. The new layout uses two columns — her image, the main bio, and a timeline for scanners. Enough to trust her, without being bored.",
-      "Privacy and legal content are separate pages, not modals. Each has its own URL, can be found and linked directly, and is easy to return to. Better for SEO, better for UX, and better for trust in a regulated market.",
-      "And the contact flow follows how Isabelle actually works. She loves calls, so the call button is always there and easy to tap. For people who would rather write, the form solves the problem for now. No booking system she did not ask for.",
-      "What changed: within weeks of launch, Isabelle was receiving calls from potential clients every day, sometimes as many as three a day. A search snapshot on 17 November 2026 had the site first for her name and first for the generic service query."
-],
+    builtWith:
+      'Built with: React + Vite (prerendered static site) · Tailwind CSS · Cloudflare Pages · Resend for the contact form.',
+    lead: 'The hardest decision was not how to modernize the site. It was what had to carry over.',
+    sections: [
+      {
+        label: 'Challenge',
+        bullets: [
+          'A practice she had led with her father, now on her own — and a WordPress site that looked and felt dated.',
+          'The legacy domain had to carry its weight into the new site on the new platform, even though its SEO results were unknown.',
+          'A regulated profession: no louder brand, no marketing fluff, and no promises it cannot make.',
+        ],
+      },
+      {
+        label: 'Decision',
+        bullets: [
+          'One call, total: I came prepared with a live sketch she could react to — then kept building.',
+          'Her corrections went into a comment feature built into the preview: point at the exact place, no design tool, no string of calls.',
+          'Do not cut proof just to make the page shorter — make it scannable: the long review’s highlight on top, the full comment scrollable underneath.',
+        ],
+      },
+      {
+        label: 'Result',
+        bullets: [
+          'Within weeks of launch, calls from potential clients every day — sometimes as many as three a day.',
+          'On launch day, she was found through ChatGPT by someone describing the problem, not typing her name.',
+          'A search snapshot on 17 November 2026: first for her name, and first for the generic service query.',
+        ],
+      },
+    ],
   },
   {
     id: 'terry',
     title: 'Terry Fox Foundation',
-    ariaLabel: 'Read the Terry Fox case study',
-    paragraphs: [
-      "The hardest decision was not how to design the poster. It was who gets to make it.",
-      "Volunteers across the country needed posters for their local events — a QR code added, then removed, one extra line, a different size, one more fix. Every version waited on a team designer whose hands were already full, and a charity cannot hire freelancers for every small change. But handing volunteers the design itself risked the one thing the Foundation cannot afford to lose: a consistent, recognizable brand.",
-      "So I split the work. The design is locked — font, layout, colours, logo placement live in the system, not in a guideline. The volunteer only fills in fields: their event, their line, QR code on or off, the size they need. They can generate, edit, save, come back later, and export — and they cannot break the brand, because the wrong result is impossible by construction.",
-      "Then real use changed the tool.",
-      "The first version had fields, not an edit mode. A more advanced volunteer needed to add small text the fields did not allow and scale it so the poster would still look right. So I built “Figma lite”: a sidebar with only the essential controls, named in natural language for a non-designer. Add a line. Change text size, letter spacing, line spacing, position, and alignment. Two rules stay locked: the font cannot change, and the poster image cannot change.",
-      "Sign-in came the same way. At first, anyone could use, edit, and download. Then a manager needed to save changes and come back later, so Firebase was added: save as a new draft or replace the current version.",
-      "The more the tool is used, the more feedback improves it. The result stays the same: no more email chains, no more wasted back-and-forth, no designer time spent on work a tool can do."
-],
+    ariaLabel: 'Read the Terry Fox Foundation case study',
+    lead: 'The hardest decision was not how to design the poster. It was who gets to make it.',
+    sections: [
+      {
+        label: 'Challenge',
+        bullets: [
+          'Volunteers across the country needed posters for their local events — every version waited on a team designer whose hands were already full.',
+          'A charity cannot hire freelancers for every small change.',
+          'Handing volunteers the design itself risked the one thing the Foundation cannot afford to lose: a consistent, recognizable brand.',
+        ],
+      },
+      {
+        label: 'Decision',
+        bullets: [
+          'Split the work: the design is locked into the system — font, layout, colours, logo placement. Volunteers only fill in fields: their event, their line, QR code on or off, the size they need.',
+          'The wrong result is impossible by construction — they can generate, edit, save and export, and they cannot break the brand.',
+          'Real use shaped the tool: an advanced volunteer’s need became a “Figma lite” edit mode, with two rules still locked — the font and the poster image cannot change.',
+        ],
+      },
+      {
+        label: 'Result',
+        bullets: [
+          'Volunteers create on-brand posters themselves.',
+          'Hours of repetitive work became custom posters in seconds.',
+          'No more email chains, no more wasted back-and-forth, no designer time spent on work a tool can do.',
+        ],
+      },
+    ],
   },
 ];
