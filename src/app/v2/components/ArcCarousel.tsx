@@ -102,6 +102,17 @@ export default function ArcCarousel() {
         @media (min-width: 1101px) {
           .ac-section { padding-bottom: 103px; }
         }
+        /* Eyebrow chip over the cases (Iryna, 2026-12-06): the shared
+           section-chip system — small pill, thin outline, quiet label. */
+        .ac-eyebrow-row { text-align: center; padding-top: 28px; }
+        .ac-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
+        }
         .ac-stage {
           position: relative;
           width: min(1760px, 100%);
@@ -218,6 +229,7 @@ export default function ArcCarousel() {
           .ac-card { transform: none !important; }
         }
         @media (max-width: 760px) {
+          .ac-eyebrow-row { padding-top: 24px; }
           .ac-section { padding-bottom: 0; }
           .ac-stage { aspect-ratio: auto; }
           .ac-track {
@@ -241,6 +253,7 @@ export default function ArcCarousel() {
           }
         }
       `}</style>
+      <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
       <div className="ac-stage">
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
