@@ -131,8 +131,17 @@ export default function AboutStories() {
             ))}
           </div>
         )}
+        <div className="about-story-cta-wrap">
+          <a href="#contact-form" className="about-story-cta">
+            <span>TELL ME WHAT YOU NEED BUILT</span>
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
         <p className="about-hero-cta-note">
-          <strong>Tap any chip on the page to read a short life story</strong> that made me - <em>me</em>.
+          Tap any chip below to read more short stories that made me - me.
         </p>
       </div>
 
