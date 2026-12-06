@@ -11,6 +11,18 @@ export default function Testimonial() {
           max-width: 1440px;
           margin: 0 auto;
           padding: clamp(76px, 8.5vw, 120px) clamp(20px, 9.7vw, 140px);
+          /* The eyebrow chip takes 40px of the top air (Iryna,
+             2026-12-06), so the section's total top spacing is
+             unchanged. */
+          padding-top: calc(clamp(76px, 8.5vw, 120px) - 40px);
+        }
+        .tm-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
         }
         .tm-mark {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
@@ -49,6 +61,7 @@ export default function Testimonial() {
         }
       `}</style>
       <div className="tm-wrap">
+        <span className="tm-eyebrow">Testimonial</span>
         <div className="tm-mark" aria-hidden="true">&ldquo;</div>
         <blockquote className="tm-quote">
           What sets her apart is her ability to go beyond what&rsquo;s asked, anticipate needs, and offer thoughtful solutions.
