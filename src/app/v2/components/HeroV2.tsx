@@ -740,6 +740,40 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transform: translateY(-2px) scale(1.13636) !important;
           }
         }
+        /* Button text size unified with the price-card buttons (Iryna,
+           2026-12-06): the gradient primaries rendered at 0.72rem
+           desktop / 0.78rem mobile (11.52px / 12.48px) against the
+           price cards' 14.5px — visibly smaller. Declared here at
+           0.90625rem (14.5px) with the price cards' own 0.0079em
+           letter-spacing, on the button and its label span, after both
+           size blocks above so it wins at equal specificity. Scale
+           math: at >=1200px the hero container's 0.88 scale and the
+           button's 1.13636 counter-scale cancel (net 1.0), so 14.5px
+           declared renders 14.5px; at >=1600px the freelance copy
+           column's net factor is 1.034 (its scale: 0.94 property
+           combined with a transform scale(1.1)), so the freelance
+           primary is compensated by 1/1.034 below (0.90625rem / 1.034
+           = 0.87645rem = 14.0232px declared, rendering 14.5px).
+           Letter-spacing is in em, so it tracks the size through
+           every scale. */
+        .v2-theme .hero-ctas-outside .prefooter-btn-primary,
+        .v2-theme .hero-ctas-outside .face-cta {
+          font-size: 0.90625rem !important;
+          letter-spacing: 0.0079em !important;
+        }
+        .v2-theme .hero-ctas-outside .prefooter-btn-primary span,
+        .v2-theme .hero-ctas-outside .face-cta span {
+          font-size: 0.90625rem !important;
+          letter-spacing: 0.0079em !important;
+        }
+        @media (min-width: 1600px) {
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
+            font-size: 0.87645rem !important;
+          }
+        }
         /* Secondary CTA in hero: match headline unbolded text rgba(255, 255, 255, 0.8) */
         .v2-theme .hero-ctas-outside .btn-secondary-stacked,
         .hero-ctas-outside .btn-secondary-stacked,
