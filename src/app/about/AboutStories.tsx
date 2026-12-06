@@ -108,8 +108,12 @@ export default function AboutStories() {
   /* The full Clothing brand story now IS the page intro (Iryna, 2026-12-05):
      it renders as plain text under the headline, so the homepage deep link
      /about?story=clothing-brand simply lands on this page with the story
-     already visible — no panel auto-open. The chip still opens its panel
-     on click. The text is pulled from the story data below, word for word. */
+     already visible — no panel auto-open. The text is pulled from the story
+     data below, word for word. The story has NO chip (removed 2026-12-06 —
+     it duplicated the intro), so its panel can no longer be opened; the
+     story data stays because the intro renders from it. Chip rendering
+     keeps each story's original index so the remaining chips keep their
+     exact positional slots and swap-motion vars in page.css. */
   const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
 
   return (
@@ -147,7 +151,7 @@ export default function AboutStories() {
       </div>
 
       <div className="scattered-chips-container">
-        {stories.map((story, i) => (
+        {stories.map((story, i) => story === introStory ? null : (
           <div
             key={i}
             className={`story-item story-item-${i} ${openIndex === i || panelIndex === i ? 'is-active' : ''}`}
