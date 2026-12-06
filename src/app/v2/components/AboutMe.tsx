@@ -58,7 +58,10 @@ export default function AboutMe() {
           margin: 0;
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-size: clamp(38px, 4.4vw, 64px);
-          line-height: 1.12; font-weight: 500; letter-spacing: 0;
+          /* Display treatment (row 37, 2026-12-06): weight 350 and
+             line-height 0.935, the same as the hero / testimonial /
+             "My story" serif; this headline sat at 500 / 1.12. */
+          line-height: 0.935; font-weight: 350; letter-spacing: 0;
           color: var(--am-ink);
         }
         .am-h .am-h-q { color: var(--am-muted); }
@@ -75,6 +78,14 @@ export default function AboutMe() {
         .v2-theme section.am-section h2.am-h .am-h-q {
           color: #6F675C !important;
           -webkit-text-fill-color: #6F675C !important;
+        }
+        /* Weight 350 must beat index.css's blanket
+           ".v2-theme section:not(#home) h2 { font-weight: 500
+           !important }" — mirroring its :not(#home) selector gives
+           this rule the higher specificity (row 37, 2026-12-06). */
+        .v2-theme section:not(#home) h2.am-h,
+        .v2-theme section:not(#home) h2.am-h .am-h-q {
+          font-weight: 350 !important;
         }
         .am-copy p {
           margin: 0 0 18px;
