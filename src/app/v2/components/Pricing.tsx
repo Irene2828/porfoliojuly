@@ -148,6 +148,10 @@ export default function Pricing() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
           padding: clamp(48px, 6vw, 88px) 0 0;
+          /* The eyebrow chip takes 40px of the top air (Iryna,
+             2026-12-06), so the section's total top spacing is
+             unchanged. */
+          padding-top: calc(clamp(48px, 6vw, 88px) - 40px);
         }
         .pk-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -171,6 +175,14 @@ export default function Pricing() {
           grid-template-columns: minmax(300px, 470px) minmax(0, 1fr);
           gap: clamp(28px, 4vw, 64px);
           align-items: start;
+        }
+        .pk-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
         }
         .pk-intro { padding-top: clamp(6px, 2vw, 26px); }
         .pk-h {
@@ -363,6 +375,7 @@ export default function Pricing() {
       <div className="pk-wrap">
         <div className="pk-grid">
           <div className="pk-intro">
+            <span className="pk-eyebrow">Services</span>
             <h2 className="pk-h">
               CUSTOM SITE, AGENT
               <br />
