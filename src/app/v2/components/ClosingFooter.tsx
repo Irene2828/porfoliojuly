@@ -203,8 +203,16 @@ export default function ClosingFooter() {
         }
         @media (min-width: 1700px) {
           .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
-          .cf-cols { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
-          .cf-bottom { max-width: 1479.68px; margin-left: auto; margin-right: auto; }
+          /* Track the section wraps' content box exactly (Iryna,
+             2026-12-06): the wraps are max-width 1584px with 52px side
+             padding, so their content is 1479.68px — but in the
+             1700–1742px band the page's 1.1 zoom leaves less than
+             1584px of layout width, the wraps narrow, and these boxes
+             used to stay wide. width: calc(100% - 104px) narrows them
+             with the wraps in that band; the 1479.68px cap keeps the
+             established box at wider screens. */
+          .cf-cols { width: calc(100% - 104px); max-width: 1479.68px; margin-left: auto; margin-right: auto; }
+          .cf-bottom { width: calc(100% - 104px); max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
