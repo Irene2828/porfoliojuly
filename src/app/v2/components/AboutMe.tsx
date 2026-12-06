@@ -88,16 +88,28 @@ export default function AboutMe() {
           </h2>
           <div className="am-copy">
             <p className="am-lead">
-              I&apos;m Iryna. I still design and build, and I love the creative and strategic work — the intellectual challenge of seeing how the pieces should fit.
+              When I was 23, I launched my own clothing brand in Ukraine. What started as a dream to make feminine clothing locally became my first business school, right after my MA in Political Sciences.
             </p>
             <p>
-              My strongest work happens before and after execution: I notice the problem or the opportunity, decide what matters, direct the right people, tools and agents, then check the result against the standard it has to meet. I keep going until it works in the real business, not only in a demo.
+              I wore every hat — from solo designer to team manager for tailors, photographers and models, to customer and vendor relationships. Just like now with AI, I had to direct people and processes to turn a vision into reality: a brand and a product in a store.
+            </p>
+            <p>
+              Now I use the same pattern in design and build. I direct intelligent technology to get the result a product or a business needs. And just like with a physical brand, human touch and judgement matter on top of everything.
             </p>
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
             </p>
             <p>
-              I came to product building through design, business and running my own clothing brand. That is why I look at the whole chain — not only the screen, the feature or the tool.
+              The interesting part? I paused my project for several reasons. One was that my own business needed a tech solution to scale, and when I hired someone to build it, the result was not how I had envisioned it. Back then, I wished I knew what I know now — and that the tech we have now existed.
+            </p>
+            <p>
+              I had seen a Coca-Cola website where customers could have fun generating digital sweaters for Christmas. I needed to scale my custom-made winter sweaters, and I wanted a generator clients could use themselves without losing the unique designs they wanted. Back then, the generator did not turn out the way I saw it.
+            </p>
+            <p>
+              But it led me here: I can envision your product and make it happen. One creative person who can direct AI is the personal builder your business needs to scale.
+            </p>
+            <p>
+              I&apos;m glad you landed on my page. Let&apos;s build something.
             </p>
           </div>
         </div>
