@@ -1,7 +1,10 @@
 /* Case-study modal texts — verbatim from Iryna's chart row 27
    («Завдання», 2026-12-05). Do not edit the wording here.
    The draft proof layer was removed 2026-12-05 (chart row 30):
-   no placeholder text ships in the reader. */
+   no placeholder text ships in the reader.
+   The Isabelle client quote was removed from the modal 2026-12-05
+   (chart row 31): it already lives on the main page in the testimonial,
+   so the modal ends with the "What changed" result instead. */
 
 export interface CaseStudy {
   id: string;
@@ -29,8 +32,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Her old About page had the same problem: a lot of important text, impossible to scan. The new layout uses two columns — her image, the main bio, and a timeline for scanners. Enough to trust her, without being bored.",
       "Privacy and legal content are separate pages, not modals. Each has its own URL, can be found and linked directly, and is easy to return to. Better for SEO, better for UX, and better for trust in a regulated market.",
       "And the contact flow follows how Isabelle actually works. She loves calls, so the call button is always there and easy to tap. For people who would rather write, the form solves the problem for now. No booking system she did not ask for.",
-      "What changed: within weeks of launch, Isabelle was receiving calls from potential clients every day, sometimes as many as three a day. A search snapshot on 17 November 2026 had the site first for her name and first for the generic service query.",
-      "In her words: “Your website is so effective that I'm now receiving calls every day from potential clients looking for assistance with their claims — sometimes as many as three a day! I guess I'll have to learn to say no… at least once in a while!”"
+      "What changed: within weeks of launch, Isabelle was receiving calls from potential clients every day, sometimes as many as three a day. A search snapshot on 17 November 2026 had the site first for her name and first for the generic service query."
 ],
   },
   {

@@ -51,10 +51,10 @@ export default function Testimonial() {
       <div className="tm-wrap">
         <div className="tm-mark" aria-hidden="true">&ldquo;</div>
         <blockquote className="tm-quote">
-          Your website is so effective that I&rsquo;m now receiving calls every day from potential clients &mdash; sometimes as many as three a day!
+          What sets her apart is her ability to go beyond what&rsquo;s asked, anticipate needs, and offer thoughtful solutions.
         </blockquote>
         <p className="tm-body">
-          Working with Iryna was a great experience from start to finish. She is professional, patient, and truly listens to her clients. What sets her apart is her ability to go beyond what&rsquo;s asked, anticipate needs, and offer thoughtful solutions. She delivered a website that perfectly reflects my business and values. I couldn&rsquo;t be happier with the result and highly recommend her services!
+          Working with Iryna was a great experience from start to finish. She is professional, patient, and truly listens to her clients. She delivered a website that perfectly reflects my business and values. I couldn&rsquo;t be happier with the result and highly recommend her services!
         </p>
         <div className="tm-who">
           <div className="tm-rule" aria-hidden="true" />

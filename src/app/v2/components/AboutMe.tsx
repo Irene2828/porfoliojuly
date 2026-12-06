@@ -108,7 +108,7 @@ export default function AboutMe() {
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
             </p>
-            <a className="am-more" href="/about">Read my story &rarr;</a>
+            <a className="am-more" href="/about?story=clothing-brand">Read my story &rarr;</a>
           </div>
         </div>
       </div>
