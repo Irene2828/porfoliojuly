@@ -182,7 +182,11 @@ export default function ClosingFooter() {
         /* Centred under the SEND MESSAGE button above it (Iryna, 2026-12-01). */
         .cf-alt { margin-top: 22px; font-size: 14px; letter-spacing: 0.04em; color: #9d9b96; text-align: center; }
         .cf-copy {
-          background: none; border: none; padding: 0; cursor: pointer;
+          background: none; border: none; cursor: pointer;
+          /* Touch target (WCAG 2.2 AA 2.5.8, chart row 38): padding grows
+             the hit area past 24px tall; the negative margins hand the
+             space back, so the line's layout is pixel-identical. */
+          padding: 5px 4px; margin: -5px -4px;
           font: inherit; font-size: 14px;
           /* Subtle, not clean white (Iryna, 2026-12-01): same muted tone
              as the "Prefer email?" text around it. */
@@ -200,7 +204,9 @@ export default function ClosingFooter() {
           display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
           font-size: 11.5px; letter-spacing: 0.22em; color: #8a8883; font-weight: 500;
         }
-        .cf-li { color: #8a8883; display: inline-flex; }
+        /* 4px padding takes the 17px icon link to a 25px touch target
+           (WCAG 2.2 AA 2.5.8, chart row 38); the glyph doesn't move. */
+        .cf-li { color: #8a8883; display: inline-flex; padding: 4px; }
         .cf-li:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
@@ -286,7 +292,12 @@ export default function ClosingFooter() {
                 Send message
               </button>
               {status.kind === 'success' || status.kind === 'error' ? (
-                <div className={`cf-status cf-status-${status.kind}`} role="status">
+                /* Errors announce assertively, success politely
+                   (WCAG 2.2 AA, chart row 38). */
+                <div
+                  className={`cf-status cf-status-${status.kind}`}
+                  role={status.kind === 'error' ? 'alert' : 'status'}
+                >
                   {status.message}
                 </div>
               ) : null}
