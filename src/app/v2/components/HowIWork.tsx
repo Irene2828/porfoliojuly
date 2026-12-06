@@ -1,8 +1,8 @@
 const STEPS = [
-  { num: '01', text: 'Talk through your business.' },
-  { num: '02', text: 'After we align, I come with a prototype.' },
-  { num: '03', text: 'Build.' },
-  { num: '04', text: 'Handoff — you own everything (code, domain, hosting, accounts).' },
+  { num: '01', text: 'Talk through your business — what is costing time, calls or trust.' },
+  { num: '02', text: 'Prototype first — you react to a working direction, not a deck.' },
+  { num: '03', text: 'Build and verify — design, technology, checks, fixes.' },
+  { num: '04', text: 'Handoff — you own code, domain, hosting and accounts.' },
 ];
 
 export default function HowIWork() {
@@ -113,7 +113,7 @@ export default function HowIWork() {
         </h2>
         <div className="hw-intro">
           <p className="hw-intro-sub">
-            For people who could do it themselves — if their hands weren&rsquo;t full. Or who tried AI and got something far from what they actually wanted. I close that gap.
+            You bring the problem. I bring the judgement, taste and build — and stay responsible until it works.
           </p>
         </div>
         <div className="hw-steps">
