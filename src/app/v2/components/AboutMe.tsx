@@ -3,19 +3,21 @@ export default function AboutMe() {
     <section className="am-section" aria-label="About me" data-reveal>
       <style>{`
         .am-section {
-          /* Continues the FAQ ground above it: that section's gradient
-             ends in full #EFE9E2, so this section sits on the same
-             colour and the two read as one calm field before the dark
-             footer. Same tokens as Faq (ink / muted / gray). */
+          /* Top continues the FAQ ground above it (that section's
+             gradient ends in full #EFE9E2); from there this section
+             fades vertically into white, so it ends with white against
+             the dark footer (Iryna, 2026-12-05). Bottom padding is
+             doubled against the original clamp(72px, 8vw, 110px) at
+             her word the same day. Same tokens as Faq. */
           --am-bg: #EFE9E2;
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: var(--am-bg);
+          background: linear-gradient(180deg, var(--am-bg) 0%, #FFFFFF 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
-          padding: clamp(20px, 3vw, 44px) 0 clamp(72px, 8vw, 110px);
+          padding: clamp(20px, 3vw, 44px) 0 clamp(144px, 16vw, 220px);
         }
         /* Same content box as the FAQ wrap (the unified homepage grid). */
         .am-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
