@@ -45,8 +45,18 @@ export default function AutomationDemo() {
           color: #A79E92 !important;
           -webkit-text-fill-color: #A79E92 !important;
         }
+        /* Intro line above the video (Step F, Iryna 2026-12-05): the
+           audit sentence moved up so the context lands before watching.
+           Set in the section's caption type — muted, quiet. */
+        .av-intro {
+          margin: 16px 0 0;
+          max-width: 760px;
+          font-size: 16.5px;
+          line-height: 1.65;
+          color: var(--av-muted);
+        }
         .av-frame {
-          margin: clamp(34px, 4vw, 54px) auto 0;
+          margin: clamp(24px, 2.6vw, 36px) auto 0;
           max-width: 864px;
           aspect-ratio: 16 / 9;
           /* The recording's own ground, sampled from the file, so the
@@ -74,12 +84,6 @@ export default function AutomationDemo() {
           font-weight: 500;
           color: var(--av-ink);
         }
-        .av-sub {
-          margin: 10px 0 0;
-          font-size: 16.5px;
-          line-height: 1.65;
-          color: var(--av-muted);
-        }
         /* CTA under the caption (chart row 32): same pill language as the
            pricing card buttons — black outline on the light section,
            generous padding, hover fills black. One obvious next step,
@@ -101,17 +105,17 @@ export default function AutomationDemo() {
         }
         @media (max-width: 640px) {
           .av-lead { font-size: 16.5px; }
-          .av-sub { font-size: 15.5px; }
+          .av-intro { font-size: 15.5px; }
         }
       `}</style>
       <div className="av-wrap">
         <h2 className="av-h">Tired of repetitive <span className="av-g">work</span> that can be <span className="av-g">automated</span>?</h2>
+        <p className="av-intro">I audit your routine and build it for you to own and run in the background. While you focus on more strategic tasks.</p>
         <div className="av-frame">
           <AutomationVideo />
         </div>
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
-          <p className="av-sub">I audit your routine and build it <em>for you to own and run in the background.</em> While you focus on more strategic tasks.</p>
           <a className="av-btn" href="#contact-form">Ask about automation</a>
         </div>
       </div>
