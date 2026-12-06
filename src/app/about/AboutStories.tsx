@@ -2,7 +2,18 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 
-const stories = [
+type StoryPara = { text: string; chain?: boolean };
+type Story = {
+  chipLabel: string;
+  lead: string;
+  text: string;
+  /* Optional continuation paragraphs rendered under the lead paragraph
+     inside the same popover card (the card body scrolls). Used by the
+     Clothing brand story, which carries Iryna's full story (row 29). */
+  paras?: StoryPara[];
+};
+
+const stories: Story[] = [
   {
     chipLabel: "The chandelier",
     lead: "At fourteen,",
@@ -15,8 +26,17 @@ const stories = [
   },
   {
     chipLabel: "Clothing brand",
-    lead: "At nineteen,",
-    text: "I was studying political science at the country’s top university — but my head was full of a business plan: clothing made at home, matching my aesthetic, local. Idea, vision, embodiment. I wore every hat, but the real job was creative direction: building everything from nothing to stocked shelves, first clients, first growth.",
+    lead: "When I was 23,",
+    text: "I launched my own clothing brand in Ukraine. What started as a dream to make feminine clothing locally became my first business school, right after my MA in Political Sciences.",
+    paras: [
+      { text: "I wore every hat — from solo designer to team manager for tailors, photographers and models, to customer and vendor relationships. Just like now with AI, I had to direct people and processes to turn a vision into reality: a brand and a product in a store." },
+      { text: "Now I use the same pattern in design and build. I direct intelligent technology to get the result a product or a business needs. And just like with a physical brand, human touch and judgement matter on top of everything." },
+      { text: "Notice → decide → direct → verify → ship", chain: true },
+      { text: "The interesting part? I paused my project for several reasons. One was that my own business needed a tech solution to scale, and when I hired someone to build it, the result was not how I had envisioned it. Back then, I wished I knew what I know now — and that the tech we have now existed." },
+      { text: "I had seen a Coca-Cola website where customers could have fun generating digital sweaters for Christmas. I needed to scale my custom-made winter sweaters, and I wanted a generator clients could use themselves without losing the unique designs they wanted. Back then, the generator did not turn out the way I saw it." },
+      { text: "But it led me here: I can envision your product and make it happen. One creative person who can direct AI is the personal builder your business needs to scale." },
+      { text: "I'm glad you landed on my page. Let's build something." },
+    ],
   },
   {
     chipLabel: "The wall",
@@ -95,6 +115,11 @@ export default function AboutStories() {
                   <p>
                     <strong>{story.lead}</strong> {story.text}
                   </p>
+                  {story.paras?.map((para, j) => (
+                    <p key={j} className={para.chain ? "story-popover-chain" : undefined}>
+                      {para.text}
+                    </p>
+                  ))}
                 </div>
               </div>
             )}

@@ -256,6 +256,18 @@
   margin: 0;
 }
 
+/* Multi-paragraph stories (Clothing brand carries the full story):
+   breathing room between paragraphs, and the chain line set as one
+   deliberate white semibold line, mirroring the homepage About me. */
+.story-popover-body p + p {
+  margin-top: 0.85em;
+}
+
+.story-popover-body p.story-popover-chain {
+  color: #ffffff;
+  font-weight: 600;
+}
+
 .story-popover-body strong {
   color: #ffffff;
   font-weight: 600;
