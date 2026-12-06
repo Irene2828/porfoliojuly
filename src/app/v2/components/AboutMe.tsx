@@ -75,6 +75,19 @@ export default function AboutMe() {
           line-height: 1.5; color: var(--am-ink);
         }
         .am-chain .am-arr { color: var(--am-gray); font-weight: 400; }
+        /* "Read my story" link (chart row 29): a quiet text link in the
+           section's own tokens — ink text, hairline underline in the
+           palette gray that deepens to ink on hover/focus. */
+        .am-more {
+          display: inline-block;
+          font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+          line-height: 1.5; color: var(--am-ink);
+          text-decoration: none;
+          border-bottom: 1px solid var(--am-gray);
+          padding-bottom: 2px;
+          transition: border-color 0.25s ease;
+        }
+        .am-more:hover, .am-more:focus-visible { border-color: var(--am-ink); }
         @media (max-width: 900px) {
           .am-grid { grid-template-columns: 1fr; gap: 26px; }
           .am-copy p { max-width: none; }
@@ -87,30 +100,15 @@ export default function AboutMe() {
             I notice what could work. <span className="am-h-q">Then I make sure it does.</span>
           </h2>
           <div className="am-copy">
+            {/* Brief version only (chart row 29): the full story now
+                lives on /about, reached through the link below. */}
             <p className="am-lead">
-              When I was 23, I launched my own clothing brand in Ukraine. What started as a dream to make feminine clothing locally became my first business school, right after my MA in Political Sciences.
-            </p>
-            <p>
-              I wore every hat — from solo designer to team manager for tailors, photographers and models, to customer and vendor relationships. Just like now with AI, I had to direct people and processes to turn a vision into reality: a brand and a product in a store.
-            </p>
-            <p>
-              Now I use the same pattern in design and build. I direct intelligent technology to get the result a product or a business needs. And just like with a physical brand, human touch and judgement matter on top of everything.
+              I launched my own clothing brand at 23 and learned business by directing people and processes from vision to product in a store. Now I use the same pattern with AI: I notice what matters, decide what to build, direct the technology, and verify the result until it works for the business.
             </p>
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
             </p>
-            <p>
-              The interesting part? I paused my project for several reasons. One was that my own business needed a tech solution to scale, and when I hired someone to build it, the result was not how I had envisioned it. Back then, I wished I knew what I know now — and that the tech we have now existed.
-            </p>
-            <p>
-              I had seen a Coca-Cola website where customers could have fun generating digital sweaters for Christmas. I needed to scale my custom-made winter sweaters, and I wanted a generator clients could use themselves without losing the unique designs they wanted. Back then, the generator did not turn out the way I saw it.
-            </p>
-            <p>
-              But it led me here: I can envision your product and make it happen. One creative person who can direct AI is the personal builder your business needs to scale.
-            </p>
-            <p>
-              I&apos;m glad you landed on my page. Let&apos;s build something.
-            </p>
+            <a className="am-more" href="/about">Read my story &rarr;</a>
           </div>
         </div>
       </div>
