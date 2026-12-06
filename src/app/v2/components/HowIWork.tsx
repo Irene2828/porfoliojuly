@@ -11,7 +11,10 @@ export default function HowIWork() {
       <style>{`
         .hw-section {
           --hw-ink: #12110F;
-          --hw-gray: #A79E92;
+          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading
+             tone word measured 2.64:1 on white — under the 3:1 large-text
+             floor; #8D8172 passes at 3.81:1, same warm tone family. */
+          --hw-gray: #8D8172;
           /* Solid white; the blend into beige happens inside the FAQ
              section below (white reaches into its second half). */
           background: #FFFFFF;
@@ -62,8 +65,8 @@ export default function HowIWork() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.hw-section h2.hw-h .hw-g {
-          color: #A79E92 !important;
-          -webkit-text-fill-color: #A79E92 !important;
+          color: #8D8172 !important;
+          -webkit-text-fill-color: #8D8172 !important;
         }
         .hw-intro { margin-top: clamp(26px, 3vw, 38px); max-width: 780px; }
         .hw-intro-lead {
@@ -92,7 +95,10 @@ export default function HowIWork() {
           font-size: 13px;
           font-weight: 600;
           letter-spacing: 0.18em;
-          color: var(--hw-gray);
+          /* Step numbers are small text: they take the section's passing
+             muted tone (#6F675C, 5.57:1) instead of the heading gray
+             (WCAG 2.2 AA, chart row 38). */
+          color: #6F675C;
         }
         .hw-text {
           margin-top: 12px;
