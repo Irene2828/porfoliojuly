@@ -18,6 +18,19 @@ export default function AutomationDemo() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
           padding: clamp(64px, 7vw, 100px) 0;
+          /* The eyebrow chip takes 40px of the top air (Iryna,
+             2026-12-06), so the section's total top spacing is
+             unchanged. */
+          padding-top: calc(clamp(64px, 7vw, 100px) - 40px);
+        }
+        .av-eyebrow-row { text-align: center; }
+        .av-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
         }
         .av-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -122,6 +135,7 @@ export default function AutomationDemo() {
         }
       `}</style>
       <div className="av-wrap">
+        <div className="av-eyebrow-row"><span className="av-eyebrow">Automation</span></div>
         <h2 className="av-h">Tired of repetitive <span className="av-g">work</span> that can be <span className="av-g">automated</span>?</h2>
         <p className="av-intro">I audit your routine and build it for you to own and run in the background. While you focus on more strategic tasks.</p>
         <div className="av-frame">
