@@ -33,9 +33,10 @@
   font-size: clamp(45px, 5.2vw, 74px);
   font-weight: 500;
   letter-spacing: -0.015em;
-  color: #ffffff; -webkit-text-fill-color: #ffffff;
+  color: #f2908f; -webkit-text-fill-color: #f2908f;
   margin-bottom: 16px;
   line-height: 1.1;
+  text-align: right;
 }
 
 .about-hero-title-accent { color: #f2908f; -webkit-text-fill-color: #f2908f; }
@@ -48,6 +49,18 @@
   max-width: 621px;
   margin: 0 auto;
   text-align: left;
+}
+
+/* Full story as the page intro: plain text, no frame — paragraphs spaced,
+   chain line in the same white semibold as the story panel. */
+.about-hero-story .about-hero-desc + .about-hero-desc {
+  margin-top: 1em;
+}
+
+.about-hero-desc.about-hero-story-chain {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 600;
 }
 
 .about-hero-cta-note {
