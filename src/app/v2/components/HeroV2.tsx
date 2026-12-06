@@ -3383,6 +3383,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: inherit !important;
           }
         }
+        /* Portrait ring (Iryna, 2026-12-05, from grounding mockup C —
+           ring only, she refused the shelf line): one faint silver
+           hairline circle floating 10px off the portrait, concentric
+           with it, so the photo sits grounded instead of floating.
+           Static; sits behind the portrait and the watermark words. */
+        html body #home#home.hero-freelance .hero-image-container::before {
+          content: '' !important;
+          position: absolute !important;
+          inset: -10px !important;
+          border-radius: 50% !important;
+          border: 1px solid rgba(201, 206, 214, 0.18) !important;
+          pointer-events: none !important;
+          z-index: 1 !important;
+        }
         /* Freelance hero watermark words (Iryna, 2026-12-05): strategy /
            design / build scattered around the portrait as quiet watermarks
            (brand pink + beige at 12% opacity), replacing the straight grey
