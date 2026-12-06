@@ -6,14 +6,19 @@ export default function AboutMe() {
           /* Top continues the FAQ ground above it (that section's
              gradient ends in full #EFE9E2); from there this section
              fades vertically into white, so it ends with white against
-             the dark footer (Iryna, 2026-12-05). Bottom padding is
-             doubled against the original clamp(72px, 8vw, 110px) at
-             her word the same day. Same tokens as Faq. */
+             the dark footer (Iryna, 2026-12-05). The fade reaches full
+             white at ~42% of the height (Iryna, 2026-12-06: sooner, so
+             the text reads on a lighter ground) — a multi-stop
+             ease-out ramp, sampled monotonic, no band where it lands.
+             The whole lower half, including the bottom padding zone,
+             is full white. Bottom padding is doubled against the
+             original clamp(72px, 8vw, 110px) at her word (2026-12-05).
+             Same tokens as Faq. */
           --am-bg: #EFE9E2;
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: linear-gradient(180deg, var(--am-bg) 0%, #FFFFFF 100%);
+          background: linear-gradient(180deg, var(--am-bg) 0%, #F6F2EE 8%, #FAF8F6 16%, #FDFCFB 24%, #FEFEFE 32%, #FFFFFF 42%, #FFFFFF 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -78,7 +83,9 @@ export default function AboutMe() {
            a semibold weight so it reads as one deliberate line, with
            the arrows quieted to the palette gray. */
         .am-copy p.am-chain {
-          margin: 28px 0 24px;
+          /* Bottom margin 24px -> 48px (Iryna, 2026-12-06): double the
+             air between the chain line and the "Read my story" link. */
+          margin: 28px 0 48px;
           font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em;
           line-height: 1.5; color: var(--am-ink);
         }
@@ -103,6 +110,10 @@ export default function AboutMe() {
           padding-bottom: 2px;
           transition: border-color 0.25s ease;
         }
+        /* The global reset makes every svg display:block, which dropped
+           this link's arrow onto its own line at the left of the span;
+           inline-block keeps it on the text line, after the words. */
+        .am-more-t svg { display: inline-block; }
         .am-more:hover .am-more-t, .am-more:focus-visible .am-more-t { border-color: var(--am-ink); }
         @media (max-width: 900px) {
           .am-grid { grid-template-columns: 1fr; gap: 26px; }
