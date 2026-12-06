@@ -25,9 +25,15 @@ export default function AboutMe() {
           .am-wrap { max-width: 1267.2px; padding: 0 28.16px; }
         }
         .am-eyebrow {
-          margin: 0 0 clamp(22px, 2.8vw, 36px);
-          font-size: 12px; font-weight: 600; letter-spacing: 0.22em;
-          text-transform: uppercase; color: var(--am-muted);
+          /* The eyebrow is a chip now (Iryna, 2026-12-06) — the shared
+             section-chip system, replacing the plain text eyebrow in
+             the same spot above the headline. */
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
         }
         /* Large expressive headline beside smaller human copy (chart
            row 28): headline left, copy right, one focal point made of
