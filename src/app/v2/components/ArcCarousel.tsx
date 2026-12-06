@@ -8,14 +8,16 @@ const R = 3500;
 const STAGE_W = 1440;
 /* Stage geometry (Iryna, 2026-12-06): the cards first rode 101 units
    higher on a 101-unit shorter stage so the CASES chip sat ~20px above
-   them; she then asked for that chip-to-card air tripled (~59px), and
-   finally unified it with every other section's eyebrow rhythm — the
-   chip now sits exactly 18px above the cards, like the other eyebrows
-   sit 18px above their headlines. STAGE_H - TOP_Y stays 294 in every
-   revision, so the captions keep the exact overflow (and the section
-   its bottom clearance) they always had. */
-const STAGE_H = 287.39;
-const TOP_Y = -6.61;
+   them; she then asked for that chip-to-card air tripled (~59px), then
+   unified it with every other section's eyebrow rhythm (18px, like the
+   other eyebrows above their headlines), and finally doubled the air
+   on BOTH sides of the chip — 36px below it (the cards drop 18 units
+   here) and 64px above it (the eyebrow row's padding-top in the CSS
+   below). STAGE_H - TOP_Y stays 294 in every revision, so the
+   captions keep the exact overflow (and the section its bottom
+   clearance) they always had. */
+const STAGE_H = 305.39;
+const TOP_Y = 11.39;
 const CARD_W = 240;
 /* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
    moved to Build Lab as a community product. The pair sits at ±3.5° —
@@ -112,7 +114,9 @@ export default function ArcCarousel() {
         }
         /* Eyebrow chip over the cases (Iryna, 2026-12-06): the shared
            section-chip system — small pill, thin outline, quiet label. */
-        .ac-eyebrow-row { text-align: center; padding-top: 28px; }
+        /* padding-top 60px renders as 64px of air between the hero's
+           bottom edge and the chip (Iryna, 2026-12-06: doubled). */
+        .ac-eyebrow-row { text-align: center; padding-top: 60px; }
         .ac-eyebrow {
           display: inline-flex; align-items: center;
           margin: 0 0 18px; padding: 4px 10px;
@@ -125,7 +129,7 @@ export default function ArcCarousel() {
           position: relative;
           width: min(1760px, 100%);
           margin: 0 auto;
-          aspect-ratio: 1440 / 287.39;
+          aspect-ratio: 1440 / 305.39;
         }
         .ac-track {
           position: absolute;
@@ -239,7 +243,9 @@ export default function ArcCarousel() {
           .ac-card { transform: none !important; }
         }
         @media (max-width: 760px) {
-          .ac-eyebrow-row { padding-top: 24px; }
+          /* 52px renders as 56px of air above the chip — the mobile
+             half of the doubling (Iryna, 2026-12-06). */
+          .ac-eyebrow-row { padding-top: 52px; }
           .ac-section { padding-bottom: 0; }
           .ac-stage { aspect-ratio: auto; }
           .ac-track {
@@ -249,11 +255,12 @@ export default function ArcCarousel() {
             flex-direction: column;
             align-items: center;
             gap: 96px;
-            /* Top padding (Iryna, 2026-12-06): 0 — with the chip's 18px
-               bottom margin the mobile chip-to-card gap is exactly
-               18px, the same eyebrow rhythm as every other section and
-               as desktop. */
-            padding: 0 20px 48px;
+            /* Top padding (Iryna, 2026-12-06): 18px — with the chip's
+               18px bottom margin the mobile chip-to-card gap is 36px,
+               doubled on both sides of the chip like desktop. The 48px
+               bottom padding is the section's bottom clearance and does
+               not move. */
+            padding: 18px 20px 48px;
           }
           .ac-slot {
             position: static;
