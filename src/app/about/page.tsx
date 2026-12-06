@@ -14,9 +14,11 @@ export default function AboutPage() {
   return (
     <ClientWrapper>
       <div className="v2-theme about-page-wrapper">
+        {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
 
-        <main>
+        <main id="main-content">
           <AboutStories />
         </main>
 
