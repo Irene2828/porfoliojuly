@@ -121,6 +121,11 @@ export default function AboutMe() {
         .am-more-t svg { display: inline-block; }
         .am-more:hover .am-more-t, .am-more:focus-visible .am-more-t { border-color: var(--am-ink); }
         @media (max-width: 900px) {
+          /* Mobile only (Iryna, 2026-12-06): the white gap between
+             this section and the dark footer read as too much empty
+             space on her phone — bottom padding halved, 144px -> 72px.
+             Desktop keeps the doubled 220px. */
+          .am-section { padding-bottom: 72px; }
           .am-grid { grid-template-columns: 1fr; gap: 26px; }
           .am-copy p { max-width: none; }
           .am-more { max-width: none; }
@@ -134,9 +139,10 @@ export default function AboutMe() {
           </h2>
           <div className="am-copy">
             {/* Brief version only (chart row 29): the full story now
-                lives on /about, reached through the link below. */}
+                lives on /about, reached through the link below.
+                Copy replaced verbatim (chart row 35, 2026-12-06). */}
             <p className="am-lead">
-              I launched my own clothing brand at 23 and learned business by directing people and processes from vision to product in a store. Now I use the same pattern with AI: I notice what matters, decide what to build, direct the technology, and verify the result until it works for the business.
+              I launched my own clothing brand at 23. It was my first business school: every decision, every cost, every customer was mine to carry. I directed people and processes from vision to product in a store. Now I use the same pattern with AI: notice what matters, decide what to build, direct the technology, and verify the result until it works for the business.
             </p>
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
