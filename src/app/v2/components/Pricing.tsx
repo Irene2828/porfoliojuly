@@ -311,9 +311,11 @@ export default function Pricing() {
         }
         /* Frame and pill as one centred column (Iryna, 2026-12-05): the
            frame carries only its text; the pill hangs centred under
-           it in the black band. */
+           it in the black band. The whole group is centred vertically
+           in the strip (Iryna, 2026-12-06): it sat 44px from the top
+           with ~139px below; now equal air above and below. */
         .pk-strip-stack {
-          position: absolute; left: 50%; top: 44px; transform: translateX(-50%);
+          position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
           width: min(1180px, calc(100% - 40px));
           display: flex; flex-direction: column; align-items: center; gap: 32px;
         }
