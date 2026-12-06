@@ -124,7 +124,9 @@ export default function AutomationDemo() {
           margin-top: 24px;
           background: transparent; color: var(--av-ink);
           border: 1px solid var(--av-ink);
-          font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+          /* Letter-spacing +0.02em (Iryna, 2026-12-06), page-wide
+             button loosening. */
+          font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em;
           text-decoration: none;
           padding: 14px 30px;
           border-radius: 999px;
