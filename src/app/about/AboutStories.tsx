@@ -65,6 +65,9 @@ export default function AboutStories() {
   const [panelIndex, setPanelIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const chipsWrapRef = useRef<HTMLDivElement>(null);
+  const swapPausedRef = useRef(false);
+  const remeasureRef = useRef<() => void>(() => {});
 
   const scrollPanelIntoView = () => {
     setTimeout(() => {
@@ -105,16 +108,92 @@ export default function AboutStories() {
     };
   }, []);
 
+  /* Chip swapping (Iryna, 2026-12-06): the chips trade places exactly
+     the way the hero watermark words do — JS measures each chip's home
+     anchor (offsetLeft/offsetTop, which ignore transforms), then a CSS
+     transform transition glides every chip to the next chip's anchor:
+     first swap ~2.5s after load, then one every ~6.5s. The old CSS
+     cycle faded chips out and teleported them — a chip could be all
+     but invisible when a visitor reached for it. Now opacity never
+     leaves 1 and no chip ever leaves the screen; the glide is the only
+     motion. Swapping pauses while any popover is open and resumes on
+     close. prefers-reduced-motion: no swapping, chips rest at home. */
+  useEffect(() => {
+    swapPausedRef.current = openIndex !== null || panelIndex !== null;
+  }, [openIndex, panelIndex]);
+
+  useEffect(() => {
+    const wrap = chipsWrapRef.current;
+    if (!wrap) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const items = Array.from(wrap.querySelectorAll<HTMLElement>('.story-item'));
+    if (items.length < 2) return;
+    let homes: Array<{ x: number; y: number }> = [];
+    let cycle = 0;
+    let startTimer = 0;
+    let swapInterval = 0;
+    let resizeTimer = 0;
+    const apply = () => {
+      items.forEach((item, i) => {
+        const target = homes[(i + cycle) % items.length];
+        const home = homes[i];
+        if (!target || !home) return;
+        item.style.transform = `translate(${target.x - home.x}px, ${target.y - home.y}px)`;
+      });
+    };
+    const measure = () => {
+      homes = items.map((item) => ({ x: item.offsetLeft, y: item.offsetTop }));
+      apply();
+    };
+    remeasureRef.current = measure;
+    measure();
+    startTimer = window.setTimeout(() => {
+      if (!swapPausedRef.current) {
+        cycle = 1;
+        measure();
+      }
+      swapInterval = window.setInterval(() => {
+        if (swapPausedRef.current) return;
+        cycle = (cycle + 1) % items.length;
+        measure();
+      }, 6500);
+    }, 2500);
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(measure, 200);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.clearTimeout(startTimer);
+      window.clearTimeout(resizeTimer);
+      if (swapInterval) window.clearInterval(swapInterval);
+      window.removeEventListener('resize', onResize);
+      remeasureRef.current = () => {};
+    };
+  }, []);
+
+  /* Mobile popovers render in flow, so closing one restores the rows
+     below it to their un-open heights — re-measure the anchors then
+     (never while one is open: swapping is paused and transforms hold). */
+  useEffect(() => {
+    if (openIndex !== null || panelIndex !== null) return;
+    const id = window.setTimeout(() => remeasureRef.current(), 60);
+    return () => window.clearTimeout(id);
+  }, [openIndex, panelIndex]);
+
   /* The full Clothing brand story now IS the page intro (Iryna, 2026-12-05):
      it renders as plain text under the headline, so the homepage deep link
      /about?story=clothing-brand simply lands on this page with the story
      already visible — no panel auto-open. The text is pulled from the story
      data below, word for word. The story has NO chip (removed 2026-12-06 —
      it duplicated the intro), so its panel can no longer be opened; the
-     story data stays because the intro renders from it. Chip rendering
-     keeps each story's original index so the remaining chips keep their
-     exact positional slots and swap-motion vars in page.css. */
+     story data stays because the intro renders from it. "The wall" lost
+     its chip the same day at her word — its data likewise stays in the
+     array so every remaining chip keeps its original index, and with it
+     its exact positional slot in page.css. Four chips remain: The
+     chandelier, NATO competition, The same muscle, The spider web. */
   const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
+  const chipless = (story: Story) => story === introStory || story.chipLabel === 'The wall';
 
   return (
     <div className="about-hero-interactive" ref={containerRef}>
@@ -150,8 +229,8 @@ export default function AboutStories() {
         </p>
       </div>
 
-      <div className="scattered-chips-container">
-        {stories.map((story, i) => story === introStory ? null : (
+      <div className="scattered-chips-container" ref={chipsWrapRef}>
+        {stories.map((story, i) => chipless(story) ? null : (
           <div
             key={i}
             className={`story-item story-item-${i} ${openIndex === i || panelIndex === i ? 'is-active' : ''}`}
