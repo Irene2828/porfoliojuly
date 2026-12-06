@@ -143,7 +143,7 @@ export default function AutomationDemo() {
         </div>
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
-          <p className="av-proof">Already in real use: Terry Fox Foundation volunteers create on-brand posters themselves — hours of back-and-forth became seconds.</p>
+          <p className="av-proof">Already in real use: Terry Fox Foundation volunteers create on-brand posters themselves.</p>
           <a className="av-btn" href="#contact-form">Ask about automation</a>
         </div>
       </div>
