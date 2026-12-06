@@ -32,26 +32,31 @@ export default function HomePage() {
     <ClientWrapper>
       <div className="v2-theme portfolio-home">
         <ScrollReveal />
+        {/* Skip link (WCAG 2.2 AA, chart row 38): first focusable element,
+            visually hidden until keyboard focus; styles in index.css. */}
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
-        <HeroV2 variant="freelance" />
+        <main id="main-content">
+          <HeroV2 variant="freelance" />
 
-        <ArcCarousel />
+          <ArcCarousel />
 
-        <ProofStrip />
+          <ProofStrip />
 
-        <Testimonial />
+          <Testimonial />
 
-        <AutomationDemo />
+          <AutomationDemo />
 
-        <div id="packages" style={{ scrollMarginTop: '88px' }}>
-          <Pricing />
-        </div>
+          <div id="packages" style={{ scrollMarginTop: '88px' }}>
+            <Pricing />
+          </div>
 
-        <HowIWork />
+          <HowIWork />
 
-        <Faq />
+          <Faq />
 
-        <AboutMe />
+          <AboutMe />
+        </main>
 
         <ClosingFooter />
       </div>
