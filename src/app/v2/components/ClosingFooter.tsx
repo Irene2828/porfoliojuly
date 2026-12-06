@@ -116,6 +116,16 @@ export default function ClosingFooter() {
           -webkit-background-clip: text; background-clip: text;
           -webkit-text-fill-color: transparent; color: transparent;
         }
+        /* Eyebrow chip over the form column (Iryna, 2026-12-06): the
+           shared section-chip system, dark-ground variant. */
+        .cf-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #C9CED6;
+        }
         .cf-cta-label .cf-arr { margin-left: 8px; }
         .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
         .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
@@ -222,7 +232,9 @@ export default function ClosingFooter() {
           /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
              close to "Let's fix that." — ×3 air was 156px, she asked 20% less
              → 125px. */
-          .cf-cta-label { margin-top: 125px; }
+          /* The 125px of air now sits above the chip + label group. */
+          .cf-eyebrow { margin-top: 125px; }
+          .cf-cta-label { margin-top: 0; }
           .cf-right { padding-top: 0; }
           .cf-btn { width: 100%; min-width: 0; }
         }
@@ -237,6 +249,7 @@ export default function ClosingFooter() {
             </h2>
           </div>
           <div className="cf-right">
+            <span className="cf-eyebrow">Contact</span>
             <div className="cf-cta-label">
               SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
             </div>
