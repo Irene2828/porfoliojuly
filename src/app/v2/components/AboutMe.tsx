@@ -125,7 +125,7 @@ export default function AboutMe() {
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
             </p>
-            <a className="am-more" href="/about?story=clothing-brand"><span className="am-more-t">Read my story &rarr;</span></a>
+            <a className="am-more" href="/about?story=clothing-brand"><span className="am-more-t">Read my story <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
           </div>
         </div>
       </div>
