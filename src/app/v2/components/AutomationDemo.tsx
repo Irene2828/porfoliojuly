@@ -120,6 +120,7 @@ export default function AutomationDemo() {
            every black-outline pill on a light ground. */
         .av-btn {
           display: inline-flex; align-items: center; justify-content: center;
+          gap: 0.45rem;
           margin-top: 24px;
           background: transparent; color: var(--av-ink);
           border: 1px solid var(--av-ink);
@@ -144,7 +145,13 @@ export default function AutomationDemo() {
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
           <p className="av-proof">Already in real use: Terry Fox Foundation volunteers create on-brand posters themselves.</p>
-          <a className="av-btn" href="#contact-form">Ask about automation</a>
+          <a className="av-btn" href="#contact-form">
+            Ask about automation
+            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
