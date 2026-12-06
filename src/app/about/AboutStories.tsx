@@ -71,6 +71,25 @@ export default function AboutStories() {
     };
   }, []);
 
+  /* Deep link (chart row 31): the homepage "Read my story →" link points to
+     /about?story=clothing-brand — open that story on arrival and bring it
+     into view, so the reader lands on the full story without hunting chips. */
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get('story');
+    const fromHash = window.location.hash.replace('#story-', '');
+    const slug = param || fromHash;
+    if (slug !== 'clothing-brand') return;
+    const idx = stories.findIndex((s) => s.chipLabel === 'Clothing brand');
+    if (idx < 0) return;
+    setOpenIndex(idx);
+    const t = setTimeout(() => {
+      document
+        .querySelector(`.story-item-${idx}`)
+        ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }, 350);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
     <div className="about-hero-interactive" ref={containerRef}>
       <div className="about-hero-intro">
