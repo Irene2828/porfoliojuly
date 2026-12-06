@@ -120,6 +120,10 @@ export default function AboutMe() {
           font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
           line-height: 1.5; color: var(--am-ink);
           text-decoration: none;
+          /* Touch target (WCAG 2.2 AA 2.5.8, chart row 38): 2px of block
+             padding takes the link's hit height from 22.5px to 26.5px;
+             the text and underline don't move. */
+          padding-top: 2px; padding-bottom: 2px;
         }
         .am-more-t {
           border-bottom: 1px solid var(--am-gray);
