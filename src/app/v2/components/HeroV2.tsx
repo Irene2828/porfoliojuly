@@ -3162,6 +3162,33 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transform: scale(1.13636) !important;
           }
         }
+        /* Same canonical hover for the /websites, /hire and /tools hero
+           primary CTAs (Iryna, 2026-12-06): the quiet gradient shift
+           only — no lift, no shadow — so the gradient-primary family
+           behaves identically on every hero variant. Resting styles are
+           untouched; on hover the >=1200px counter-scale (1.13636) is
+           preserved exactly as on the freelance hero, so the button
+           does not change size or position. */
+        html body #home#home.hero-websites:not(.hero-freelance) .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-websites:not(.hero-freelance) .hero-ctas-outside .face-cta:hover,
+        html body #home#home.hero-hire .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-hire .hero-ctas-outside .face-cta:hover,
+        html body #home#home.hero-tools .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-tools .hero-ctas-outside .face-cta:hover {
+          background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%) !important;
+          box-shadow: none !important;
+          transform: none !important;
+        }
+        @media (min-width: 1200px) {
+          html body #home#home.hero-websites:not(.hero-freelance) .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body #home#home.hero-websites:not(.hero-freelance) .hero-ctas-outside .face-cta:hover,
+          html body #home#home.hero-hire .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body #home#home.hero-hire .hero-ctas-outside .face-cta:hover,
+          html body #home#home.hero-tools .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body #home#home.hero-tools .hero-ctas-outside .face-cta:hover {
+            transform: scale(1.13636) !important;
+          }
+        }
         /* Keep the supporting line clearly separated from the lead sentence
            at every responsive size. Desktop signature text ends on the
            portrait's right edge. */
