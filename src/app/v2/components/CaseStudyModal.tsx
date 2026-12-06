@@ -18,6 +18,7 @@ export default function CaseStudyModal({
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const open = study !== null;
 
   useEffect(() => {
@@ -25,7 +26,30 @@ export default function CaseStudyModal({
     document.body.style.overflow = 'hidden';
     const t = setTimeout(() => closeRef.current?.focus(), 60);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        onClose();
+        return;
+      }
+      /* Focus trap (WCAG 2.2 AA, chart row 38): Tab and Shift+Tab cycle
+         inside the panel, so keyboard focus can't wander into the page
+         behind the dialog. Focus returns to the invoking card via
+         ArcCarousel's closeStudy. */
+      if (e.key !== 'Tab' || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -42,7 +66,7 @@ export default function CaseStudyModal({
       className="csm-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label={`${study.title} case study`}
+      aria-labelledby="csm-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -158,11 +182,11 @@ export default function CaseStudyModal({
         }
       `}</style>
 
-      <div className="csm-panel">
+      <div className="csm-panel" ref={panelRef}>
         <div className="csm-head">
           <div>
             <p className="csm-kicker">Case study</p>
-            <h2 className="csm-title">{study.title}</h2>
+            <h2 className="csm-title" id="csm-title">{study.title}</h2>
           </div>
           <button
             type="button"
