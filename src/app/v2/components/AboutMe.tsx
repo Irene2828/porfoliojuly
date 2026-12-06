@@ -79,20 +79,29 @@ export default function AboutMe() {
         .am-chain .am-arr { color: var(--am-gray); font-weight: 400; }
         /* "Read my story" link (chart row 29): a quiet text link in the
            section's own tokens — ink text, hairline underline in the
-           palette gray that deepens to ink on hover/focus. */
+           palette gray that deepens to ink on hover/focus. Right-aligned
+           with the copy above (Iryna, 2026-12-05): the anchor is a block
+           on the same 560px measure as the paragraphs, text set right,
+           so its right edge sits flush with the text's right edge; the
+           underline lives on the inner span so it hugs the words only. */
         .am-more {
-          display: inline-block;
+          display: block;
+          max-width: 560px;
+          text-align: right;
           font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
           line-height: 1.5; color: var(--am-ink);
           text-decoration: none;
+        }
+        .am-more-t {
           border-bottom: 1px solid var(--am-gray);
           padding-bottom: 2px;
           transition: border-color 0.25s ease;
         }
-        .am-more:hover, .am-more:focus-visible { border-color: var(--am-ink); }
+        .am-more:hover .am-more-t, .am-more:focus-visible .am-more-t { border-color: var(--am-ink); }
         @media (max-width: 900px) {
           .am-grid { grid-template-columns: 1fr; gap: 26px; }
           .am-copy p { max-width: none; }
+          .am-more { max-width: none; }
         }
       `}</style>
       <div className="am-wrap">
@@ -110,7 +119,7 @@ export default function AboutMe() {
             <p className="am-chain">
               Notice <span className="am-arr" aria-hidden="true">&rarr;</span> decide <span className="am-arr" aria-hidden="true">&rarr;</span> direct <span className="am-arr" aria-hidden="true">&rarr;</span> verify <span className="am-arr" aria-hidden="true">&rarr;</span> ship
             </p>
-            <a className="am-more" href="/about?story=clothing-brand">Read my story &rarr;</a>
+            <a className="am-more" href="/about?story=clothing-brand"><span className="am-more-t">Read my story &rarr;</span></a>
           </div>
         </div>
       </div>
