@@ -7,10 +7,14 @@ type Story = {
   chipLabel: string;
   lead: string;
   text: string;
-  /* Optional continuation paragraphs rendered under the lead paragraph
-     inside the same popover card (the card body scrolls). Used by the
-     Clothing brand story, which carries Iryna's full story (row 29). */
+  /* Optional continuation paragraphs rendered under the lead paragraph.
+     Used by the Clothing brand story, which carries Iryna's full story
+     (row 29). */
   paras?: StoryPara[];
+  /* Long stories open as a full in-flow panel under the chips instead of
+     the small popover card — the popover's 240px scroll trap clipped the
+     full Clothing brand story (Iryna flagged it 2026-12-05). */
+  panel?: boolean;
 };
 
 const stories: Story[] = [
@@ -26,6 +30,7 @@ const stories: Story[] = [
   },
   {
     chipLabel: "Clothing brand",
+    panel: true,
     lead: "When I was 23,",
     text: "I launched my own clothing brand in Ukraine. What started as a dream to make feminine clothing locally became my first business school, right after my MA in Political Sciences.",
     paras: [
@@ -57,7 +62,36 @@ const stories: Story[] = [
 
 export default function AboutStories() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [panelIndex, setPanelIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const scrollPanelIntoView = () => {
+    setTimeout(() => {
+      panelRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }, 80);
+  };
+
+  const closePanel = () => {
+    setPanelIndex(null);
+    if (window.location.search || window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
+
+  const handleChipClick = (story: Story, i: number) => {
+    if (story.panel) {
+      if (panelIndex === i) {
+        closePanel();
+      } else {
+        setOpenIndex(null);
+        setPanelIndex(i);
+        scrollPanelIntoView();
+      }
+      return;
+    }
+    setOpenIndex(openIndex === i ? null : i);
+  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -72,8 +106,9 @@ export default function AboutStories() {
   }, []);
 
   /* Deep link (chart row 31): the homepage "Read my story →" link points to
-     /about?story=clothing-brand — open that story on arrival and bring it
-     into view, so the reader lands on the full story without hunting chips. */
+     /about?story=clothing-brand — open that story on arrival as the full
+     in-flow panel (not the clipped popover) and scroll it into view, so
+     the reader lands on the complete story without hunting chips. */
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('story');
     const fromHash = window.location.hash.replace('#story-', '');
@@ -81,11 +116,9 @@ export default function AboutStories() {
     if (slug !== 'clothing-brand') return;
     const idx = stories.findIndex((s) => s.chipLabel === 'Clothing brand');
     if (idx < 0) return;
-    setOpenIndex(idx);
+    setPanelIndex(idx);
     const t = setTimeout(() => {
-      document
-        .querySelector(`.story-item-${idx}`)
-        ?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      panelRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }, 350);
     return () => clearTimeout(t);
   }, []);
@@ -106,18 +139,18 @@ export default function AboutStories() {
         {stories.map((story, i) => (
           <div
             key={i}
-            className={`story-item story-item-${i} ${openIndex === i ? 'is-active' : ''}`}
+            className={`story-item story-item-${i} ${openIndex === i || panelIndex === i ? 'is-active' : ''}`}
           >
             <button
               type="button"
-              className={`story-chip ${openIndex === i ? 'active' : ''}`}
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              aria-expanded={openIndex === i}
+              className={`story-chip ${openIndex === i || panelIndex === i ? 'active' : ''}`}
+              onClick={() => handleChipClick(story, i)}
+              aria-expanded={openIndex === i || panelIndex === i}
             >
               {story.chipLabel}
             </button>
 
-            {openIndex === i && (
+            {openIndex === i && !story.panel && (
               <div className="story-popover-card">
                 <button
                   type="button"
@@ -145,6 +178,32 @@ export default function AboutStories() {
           </div>
         ))}
       </div>
+
+      {panelIndex !== null && stories[panelIndex] && (
+        <div className="story-panel" ref={panelRef}>
+          <div className="story-panel-card">
+            <button
+              type="button"
+              className="story-popover-close"
+              onClick={closePanel}
+              aria-label="Close story"
+            >
+              ✕
+            </button>
+            <h2 className="story-panel-title">{stories[panelIndex].chipLabel}</h2>
+            <div className="story-panel-body">
+              <p>
+                <strong>{stories[panelIndex].lead}</strong> {stories[panelIndex].text}
+              </p>
+              {stories[panelIndex].paras?.map((para, j) => (
+                <p key={j} className={para.chain ? "story-panel-chain" : undefined}>
+                  {para.text}
+                </p>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
