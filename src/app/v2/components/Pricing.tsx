@@ -263,25 +263,54 @@ export default function Pricing() {
         .pk-strip {
           position: relative;
           margin-top: clamp(36px, 4vw, 56px);
-          /* Taller since 2026-12-02: the strip now carries the
-             constellation tech-world background (see DustStrip). */
-          height: 320px;
+          /* Was 320px for the removed constellation background; the bar
+             hangs from the top (top: 44px), so the height is just the
+             bar plus calm space under it (chart row 32, 2026-12-05). */
+          height: 176px;
           overflow: hidden;
           background: #121316;
         }
+        /* The whole dark strip is the click target (chart row 32): the
+           anchor covers the strip and carries the visible bar. */
+        .pk-strip-hit {
+          position: absolute; inset: 0; z-index: 2;
+          display: block; text-decoration: none;
+        }
         .pk-strip-bar {
           position: absolute; left: 50%; top: 44px; transform: translateX(-50%);
-          z-index: 2;
           width: min(1180px, calc(100% - 40px));
-          display: flex; align-items: center; justify-content: center; gap: 10px;
+          display: flex; align-items: center; justify-content: space-between; gap: 16px;
           background: rgba(252, 252, 251, 0.78);
           -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
           border-radius: 12px;
-          padding: 13px 20px;
+          padding: 13px 13px 13px 20px;
           font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--pk-ink);
-          text-decoration: none; text-align: center;
+          text-align: left;
         }
-        .pk-strip-bar .pk-arr { font-weight: 600; }
+        .pk-strip-text { flex: 1 1 auto; }
+        .pk-audit-pill {
+          flex: none;
+          background: #FFFFFF; color: var(--pk-ink);
+          border-radius: 999px;
+          padding: 10px 18px;
+          font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em;
+          white-space: nowrap;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .pk-strip-hit:hover .pk-audit-pill { background: var(--pk-ink); color: #FFFFFF; }
+        @media (prefers-reduced-motion: reduce) {
+          .pk-audit-pill { transition: none; }
+        }
+        @media (max-width: 700px) {
+          /* Mobile: text above, button below, full-width tap target. */
+          .pk-strip-bar {
+            flex-direction: column; align-items: stretch;
+            gap: 12px; padding: 16px;
+            text-align: center;
+          }
+          .pk-strip-text { text-align: center; }
+          .pk-audit-pill { text-align: center; padding: 12px 18px; }
+        }
         /* Dots exist only on mobile, where they signal the card row scrolls. */
         .pk-dots { display: none; }
         .pk-own {
@@ -294,7 +323,7 @@ export default function Pricing() {
           /* Narrower cards (Iryna, 2026-12-02): the next card peeks into
              view, so the row reads as scrollable at a glance. */
           .pk-card { flex-basis: min(320px, 78vw); }
-          .pk-strip { height: 300px; }
+          .pk-strip { height: 248px; }
           .pk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
           .pk-dot {
             width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
@@ -371,9 +400,11 @@ export default function Pricing() {
       </div>
 
       <div className="pk-strip">
-        <a className="pk-strip-bar" href="#contact-form">
-          <span>Not sure where to start? Ask about a $350 CAD audit — fully credited toward your build within 30 days</span>
-          <span className="pk-arr" aria-hidden="true">&rarr;</span>
+        <a className="pk-strip-hit" href="#contact-form" aria-label="Ask about an audit — $350 CAD, fully credited toward your build within 30 days">
+          <span className="pk-strip-bar">
+            <span className="pk-strip-text">Not sure where to start? Ask about a $350 CAD audit — fully credited toward your build within 30 days</span>
+            <span className="pk-audit-pill">Ask about an audit &rarr;</span>
+          </span>
         </a>
       </div>
     </section>
