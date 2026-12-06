@@ -84,6 +84,16 @@ export default function AutomationDemo() {
           font-weight: 500;
           color: var(--av-ink);
         }
+        /* Proof line (chart row 32 point 3): real Terry Fox use, stated
+           quietly in the caption system — a proof whisper under the
+           custom-built caption, above the CTA. No invented quote or
+           numbers; replace only if Iryna provides a permitted quote. */
+        .av-proof {
+          margin: 12px 0 0;
+          font-size: 15px;
+          line-height: 1.6;
+          color: var(--av-muted);
+        }
         /* CTA under the caption (chart row 32): same pill language as the
            pricing card buttons — black outline on the light section,
            generous padding, hover fills black. One obvious next step,
@@ -116,6 +126,7 @@ export default function AutomationDemo() {
         </div>
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
+          <p className="av-proof">Already in real use: Terry Fox Foundation volunteers create on-brand posters themselves — hours of back-and-forth became seconds.</p>
           <a className="av-btn" href="#contact-form">Ask about automation</a>
         </div>
       </div>
