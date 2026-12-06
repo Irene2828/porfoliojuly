@@ -140,6 +140,7 @@ export default function AboutStories() {
             </svg>
           </a>
         </div>
+        <div className="about-story-divider" aria-hidden="true" />
         <p className="about-hero-cta-note">
           Tap any chip below to read more short stories that made me - me.
         </p>
