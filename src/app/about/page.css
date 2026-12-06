@@ -30,19 +30,25 @@
 
 .about-hero-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  /* Same size as the homepage hero headline (Iryna, 2026-12-05/06):
-     the hero's VISIBLE headline text, measured rendered — its line
-     font-size (clamp(38.5106px, 9.6362vw, 48.4445px) in this band)
-     multiplied by the .hero-statement zoom that actually renders it
-     (1.0248 at 390–600px wide, 0.976 below 390px). The h1 element's
-     own 45.28px at 390px is overridden by the line spans and never
-     renders. Values below are the hero clamp × 1.0248. */
+  /* Same RENDERED size and style as the homepage hero headline
+     (Iryna, 2026-12-06), measured rendered at every width: the hero's
+     visible spans are Cormorant Garamond at the weight / line-height /
+     letter-spacing mirrored per band below, and their rendered size
+     is the line font-size multiplied by the factors that actually
+     render it — .hero-statement zoom (1.0248 at 390–600px, 0.976
+     below 390px), the .hero-container scale(0.88) at 1201–1599px,
+     and a chain netting ~1.0009 at 1600px+. The font-size values
+     below are the hero's rendered size divided by this page's own
+     render factor at each band (1, except the global html zoom 1.1
+     at 1600px+). Pink is Iryna's choice; alignment is right on
+     mobile and centred from the 1201px desktop band up (her
+     2026-12-06 amendment). */
   font-size: clamp(39.4657px, 9.8753vw, 49.6466px);
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: 300;
+  letter-spacing: 0.01em;
   color: #f2908f; -webkit-text-fill-color: #f2908f;
   margin-bottom: 16px;
-  line-height: 1.1;
+  line-height: 0.968;
   text-align: right;
 }
 
@@ -57,15 +63,39 @@
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
-  .about-hero-title { font-size: clamp(40px, 6vw, 50px); }
+  /* Hero size here is its own clamp(40px, 6vw, 50px) with no render
+     factors; hero style in this band: 350 / 1.08 / -0.025em. */
+  .about-hero-title { font-size: clamp(40px, 6vw, 50px); font-weight: 350; line-height: 1.08; letter-spacing: -0.025em; }
 }
 
 @media (min-width: 901px) and (max-width: 1200px) {
-  .about-hero-title { font-size: clamp(40.545px, 4.5vw, 54px); }
+  /* Hero size is its own clamp(40.545px, 4.5vw, 54px); same style
+     band as 601–900px. */
+  .about-hero-title { font-size: clamp(40.545px, 4.5vw, 54px); font-weight: 350; line-height: 1.08; letter-spacing: -0.025em; }
 }
 
 @media (min-width: 1201px) {
-  .about-hero-title { font-size: clamp(55.1931px, 4.967353vw, 70.6515px); }
+  /* Desktop: centred (Iryna, 2026-12-06). Hero style from 1201px up:
+     line-height 0.935, letter-spacing -0.016em. */
+  .about-hero-title { text-align: center; line-height: 0.935; letter-spacing: -0.016em; }
+}
+
+@media (min-width: 1201px) and (max-width: 1439px) {
+  /* Hero rendered size = clamp(55.1931px, 4.967353vw, 70.6515px)
+     × the .hero-container scale(0.88); hero weight is 300 here and
+     flips to 350 at 1440px. */
+  .about-hero-title { font-size: clamp(48.5699px, 4.371271vw, 62.1733px); font-weight: 300; }
+}
+
+@media (min-width: 1440px) and (max-width: 1599px) {
+  /* Hero size is capped: 70.6515px × 0.88 = 62.1733px rendered. */
+  .about-hero-title { font-size: 62.1733px; font-weight: 350; }
+}
+
+@media (min-width: 1600px) {
+  /* Hero rendered size is a flat 70.7159px (chain nets ~1.0009);
+     this page renders under html zoom 1.1, so 70.7159 / 1.1. */
+  .about-hero-title { font-size: 64.2872px; font-weight: 350; }
 }
 
 .about-hero-title-accent { color: #f2908f; -webkit-text-fill-color: #f2908f; }
