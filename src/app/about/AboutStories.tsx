@@ -105,31 +105,32 @@ export default function AboutStories() {
     };
   }, []);
 
-  /* Deep link (chart row 31): the homepage "Read my story →" link points to
-     /about?story=clothing-brand — open that story on arrival as the full
-     in-flow panel (not the clipped popover) and scroll it into view, so
-     the reader lands on the complete story without hunting chips. */
-  useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get('story');
-    const fromHash = window.location.hash.replace('#story-', '');
-    const slug = param || fromHash;
-    if (slug !== 'clothing-brand') return;
-    const idx = stories.findIndex((s) => s.chipLabel === 'Clothing brand');
-    if (idx < 0) return;
-    setPanelIndex(idx);
-    const t = setTimeout(() => {
-      panelRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    }, 350);
-    return () => clearTimeout(t);
-  }, []);
+  /* The full Clothing brand story now IS the page intro (Iryna, 2026-12-05):
+     it renders as plain text under the headline, so the homepage deep link
+     /about?story=clothing-brand simply lands on this page with the story
+     already visible — no panel auto-open. The chip still opens its panel
+     on click. The text is pulled from the story data below, word for word. */
+  const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
 
   return (
     <div className="about-hero-interactive" ref={containerRef}>
       <div className="about-hero-intro">
-        <h1 className="about-hero-title">How I got here: <span className="about-hero-title-accent">my story</span></h1>
-        <p className="about-hero-desc">
-          Everything I’ve studied (social sciences) or done professionally — fashion design and brand management, web design, building products with AI — reflects how I approach the problems I solve for businesses and professionals: from identifying the problem and shaping the vision for solving it, to choosing the tools and executing it beautifully — until it feels right for the business, and leaves it better.
-        </p>
+        <h1 className="about-hero-title">My story</h1>
+        {introStory && (
+          <div className="about-hero-story">
+            <p className="about-hero-desc">
+              {introStory.lead} {introStory.text}
+            </p>
+            {introStory.paras?.map((para, j) => (
+              <p
+                key={j}
+                className={para.chain ? "about-hero-desc about-hero-story-chain" : "about-hero-desc"}
+              >
+                {para.text}
+              </p>
+            ))}
+          </div>
+        )}
         <p className="about-hero-cta-note">
           <strong>Tap any chip on the page to read a short life story</strong> that made me - <em>me</em>.
         </p>
