@@ -52,11 +52,12 @@ export default function AutomationDemo() {
            audit sentence moved up so the context lands before watching.
            Set in the section's caption type — muted, quiet. */
         .av-intro {
-          margin: 16px 0 0;
+          margin: 16px auto 0;
           max-width: 760px;
           font-size: 16.5px;
           line-height: 1.65;
           color: var(--av-muted);
+          text-align: center;
         }
         .av-frame {
           margin: clamp(24px, 2.6vw, 36px) auto 0;
