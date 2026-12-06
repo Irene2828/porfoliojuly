@@ -179,7 +179,9 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
+  /* Sentence case like every button on the site (chart row 33,
+     2026-12-06) — the label text itself carries the case. */
+  text-transform: none;
   white-space: nowrap;
   text-decoration: none;
   transition: all 0.25s ease;
