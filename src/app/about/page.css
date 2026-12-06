@@ -98,6 +98,23 @@
   font-weight: 600;
 }
 
+/* Quiet hairline between the CTA and the tagline, with generous
+   breathing room over and under it (Iryna, 2026-12-06). Spans the
+   story column — same max-width as .about-hero-desc at every size
+   (621px base, 821px in the ≥992px desktop block below). */
+.about-story-divider {
+  max-width: 621px;
+  height: 1px;
+  margin: 64px auto;
+  background: rgba(201, 206, 214, 0.2);
+}
+
+@media (max-width: 820px) {
+  .about-story-divider {
+    margin: 48px auto;
+  }
+}
+
 /* CTA under the intro story: the hero primary button, centred
    (Iryna, 2026-12-05). Mirrors HeroV2's freelance .face-cta final
    treatment — gradient pill, dark ink label, quiet hover. */
@@ -476,6 +493,7 @@
   }
 
   .about-hero-desc { max-width: 821px; }
+  .about-story-divider { max-width: 821px; }
   .about-hero-cta-note {
     max-width: 608px;
   }
