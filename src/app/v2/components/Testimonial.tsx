@@ -18,11 +18,13 @@ export default function Testimonial() {
         }
         .tm-eyebrow {
           display: inline-flex; align-items: center;
-          /* Bottom margin 18px -> 77px (Iryna, 2026-12-06): the quote
-             mark below moves 59px down toward the headline; this margin
-             is the other half of that move, so the chip itself and the
-             headline both keep their absolute positions. */
-          margin: 0 0 77px; padding: 4px 10px;
+          /* Bottom margin (Iryna, 2026-12-06): 77px while the quote
+             mark hugged the headline; then 45px, so the mark rides back
+             up and its ink sits in the middle of the chip-to-headline
+             space (measured: 75px above / 11px below -> ~43px each
+             side). The mark's margin below is the other half of the
+             move, so the headline keeps its absolute position. */
+          margin: 0 0 45px; padding: 4px 10px;
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
@@ -33,14 +35,14 @@ export default function Testimonial() {
           font-size: 64px;
           line-height: 0.6;
           color: #e8b4a0;
-          /* The mark's glyph ink sits in the top of its line box, so a
-             positive margin left it floating ~70px (ink to ink) above
-             the headline. A negative margin pulls the headline's box up
-             over the mark's dead box space — headline position is
-             unchanged (the chip margin above grew by the same 59px),
-             and the ink now sits ~10px above the headline ink:
-             attached to the text, away from the chip (Iryna, 2026-12-06). */
-          margin-bottom: -25px;
+          /* The mark's glyph ink sits in the top of its line box.
+             Margin history (Iryna, 2026-12-06): a positive margin once
+             left the ink floating ~70px above the headline; -25px then
+             attached it to the text (~10px ink to ink) but too close;
+             now +7px, paired with the chip's 45px above, centres the
+             ink in the chip-to-headline space. Headline position is
+             unchanged — the two margins always sum to the same total. */
+          margin-bottom: 7px;
         }
         .tm-quote {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
@@ -66,11 +68,12 @@ export default function Testimonial() {
         .tm-rule { width: 44px; height: 1px; background: #161617; flex: none; }
         .tm-name { font-size: 12.5px; letter-spacing: 0.22em; font-weight: 600; }
         @media (max-width: 640px) {
-          /* Same quote-mark move as desktop, scaled to the 52px mark:
-             44px down (chip margin 18 -> 62, mark margin 26 -> -18),
-             headline position unchanged. */
-          .tm-eyebrow { margin-bottom: 62px; }
-          .tm-mark { font-size: 52px; margin-bottom: -18px; }
+          /* Same centred-mark geometry as desktop, scaled to the 52px
+             mark: chip margin 37px, mark margin +7px (the pair sums to
+             the same total as before, so the headline does not move);
+             measured ink: 60px above / 10px below -> ~35px each side. */
+          .tm-eyebrow { margin-bottom: 37px; }
+          .tm-mark { font-size: 52px; margin-bottom: 7px; }
           .tm-body { font-size: 16px; }
           .tm-name { font-size: 11.5px; }
         }
