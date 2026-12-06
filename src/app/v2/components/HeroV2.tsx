@@ -3072,6 +3072,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-primary-cta-stack .face-cta {
             translate: calc((100vw - 1920px) * 0.408) 0 !important;
           }
+          /* Same shift for the secondary CTA in this band (Iryna,
+             2026-12-06): without it the pair's gap ballooned to ~114px
+             at 1700px while the primary travelled alone. Mirrors the
+             >=2000px rule below, which shifts both by 34px. */
+          html body #home#home.hero-freelance .hero-ctas .btn-secondary-stacked {
+            translate: calc((100vw - 1920px) * 0.408) 0 !important;
+          }
         }
         @media (min-width: 1700px) {
           html body #home#home.hero-freelance .hero-text,
@@ -3138,6 +3145,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
           box-shadow: none !important;
+        }
+        /* One hover for the whole gradient-primary family (Iryna,
+           2026-12-06): the quiet gradient shift only — no lift, no
+           shadow, matching the footer SEND MESSAGE button. The base
+           rules add translateY(-2px) on hover; that lift is removed
+           here, while the resting >=1200px counter-scale (1.13636)
+           is preserved so the button does not change size on hover. */
+        html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
+          transform: none !important;
+        }
+        @media (min-width: 1200px) {
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
+            transform: scale(1.13636) !important;
+          }
         }
         /* Keep the supporting line clearly separated from the lead sentence
            at every responsive size. Desktop signature text ends on the
