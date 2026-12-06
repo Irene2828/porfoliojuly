@@ -8,11 +8,14 @@ const R = 3500;
 const STAGE_W = 1440;
 /* Stage geometry (Iryna, 2026-12-06): the cards first rode 101 units
    higher on a 101-unit shorter stage so the CASES chip sat ~20px above
-   them; she then asked for that chip-to-card air tripled (~59px), so
-   both values grow by the same 39 units — the captions keep the exact
-   overflow (and the section its bottom clearance) they always had. */
-const STAGE_H = 328;
-const TOP_Y = 34;
+   them; she then asked for that chip-to-card air tripled (~59px), and
+   finally unified it with every other section's eyebrow rhythm — the
+   chip now sits exactly 18px above the cards, like the other eyebrows
+   sit 18px above their headlines. STAGE_H - TOP_Y stays 294 in every
+   revision, so the captions keep the exact overflow (and the section
+   its bottom clearance) they always had. */
+const STAGE_H = 287.39;
+const TOP_Y = -6.61;
 const CARD_W = 240;
 /* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
    moved to Build Lab as a community product. The pair sits at ±3.5° —
@@ -122,7 +125,7 @@ export default function ArcCarousel() {
           position: relative;
           width: min(1760px, 100%);
           margin: 0 auto;
-          aspect-ratio: 1440 / 328;
+          aspect-ratio: 1440 / 287.39;
         }
         .ac-track {
           position: absolute;
@@ -173,7 +176,9 @@ export default function ArcCarousel() {
           color: #f4f1ec;
           font-size: 12px;
           font-weight: 500;
-          letter-spacing: 0.02em;
+          /* +0.02em looser (Iryna, 2026-12-06): every button on the page
+             breathes a touch more, this chip-button included. */
+          letter-spacing: 0.04em;
           line-height: 1;
           padding: 7px 12px;
           border-radius: 999px;
@@ -244,11 +249,11 @@ export default function ArcCarousel() {
             flex-direction: column;
             align-items: center;
             gap: 96px;
-            /* Top padding (Iryna, 2026-12-06): first 2px, so the first
-               card sat ~20px under the CASES chip; then tripled at her
-               word to 42px — with the chip's 18px bottom margin the
-               mobile chip-to-card gap is now ~60px, like desktop. */
-            padding: 42px 20px 48px;
+            /* Top padding (Iryna, 2026-12-06): 0 — with the chip's 18px
+               bottom margin the mobile chip-to-card gap is exactly
+               18px, the same eyebrow rhythm as every other section and
+               as desktop. */
+            padding: 0 20px 48px;
           }
           .ac-slot {
             position: static;
