@@ -21,14 +21,14 @@ const CARDS = [
     src: '/isabelle-desktop-flow.mp4',
     poster: '/isabelle-mobile-static.png',
     name: 'R. Guertin & Associés',
-    outcome: 'A site that sounds like her, and brings her clients.',
+    outcome: 'I noticed trust had to carry over. The legacy domain kept its weight while the flow was rebuilt to convert.',
     result: 'Calls every day from new clients — sometimes three a day.',
   },
   {
     src: '/terry-fox-flow.mp4',
     poster: '/terry-fox-desktop-static.png',
     name: 'Terry Fox Foundation',
-    outcome: 'Custom posters in seconds, not days.',
+    outcome: 'I noticed the designer was the bottleneck. I locked the design into a system volunteers could safely use themselves.',
     result: 'Hours of repetitive work became custom posters in seconds.',
   },
 ];
