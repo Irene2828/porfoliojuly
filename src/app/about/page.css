@@ -307,36 +307,22 @@
   }
 }
 
-/* Swapping motion (Iryna, 2026-12-02): same behaviour as the pricing
-   strip chips had — drift, fly out while fading, reappear at an
-   alternate offset, dwell, fade out, return. Per-chip CSS vars. */
-@keyframes about-chip-move {
-  0% { transform: translate(0, 0); opacity: 1; }
-  18% { transform: translate(var(--dx, 8px), var(--dy, 5px)); opacity: 1; }
-  30% { transform: translate(var(--fx, -70px), var(--fy, -24px)); opacity: 0; }
-  31% { transform: translate(var(--ax, 110px), var(--ay, 34px)); opacity: 0; }
-  44% { transform: translate(var(--ax, 110px), var(--ay, 34px)); opacity: 1; }
-  76% { transform: translate(calc(var(--ax, 110px) * 0.92), calc(var(--ay, 34px) * 0.92)); opacity: 1; }
-  88% { transform: translate(var(--fx, -70px), var(--fy, -24px)); opacity: 0; }
-  89% { transform: translate(0, 0); opacity: 0; }
-  100% { transform: translate(0, 0); opacity: 1; }
+/* Swapping motion (Iryna, 2026-12-06): the chips now trade places the
+   way the hero watermark words do — AboutStories.tsx measures each
+   item's home anchor and sets a transform; this transition is the
+   glide (1.8s ease-in-out, the hero's own timing). The 2026-12-02 CSS
+   cycle that drifted, faded out and teleported the chips is gone:
+   opacity never leaves 1, no chip ever leaves the screen, and the
+   glide is the only motion. The glide lives on the item (the chip's
+   wrapper) so the popover rides with its chip. */
+.story-item {
+  transition: transform 1.8s ease-in-out;
 }
 
-.story-item-0 .story-chip { --dx: 8px; --dy: 5px; --fx: -70px; --fy: -24px; --ax: 110px; --ay: 34px; animation: about-chip-move 18s ease-in-out infinite; }
-.story-item-1 .story-chip { --dx: -7px; --dy: 6px; --fx: 80px; --fy: -18px; --ax: -120px; --ay: 30px; animation: about-chip-move 20s ease-in-out -7s infinite; }
-.story-item-2 .story-chip { --dx: 9px; --dy: -5px; --fx: -60px; --fy: 60px; --ax: 100px; --ay: -40px; animation: about-chip-move 17s ease-in-out -3s infinite; }
-.story-item-3 .story-chip { --dx: -8px; --dy: -4px; --fx: 70px; --fy: 55px; --ax: -105px; --ay: -36px; animation: about-chip-move 21s ease-in-out -11s infinite; }
-.story-item-4 .story-chip { --dx: 7px; --dy: 7px; --fx: -80px; --fy: 30px; --ax: 90px; --ay: 44px; animation: about-chip-move 19s ease-in-out -5s infinite; }
-.story-item-5 .story-chip { --dx: -9px; --dy: 5px; --fx: 60px; --fy: -50px; --ax: -95px; --ay: -30px; animation: about-chip-move 22s ease-in-out -14s infinite; }
-.story-item-6 .story-chip { animation: chipFloatC 4.6s ease-in-out 2.0s infinite; }
-
-.story-item:hover .story-chip {
-  animation-play-state: paused;
-}
-
-.story-item.is-active .story-chip {
-  animation: none !important;
-  transform: none !important;
+@media (prefers-reduced-motion: reduce) {
+  .story-item {
+    transition: none;
+  }
 }
 
 /* Popover card opening under/next to chip */
