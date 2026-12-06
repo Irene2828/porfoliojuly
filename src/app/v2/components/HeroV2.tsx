@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import '@/app/components/Hero.css';
 import './HeroFreelanceResponsive.css';
 import { openContact } from '@/app/components/ContactModal';
@@ -10,6 +11,58 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
   const isWebsites = variant === 'websites';
   const isTools = variant === 'tools';
   const isFreelance = variant === 'freelance';
+  /* Watermark words swap (Iryna, 2026-12-05): a few seconds after load the
+     three words quietly glide to each other's anchor spots and keep cycling,
+     so all three carry equal weight. Deltas are measured from the words' own
+     layout positions (offsetLeft/offsetTop ignore transforms), which makes
+     the same code correct for the desktop and mobile anchor sets.
+     prefers-reduced-motion: no swap, words stay at their home anchors. */
+  const wmRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!isFreelance) return;
+    const wrap = wmRef.current;
+    if (!wrap) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const words = Array.from(wrap.querySelectorAll<HTMLElement>('.hero-wm'));
+    if (words.length !== 3) return;
+    let homes: Array<{ x: number; y: number }> = [];
+    let cycle = 0;
+    let startTimer = 0;
+    let swapInterval = 0;
+    let resizeTimer = 0;
+    const apply = () => {
+      words.forEach((word, i) => {
+        const target = homes[(i + cycle) % words.length];
+        const home = homes[i];
+        if (!target || !home) return;
+        word.style.transform = `translate(${target.x - home.x}px, ${target.y - home.y}px)`;
+      });
+    };
+    const measure = () => {
+      homes = words.map((word) => ({ x: word.offsetLeft, y: word.offsetTop }));
+      apply();
+    };
+    measure();
+    startTimer = window.setTimeout(() => {
+      cycle = 1;
+      measure();
+      swapInterval = window.setInterval(() => {
+        cycle = (cycle + 1) % words.length;
+        measure();
+      }, 6500);
+    }, 2500);
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(measure, 200);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.clearTimeout(startTimer);
+      window.clearTimeout(resizeTimer);
+      if (swapInterval) window.clearInterval(swapInterval);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [isFreelance]);
   const heroVisualSrc = isTools ? '/assets/poster-tool/01-details-and-download.png' : heroImage.src;
   const heroVisualAlt = isTools ? 'Terry Fox Foundation poster generator' : 'Iryna Sheremeta';
     
@@ -3330,35 +3383,72 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: inherit !important;
           }
         }
-        /* Freelance hero caption: match the muted role line in the header,
-           centred directly beneath the portrait. */
-        html body #home#home.hero-freelance .hero-portrait-caption {
+        /* Freelance hero watermark words (Iryna, 2026-12-05): strategy /
+           design / build scattered around the portrait as quiet watermarks
+           (brand pink + beige at 12% opacity), replacing the straight grey
+           caption. A few seconds after load the words slowly trade places
+           (JS-driven transform glide, 1.8s ease-in-out, long rests between
+           swaps) so all three carry equal weight; prefers-reduced-motion
+           keeps them perfectly still. */
+        html body #home#home.hero-freelance .hero-watermark-words {
           position: absolute !important;
-          top: calc(100% + 12px) !important;
-          left: 50% !important;
-          width: max-content !important;
-          max-width: calc(100vw - 2rem) !important;
-          transform: translateX(-50%) !important;
-          color: var(--header-title-color, rgba(201, 206, 214, 0.77)) !important;
-          -webkit-text-fill-color: var(--header-title-color, rgba(201, 206, 214, 0.77)) !important;
-          font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
-          font-size: 13.26px !important;
-          font-weight: 400 !important;
-          letter-spacing: 0.03em !important;
-          line-height: 1.2 !important;
-          text-align: center !important;
-          white-space: nowrap !important;
-          z-index: 4 !important;
+          inset: 0 !important;
           pointer-events: none !important;
+          z-index: 3 !important;
         }
-        @media (min-width: 1201px) {
-          html body #home#home.hero-freelance .hero-portrait-caption {
-            font-size: 14.586px !important;
-          }
+        html body #home#home.hero-freelance .hero-wm {
+          position: absolute !important;
+          font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+          font-weight: 600 !important;
+          letter-spacing: -0.01em !important;
+          line-height: 1 !important;
+          white-space: nowrap !important;
+          opacity: 0.12 !important;
+          pointer-events: none !important;
+          transition: transform 1.8s ease-in-out !important;
+          will-change: transform;
+        }
+        html body #home#home.hero-freelance .hero-wm-strategy {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+          font-size: 54px !important;
+          top: calc(100% + 6px) !important;
+          left: -95% !important;
+        }
+        html body #home#home.hero-freelance .hero-wm-design {
+          color: #d6b792 !important;
+          -webkit-text-fill-color: #d6b792 !important;
+          font-size: 40px !important;
+          top: calc(100% + 120px) !important;
+          left: 55% !important;
+        }
+        html body #home#home.hero-freelance .hero-wm-build {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+          font-size: 30px !important;
+          top: calc(100% + 215px) !important;
+          left: -55% !important;
         }
         @media (max-width: 820px) {
-          html body #home#home.hero-freelance .hero-portrait-caption {
-            font-size: 13.931px !important; /* mobile only: +2% then +3% over the 13.26px base (Iryna, 2026-12-04) */
+          html body #home#home.hero-freelance .hero-wm-strategy {
+            font-size: 38px !important;
+            top: calc(100% + 2px) !important;
+            left: -52% !important;
+          }
+          html body #home#home.hero-freelance .hero-wm-design {
+            font-size: 29px !important;
+            top: calc(100% + 48px) !important;
+            left: 30% !important;
+          }
+          html body #home#home.hero-freelance .hero-wm-build {
+            font-size: 22px !important;
+            top: 30% !important;
+            left: -115% !important;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          html body #home#home.hero-freelance .hero-wm {
+            transition: none !important;
           }
         }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
@@ -3845,7 +3935,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             ) : (
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
-            {isFreelance ? <div className="hero-portrait-caption">Strategy. Design. Build.</div> : null}
+            {isFreelance ? (
+              <div className="hero-watermark-words" ref={wmRef}>
+                <span className="hero-wm hero-wm-strategy">strategy</span>
+                <span className="hero-wm hero-wm-design">design</span>
+                <span className="hero-wm hero-wm-build">build</span>
+              </div>
+            ) : null}
           </div>
 
           <span className="hero-hover-surface" aria-hidden="true"></span>
