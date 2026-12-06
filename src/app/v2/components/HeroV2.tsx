@@ -3037,6 +3037,29 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             translate: 34px 0 !important;
           }
         }
+        /* Hero proof line (chart row 30, 2026-12-05): one quiet line
+           under the hero body — place, languages, one real result.
+           No badges, no counts. Sits inside .hero-text so it follows
+           the column's translate at every width band. */
+        html body #home#home.hero-freelance .hero-proof-line {
+          margin: 1.45rem 0 0 !important;
+          max-width: 580px;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          font-size: 13.5px !important;
+          font-weight: 400 !important;
+          line-height: 1.65 !important;
+          letter-spacing: 0.01em !important;
+          color: rgba(201, 206, 214, 0.82) !important;
+          -webkit-text-fill-color: rgba(201, 206, 214, 0.82) !important;
+        }
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-proof-line {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            text-align: center;
+            font-size: 13px !important;
+          }
+        }
                 /* Large screens (1600+): hero content slightly smaller so it sits
            against the hero viewport the way it does at 1440 (Iryna, 2026-12-03).
            Content only - the hero section height and layout are untouched. */
@@ -3759,6 +3782,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     </>
                   )}
                 </p>
+                {isFreelance ? (
+                  <p className="hero-proof-line">Montreal area · Sites and tools in English and French · Recent result: daily client calls for Isabelle Guertin, sometimes three a day.</p>
+                ) : null}
               </div>
 
               {/* CTAs: left-aligned with headline */}
