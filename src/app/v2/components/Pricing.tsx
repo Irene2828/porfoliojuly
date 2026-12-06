@@ -129,7 +129,7 @@ export default function Pricing() {
     t.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
   };
   return (
-    <section className="pk-section" aria-label="Pricing">
+    <section className="pk-section" aria-label="Pricing" data-reveal>
       <style>{`
         .pk-section {
           --pk-bg: #EFE9E2;
@@ -191,7 +191,10 @@ export default function Pricing() {
           margin: 0;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           font-size: clamp(37.42px, 4.116vw, 58px);
-          line-height: 1.05;
+          /* Line-height 1.08 (row 37, 2026-12-06): matches the other
+             58px section heads (Automation / How I Work / FAQ); it was
+             the lone 1.05. */
+          line-height: 1.08;
           font-weight: 500;
           letter-spacing: -0.01em;
         }
@@ -221,9 +224,10 @@ export default function Pricing() {
           margin-top: 28px;
           background: #ffffff; color: var(--pk-ink);
           border: 1px solid rgba(23, 22, 20, 0.14);
-          /* Letter-spacing +0.02em (Iryna, 2026-12-06), page-wide
-             button loosening. */
-          font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em;
+          /* Letter-spacing aligned to the 0.0079em button spec
+             (row 37, 2026-12-06); it sat at 0.01em from the page-wide
+             loosening while the card buttons landed on 0.0079em. */
+          font-size: 14.5px; font-weight: 600; letter-spacing: 0.0079em;
           text-decoration: none;
           padding: 12px 26px;
           border-radius: 999px;
@@ -397,9 +401,9 @@ export default function Pricing() {
           <div className="pk-intro">
             <span className="pk-eyebrow">Services</span>
             <h2 className="pk-h">
-              CUSTOM SITE, AGENT
+              Custom site, agent
               <br />
-              <span className="pk-g">OR WORKFLOW?</span>
+              <span className="pk-g">or workflow?</span>
             </h2>
             <p>Start with a simple site, or build the system your business grows on.</p>
             <a className="pk-btn-dark" href="#contact-form">Tell me what you need built</a>
