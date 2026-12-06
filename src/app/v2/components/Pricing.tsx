@@ -296,8 +296,8 @@ export default function Pricing() {
           position: absolute; inset: 0; z-index: 2;
           display: block; text-decoration: none;
         }
-        /* Bar and pill as one centred column (Iryna, 2026-12-05): the
-           grey bar carries only its text; the pill hangs centred under
+        /* Frame and pill as one centred column (Iryna, 2026-12-05): the
+           frame carries only its text; the pill hangs centred under
            it in the black band. */
         .pk-strip-stack {
           position: absolute; left: 50%; top: 44px; transform: translateX(-50%);
@@ -307,33 +307,36 @@ export default function Pricing() {
         .pk-strip-bar {
           width: 100%;
           display: flex; align-items: center;
-          background: rgba(252, 252, 251, 0.78);
-          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+          /* Outlined frame, not a filled bar (Iryna, 2026-12-06): a
+             whisper of tint over the dark ground, a quiet 1px light
+             outline, white text — centred. Same box, same position. */
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid rgba(255, 255, 255, 0.28);
           border-radius: 12px;
           padding: 13px 20px;
-          font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--pk-ink);
-          text-align: left;
+          font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF;
+          text-align: center;
         }
-        .pk-strip-text { flex: 1 1 auto; }
+        .pk-strip-text { flex: 1 1 auto; text-align: center; }
         .pk-audit-pill {
           flex: none;
-          background: #FFFFFF; color: var(--pk-ink);
+          /* Price-card button metrics (Iryna, 2026-12-06), light at
+             rest on the dark band: off-white fill, ink text. No
+             transition anywhere on this block — the hover answers
+             instantly, exactly like .pk-card-btn. */
+          background: #F4F1EC; color: #121316;
+          border: 1px solid #F4F1EC;
           border-radius: 999px;
-          padding: 10px 18px;
-          font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em;
+          padding: 14px 20px;
+          font-size: 14.5px; font-weight: 600;
           white-space: nowrap;
-          transition: background-color 0.25s ease, color 0.25s ease;
         }
-        .pk-strip-hit:hover .pk-audit-pill { background: var(--pk-ink); color: #FFFFFF; }
-        @media (prefers-reduced-motion: reduce) {
-          .pk-audit-pill { transition: none; }
-        }
+        .pk-strip-hit:hover .pk-audit-pill { background: #FFFFFF; border-color: #FFFFFF; }
         @media (max-width: 700px) {
-          /* Mobile: text centred in the bar, pill centred under it;
-             the whole strip stays the tap target. */
-          .pk-strip-bar { padding: 16px; text-align: center; }
-          .pk-strip-text { text-align: center; }
-          .pk-audit-pill { text-align: center; padding: 12px 18px; }
+          /* Mobile: roomier frame padding; the whole strip stays the
+             tap target. */
+          .pk-strip-bar { padding: 16px; }
+          .pk-audit-pill { padding: 14px 20px; }
         }
         /* Dots exist only on mobile, where they signal the card row scrolls. */
         .pk-dots { display: none; }
