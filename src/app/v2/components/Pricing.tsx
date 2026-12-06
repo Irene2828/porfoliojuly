@@ -285,6 +285,7 @@ export default function Pricing() {
         }
         .pk-card-btn {
           display: flex; align-items: center; justify-content: center;
+          gap: 0.45rem;
           margin-top: 16px;
           background: transparent; color: var(--pk-ink);
           border: 1px solid var(--pk-ink);
@@ -314,7 +315,7 @@ export default function Pricing() {
         .pk-strip-stack {
           position: absolute; left: 50%; top: 44px; transform: translateX(-50%);
           width: min(1180px, calc(100% - 40px));
-          display: flex; flex-direction: column; align-items: center; gap: 16px;
+          display: flex; flex-direction: column; align-items: center; gap: 32px;
         }
         .pk-strip-bar {
           width: 100%;
@@ -324,7 +325,7 @@ export default function Pricing() {
              outline, white text — centred. Same box, same position. */
           background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 12px;
+          border-radius: 999px;
           padding: 13px 20px;
           font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF;
           text-align: center;
@@ -332,6 +333,7 @@ export default function Pricing() {
         .pk-strip-text { flex: 1 1 auto; text-align: center; }
         .pk-audit-pill {
           flex: none;
+          display: inline-flex; align-items: center; gap: 0.45rem;
           /* Price-card button metrics (Iryna, 2026-12-06), light at
              rest on the dark band: off-white fill, ink text. No
              transition anywhere on this block — the hover answers
@@ -418,6 +420,10 @@ export default function Pricing() {
                   href="#contact-form"
                 >
                   {plan.cta}
+                  <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                    <polyline points="7 7 17 7 17 17"></polyline>
+                  </svg>
                 </a>
               </article>
             ))}
@@ -445,7 +451,13 @@ export default function Pricing() {
             <span className="pk-strip-bar">
               <span className="pk-strip-text">Not sure where to start? Ask about a $350 CAD audit — fully credited toward your build within 30 days</span>
             </span>
-            <span className="pk-audit-pill">Ask about an audit &rarr;</span>
+            <span className="pk-audit-pill">
+              Ask about an audit
+              <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </span>
           </span>
         </a>
       </div>
