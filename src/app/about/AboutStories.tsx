@@ -216,7 +216,7 @@ export default function AboutStories() {
         )}
         <div className="about-story-cta-wrap">
           <a href="#contact-form" className="about-story-cta">
-            <span>TELL ME WHAT YOU NEED BUILT</span>
+            <span>Tell me what you need built</span>
             <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
