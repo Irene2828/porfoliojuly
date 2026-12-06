@@ -6,8 +6,12 @@ import { CASE_STUDIES } from './caseStudyContent';
 
 const R = 3500;
 const STAGE_W = 1440;
-const STAGE_H = 390;
-const TOP_Y = 96;
+/* Stage tightened (Iryna, 2026-12-06): the cards ride 101 units higher
+   and the stage is 101 units shorter, so the CASES chip sits ~20px
+   above the cards while the captions keep the exact overflow (and the
+   section its bottom clearance) they had on the 390 stage. */
+const STAGE_H = 289;
+const TOP_Y = -5;
 const CARD_W = 240;
 /* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
    moved to Build Lab as a community product. The pair sits at ±3.5° —
@@ -117,7 +121,7 @@ export default function ArcCarousel() {
           position: relative;
           width: min(1760px, 100%);
           margin: 0 auto;
-          aspect-ratio: 1440 / 390;
+          aspect-ratio: 1440 / 289;
         }
         .ac-track {
           position: absolute;
@@ -239,7 +243,10 @@ export default function ArcCarousel() {
             flex-direction: column;
             align-items: center;
             gap: 96px;
-            padding: 64px 20px 48px;
+            /* Top padding 64px -> 2px (Iryna, 2026-12-06): with the
+               chip's 18px bottom margin the first card now sits the
+               standard ~20px under the CASES chip on mobile too. */
+            padding: 2px 20px 48px;
           }
           .ac-slot {
             position: static;
