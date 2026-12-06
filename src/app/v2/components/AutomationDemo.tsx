@@ -30,6 +30,9 @@ export default function AutomationDemo() {
           line-height: 1.08;
           font-weight: 500;
           letter-spacing: -0.01em;
+          /* Centred over the video (Iryna, 2026-12-05): the header
+             block reads as one centred unit with the intro under it. */
+          text-align: center;
         }
         .av-h .av-g { color: #A79E92; }
         /* Win over the global peach section-heading rules in index.css */
@@ -96,8 +99,11 @@ export default function AutomationDemo() {
         }
         /* CTA under the caption (chart row 32): same pill language as the
            pricing card buttons — black outline on the light section,
-           generous padding, hover fills black. One obvious next step,
-           spaced to belong to the caption block above it. */
+           generous padding. One obvious next step, spaced to belong to
+           the caption block above it. Hover unified with .pk-card-btn
+           (Iryna, 2026-12-05): the same quiet 4% ink wash, text and
+           border unchanged, no transition — one hover behaviour for
+           every black-outline pill on a light ground. */
         .av-btn {
           display: inline-flex; align-items: center; justify-content: center;
           margin-top: 24px;
@@ -107,12 +113,8 @@ export default function AutomationDemo() {
           text-decoration: none;
           padding: 14px 30px;
           border-radius: 999px;
-          transition: background-color 0.25s ease, color 0.25s ease;
         }
-        .av-btn:hover { background: var(--av-ink); color: #FFFFFF; }
-        @media (prefers-reduced-motion: reduce) {
-          .av-btn { transition: none; }
-        }
+        .av-btn:hover { background: rgba(18, 17, 15, 0.04); }
         @media (max-width: 640px) {
           .av-lead { font-size: 16.5px; }
           .av-intro { font-size: 15.5px; }
