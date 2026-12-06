@@ -3931,7 +3931,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             )}
             {isFreelance ? (
               <svg className="hero-portrait-arc" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                <path d="M 12.08 18.18 A 49.5 49.5 0 1 1 12.08 81.82" fill="none" stroke="rgba(201, 206, 214, 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+                <path d="M 12.08 18.18 A 49.5 49.5 0 1 1 23.04 91.51" fill="none" stroke="rgba(201, 206, 214, 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
               </svg>
             ) : null}
             {isFreelance ? (
