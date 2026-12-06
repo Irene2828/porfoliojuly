@@ -6,7 +6,9 @@ import type { CaseStudy } from './caseStudyContent';
 /* Case-study reader for the homepage case screens (chart row 27).
    Follows the site's own modal language (ContactModal): dark panel,
    hairline border, circular close, dim scrim — flat, no shadow.
-   The texts come from caseStudyContent.ts, verbatim. */
+   The texts come from caseStudyContent.ts (chart row 34: scannable
+   bullet sections — Challenge / Decision / Result — under one lead
+   line; the facts are the approved row 27 texts). */
 
 export default function CaseStudyModal({
   study,
@@ -111,14 +113,38 @@ export default function CaseStudyModal({
         .csm-p {
           margin: 0 0 1.15rem;
           font-size: 16px; line-height: 1.7;
-          color: rgba(244, 241, 236, 0.85);
         }
+        /* The body-text colour lives on one grouped rule, so the lead
+           paragraph and the bullets always share it. */
+        .csm-p, .csm-li { color: rgba(244, 241, 236, 0.85); }
         .csm-p:last-child { margin-bottom: 0; }
         .csm-lead { font-size: 17.5px; color: #f4f1ec; }
         .csm-builtwith {
           font-size: 13.5px; line-height: 1.6;
           color: rgba(244, 241, 236, 0.55);
           margin: 0 0 1.4rem;
+        }
+        /* Bullet sections (chart row 34): labels in the kicker's quiet
+           system; bullets are a minimal peach dot with a hanging
+           indent — the site's list marker, no icon bullets. */
+        .csm-section { margin-top: 1.65rem; }
+        .csm-section-label {
+          font-size: 11px; font-weight: 600;
+          letter-spacing: 0.14em; text-transform: uppercase;
+          color: rgba(244, 241, 236, 0.5);
+          margin: 0 0 0.55rem;
+        }
+        .csm-list { list-style: none; margin: 0; padding: 0; }
+        .csm-li {
+          position: relative;
+          padding-left: 20px;
+          margin-bottom: 0.5rem;
+          font-size: 16px; line-height: 1.65;
+        }
+        .csm-li:last-child { margin-bottom: 0; }
+        .csm-li::before {
+          content: "•"; position: absolute; left: 3px; top: 0;
+          color: #f2908f; font-weight: 700;
         }
         @media (max-width: 760px) {
           .csm-overlay { padding: 0.75rem; }
@@ -127,6 +153,7 @@ export default function CaseStudyModal({
           .csm-title { font-size: 23px; }
           .csm-body { padding: 0.3rem 1.4rem 1.9rem; }
           .csm-p { font-size: 15.5px; }
+          .csm-li { font-size: 15.5px; }
           .csm-lead { font-size: 16.5px; }
         }
       `}</style>
@@ -148,20 +175,22 @@ export default function CaseStudyModal({
           </button>
         </div>
         <div className="csm-body">
-          {study.paragraphs.map((para, i) => {
-            if (para.startsWith('Built with:')) {
-              return (
-                <p className="csm-builtwith" key={i}>
-                  {para}
-                </p>
-              );
-            }
-            return (
-              <p className={i === 0 ? 'csm-p csm-lead' : 'csm-p'} key={i}>
-                {para}
-              </p>
-            );
-          })}
+          {study.builtWith ? (
+            <p className="csm-builtwith">{study.builtWith}</p>
+          ) : null}
+          <p className="csm-p csm-lead">{study.lead}</p>
+          {study.sections.map((section) => (
+            <div className="csm-section" key={section.label}>
+              <p className="csm-section-label">{section.label}</p>
+              <ul className="csm-list">
+                {section.bullets.map((bullet) => (
+                  <li className="csm-li" key={bullet}>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </div>
