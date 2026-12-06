@@ -97,10 +97,10 @@ export default function ArcCarousel() {
            clipped by the section edge (chart row 30, 2026-12-05).
            Sized from measured overflow across widths. */
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 176px; }
+          .ac-section { padding-bottom: 179px; }
         }
         @media (min-width: 1101px) {
-          .ac-section { padding-bottom: 100px; }
+          .ac-section { padding-bottom: 103px; }
         }
         .ac-stage {
           position: relative;
@@ -196,7 +196,10 @@ export default function ArcCarousel() {
           color: #12110F;
         }
         .ac-cap-result {
-          margin-top: 3px;
+          /* Doubled air above the result line (Iryna, 2026-12-06):
+             3px -> 6px, both cards. The section's bottom room below
+             grew by the same 3px so the lines keep their clearance. */
+          margin-top: 6px;
           font-size: 15px;
           line-height: 1.45;
           color: #6F675C;
