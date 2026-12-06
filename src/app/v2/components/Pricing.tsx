@@ -176,7 +176,7 @@ export default function Pricing() {
         .pk-h {
           margin: 0;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(40px, 4.4vw, 62px);
+          font-size: clamp(37.42px, 4.116vw, 58px);
           line-height: 1.05;
           font-weight: 500;
           letter-spacing: -0.01em;
