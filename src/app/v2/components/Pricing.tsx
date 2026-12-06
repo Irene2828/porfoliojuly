@@ -135,7 +135,11 @@ export default function Pricing() {
           --pk-bg: #EFE9E2;
           --pk-card: #FFFFFF;
           --pk-ink: #12110F;
-          --pk-gray: #A79E92;
+          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading
+             tone span measured 2.19:1 on this section's beige ground —
+             under the 3:1 large-text floor; #8D8172 passes at 3.16:1 on
+             beige (3.81:1 on white), same warm tone family. */
+          --pk-gray: #8D8172;
           --pk-muted: #6F675C;
           --pk-line-soft: #EDE7DD;
           /* Beige ground fades into white from left to right (Iryna,
@@ -209,8 +213,8 @@ export default function Pricing() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.pk-section h2.pk-h .pk-g {
-          color: #A79E92 !important;
-          -webkit-text-fill-color: #A79E92 !important;
+          color: #8D8172 !important;
+          -webkit-text-fill-color: #8D8172 !important;
         }
         .pk-intro p {
           margin: 22px 0 0;
@@ -235,7 +239,9 @@ export default function Pricing() {
         .pk-btn-dark:hover { background: rgba(18, 17, 15, 0.04); }
         .pk-scroll-hint {
           margin-top: 34px;
-          font-size: 13px; font-weight: 500; color: var(--pk-gray);
+          /* Small text takes the passing muted tone, not the heading
+             gray (WCAG 2.2 AA, chart row 38). */
+          font-size: 13px; font-weight: 500; color: var(--pk-muted);
           display: flex; align-items: center; gap: 8px;
         }
         .pk-track {
@@ -278,7 +284,9 @@ export default function Pricing() {
         .pk-card-desc { margin: 16px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--pk-muted); }
         .pk-scope-label {
           margin: 22px 4px 0;
-          font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pk-gray);
+          /* Small label text takes the passing muted tone, not the
+             heading gray (WCAG 2.2 AA, chart row 38). */
+          font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pk-muted);
         }
         .pk-scope { list-style: none; margin: 12px 4px 0; padding: 0; }
         .pk-scope li {
@@ -387,13 +395,25 @@ export default function Pricing() {
              view, so the row reads as scrollable at a glance. */
           .pk-card { flex-basis: min(320px, 78vw); }
           .pk-strip { height: 300px; }
-          .pk-dots { display: flex; justify-content: center; gap: 8px; margin-top: 2px; }
+          /* Dot gap 8px -> 16px and the button box is 24px tall with the
+             visible pill drawn by ::before (WCAG 2.2 AA 2.5.8, chart
+             row 38): the 8px dots measured 8x8px targets. The pill's
+             size, colour and width animation are unchanged; only the
+             hit area and the spacing between targets grew. */
+          .pk-dots { display: flex; justify-content: center; gap: 16px; margin-top: 2px; }
           .pk-dot {
-            width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
-            background: rgba(18, 17, 15, 0.22); cursor: pointer;
-            transition: background-color 0.3s ease, width 0.3s ease;
+            width: 8px; height: 24px; border: none; padding: 0;
+            background: transparent; cursor: pointer; position: relative;
+            transition: width 0.3s ease;
           }
-          .pk-dot-on { background: var(--pk-ink); width: 22px; }
+          .pk-dot::before {
+            content: ""; position: absolute; left: 0; right: 0; top: 50%;
+            height: 8px; transform: translateY(-50%); border-radius: 999px;
+            background: rgba(18, 17, 15, 0.22);
+            transition: background-color 0.3s ease;
+          }
+          .pk-dot-on { width: 22px; }
+          .pk-dot-on::before { background: var(--pk-ink); }
         }
       `}</style>
       <div className="pk-wrap">
