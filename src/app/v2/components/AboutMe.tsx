@@ -6,19 +6,24 @@ export default function AboutMe() {
           /* Top continues the FAQ ground above it (that section's
              gradient ends in full #EFE9E2); from there this section
              fades vertically into white, so it ends with white against
-             the dark footer (Iryna, 2026-12-05). The fade reaches full
-             white at ~42% of the height (Iryna, 2026-12-06: sooner, so
-             the text reads on a lighter ground) — a multi-stop
-             ease-out ramp, sampled monotonic, no band where it lands.
-             The whole lower half, including the bottom padding zone,
-             is full white. Bottom padding is doubled against the
-             original clamp(72px, 8vw, 110px) at her word (2026-12-05).
-             Same tokens as Faq. */
+             the dark footer (Iryna, 2026-12-05). The ramp is the exact
+             mirror of the FAQ section's own profile (Iryna, 2026-12-06:
+             the beige-to-white rendition must be no more abrupt than
+             the white-to-beige one above it): FAQ runs white -> beige
+             linearly over the first 55% of its height, so this runs
+             beige -> white linearly over the first 55% of its own
+             height — the earlier ease-out multi-stop did most of its
+             travelling in the first quarter and read as a band. The
+             whole lower 45%, including the doubled bottom padding
+             zone, is full white, so the text still reads on the
+             lighter ground she asked for. Bottom padding is doubled
+             against the original clamp(72px, 8vw, 110px) at her word
+             (2026-12-05). Same tokens as Faq. */
           --am-bg: #EFE9E2;
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: linear-gradient(180deg, var(--am-bg) 0%, #F6F2EE 8%, #FAF8F6 16%, #FDFCFB 24%, #FEFEFE 32%, #FFFFFF 42%, #FFFFFF 100%);
+          background: linear-gradient(180deg, var(--am-bg) 0%, #FFFFFF 55%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
