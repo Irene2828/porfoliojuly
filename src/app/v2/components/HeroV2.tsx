@@ -654,6 +654,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transform-origin: bottom left !important;
           }
         }
+        /* Button case system (chart row 33, 2026-12-06): buttons read in
+           sentence case, like the rest of the site — only eyebrow/kicker
+           labels stay uppercase. index.css still forces uppercase on
+           .face-cta / .btn-secondary-stacked (and the primary's span)
+           with !important; these scoped rules outrank it at every width.
+           The DOM labels themselves carry the sentence case, so no
+           transform is wanted on the hero CTAs at all. */
+        .v2-theme .hero-ctas-outside .face-cta,
+        .v2-theme .hero-ctas-outside a.btn-secondary-stacked {
+          text-transform: none !important;
+        }
+        .v2-theme .hero-ctas-outside .face-cta .hero-cta-label,
+        .v2-theme .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
+          text-transform: none !important;
+        }
         /* Primary CTA: matching prefooter pill button style (mixed beige & peach gradient, border-radius: 40px) */
         @media (min-width: 901px) {
           .v2-theme .hero-ctas-outside .prefooter-btn-primary,
@@ -665,7 +680,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-family: var(--font-label), sans-serif !important;
             font-size: 0.72rem !important;
             font-weight: 700 !important;
-            text-transform: uppercase !important;
+            text-transform: none !important;
             letter-spacing: 0.08em !important;
             height: 3.01rem !important;
             padding: 0 1.74rem !important;
@@ -3942,7 +3957,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       className="btn prefooter-btn-primary face-cta"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                     >
-                      <span className="hero-cta-label">TELL ME WHAT YOU NEED BUILT</span>
+                      <span className="hero-cta-label">Tell me what you need built</span>
                       <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
@@ -3964,7 +3979,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   </a>
                 )}
                 <a href={isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'SEE HOW I WORK' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
                 </a>
               </div>
             </div>
