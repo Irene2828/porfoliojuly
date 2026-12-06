@@ -116,9 +116,9 @@ export default function CaseStudyModal({
         }
         /* The body-text colour lives on one grouped rule, so the lead
            paragraph and the bullets always share it. */
-        .csm-p, .csm-li { color: rgba(244, 241, 236, 0.85); }
+        .csm-p, .csm-li { color: #c9c7c2; }
         .csm-p:last-child { margin-bottom: 0; }
-        .csm-lead { font-size: 17.5px; color: #f4f1ec; }
+        .csm-lead { font-size: 17.5px; color: #c9c7c2; }
         .csm-builtwith {
           font-size: 13.5px; line-height: 1.6;
           color: rgba(244, 241, 236, 0.55);
