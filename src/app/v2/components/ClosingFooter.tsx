@@ -251,7 +251,7 @@ export default function ClosingFooter() {
           <div className="cf-right">
             <span className="cf-eyebrow">Contact</span>
             <div className="cf-cta-label">
-              SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
+              Send your problem my way <span className="cf-arr" aria-hidden="true">&darr;</span>
             </div>
             <p className="cf-intro">
               Tell me what you need built or fixed. I read and reply to every message myself.
@@ -278,7 +278,7 @@ export default function ClosingFooter() {
                 aria-hidden="true"
               />
               <button className="cf-btn" type="submit" disabled={status.kind === 'sending'}>
-                SEND MESSAGE
+                Send message
               </button>
               {status.kind === 'success' || status.kind === 'error' ? (
                 <div className={`cf-status cf-status-${status.kind}`} role="status">
