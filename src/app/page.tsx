@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './portfolio-home.css';
 import Header from './components/Header';
 import HeroV2 from './v2/components/HeroV2';
-import WhoStrip from './v2/components/WhoStrip';
 import ArcCarousel from './v2/components/ArcCarousel';
 import ProofStrip from './v2/components/ProofStrip';
 import Testimonial from './v2/components/Testimonial';
@@ -35,8 +34,6 @@ export default function HomePage() {
         <ScrollReveal />
         <Header />
         <HeroV2 variant="freelance" />
-
-        <WhoStrip />
 
         <ArcCarousel />
 
