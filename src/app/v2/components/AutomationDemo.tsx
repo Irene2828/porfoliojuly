@@ -80,6 +80,25 @@ export default function AutomationDemo() {
           line-height: 1.65;
           color: var(--av-muted);
         }
+        /* CTA under the caption (chart row 32): same pill language as the
+           pricing card buttons — black outline on the light section,
+           generous padding, hover fills black. One obvious next step,
+           spaced to belong to the caption block above it. */
+        .av-btn {
+          display: inline-flex; align-items: center; justify-content: center;
+          margin-top: 24px;
+          background: transparent; color: var(--av-ink);
+          border: 1px solid var(--av-ink);
+          font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+          text-decoration: none;
+          padding: 14px 30px;
+          border-radius: 999px;
+          transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        .av-btn:hover { background: var(--av-ink); color: #FFFFFF; }
+        @media (prefers-reduced-motion: reduce) {
+          .av-btn { transition: none; }
+        }
         @media (max-width: 640px) {
           .av-lead { font-size: 16.5px; }
           .av-sub { font-size: 15.5px; }
@@ -93,6 +112,7 @@ export default function AutomationDemo() {
         <div className="av-copy">
           <p className="av-lead">Custom built — means it runs for your needs, your business, your clients.</p>
           <p className="av-sub">I audit your routine and build it <em>for you to own and run in the background.</em> While you focus on more strategic tasks.</p>
+          <a className="av-btn" href="#contact-form">Ask about automation</a>
         </div>
       </div>
     </section>
