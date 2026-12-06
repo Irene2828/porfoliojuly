@@ -176,9 +176,12 @@
   border-radius: 999px;
   box-shadow: none;
   font-family: var(--font-label), sans-serif;
-  font-size: 0.72rem;
+  /* Text size and letter spacing match the price-card buttons
+     (Iryna, 2026-12-06): 0.90625rem (14.5px) / 0.0079em, up from
+     0.72rem / 0.08em. */
+  font-size: 0.90625rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.0079em;
   /* Sentence case like every button on the site (chart row 33,
      2026-12-06) — the label text itself carries the case. */
   text-transform: none;
@@ -190,9 +193,9 @@
 .about-story-cta span {
   color: #121316;
   -webkit-text-fill-color: #121316;
-  font-size: 0.72rem;
+  font-size: 0.90625rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.0079em;
   white-space: nowrap;
   display: inline-block;
   line-height: 1;
@@ -215,11 +218,13 @@
   .about-story-cta {
     height: 3.25rem;
     padding: 0 1.88rem;
-    font-size: 0.78rem;
+    /* Same 14.5px as the price-card buttons on mobile too (Iryna,
+       2026-12-06) — was 0.78rem. */
+    font-size: 0.90625rem;
     gap: 0.49rem;
   }
   .about-story-cta span {
-    font-size: 0.78rem;
+    font-size: 0.90625rem;
   }
   .about-story-cta svg {
     width: 11px;
