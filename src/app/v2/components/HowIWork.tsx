@@ -21,6 +21,24 @@ export default function HowIWork() {
           padding: clamp(64px, 7vw, 100px) 0;
           scroll-margin-top: 88px;
         }
+        /* The eyebrow chip takes 40px of the top air (Iryna, 2026-12-06).
+           This section's top padding is in practice forced by a legacy
+           global rule in index.css — .v2-theme #how-it-works {
+           padding-top: var(--section-entry-space) !important } — so the
+           clamp above never applied (measured: 5.1rem at every width).
+           The compensation meets that rule on its own terms and tracks
+           the same variable, so the total top spacing is unchanged. */
+        .v2-theme #how-it-works.hw-section {
+          padding-top: calc(var(--section-entry-space, 5.1rem) - 40px) !important;
+        }
+        .hw-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
+        }
         .hw-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
           .hw-wrap { max-width: 1267.2px; padding: 0 28.16px; }
@@ -89,6 +107,7 @@ export default function HowIWork() {
         }
       `}</style>
       <div className="hw-wrap">
+        <span className="hw-eyebrow">Process</span>
         <h2 className="hw-h">
           How I <span className="hw-g">work</span>
         </h2>
