@@ -10,6 +10,7 @@ import AutomationDemo from './v2/components/AutomationDemo';
 import Pricing from './v2/components/Pricing';
 import HowIWork from './v2/components/HowIWork';
 import Faq from './v2/components/Faq';
+import AboutMe from './v2/components/AboutMe';
 import ClosingFooter from './v2/components/ClosingFooter';
 import ScrollReveal from './v2/components/ScrollReveal';
 import ClientWrapper from './components/ClientWrapper';
@@ -52,6 +53,8 @@ export default function HomePage() {
         <HowIWork />
 
         <Faq />
+
+        <AboutMe />
 
         <ClosingFooter />
       </div>
