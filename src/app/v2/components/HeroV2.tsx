@@ -3360,17 +3360,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: inherit !important;
           }
         }
-        /* Portrait ring (Iryna, 2026-12-05, from grounding mockup C —
-           ring only, she refused the shelf line): one faint silver
-           hairline circle floating 10px off the portrait, concentric
-           with it, so the photo sits grounded instead of floating.
-           Static; sits behind the portrait and the watermark words. */
-        html body #home#home.hero-freelance .hero-image-container::before {
-          content: '' !important;
+        /* Portrait arc (Iryna, 2026-12-05, replacing the closed ring from
+           grounding mockup C): one faint silver hairline arc floating
+           10px off the portrait, concentric with it — solid and
+           uninterrupted across the whole right side, cut only on the
+           left: an ~80° gap centred on the left point, ends symmetric
+           above/below it with round caps, so the curve reads as
+           intentionally unfinished. Inline SVG (one explicit arc
+           path carries the geometry — no dash pattern, so nothing
+           can re-tile); static; sits behind the portrait and the
+           watermark words. */
+        html body #home#home.hero-freelance .hero-portrait-arc {
           position: absolute !important;
           inset: -10px !important;
-          border-radius: 50% !important;
-          border: 1px solid rgba(201, 206, 214, 0.18) !important;
+          width: calc(100% + 20px) !important;
+          height: calc(100% + 20px) !important;
+          max-width: none !important;
+          overflow: visible !important;
           pointer-events: none !important;
           z-index: 1 !important;
         }
@@ -3923,6 +3929,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             ) : (
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
+            {isFreelance ? (
+              <svg className="hero-portrait-arc" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <path d="M 12.08 18.18 A 49.5 49.5 0 1 1 12.08 81.82" fill="none" stroke="rgba(201, 206, 214, 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+              </svg>
+            ) : null}
             {isFreelance ? (
               <div className="hero-watermark-words" ref={wmRef}>
                 <span className="hero-wm hero-wm-strategy">strategy</span>
