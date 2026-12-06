@@ -73,14 +73,16 @@ export default function ClosingFooter() {
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
           margin: 0;
-          /* Section-heading font (Iryna, 2026-12-01): same sans as the
-             Pricing / FAQ / How I work headings, not the hero serif.
-             One touch less bold: 400. */
-          font-family: var(--font-body);
-          font-weight: 400;
+          /* Display serif (row 37, 2026-12-06): the headline joins
+             the Cormorant display family at weight 350 / line-height
+             0.935, like the hero and "My story"; it was the sans at
+             400 / 1.22, outside both headline families. Size clamp
+             and the quiet/bright tone split are unchanged. */
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-weight: 350;
           /* 10% smaller than the original clamp(34px, 3.6vw, 51px) (Iryna, 2026-12-01). */
           font-size: clamp(30.6px, 3.24vw, 45.9px);
-          line-height: 1.22;
+          line-height: 0.935;
           color: #f4f1ec;
         }
         /* Apple-style quiet tail on dark (mockup, Iryna, 2026-12-02): only
@@ -98,8 +100,9 @@ export default function ClosingFooter() {
           display: block;
           width: fit-content;
           margin-top: 0.95em;
-          /* Same as the headline sentence (Iryna, 2026-12-01): same sans,
-             same weight, no italic serif. */
+          /* Same as the headline sentence (Iryna, 2026-12-01): inherits
+             the headline's family and weight (the display serif since
+             row 37, 2026-12-06), no italic. */
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
