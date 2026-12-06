@@ -52,6 +52,18 @@ export default function Faq() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
           padding: clamp(64px, 7vw, 104px) 0 clamp(72px, 8vw, 110px);
+          /* The eyebrow chip takes 40px of the top air (Iryna,
+             2026-12-06), so the section's total top spacing is
+             unchanged. */
+          padding-top: calc(clamp(64px, 7vw, 104px) - 40px);
+        }
+        .fq-eyebrow {
+          display: inline-flex; align-items: center;
+          margin: 0 0 18px; padding: 4px 10px;
+          border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
+          background: transparent;
+          font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; line-height: 1.2; color: #55504A;
         }
         .fq-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -130,6 +142,7 @@ export default function Faq() {
         }
       `}</style>
       <div className="fq-wrap">
+        <span className="fq-eyebrow">FAQ</span>
         <div className="fq-head">
           <h2 className="fq-h">
             Questions, <span className="fq-g">answered</span>
