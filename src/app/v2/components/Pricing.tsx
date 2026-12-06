@@ -23,6 +23,7 @@ const PLANS: Plan[] = [
       'One-page landing page — from $1,800',
       'Small business site, up to 5 pages — from $2,500',
       'Built with AI agents under my direction',
+      'Light competitive check before design direction.',
       'Custom UI/UX — no template',
       'Modern, fast and easy to index',
       '1–3 revision rounds',
@@ -40,6 +41,7 @@ const PLANS: Plan[] = [
     desc: 'Medium-size businesses and complex niches where the site has to work as a system, not a brochure.',
     scope: [
       'Everything in Simple',
+      'Competitive research — what rivals promise, where trust breaks, and where you can win.',
       'Full site architecture',
       'SEO and structured data',
       'Design system',
