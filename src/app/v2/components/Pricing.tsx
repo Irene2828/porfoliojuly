@@ -219,7 +219,9 @@ export default function Pricing() {
           margin-top: 28px;
           background: #ffffff; color: var(--pk-ink);
           border: 1px solid rgba(23, 22, 20, 0.14);
-          font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
+          /* Letter-spacing +0.02em (Iryna, 2026-12-06), page-wide
+             button loosening. */
+          font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em;
           text-decoration: none;
           padding: 12px 26px;
           border-radius: 999px;
@@ -289,6 +291,11 @@ export default function Pricing() {
           margin-top: 16px;
           background: transparent; color: var(--pk-ink);
           border: 1px solid var(--pk-ink);
+          /* Letter-spacing +0.02em rendered (Iryna, 2026-12-06): this
+             button carried no rule of its own and inherited body's
+             -0.176px; 0.0079em lands the rendered value exactly
+             +0.02em above that, like every other button on the page. */
+          letter-spacing: 0.0079em;
           font-size: 14.5px; font-weight: 600; text-decoration: none;
           padding: 14px 20px; border-radius: 999px;
         }
@@ -322,14 +329,18 @@ export default function Pricing() {
         .pk-strip-bar {
           width: 100%;
           display: flex; align-items: center;
-          /* Outlined frame, not a filled bar (Iryna, 2026-12-06): a
-             whisper of tint over the dark ground, a quiet 1px light
-             outline, white text — centred. Same box, same position. */
-          background: rgba(255, 255, 255, 0.04);
+          /* Outlined frame, not a filled bar — de-buttoned (Iryna,
+             2026-12-06): no fill at all and the modest 12px radius it
+             had originally, so the frame can never be mistaken for a
+             button; the pill rounding it briefly wore did exactly
+             that on mobile. Quiet 1px light outline, white text —
+             centred. Same box, same position. Letter-spacing loosened
+             +0.02em with every button on the page. */
+          background: transparent;
           border: 1px solid rgba(255, 255, 255, 0.28);
-          border-radius: 999px;
+          border-radius: 12px;
           padding: 13px 20px;
-          font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: #FFFFFF;
+          font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #FFFFFF;
           text-align: center;
         }
         .pk-strip-text { flex: 1 1 auto; text-align: center; }
@@ -344,6 +355,9 @@ export default function Pricing() {
           border: 1px solid #F4F1EC;
           border-radius: 999px;
           padding: 14px 20px;
+          /* Letter-spacing +0.02em rendered (Iryna, 2026-12-06):
+             same inherited-body situation as .pk-card-btn. */
+          letter-spacing: 0.0079em;
           font-size: 14.5px; font-weight: 600;
           white-space: nowrap;
         }
