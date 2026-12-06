@@ -92,8 +92,15 @@ export default function ArcCarousel() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
         }
+        /* The captions hang below the fixed-ratio stage; the section
+           needs real bottom room or the outcome lines' last line is
+           clipped by the section edge (chart row 30, 2026-12-05).
+           Sized from measured overflow across widths. */
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 68px; }
+          .ac-section { padding-bottom: 176px; }
+        }
+        @media (min-width: 1101px) {
+          .ac-section { padding-bottom: 100px; }
         }
         .ac-stage {
           position: relative;

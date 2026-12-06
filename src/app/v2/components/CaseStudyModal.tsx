@@ -120,21 +120,6 @@ export default function CaseStudyModal({
           color: rgba(244, 241, 236, 0.55);
           margin: 0 0 1.4rem;
         }
-        .csm-proof {
-          margin-top: 1.9rem; padding-top: 1.4rem;
-          border-top: 1px solid #2a2c31;
-        }
-        .csm-proof-head {
-          margin: 0 0 0.7rem;
-          font-size: 13px; font-weight: 600; line-height: 1.55;
-          color: rgba(244, 241, 236, 0.7);
-        }
-        .csm-proof-line {
-          margin: 0 0 0.35rem;
-          font-size: 13.5px; line-height: 1.6;
-          color: rgba(244, 241, 236, 0.5);
-        }
-        .csm-proof-line:last-child { margin-bottom: 0; }
         @media (max-width: 760px) {
           .csm-overlay { padding: 0.75rem; }
           .csm-panel { max-height: calc(100dvh - 1.5rem); border-radius: 16px; }
@@ -164,19 +149,6 @@ export default function CaseStudyModal({
         </div>
         <div className="csm-body">
           {study.paragraphs.map((para, i) => {
-            if (para.startsWith('Proof layer')) {
-              const lines = para.split('\n');
-              return (
-                <div className="csm-proof" key={i}>
-                  <p className="csm-proof-head">{lines[0]}</p>
-                  {lines.slice(1).map((line, j) => (
-                    <p className="csm-proof-line" key={j}>
-                      {line}
-                    </p>
-                  ))}
-                </div>
-              );
-            }
             if (para.startsWith('Built with:')) {
               return (
                 <p className="csm-builtwith" key={i}>

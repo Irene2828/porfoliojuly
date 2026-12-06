@@ -1,6 +1,7 @@
 /* Case-study modal texts — verbatim from Iryna's chart row 27
-   («Завдання», 2026-12-05). Do not edit the wording here; the
-   [TO CONFIRM] proof-layer placeholders are hers to replace. */
+   («Завдання», 2026-12-05). Do not edit the wording here.
+   The draft proof layer was removed 2026-12-05 (chart row 30):
+   no placeholder text ships in the reader. */
 
 export interface CaseStudy {
   id: string;
@@ -29,8 +30,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Privacy and legal content are separate pages, not modals. Each has its own URL, can be found and linked directly, and is easy to return to. Better for SEO, better for UX, and better for trust in a regulated market.",
       "And the contact flow follows how Isabelle actually works. She loves calls, so the call button is always there and easy to tap. For people who would rather write, the form solves the problem for now. No booking system she did not ask for.",
       "What changed: within weeks of launch, Isabelle was receiving calls from potential clients every day, sometimes as many as three a day. A search snapshot on 17 November 2026 had the site first for her name and first for the generic service query.",
-      "In her words: “Your website is so effective that I'm now receiving calls every day from potential clients looking for assistance with their claims — sometimes as many as three a day! I guess I'll have to learn to say no… at least once in a while!”",
-      "Proof layer — draft, replace placeholders before publishing**\n- Role: [TO CONFIRM — strategy, design, build, launch]\n- Timeline: [TO CONFIRM]\n- Artifacts to show: first live sketch · comment feature in context · highlighted + scrollable full review · two-column About with timeline · separate legal pages · always-visible call button + form\n- AI workflow: [TO CONFIRM — where AI helped build/test; AI-search layer shipped on the site]\n- Result: calls every day, sometimes three a day; first in the 17 November 2026 search snapshot"
+      "In her words: “Your website is so effective that I'm now receiving calls every day from potential clients looking for assistance with their claims — sometimes as many as three a day! I guess I'll have to learn to say no… at least once in a while!”"
 ],
   },
   {
@@ -44,8 +44,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Then real use changed the tool.",
       "The first version had fields, not an edit mode. A more advanced volunteer needed to add small text the fields did not allow and scale it so the poster would still look right. So I built “Figma lite”: a sidebar with only the essential controls, named in natural language for a non-designer. Add a line. Change text size, letter spacing, line spacing, position, and alignment. Two rules stay locked: the font cannot change, and the poster image cannot change.",
       "Sign-in came the same way. At first, anyone could use, edit, and download. Then a manager needed to save changes and come back later, so Firebase was added: save as a new draft or replace the current version.",
-      "The more the tool is used, the more feedback improves it. The result stays the same: no more email chains, no more wasted back-and-forth, no designer time spent on work a tool can do.",
-      "Proof layer — draft, replace placeholders before publishing**\n- Role: [TO CONFIRM — product design, build, iteration with the team]\n- Timeline: [TO CONFIRM]\n- Artifacts to show: fields-only first version · Figma-lite sidebar · saved drafts\n- AI workflow: [TO CONFIRM — where AI helped build/test, what stays deterministic in the tool]\n- Result: hours and days of back-and-forth became a poster finished in seconds; [TO CONFIRM — posters/events/team usage]"
+      "The more the tool is used, the more feedback improves it. The result stays the same: no more email chains, no more wasted back-and-forth, no designer time spent on work a tool can do."
 ],
   },
 ];
