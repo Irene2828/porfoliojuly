@@ -159,11 +159,13 @@ export default function ClosingFooter() {
           width: 78%;
           min-width: 340px;
           /* Brand peach gradient, same as the hero CTA (Iryna, 2026-12-01:
-             gradient again, not frosted white). Size stays large. */
+             gradient again, not frosted white). Text size and letter
+             spacing match the price-card buttons (Iryna, 2026-12-06):
+             14.5px / 0.0079em, up from 12.5px / 0.2em. */
           background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
           color: #121316;
           font: inherit;
-          font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em;
+          font-size: 14.5px; font-weight: 600; letter-spacing: 0.0079em;
           padding: 16px 34px;
           border: 1px solid rgba(0, 0, 0, 0.06);
           border-radius: 999px;
