@@ -136,7 +136,14 @@ export default function Pricing() {
           --pk-gray: #A79E92;
           --pk-muted: #6F675C;
           --pk-line-soft: #EDE7DD;
-          background: var(--pk-bg);
+          /* Beige ground fades into white from left to right (Iryna,
+             2026-12-05): solid beige up to the first price card's left
+             edge, then a gradient to white at the section's right edge.
+             --fade-x is that card edge — fitted per breakpoint band to
+             the grid geometry and checked against measured card
+             positions at 1000–2560px. */
+          --fade-x: calc(54% - 135px);
+          background: linear-gradient(90deg, var(--pk-bg) 0, var(--pk-bg) var(--fade-x), #FFFFFF 100%);
           color: var(--pk-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -145,6 +152,19 @@ export default function Pricing() {
         .pk-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
           .pk-wrap { max-width: 1267.2px; padding: 0 28.16px; }
+        }
+        /* Fade-start positions per layout band (see .pk-section note). */
+        @media (min-width: 1920px) {
+          .pk-section { --fade-x: calc(50% - 226px); }
+        }
+        @media (min-width: 1700px) and (max-width: 1919px) {
+          .pk-section { --fade-x: calc(50% - 205px); }
+        }
+        @media (min-width: 901px) and (max-width: 1267px) {
+          .pk-section { --fade-x: calc(502px + 4vw); }
+        }
+        @media (max-width: 900px) {
+          .pk-section { --fade-x: 32px; }
         }
         .pk-grid {
           display: grid;
