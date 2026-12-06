@@ -2288,3 +2288,37 @@ h1, h2, h3, h4, h5, h6 {
     max-width: 1584px !important;
   }
 }
+
+/* Accessibility (WCAG 2.2 AA, chart row 38, 2026-12-06): skip link +
+   one visible keyboard-focus style for the whole site. Rest states are
+   untouched — these rules only appear under keyboard focus. The peach
+   outline matches the focus style the case cards and modal close
+   buttons already used. Form fields keep their own focus treatment
+   (border colour change), so they are not in the selector list. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 4000;
+  background: #f2908f;
+  color: #121316;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 12px;
+  outline: none;
+}
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #f2908f;
+  outline-offset: 2px;
+}
