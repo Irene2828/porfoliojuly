@@ -41,7 +41,7 @@ const PLANS: Plan[] = [
     desc: 'Medium-size businesses and complex niches where the site has to work as a system, not a brochure.',
     scope: [
       'Everything in Simple',
-      'Competitive research — what rivals promise, where trust breaks, and where you can win.',
+      'Competitive research — what competitors promise, where trust breaks, and where you can win.',
       'Full site architecture',
       'SEO and structured data',
       'Design system',
