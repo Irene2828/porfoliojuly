@@ -40,7 +40,10 @@ export default function Faq() {
           --fq-bg: #EFE9E2;
           --fq-panel: #FFFFFF;
           --fq-ink: #12110F;
-          --fq-gray: #A79E92;
+          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading
+             tone word measured 2.64:1 — under the 3:1 large-text floor;
+             #8D8172 passes at 3.81:1 with the same warm tone. */
+          --fq-gray: #8D8172;
           --fq-muted: #6F675C;
           --fq-line: #E3DBCF;
           --fq-line-soft: #EDE7DD;
@@ -90,8 +93,8 @@ export default function Faq() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.fq-section h2.fq-h .fq-g {
-          color: #A79E92 !important;
-          -webkit-text-fill-color: #A79E92 !important;
+          color: #8D8172 !important;
+          -webkit-text-fill-color: #8D8172 !important;
         }
         .fq-side {
           flex: none; padding-bottom: 8px;
