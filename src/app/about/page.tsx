@@ -20,6 +20,8 @@ export default function AboutPage() {
           <AboutStories />
         </main>
 
+        <div className="about-footer-divider" aria-hidden="true" />
+
         <ClosingFooter />
       </div>
     </ClientWrapper>
