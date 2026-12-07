@@ -294,6 +294,10 @@ export default function ContactModal() {
               {status === 'error' ? <p className="contact-modal-error" role="alert">{error}</p> : null}
               <button type="submit" className="contact-modal-submit" disabled={status === 'sending'}>
                 <span>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft: '0.45rem', transform: 'translateY(-0.5px)', flex: 'none' }}>
+                  <path d="M22 2 L2.5 9.8 L10.5 13.5 L14.8 22 Z" />
+                  <path d="M10.5 13.5 L22 2" />
+                </svg>
               </button>
               <p className="contact-modal-alt">
                 Prefer email? <a href="mailto:iryna@irynasheremeta.com">iryna@irynasheremeta.com</a>
