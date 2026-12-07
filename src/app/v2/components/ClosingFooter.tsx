@@ -176,6 +176,10 @@ export default function ClosingFooter() {
         }
         .cf-btn:hover { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
         .cf-btn[disabled] { opacity: 0.65; cursor: default; }
+        /* Send icon inside the submit (Iryna, 2026-12-06): the label and
+           the drawn paper plane sit in one inline-flex row, the same
+           0.45rem gap pattern as the site's ↗ buttons. */
+        .cf-btn-in { display: inline-flex; align-items: center; gap: 0.45rem; }
         .cf-status { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
         .cf-status-success { color: #a8d5a2; }
         .cf-status-error { color: #f0a3a3; }
@@ -249,6 +253,15 @@ export default function ClosingFooter() {
           .cf-right { padding-top: 0; }
           .cf-btn { width: 100%; min-width: 0; }
         }
+        /* Mobile only (Iryna, 2026-12-06): half the air between the
+           footer headline and the CONTACT chip. At 390px the rendered
+           gap measured 173px — the stacked columns' 48px flex gap plus
+           the 125px chip margin parked in the ≤900px block above. The
+           margin drops to 38.5px, so the rendered gap at 390px halves
+           to 86.5px. Widths above 820px keep the values they had. */
+        @media (max-width: 820px) {
+          .cf-eyebrow { margin-top: 38.5px; }
+        }
       `}</style>
       <div className="cf-wrap">
         <div className="cf-cols">
@@ -289,7 +302,13 @@ export default function ClosingFooter() {
                 aria-hidden="true"
               />
               <button className="cf-btn" type="submit" disabled={status.kind === 'sending'}>
-                Send message
+                <span className="cf-btn-in">
+                  Send message
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: 'translateY(-0.5px)' }}>
+                    <path d="M22 2 L2.5 9.8 L10.5 13.5 L14.8 22 Z" />
+                    <path d="M10.5 13.5 L22 2" />
+                  </svg>
+                </span>
               </button>
               {status.kind === 'success' || status.kind === 'error' ? (
                 /* Errors announce assertively, success politely
