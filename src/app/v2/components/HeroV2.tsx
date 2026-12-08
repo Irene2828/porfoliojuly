@@ -3875,6 +3875,29 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: calc(1.395rem * 0.7938) !important;
           }
         }
+        /* Desktop headline -10% (Iryna, 2026-12-08, approved from the
+           mock): every headline value below is exactly 0.9x the +5%
+           block above in its band — clamp(44.1px, 6.3vw, 52.5px) at
+           821-900, 4.725vw at 901-1200 and clamp(61.0029px,
+           5.4902327vw, 78.0885px) at >=1201. Headline only: the body
+           paragraph sizes from the +5% block stand. The transform /
+           zoom scale chain is untouched, so rendered sizes shrink the
+           same 10%. Mobile <=820px is not covered and stays as it was. */
+        @media (min-width: 821px) and (max-width: 900px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(39.69px, 5.67vw, 47.25px) !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: 4.2525vw !important;
+          }
+        }
+        @media (min-width: 1201px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(54.90261px, 4.9412094vw, 70.27965px) !important;
+          }
+        }
         /* ============================================================
            Headline stroke + letter-spacing (Iryna, 2026-12-08): the
            homepage hero headline takes the approved "confident"
