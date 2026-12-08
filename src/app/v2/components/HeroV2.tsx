@@ -740,30 +740,33 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transform: translateY(-2px) scale(1.13636) !important;
           }
         }
-        /* Button text size unified with the price-card buttons (Iryna,
-           2026-12-06): the gradient primaries rendered at 0.72rem
-           desktop / 0.78rem mobile (11.52px / 12.48px) against the
-           price cards' 14.5px — visibly smaller. Declared here at
-           0.90625rem (14.5px) with the price cards' own 0.0079em
-           letter-spacing, on the button and its label span, after both
-           size blocks above so it wins at equal specificity. Scale
-           math: at >=1200px the hero container's 0.88 scale and the
-           button's 1.13636 counter-scale cancel (net 1.0), so 14.5px
-           declared renders 14.5px; at >=1600px the freelance copy
-           column's net factor is 1.034 (its scale: 0.94 property
-           combined with a transform scale(1.1)), so the freelance
-           primary is compensated by 1/1.034 below (0.90625rem / 1.034
-           = 0.87645rem = 14.0232px declared, rendering 14.5px).
-           Letter-spacing is in em, so it tracks the size through
-           every scale. */
+        /* Button text size (Iryna, 2026-12-06; hero primary raised
+           2026-12-07): the gradient primaries first matched the
+           price-card buttons at 14.5px rendered; the HERO primary
+           alone now renders at 16px with weight 600 (the footer
+           submit and the /about CTA stay at 14.5px in their own
+           files). Declared here at 1rem (16px) with the price cards'
+           0.0079em letter-spacing, on the button and its label span,
+           after both size blocks above so it wins at equal
+           specificity. Scale math: at >=1200px the hero container's
+           0.88 scale and the button's 1.13636 counter-scale cancel
+           (net 1.0), so 16px declared renders 16px; at >=1600px the
+           freelance copy column's net factor is 1.034 (its scale:
+           0.94 property combined with a transform scale(1.1)), so
+           the freelance primary is compensated by 1/1.034 below
+           (1rem / 1.034 = 0.96712rem = 15.474px declared, rendering
+           16px). Letter-spacing is in em, so it tracks the size
+           through every scale. */
         .v2-theme .hero-ctas-outside .prefooter-btn-primary,
         .v2-theme .hero-ctas-outside .face-cta {
-          font-size: 0.90625rem !important;
+          font-size: 1rem !important;
+          font-weight: 600 !important;
           letter-spacing: 0.0079em !important;
         }
         .v2-theme .hero-ctas-outside .prefooter-btn-primary span,
         .v2-theme .hero-ctas-outside .face-cta span {
-          font-size: 0.90625rem !important;
+          font-size: 1rem !important;
+          font-weight: 600 !important;
           letter-spacing: 0.0079em !important;
         }
         @media (min-width: 1600px) {
@@ -771,7 +774,35 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 0.87645rem !important;
+            font-size: 0.96712rem !important;
+          }
+        }
+        /* Secondary CTA size (Iryna, 2026-12-07): +2px rendered over
+           the index.css 12.47px base at every width, through the same
+           scale compensation as the primary. The link carries no
+           counter-scale, so its declared size is grossed up by the
+           hero chain factor of its band: 1.0 up to 600px (14.47px
+           declared), 0.88 at 1201-1599px (14.743px declared) and
+           0.88 x 1.034 at >=1600px (14.658px declared) — landing at
+           +2.00px rendered at 390, 1440 and 1700 alike. The
+           601-1200px tablet matching rules further below stay as
+           they are; colour, weight and letter-spacing unchanged. */
+        @media (max-width: 600px) {
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+            font-size: 14.47px !important;
+          }
+        }
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+            font-size: 14.743px !important;
+          }
+        }
+        @media (min-width: 1600px) {
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
+          html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+            font-size: 14.658px !important;
           }
         }
         /* Secondary CTA in hero: match headline unbolded text rgba(255, 255, 255, 0.8) */
