@@ -80,37 +80,43 @@ export default function ClosingFooter() {
              and the quiet/bright tone split are unchanged. */
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-weight: 350;
-          /* 10% smaller than the original clamp(34px, 3.6vw, 51px) (Iryna, 2026-12-01). */
-          font-size: clamp(30.6px, 3.24vw, 45.9px);
+          /* Size copied from the About Me headline (.am-h) so the two
+             render identically at every width (Iryna, 2026-12-08);
+             line-height stays the footer's own serif 0.935 — About
+             Me's 1.08 belongs to its sans treatment and is not
+             imported. Previously clamp(30.6px, 3.24vw, 45.9px). */
+          font-size: clamp(29.94px, 3.2928vw, 46.4px);
           line-height: 0.935;
           /* +0.01em over the global h1-h6 tracking (Iryna, 2026-12-08):
              -0.01em here replaces the inherited -0.02em, matching the
              hero headline's tiny letter-spacing increase. */
           letter-spacing: -0.01em;
-          color: #f4f1ec;
+          /* Base tone is the first sentence's white (2026-12-08); the
+             spans below carry both tones explicitly. */
+          color: #ffffff;
         }
-        /* The middle of the sentence was a quiet alpha-0.55 tone until
-           2026-12-07, when Iryna asked for the hero's exact treatment:
-           bright phrases peach, everything else the hero's white. */
-        /* Bright phrases in the hero's peach (Iryna, 2026-12-07): "Stop
-           envisioning" and "Let me build it for you," match "websites & AI
-           solutions" in the hero; the rest of the headline is the hero's
-           white #ffffff, no grey. */
-        .cf-h .cf-peach { color: #f2908f; }
+        /* Tone split mirrors the About Me headline (Iryna, 2026-12-08):
+           first sentence pure white #ffffff, second sentence the quiet
+           grey #8D8172 of About Me's .am-h-q span — no peach in the
+           headline anymore. (Class names are historical: .cf-peach now
+           carries white, .cf-fix / .cf-sub carry the grey.) */
+        .cf-h .cf-peach { color: #ffffff; }
         .cf-h .cf-q { color: #ffffff; }
         .cf-h .cf-fix-word { color: #f4f1ec; }
         /* Confident stroke (Iryna, 2026-12-08): 0.8px in each span's
            own colour, declared on the spans themselves — the global
            h1-h6 rule zeroes the h2's own stroke (!important), which
-           the spans would otherwise inherit and stay unstroked. */
-        .cf-h .cf-peach, .cf-h .cf-fix {
-          -webkit-text-stroke-width: 0.8px !important;
-          -webkit-text-stroke-color: #f2908f !important;
-          paint-order: stroke fill;
-        }
-        .cf-h .cf-q, .cf-h .cf-sub {
+           the spans would otherwise inherit and stay unstroked.
+           Restroked 2026-12-08 to the new tone split: white spans
+           stroke white, grey spans stroke #8D8172. */
+        .cf-h .cf-peach, .cf-h .cf-q {
           -webkit-text-stroke-width: 0.8px !important;
           -webkit-text-stroke-color: #ffffff !important;
+          paint-order: stroke fill;
+        }
+        .cf-h .cf-fix, .cf-h .cf-sub {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #8D8172 !important;
           paint-order: stroke fill;
         }
         .cf-h .cf-fix-word {
@@ -121,7 +127,7 @@ export default function ClosingFooter() {
         /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
            comma, on its own row but inside the same paragraph - inline,
            no block gap. */
-        .cf-h .cf-sub { color: #ffffff; }
+        .cf-h .cf-sub { color: #8D8172; }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -132,9 +138,9 @@ export default function ClosingFooter() {
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
-          /* Peach like the hero accent (Iryna, 2026-12-07): the two bright
-             phrases of the headline take the hero's #f2908f. */
-          color: #f2908f;
+          /* Quiet grey #8D8172, the second About Me sentence's tone
+             (Iryna, 2026-12-08); was the hero's peach #f2908f. */
+          color: #8D8172;
           /* Underline removed (Iryna, 2026-12-02). */
           border-bottom: none;
           padding-bottom: 2px;
@@ -143,10 +149,10 @@ export default function ClosingFooter() {
           margin-top: 0;
           margin-bottom: 20px;
           font-size: 13px; letter-spacing: 0.26em; font-weight: 600;
-          /* Flat quiet grey, no gradient (Iryna, 2026-12-07): the label
-             takes the footer's quiet label grey, same as the CONTACT
-             chip text above it. */
-          color: #C9CED6;
+          /* Back to brand peach (Iryna, 2026-12-08): text and arrow in
+             #f2908f, in harmony with the gradient button; size and
+             letter-spacing unchanged from the grey era. */
+          color: #f2908f;
         }
         /* Eyebrow chip over the form column (Iryna, 2026-12-06): the
            shared section-chip system, dark-ground variant. */
@@ -159,7 +165,7 @@ export default function ClosingFooter() {
           text-transform: uppercase; line-height: 1.2; color: #C9CED6;
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
-        .cf-cta-label .cf-arr { color: #C9CED6; -webkit-text-fill-color: #C9CED6; }
+        .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
         /* Letter-spacing: body's inherited -0.011em plus a very slight
            +0.01em opening (Iryna, 2026-12-07) = -0.001em. */
         .cf-intro { font-size: 17.5px; line-height: 1.6; letter-spacing: -0.001em; color: #c9c7c2; max-width: 460px; margin: 0; }
