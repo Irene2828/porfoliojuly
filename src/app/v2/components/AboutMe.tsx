@@ -7,13 +7,15 @@ export default function AboutMe() {
              gradient ends in full #EFE9E2); from there this section
              fades vertically into white, so it ends with white against
              the dark footer (Iryna, 2026-12-05). Ramp updated at her
-             word (2026-12-07): more of the section white, not just the
-             bottom — full white is reached by 30% of the height and
-             held to the end, with the travel eased over multi-stop
-             blends (0% beige, 10% #F5F2EE, 20% #FBF9F7, 30% white) so
-             the transition stays smooth and gentle, no band edge. This
-             supersedes the earlier 55% linear mirror of the FAQ
-             profile. The lower 70%, including the doubled bottom
+             word (2026-12-07, later the same evening): the transition
+             to white happens even earlier, so the section sits almost
+             entirely on white — full white is reached by 15% of the
+             height and held to the end, with the travel eased over
+             multi-stop blends (0% beige, 4% #F5F1EC, 8% #F9F7F4,
+             12% #FCFBF9, 15% white) so the transition stays smooth
+             and gentle, no band edge. This supersedes the same-day
+             30% profile and the earlier 55% linear mirror of the FAQ
+             profile. The lower 85%, including the doubled bottom
              padding zone, is full white. Bottom padding is doubled
              against the original clamp(72px, 8vw, 110px) at her word
              (2026-12-05). Same tokens as Faq. */
@@ -21,7 +23,7 @@ export default function AboutMe() {
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: linear-gradient(180deg, var(--am-bg) 0%, #F5F2EE 10%, #FBF9F7 20%, #FFFFFF 30%, #FFFFFF 100%);
+          background: linear-gradient(180deg, #EFE9E2 0%, #F5F1EC 4%, #F9F7F4 8%, #FCFBF9 12%, #FFFFFF 15%, #FFFFFF 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -56,10 +58,12 @@ export default function AboutMe() {
           margin: 0;
           font-family: 'Cormorant Garamond', Georgia, serif;
           font-size: clamp(38px, 4.4vw, 64px);
-          /* Display treatment (row 37, 2026-12-06): weight 350 and
-             line-height 0.935, the same as the hero / testimonial /
-             "My story" serif; this headline sat at 500 / 1.12. */
-          line-height: 0.935; font-weight: 350; letter-spacing: 0;
+          /* Display treatment (row 37, 2026-12-06): line-height
+             0.935, the same as the hero / testimonial / "My story"
+             serif; this headline sat at 500 / 1.12. Weight 400 since
+             2026-12-07 (variant 3 approved by Iryna — the 350 read
+             too thin; plain weight, no text-stroke). */
+          line-height: 0.935; font-weight: 400; letter-spacing: 0;
           color: var(--am-ink);
         }
         .am-h .am-h-q { color: var(--am-muted); }
@@ -77,13 +81,14 @@ export default function AboutMe() {
           color: #6F675C !important;
           -webkit-text-fill-color: #6F675C !important;
         }
-        /* Weight 350 must beat index.css's blanket
+        /* Weight 400 must beat index.css's blanket
            ".v2-theme section:not(#home) h2 { font-weight: 500
            !important }" — mirroring its :not(#home) selector gives
-           this rule the higher specificity (row 37, 2026-12-06). */
+           this rule the higher specificity (row 37, 2026-12-06;
+           weight raised 350 → 400 at Iryna's word, 2026-12-07). */
         .v2-theme section:not(#home) h2.am-h,
         .v2-theme section:not(#home) h2.am-h .am-h-q {
-          font-weight: 350 !important;
+          font-weight: 400 !important;
         }
         .am-copy p {
           margin: 0 0 18px;
