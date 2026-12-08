@@ -1,7 +1,10 @@
 /* Isabelle Guertin case-study page — mockup v3 system on a white page:
-   Cormorant Garamond display + Plus Jakarta Sans, ink text, keyword
-   accents in the muted greyish, visual panels in brand black, peach
-   only as the functional brand accent. Flat, no shadows. */
+   Cormorant Garamond display for the case HERO headline only + Plus
+   Jakarta Sans for everything else (section headings use the homepage
+   sans section-heading treatment), ink text, keyword accents in the
+   muted greyish, visual panels in brand black, peach only as the
+   functional brand accent. No italics in any heading (Iryna,
+   2026-12-07). Flat, no shadows. */
 
 .case-page-wrapper {
   background: #ffffff;
@@ -36,17 +39,20 @@
   gap: 76px;
   padding: 84px 0 96px;
 }
+/* Rendered size + line-height match the homepage hero headline
+   exactly (measured on the live build: 62.17px / 0.935 at desktop,
+   39.47px / 0.968 on mobile — Iryna, 2026-12-07). */
 .case-page-wrapper .ic-h1 {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-weight: 500;
-  font-size: 82px;
-  line-height: 1.04;
+  font-size: 62.17px;
+  line-height: 0.935;
   letter-spacing: -0.01em;
   color: #121316;
   margin: 26px 0 34px;
 }
 .case-page-wrapper .ic-h1 em {
-  font-style: italic;
+  font-style: normal;
   color: #8d8172;
 }
 .case-page-wrapper .ic-intro {
@@ -149,12 +155,16 @@
   gap: 76px;
 }
 .case-page-wrapper .ic-secgrid.ic-flip { grid-template-columns: 7fr 5fr; }
+/* Section headings use the homepage sans section-heading treatment
+   (Plus Jakarta Sans, 58px desktop, 1.08, ink, greyish accent span) —
+   the display serif is for the case hero only (Iryna, 2026-12-07).
+   The !important overrides beat the index.css v2 section-h2 rules. */
 .case-page-wrapper section h2.ic-h2,
 .case-page-wrapper section h2.ic-h2 * {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 /* index.css paints every v2 section h2 peach; this page's headings are
-   ink with a greyish italic accent (mockup v3 system). */
+   ink with a greyish accent (mockup v3 system). */
 .v2-theme.case-page-wrapper section h2.ic-h2 {
   color: #121316 !important;
   -webkit-text-fill-color: #121316 !important;
@@ -164,16 +174,17 @@
   -webkit-text-fill-color: #8d8172 !important;
 }
 .case-page-wrapper .ic-h2 {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 500;
-  font-size: 47px;
-  line-height: 1.14;
-  letter-spacing: -0.005em;
+  font-size: clamp(36px, 4.2vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
   color: #121316;
   margin: 24px 0 0;
   max-width: 420px;
 }
 .case-page-wrapper .ic-h2 em {
-  font-style: italic;
+  font-style: normal;
   color: #8d8172;
 }
 .case-page-wrapper .ic-paras p {
@@ -348,14 +359,13 @@
   color: rgba(201, 206, 214, 0.78);
 }
 
-/* ---------- closing ---------- */
+/* ---------- closing : the built-with line, centred, no CTA
+   (Iryna, 2026-12-07) ---------- */
 .case-page-wrapper .ic-closing {
   border-top: 1px solid rgba(18, 19, 22, 0.14);
   padding: 56px 0 84px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 60px;
+  justify-content: center;
 }
 .case-page-wrapper .ic-builtwith {
   font-size: 13.5px;
@@ -363,26 +373,14 @@
   color: #6f675c;
   max-width: 520px;
   margin: 0;
+  text-align: center;
 }
 .case-page-wrapper .ic-builtwith strong { color: #3c3a37; font-weight: 600; }
-.case-page-wrapper .ic-cta {
-  flex: none;
-  display: inline-block;
-  padding: 16px 30px;
-  border-radius: 999px;
-  background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.0079em;
-  text-decoration: none;
-}
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
   .case-page-wrapper .ic-wrap { padding: 0 48px; }
   .case-page-wrapper .ic-hero { gap: 48px; padding: 64px 0 72px; }
-  .case-page-wrapper .ic-h1 { font-size: 62px; }
   .case-page-wrapper .ic-secgrid,
   .case-page-wrapper .ic-secgrid.ic-flip { gap: 48px; }
   .case-page-wrapper .ic-quote-card { padding: 56px 48px 48px; }
@@ -396,19 +394,18 @@
   .case-page-wrapper .ic-secgrid.ic-flip { grid-template-columns: 1fr; }
   .case-page-wrapper .ic-section { padding: 64px 0; }
   .case-page-wrapper .ic-quote-sec { padding: 64px 0; }
-  .case-page-wrapper .ic-closing { flex-direction: column; align-items: flex-start; }
+  .case-page-wrapper .ic-closing { flex-direction: column; align-items: center; }
 }
 
 @media (max-width: 640px) {
   .case-page-wrapper .ic-wrap { padding: 0 24px; }
   .case-page-wrapper .ic-eyebrow { font-size: 10px; letter-spacing: 0.18em; }
   .case-page-wrapper .ic-hero { padding: 104px 0 56px; gap: 40px; }
-  .case-page-wrapper .ic-h1 { font-size: 44px; margin: 20px 0 26px; }
+  .case-page-wrapper .ic-h1 { font-size: 39.47px; line-height: 0.968; margin: 20px 0 26px; }
   .case-page-wrapper .ic-intro { font-size: 17px; }
   .case-page-wrapper .ic-rows { margin-top: 40px; }
   .case-page-wrapper .ic-row { grid-template-columns: 48px 1fr; padding: 18px 0 20px; }
   .case-page-wrapper .ic-num { font-size: 22px; }
-  .case-page-wrapper .ic-h2 { font-size: 36px; }
   .case-page-wrapper .ic-paras p { font-size: 16.5px; }
   .case-page-wrapper .ic-vcard { padding: 20px 20px 24px; border-radius: 22px; }
   .case-page-wrapper .ic-screen { aspect-ratio: 4 / 4.6; }
