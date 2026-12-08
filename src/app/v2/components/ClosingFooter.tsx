@@ -275,7 +275,7 @@ export default function ClosingFooter() {
           <div className="cf-right">
             <span className="cf-eyebrow">Contact</span>
             <div className="cf-cta-label">
-              Send your problem my way <span className="cf-arr" aria-hidden="true">&darr;</span>
+              SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
             </div>
             <p className="cf-intro">
               Tell me what you need built or fixed. I read and reply to every message myself.
