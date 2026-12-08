@@ -1043,32 +1043,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             }
           }
 
-          /* Warm champagne-coral catchlight sweep on accent nouns */
-          @keyframes mobileAccentLuster {
-            0% {
-              background-position: 100% 50%;
-            }
-            100% {
-              background-position: 0% 50%;
-            }
-          }
-
-          /* Signature editorial warm bloom on "yours." */
-          @keyframes mobileYoursSignature {
-            0% {
-              opacity: 0;
-              text-shadow: 0 0 22px rgba(242, 144, 143, 0.75);
-            }
-            55% {
-              opacity: 1;
-              text-shadow: 0 0 14px rgba(214, 183, 146, 0.42);
-            }
-            100% {
-              opacity: 1;
-              text-shadow: 0 0 0px rgba(242, 144, 143, 0);
-            }
-          }
-
           /* 4. Two-Beat Body Copy Glide */
           @keyframes mobileBodyBlockReveal {
             0% {
@@ -1210,7 +1184,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             animation-delay: 0.29s !important;
           }
 
-          /* Accent Words Solid Peach Brand Color & "yours." Signature */
+          /* Accent Words Solid Peach Brand Color */
           .v2-theme .headline-mobile .headline-mobile-accent,
           .headline-mobile .headline-mobile-accent {
             background: none !important;
@@ -1218,10 +1192,6 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             background-clip: border-box !important;
             color: #f2908f !important;
             -webkit-text-fill-color: #f2908f !important;
-          }
-          .v2-theme .headline-mobile .headline-mobile-serif,
-          .headline-mobile .headline-mobile-serif {
-            animation: mobileYoursSignature 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both !important;
           }
 
           /* Apply Two-Beat Body Copy Glide */
