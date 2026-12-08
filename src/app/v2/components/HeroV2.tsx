@@ -4039,6 +4039,25 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: 0em !important;
           }
         }
+        /* Hero body takes the testimonial body's size + spacing
+           (Iryna, 2026-12-08): .tm-body measures 17px / line-height
+           1.65 / letter-spacing -0.176px above 640px, and 16px / 1.65 /
+           -0.176px at <=640px (its tracking is an inherited computed
+           px value, identical at both sizes, so it is mirrored in px).
+           Only size and spacing change here — the hero body's colour,
+           family and weight stay exactly as they were. */
+        html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+        html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+          font-size: 17px !important;
+          line-height: 1.65 !important;
+          letter-spacing: -0.176px !important;
+        }
+        @media (max-width: 640px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+            font-size: 16px !important;
+          }
+        }
       `}</style>
     
 
