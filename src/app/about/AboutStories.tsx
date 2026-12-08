@@ -24,7 +24,7 @@ const stories: Story[] = [
     text: "my parents bought a chandelier with a thousand parts. The only instructions: a photo on the box. While everyone searched for the lost manual, I sat down and built it from the photo. A couple of hours. Because it was interesting. Because my brain lights up when there’s a problem to solve.",
   },
   {
-    chipLabel: "NATO competition",
+    chipLabel: "Student competition",
     lead: "At fifteen,",
     text: "my history teacher said: there’s an international competition — go, you can do it. I knew zero about NATO. In two weeks I read everything I could find. I got inside it. And I won — the prize was a trip to the headquarters in Brussels. More wins followed over the years, team and solo. Not for the winning, though winning is nice. For the joy of getting inside something new. I’m not afraid of the new, of problems, of responsibility. I’m afraid of running out of time to become what I could.",
   },
@@ -191,7 +191,7 @@ export default function AboutStories() {
      its chip the same day at her word — its data likewise stays in the
      array so every remaining chip keeps its original index, and with it
      its exact positional slot in page.css. Four chips remain: The
-     chandelier, NATO competition, The same muscle, The spider web. */
+     chandelier, Student competition, The same muscle, The spider web. */
   const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
   const chipless = (story: Story) => story === introStory || story.chipLabel === 'The wall';
 
