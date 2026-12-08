@@ -122,6 +122,39 @@
   font-weight: 600;
 }
 
+/* The closing sentence of the story ("Let's build something.") in the
+   same white as the chain line (Iryna, 2026-12-07); the rest of its
+   paragraph keeps the body grey #c9c7c2. */
+.about-hero-story-white {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Story block 10% smaller on desktop (Iryna, 2026-12-07): every rendered
+   font size in the story block — the "My story" headline, the story
+   paragraphs and the chain line — is ×0.90 at ≥821px. Mobile (≤820px)
+   is untouched. The values below are the band values above × 0.9;
+   line-height ratios are unitless, so leading scales with the type.
+   The chain inherits the paragraph size, so it scales with it. */
+@media (min-width: 821px) and (max-width: 900px) {
+  .about-hero-title { font-size: clamp(36px, 5.4vw, 45px); }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .about-hero-title { font-size: clamp(36.4905px, 4.05vw, 48.6px); }
+}
+@media (min-width: 1201px) and (max-width: 1439px) {
+  .about-hero-title { font-size: clamp(43.71291px, 3.9341439vw, 55.95597px); }
+}
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .about-hero-title { font-size: 55.95597px; }
+}
+@media (min-width: 1600px) {
+  .about-hero-title { font-size: 57.85848px; }
+}
+@media (min-width: 821px) {
+  .about-hero-desc { font-size: clamp(14.4px, 1.089vw, 15.84px); }
+}
+
 .about-hero-cta-note {
   font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(14px, 1.05vw, 15px);
