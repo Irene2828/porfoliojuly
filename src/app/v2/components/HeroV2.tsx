@@ -786,13 +786,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            chain factor is 1.0 in this band, so declared = rendered)
            and the secondary drops to 14px in its own rule below.
            Weight, letter-spacing, colour and spacing unchanged;
-           every other band untouched. */
+           every other band untouched.
+           +2px bump (Iryna, 2026-12-08): the primary's phone text
+           rises one step — 1.029375rem, rendering 16.47px at 390px —
+           and the same +2px is mirrored on mobile by the footer
+           submit and the pricing audit pill, so the three primary
+           buttons share one text style on phones. Desktop bands
+           keep 14px; the secondary stays 14px in this band. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 0.904375rem !important;
+            font-size: 1.029375rem !important;
           }
         }
         /* Secondary CTA size (Iryna, 2026-12-07): +2px rendered over
@@ -3908,6 +3914,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-stroke-width: 0.8px !important;
           -webkit-text-stroke-color: rgba(255, 255, 255, 0.94) !important;
           paint-order: stroke fill;
+        }
+        /* Mobile stroke softening (Iryna, 2026-12-08): on phones the
+           0.8px stroke reads one touch too bold — the <=820px band
+           drops to 0.5px. Same selectors and longhands as the base
+           rules above, declared later so the band value wins inside
+           the media query; colours, weight, size, tracking and line
+           breaks untouched. Above 820px the 0.8px base stands. */
+        @media (max-width: 820px) {
+          .hero-freelance .hero-statement .headline-desktop-serif,
+          .hero-freelance .hero-statement .headline-desktop-serif-normal,
+          .hero-freelance .hero-statement .headline-mobile-serif,
+          .hero-freelance .hero-statement .headline-mobile-serif-normal,
+          .hero-freelance .hero-statement .headline-websites-pink,
+          .hero-freelance .hero-statement .headline-freelance-punctuation,
+          .hero-freelance .hero-statement .headline-dash {
+            -webkit-text-stroke-width: 0.5px !important;
+          }
         }
         /* +0.01em letter-spacing — desktop band (was: h1 -0.018em,
            line -0.015em, serif/pink -0.016em, serif-normal -0.022em,
