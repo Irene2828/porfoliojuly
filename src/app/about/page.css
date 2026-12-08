@@ -159,6 +159,10 @@
   font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(14px, 1.05vw, 15px);
   line-height: 1.6;
+  /* Tagline tracking opened by +0.01em (Iryna, 2026-12-07): the note
+     inherits the body letter-spacing computed at -0.176px; the calc
+     adds exactly 0.01em of the note's own size at every width. */
+  letter-spacing: calc(-0.176px + 0.01em);
   color: #c9c7c2 !important;
   -webkit-text-fill-color: #c9c7c2 !important;
   max-width: 460px;
