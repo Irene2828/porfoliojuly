@@ -3789,6 +3789,49 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             scale: 1 !important;
           }
         }
+        /* Desktop headline + body +5% (Iryna, 2026-12-07): every value below
+           is exactly 1.05x the winning size it replaces in its band —
+           headline was min(6vw, 50px) at 821-900, 4.5vw at 901-1200 and
+           clamp(58.098px, 5.228793vw, 74.37px) at >=1201; body was 15px
+           below 1100 and calc(1.395rem * 0.756) at >=1100. The transform /
+           zoom scale chain is untouched, so rendered sizes grow the same
+           5%. Mobile <=820px is not covered and stays as it was. */
+        @media (min-width: 821px) and (max-width: 900px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(44.1px, 6.3vw, 52.5px) !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph * {
+            font-size: 15.75px !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1099px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: 4.725vw !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph * {
+            font-size: 15.75px !important;
+          }
+        }
+        @media (min-width: 1100px) and (max-width: 1200px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: 4.725vw !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph * {
+            font-size: calc(1.395rem * 0.7938) !important;
+          }
+        }
+        @media (min-width: 1201px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            font-size: clamp(61.0029px, 5.4902327vw, 78.0885px) !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph * {
+            font-size: calc(1.395rem * 0.7938) !important;
+          }
+        }
       `}</style>
     
 
