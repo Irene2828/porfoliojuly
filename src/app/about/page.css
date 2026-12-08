@@ -959,3 +959,104 @@
 @media (prefers-reduced-motion: reduce) {
   .story-chip { animation: none !important; } 
               }
+
+/* ============================================================
+   "My story" and the story body take the homepage hero's own
+   type treatment (Iryna, 2026-12-08). This supersedes the
+   2026-12-06 rendered-size mirror at the top of this file and
+   the 2026-12-07 "story block −10%" block: both elements now
+   match the hero's COMPUTED values, probed band by band on
+   the homepage build (the headline's visible Cormorant leaf
+   spans; the .hero-frame-paragraph for the body).
+
+   Headline spans probed: ≤375 10.6vw / 300 / 0.968 / 0em;
+   376–600 clamp(38.5106px, 9.636vw, 48.4445px), same style;
+   601–820 clamp(40px, 6vw, 50px) / 350 / 1.08 / −0.025em;
+   821–900 clamp(39.69px, 5.67vw, 47.25px) and 901–1200
+   4.2525vw (the h1's post−10% clamps, which the spans
+   inherit), both 350 / 1.08 / −0.015em; ≥1201 the spans sit
+   at 0.95 × the h1 clamp = clamp(52.15748px, 4.69414893vw,
+   66.76567px) / 0.935 / −0.012em, weight 300 at 1201–1439
+   flipping to 350 at 1440 — the hero's own flip. Stroke:
+   0.8px in the text's own colour, paint-order: stroke fill,
+   exactly the hero spans' stroke. Colour stays Iryna's pink
+   #f2908f and the alignment (right, centred ≥1201px) is
+   untouched — only the type treatment copies.
+   ============================================================ */
+.about-hero-title {
+  font-size: 10.6vw;
+  font-weight: 300;
+  line-height: 0.968;
+  letter-spacing: 0em;
+  /* Longhands with !important, declared the way the hero
+     spans declare theirs: the global h1–h6 rule in index.css
+     zeroes the stroke shorthand !important, so a plain
+     shorthand here computes to 0px. */
+  -webkit-text-stroke-width: 0.8px !important;
+  -webkit-text-stroke-color: #f2908f !important;
+  paint-order: stroke fill;
+}
+@media (min-width: 376px) {
+  .about-hero-title { font-size: clamp(38.5106px, 9.636vw, 48.4445px); }
+}
+@media (min-width: 601px) {
+  .about-hero-title {
+    font-size: clamp(40px, 6vw, 50px);
+    font-weight: 350;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+}
+@media (min-width: 821px) {
+  .about-hero-title {
+    font-size: clamp(39.69px, 5.67vw, 47.25px);
+    letter-spacing: -0.015em;
+  }
+}
+@media (min-width: 901px) {
+  .about-hero-title { font-size: 4.2525vw; }
+}
+@media (min-width: 1201px) {
+  .about-hero-title {
+    font-size: clamp(52.15748px, 4.69414893vw, 66.76567px);
+    font-weight: 300;
+    line-height: 0.935;
+    letter-spacing: -0.012em;
+  }
+}
+@media (min-width: 1440px) {
+  .about-hero-title { font-weight: 350; }
+}
+
+/* Story body = hero body (Iryna, 2026-12-08): Plus Jakarta
+   Sans 400, 16px up to 640px and 17px above, line-height
+   1.65, letter-spacing −0.176px, colour
+   rgba(255, 255, 255, 0.72) — except the 601–1200 tablet
+   band, where the hero body itself computes
+   rgba(255, 255, 255, 0.94). The chain line computes like
+   the body too; its old white / 600 exception is retired.
+   The closing "Let's build something." span keeps its
+   white — it was not part of this change. */
+.about-hero-desc {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.176px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+}
+@media (min-width: 641px) {
+  .about-hero-desc { font-size: 17px; }
+}
+.about-hero-desc.about-hero-story-chain {
+  color: rgba(255, 255, 255, 0.72) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+  font-weight: 400;
+}
+@media (min-width: 601px) and (max-width: 1200px) {
+  .about-hero-desc,
+  .about-hero-desc.about-hero-story-chain {
+    color: rgba(255, 255, 255, 0.94) !important;
+    -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+  }
+}
