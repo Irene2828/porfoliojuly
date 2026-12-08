@@ -146,11 +146,10 @@ export default function Pricing() {
           --pk-bg: #EFE9E2;
           --pk-card: #FFFFFF;
           --pk-ink: #12110F;
-          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading
-             tone span measured 2.19:1 on this section's beige ground —
-             under the 3:1 large-text floor; #8D8172 passes at 3.16:1 on
-             beige (3.81:1 on white), same warm tone family. */
-          --pk-gray: #8D8172;
+          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B (2026-12-08, Iryna): keyword grey unified with the
+             contact heading's grey — the footer alpha white resolved
+             solid for light grounds. */
+          --pk-gray: #8E8C8B;
           --pk-muted: #6F675C;
           --pk-line-soft: #EDE7DD;
           /* Beige ground fades into white from left to right (Iryna,
@@ -231,8 +230,8 @@ export default function Pricing() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.pk-section h2.pk-h .pk-g {
-          color: #8D8172 !important;
-          -webkit-text-fill-color: #8D8172 !important;
+          color: #8E8C8B !important;
+          -webkit-text-fill-color: #8E8C8B !important;
         }
         /* Quiet label under the heading (Iryna, 2026-12-08): replaces
            the intro paragraph, the white pill button and the scroll
