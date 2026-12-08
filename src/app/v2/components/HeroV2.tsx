@@ -4000,6 +4000,35 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: 0.02em !important;
           }
         }
+        /* Letter-spacing unification (Iryna, 2026-12-08): in every
+           band, all headline spans take the band's tightest span
+           value — the white text's tracking, not the pink's.
+           Desktop >=1201: -0.012em (serif-normal/dash already sat
+           there; serif/pink/yours were -0.006em, lines -0.005em).
+           821-1200: -0.015em (the leaf spans already sat there; this
+           extends it to the container and any unlisted span).
+           Mobile <=820: 0em (the white wrapper span's value; the
+           pink and the other leaf spans sat at +0.02em). The
+           601-820 tablet band's desktop spans already sit uniform
+           at -0.025em from HeroFreelanceResponsive.css — untouched. */
+        @media (min-width: 1201px) {
+          #home#home.hero-freelance .hero-text .headline-desktop,
+          #home#home.hero-freelance .hero-text .headline-desktop * {
+            letter-spacing: -0.012em !important;
+          }
+        }
+        @media (min-width: 821px) and (max-width: 1200px) {
+          #home#home.hero-freelance .hero-text .headline-desktop,
+          #home#home.hero-freelance .hero-text .headline-desktop * {
+            letter-spacing: -0.015em !important;
+          }
+        }
+        @media (max-width: 820px) {
+          #home#home.hero-freelance .hero-text .headline-mobile,
+          #home#home.hero-freelance .hero-text .headline-mobile * {
+            letter-spacing: 0em !important;
+          }
+        }
       `}</style>
     
 
