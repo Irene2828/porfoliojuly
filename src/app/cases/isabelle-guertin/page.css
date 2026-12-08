@@ -40,12 +40,13 @@
   padding: 84px 0 96px;
 }
 /* Rendered size + line-height match the homepage hero headline
-   exactly (measured on the live build: 62.17px / 0.935 at desktop,
-   39.47px / 0.968 on mobile — Iryna, 2026-12-07). */
+   exactly (homepage hero grew +5% on desktop 2026-12-07, so this
+   was scaled x1.05 to 65.28px / 0.935 at desktop; mobile unchanged
+   at 39.47px / 0.968 — Iryna, 2026-12-07). */
 .case-page-wrapper .ic-h1 {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
   font-weight: 500;
-  font-size: 62.17px;
+  font-size: 65.28px;
   line-height: 0.935;
   letter-spacing: -0.01em;
   color: #121316;
