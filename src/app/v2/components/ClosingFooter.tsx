@@ -95,15 +95,18 @@ export default function ClosingFooter() {
            (Iryna, 2026-12-08, second correction): the two spans that
            were peach #f2908f before today's changes — "Stop
            envisioning" and "Let me build it for you," — are now pure
-           white #ffffff; everything else is the quiet NEUTRAL grey
-           #C9CED6 (the cool grey this footer's form label carried
-           before it went back to peach — the warm #8D8172 tried
-           first read beige on the black ground). No peach in the
-           headline anymore. (Class names are historical: .cf-peach
-           carries white, .cf-q the grey, .cf-fix white with its
-           nested .cf-sub in grey.) */
+           white #ffffff; everything else is the quiet grey this
+           headline carried in its loved earlier version (verified
+           2026-12-08 from her screenshot + git history at 1369e98 /
+           baf3f6f): rgba(244, 241, 236, 0.55) — #f4f1ec at alpha
+           0.55 over the dark ground, resolving to about #8e8c8b.
+           The solid #C9CED6 shipped earlier the same day was a
+           different, lighter and cooler grey — replaced. No peach
+           in the headline anymore. (Class names are historical:
+           .cf-peach carries white, .cf-q the grey, .cf-fix white
+           with its nested .cf-sub in grey.) */
         .cf-h .cf-peach { color: #ffffff; }
-        .cf-h .cf-q { color: #C9CED6; }
+        .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
         .cf-h .cf-fix-word { color: #f4f1ec; }
         /* No text stroke on this headline (Iryna, 2026-12-08): the
            0.8px per-span stroke from earlier today is removed — the
@@ -113,7 +116,7 @@ export default function ClosingFooter() {
         /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
            comma, on its own row but inside the same paragraph - inline,
            no block gap. */
-        .cf-h .cf-sub { color: #C9CED6; }
+        .cf-h .cf-sub { color: rgba(244, 241, 236, 0.55); }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -127,7 +130,8 @@ export default function ClosingFooter() {
           /* White #ffffff (Iryna, 2026-12-08): this block carries
              "Let me build it for you," — one of the two old peach
              emphasis spans, now white; its nested .cf-sub tail
-             ("end-to-end.") carries the quiet grey #C9CED6. */
+             ("end-to-end.") carries the quiet grey
+             rgba(244, 241, 236, 0.55). */
           color: #ffffff;
           /* Underline removed (Iryna, 2026-12-02). */
           border-bottom: none;
