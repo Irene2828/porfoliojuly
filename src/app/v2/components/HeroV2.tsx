@@ -3031,8 +3031,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             box-sizing: border-box !important;
             /* Half the empty band above the portrait (Iryna, 2026-12-02):
                the base mobile padding-top is 89.6px, which left ~98px of
-               empty dark between the fixed header and the portrait. */
-            padding-top: 40px !important;
+               empty dark between the fixed header and the portrait.
+               Halved again (Iryna, 2026-12-08): the visible band between
+               the fixed header and the portrait measured 86.6px at 390px
+               wide; this padding and the wrapper margin below were scaled
+               by the same factor (x0.445) so the band is now 43.3px. */
+            padding-top: 17.8px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3678,10 +3682,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* Mobile: the portrait + arc is ONE frame, centred between the
            header and the headline - equal distance above and below
            (Iryna, 2026-12-03): the gaps measured 86 / 21, both are now
-           ~53. The content margin below mirrors the same shift. */
+           ~53. The content margin below mirrors the same shift.
+           Superseded in part (Iryna, 2026-12-08): the top band read
+           twice too much, so this margin and the wrapper padding above
+           were scaled by x0.445 - the visible header-to-portrait band
+           halves (86.6 -> 43.3px at 390px). The paired content margin
+           below is untouched, so the portrait-to-headline distance
+           does not change. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 38px !important;
+            margin-top: 16.9px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
