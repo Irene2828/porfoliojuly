@@ -3547,6 +3547,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             transition: none !important;
           }
         }
+        /* Desktop: the whole portrait group lifted 10% higher
+           (Iryna, 2026-12-07). The container carries the photo, the
+           arc and the watermark words, so one translate moves the
+           group with its internal geometry untouched. The group's
+           local height is 445px (200px portrait + words reaching
+           245px below it), so 10% = 44.5px local — and because the
+           group and the lift scale by the same ancestor factors,
+           the rendered lift is exactly 10% of the rendered group
+           height at desktop widths (verified 35.24px @1440 and
+           36.44px @1700). Transform only: layout — headline, copy,
+           CTAs — does not move. Mobile (<=820px) is untouched. */
+        @media (min-width: 821px) {
+          html body #home#home.hero-freelance .hero-image-container {
+            transform: translateY(-44.5px) !important;
+          }
+        }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
            2026-12-03, flipped under the image the same day - over the top
            it read as a crown): ONE SVG textPath on the bottom circular
