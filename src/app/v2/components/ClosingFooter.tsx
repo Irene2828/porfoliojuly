@@ -136,7 +136,9 @@ export default function ClosingFooter() {
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
         .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
-        .cf-intro { font-size: 17.5px; line-height: 1.6; color: #c9c7c2; max-width: 460px; margin: 0; }
+        /* Letter-spacing: body's inherited -0.011em plus a very slight
+           +0.01em opening (Iryna, 2026-12-07) = -0.001em. */
+        .cf-intro { font-size: 17.5px; line-height: 1.6; letter-spacing: -0.001em; color: #c9c7c2; max-width: 460px; margin: 0; }
         .cf-intro b { color: #fff; font-weight: 600; }
         .cf-form { margin-top: 38px; scroll-margin-top: 96px; }
         .cf-field { margin-bottom: 26px; }
