@@ -6,24 +6,22 @@ export default function AboutMe() {
           /* Top continues the FAQ ground above it (that section's
              gradient ends in full #EFE9E2); from there this section
              fades vertically into white, so it ends with white against
-             the dark footer (Iryna, 2026-12-05). The ramp is the exact
-             mirror of the FAQ section's own profile (Iryna, 2026-12-06:
-             the beige-to-white rendition must be no more abrupt than
-             the white-to-beige one above it): FAQ runs white -> beige
-             linearly over the first 55% of its height, so this runs
-             beige -> white linearly over the first 55% of its own
-             height — the earlier ease-out multi-stop did most of its
-             travelling in the first quarter and read as a band. The
-             whole lower 45%, including the doubled bottom padding
-             zone, is full white, so the text still reads on the
-             lighter ground she asked for. Bottom padding is doubled
+             the dark footer (Iryna, 2026-12-05). Ramp updated at her
+             word (2026-12-07): more of the section white, not just the
+             bottom — full white is reached by 30% of the height and
+             held to the end, with the travel eased over multi-stop
+             blends (0% beige, 10% #F5F2EE, 20% #FBF9F7, 30% white) so
+             the transition stays smooth and gentle, no band edge. This
+             supersedes the earlier 55% linear mirror of the FAQ
+             profile. The lower 70%, including the doubled bottom
+             padding zone, is full white. Bottom padding is doubled
              against the original clamp(72px, 8vw, 110px) at her word
              (2026-12-05). Same tokens as Faq. */
           --am-bg: #EFE9E2;
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: linear-gradient(180deg, var(--am-bg) 0%, #FFFFFF 55%);
+          background: linear-gradient(180deg, var(--am-bg) 0%, #F5F2EE 10%, #FBF9F7 20%, #FFFFFF 30%, #FFFFFF 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
