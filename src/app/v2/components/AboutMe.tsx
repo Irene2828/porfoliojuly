@@ -58,7 +58,11 @@ export default function AboutMe() {
         .am-h {
           margin: 0;
           font-family: 'Cormorant Garamond', Georgia, serif;
-          font-size: clamp(38px, 4.4vw, 64px);
+          /* Size matched to the ClosingFooter headline at Iryna's
+             word (2026-12-07): the identical clamp, so the two
+             render at exactly the same size at every width (45.9px
+             at 1440, 30.6px at 390). It was clamp(38px, 4.4vw, 64px). */
+          font-size: clamp(30.6px, 3.24vw, 45.9px);
           /* Display treatment (row 37, 2026-12-06): line-height
              0.935, the same as the hero / testimonial / "My story"
              serif; this headline sat at 500 / 1.12. Weight 400 since
