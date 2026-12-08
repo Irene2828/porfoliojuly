@@ -165,17 +165,17 @@ export default function Pricing() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
           padding: clamp(48px, 6vw, 88px) 0 0;
-          /* The eyebrow chip takes 40px of the top air (Iryna,
-             2026-12-06), so the section's total top spacing is
-             unchanged. Top air over the eyebrow DOUBLED (Iryna,
-             2026-12-08): the padding-top below is the old one
-             (clamp(48px, 6vw, 88px) - 40px) PLUS the full old space
-             above the chip — that same padding, the intro column's
-             clamp(6px, 2vw, 26px) and its 4px line strut — so the
-             visible gap over the SERVICES chip is exactly 2x at
-             every width (19.8 -> 39.6px at 390, 76.4 -> 152.8px at
-             1440). Bottom padding untouched. */
-          padding-top: calc(clamp(96px, 12vw, 176px) + clamp(6px, 2vw, 26px) - 76px);
+          /* Symmetry across the beige edge (Iryna, 2026-12-08): the
+             visible air over the SERVICES chip equals the visible air
+             under the automation section's "Ask about automation"
+             button, so the edge sits midway between them. That
+             reference is .av-section's bottom padding,
+             clamp(64px, 7vw, 100px); the padding-top below is the
+             same clamp minus the intro column's clamp(6px, 2vw, 26px)
+             and its 4px line strut, so the two visible gaps match at
+             every width. This supersedes the same-day doubling of
+             the top air. Bottom padding untouched. */
+          padding-top: calc(clamp(64px, 7vw, 100px) - clamp(6px, 2vw, 26px) - 4px);
         }
         .pk-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
