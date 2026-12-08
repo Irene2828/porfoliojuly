@@ -54,7 +54,7 @@
 }
 .case-page-wrapper .ic-h1 em {
   font-style: normal;
-  color: #8d8172;
+  color: #8e8c8b; /* keyword grey unified with the contact heading's grey (2026-12-08) */
 }
 .case-page-wrapper .ic-intro {
   font-size: 19px;
@@ -171,8 +171,8 @@
   -webkit-text-fill-color: #121316 !important;
 }
 .v2-theme.case-page-wrapper section h2.ic-h2 em {
-  color: #8d8172 !important;
-  -webkit-text-fill-color: #8d8172 !important;
+  color: #8e8c8b !important;
+  -webkit-text-fill-color: #8e8c8b !important;
 }
 .case-page-wrapper .ic-h2 {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -186,7 +186,7 @@
 }
 .case-page-wrapper .ic-h2 em {
   font-style: normal;
-  color: #8d8172;
+  color: #8e8c8b;
 }
 .case-page-wrapper .ic-paras p {
   font-size: 17.5px;
