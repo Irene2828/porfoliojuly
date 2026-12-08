@@ -119,11 +119,10 @@ export default function ClosingFooter() {
         .cf-cta-label {
           margin-top: 0;
           margin-bottom: 20px;
-          font-size: 13px; letter-spacing: 0.24em; font-weight: 600;
+          font-size: 13px; letter-spacing: 0.26em; font-weight: 600;
           /* Flat quiet grey, no gradient (Iryna, 2026-12-07): the label
              takes the footer's quiet label grey, same as the CONTACT
-             chip text above it. Tracking tightened 0.26em to 0.24em
-             (Iryna, 2026-12-07). */
+             chip text above it. */
           color: #C9CED6;
         }
         /* Eyebrow chip over the form column (Iryna, 2026-12-06): the
