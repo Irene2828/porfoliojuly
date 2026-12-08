@@ -60,15 +60,18 @@ export default function AboutMe() {
           /* Sans section-heading treatment (Iryna approved the
              mockup, 2026-12-07): this headline leaves the Cormorant
              display treatment and takes the pricing heading's spec
-             (.pk-h) exactly — same family stack, same clamp (58px
-             desktop, 37.42px floor), weight 500, line-height 1.08.
+             (.pk-h) — same family stack, weight 500, line-height
+             1.08 — at 0.8× its size since the hierarchy pass
+             (Iryna, 2026-12-08): pricing stays the only 58px
+             headline, so this clamp is pricing's clamp scaled by
+             0.8 — clamp(29.94px, 3.2928vw, 46.4px).
              No letter-spacing is declared here, so the shared
              h1–h6 rule in index.css supplies −0.02em, exactly as
              the pricing heading renders. Previous state: Cormorant
              at the ClosingFooter size clamp, weight 400,
              line-height 0.935, letter-spacing 0. */
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(37.42px, 4.116vw, 58px);
+          font-size: clamp(29.94px, 3.2928vw, 46.4px);
           line-height: 1.08; font-weight: 500;
           color: var(--am-ink);
         }
