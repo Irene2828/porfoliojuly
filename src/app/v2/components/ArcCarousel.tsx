@@ -229,6 +229,12 @@ export default function ArcCarousel() {
           line-height: 1.45;
           color: #6F675C;
         }
+        /* Mobile only (Iryna, 2026-12-08): the air above the grey
+           result line doubles again — 6px -> 12px, both cards.
+           Desktop keeps 6px. */
+        @media (max-width: 820px) {
+          .ac-cap-result { margin-top: 12px; }
+        }
         @keyframes acDrift {
           from { transform: translateX(0); }
           to { transform: translateX(-12px); }
