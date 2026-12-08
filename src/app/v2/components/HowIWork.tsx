@@ -11,10 +11,10 @@ export default function HowIWork() {
       <style>{`
         .hw-section {
           --hw-ink: #12110F;
-          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading
-             tone word measured 2.64:1 on white — under the 3:1 large-text
-             floor; #8D8172 passes at 3.81:1, same warm tone family. */
-          --hw-gray: #8D8172;
+          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B (2026-12-08, Iryna): keyword grey unified with the
+             contact heading's grey — the footer alpha white resolved
+             solid for light grounds. */
+          --hw-gray: #8E8C8B;
           /* Solid white; the blend into beige happens inside the FAQ
              section below (white reaches into its second half). */
           background: #FFFFFF;
@@ -65,8 +65,8 @@ export default function HowIWork() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.hw-section h2.hw-h .hw-g {
-          color: #8D8172 !important;
-          -webkit-text-fill-color: #8D8172 !important;
+          color: #8E8C8B !important;
+          -webkit-text-fill-color: #8E8C8B !important;
         }
         .hw-intro { margin-top: clamp(26px, 3vw, 38px); max-width: 780px; }
         .hw-intro-lead {
