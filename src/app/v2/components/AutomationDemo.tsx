@@ -47,11 +47,11 @@ export default function AutomationDemo() {
              block reads as one centred unit with the intro under it. */
           text-align: center;
         }
-        /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38): the heading's
-           quiet tone measured 2.64:1 on white — under the 3:1 large-text
-           floor. #8D8172 is the smallest step that passes (3.81:1) and
-           keeps the warm tone split. */
-        .av-h .av-g { color: #8D8172; }
+        /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B
+           (2026-12-08, Iryna): keyword grey unified with the contact
+           heading's grey — the footer alpha white resolved solid for
+           light grounds. */
+        .av-h .av-g { color: #8E8C8B; }
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.av-section h2.av-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
@@ -62,8 +62,8 @@ export default function AutomationDemo() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.av-section h2.av-h .av-g {
-          color: #8D8172 !important;
-          -webkit-text-fill-color: #8D8172 !important;
+          color: #8E8C8B !important;
+          -webkit-text-fill-color: #8E8C8B !important;
         }
         /* Intro line above the video (Step F, Iryna 2026-12-05): the
            audit sentence moved up so the context lands before watching.
