@@ -216,33 +216,14 @@ export default function Pricing() {
           color: #8D8172 !important;
           -webkit-text-fill-color: #8D8172 !important;
         }
-        .pk-intro p {
-          margin: 22px 0 0;
-          max-width: 320px;
-          font-size: 15.5px;
-          line-height: 1.5;
-          color: var(--pk-muted);
-        }
-        .pk-btn-dark {
-          display: inline-flex; align-items: center; justify-content: center;
-          margin-top: 28px;
-          background: #ffffff; color: var(--pk-ink);
-          border: 1px solid rgba(23, 22, 20, 0.14);
-          /* Letter-spacing aligned to the 0.0079em button spec
-             (row 37, 2026-12-06); it sat at 0.01em from the page-wide
-             loosening while the card buttons landed on 0.0079em. */
-          font-size: 14.5px; font-weight: 600; letter-spacing: 0.0079em;
-          text-decoration: none;
-          padding: 12px 26px;
-          border-radius: 999px;
-        }
-        .pk-btn-dark:hover { background: rgba(18, 17, 15, 0.04); }
-        .pk-scroll-hint {
-          margin-top: 34px;
-          /* Small text takes the passing muted tone, not the heading
-             gray (WCAG 2.2 AA, chart row 38). */
-          font-size: 13px; font-weight: 500; color: var(--pk-muted);
-          display: flex; align-items: center; gap: 8px;
+        /* Quiet label under the heading (Iryna, 2026-12-08): replaces
+           the intro paragraph, the white pill button and the scroll
+           hint. Same treatment as the cards' Scope labels — small,
+           letter-spaced, muted; not a button, no pill, no hover. */
+        .pk-ways-label {
+          margin-top: 22px;
+          font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; color: var(--pk-muted);
         }
         .pk-track {
           display: flex;
@@ -390,7 +371,6 @@ export default function Pricing() {
         }
         @media (max-width: 900px) {
           .pk-grid { grid-template-columns: 1fr; }
-          .pk-intro p { max-width: 420px; }
           /* Narrower cards (Iryna, 2026-12-02): the next card peeks into
              view, so the row reads as scrollable at a glance. */
           .pk-card { flex-basis: min(320px, 78vw); }
@@ -425,11 +405,7 @@ export default function Pricing() {
               <br />
               <span className="pk-g">or workflow?</span>
             </h2>
-            <p>Start with a simple site, or build the system your business grows on.</p>
-            <a className="pk-btn-dark" href="#contact-form">Tell me what you need built</a>
-            <div className="pk-scroll-hint" aria-hidden="true">
-              Scroll for ways to work with me <span>&rarr;</span>
-            </div>
+            <div className="pk-ways-label">WAYS TO WORK WITH ME</div>
           </div>
 
           <div
