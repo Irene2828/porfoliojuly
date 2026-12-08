@@ -741,31 +741,32 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
         }
         /* Button text size (Iryna, 2026-12-06; hero primary raised
-           2026-12-07): the gradient primaries first matched the
-           price-card buttons at 14.5px rendered; the HERO primary
-           alone now renders at 16px with weight 600 (the footer
-           submit and the /about CTA stay at 14.5px in their own
-           files). Declared here at 1rem (16px) with the price cards'
-           0.0079em letter-spacing, on the button and its label span,
-           after both size blocks above so it wins at equal
-           specificity. Scale math: at >=1200px the hero container's
-           0.88 scale and the button's 1.13636 counter-scale cancel
-           (net 1.0), so 16px declared renders 16px; at >=1600px the
-           freelance copy column's net factor is 1.034 (its scale:
-           0.94 property combined with a transform scale(1.1)), so
-           the freelance primary is compensated by 1/1.034 below
-           (1rem / 1.034 = 0.96712rem = 15.474px declared, rendering
-           16px). Letter-spacing is in em, so it tracks the size
-           through every scale. */
+           to 16px then lowered to 14px, both 2026-12-07): the
+           gradient primaries first matched the price-card buttons
+           at 14.5px rendered; the HERO primary alone renders at
+           14px with weight 600 (the footer submit and the /about
+           CTA stay at 14.5px in their own files). Declared here at
+           0.875rem (14px) with the price cards' 0.0079em
+           letter-spacing, on the button and its label span, after
+           both size blocks above so it wins at equal specificity.
+           Scale math: at >=1200px the hero container's 0.88 scale
+           and the button's 1.13636 counter-scale cancel (net 1.0),
+           so 14px declared renders 14px; at >=1600px the freelance
+           copy column's net factor is 1.034 (its scale: 0.94
+           property combined with a transform scale(1.1)), so the
+           freelance primary is compensated by 1/1.034 below
+           (0.875rem / 1.034 = 0.84623rem = 13.5397px declared,
+           rendering 14px). Letter-spacing is in em, so it tracks
+           the size through every scale. */
         .v2-theme .hero-ctas-outside .prefooter-btn-primary,
         .v2-theme .hero-ctas-outside .face-cta {
-          font-size: 1rem !important;
+          font-size: 0.875rem !important;
           font-weight: 600 !important;
           letter-spacing: 0.0079em !important;
         }
         .v2-theme .hero-ctas-outside .prefooter-btn-primary span,
         .v2-theme .hero-ctas-outside .face-cta span {
-          font-size: 1rem !important;
+          font-size: 0.875rem !important;
           font-weight: 600 !important;
           letter-spacing: 0.0079em !important;
         }
@@ -774,7 +775,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 0.96712rem !important;
+            font-size: 0.84623rem !important;
           }
         }
         /* Secondary CTA size (Iryna, 2026-12-07): +2px rendered over
@@ -3535,10 +3536,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           transition: transform 1.8s ease-in-out !important;
           will-change: transform;
         }
+        /* "strategy" alone is 5% smaller on desktop (Iryna,
+           2026-12-07): 54px -> 51.3px. The <=820px override below
+           still sets mobile to 38px, so mobile is unchanged; the
+           glide-swap only moves transforms, so each word keeps its
+           own size while swapping, as before. */
         html body #home#home.hero-freelance .hero-wm-strategy {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          font-size: 54px !important;
+          font-size: 51.3px !important;
           top: calc(100% + 6px) !important;
           left: -95% !important;
         }
@@ -3592,6 +3598,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 821px) {
           html body #home#home.hero-freelance .hero-image-container {
             transform: translateY(-44.5px) !important;
+          }
+        }
+        /* Desktop: portrait photo + arc 5% smaller (Iryna,
+           2026-12-07). The standalone scale property shrinks the
+           pair visually around their shared centre without touching
+           layout, so the container, the lift above and the
+           watermark words keep their exact geometry; the arc's
+           ~10px offset scales with the pair (to ~9.5px) and its
+           angular gap (140°-237°) is unchanged. Mobile (<=820px)
+           is untouched. */
+        @media (min-width: 821px) {
+          html body #home#home.hero-freelance .hero-image-container .hero-image {
+            scale: 0.95 !important;
+          }
+          html body #home#home.hero-freelance .hero-portrait-arc {
+            scale: 0.95 !important;
           }
         }
         /* Curved label UNDER the portrait (Iryna's idea; even arc fix
