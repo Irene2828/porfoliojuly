@@ -85,17 +85,20 @@ export default function ClosingFooter() {
           line-height: 0.935;
           color: #f4f1ec;
         }
-        /* Apple-style quiet tail on dark (mockup, Iryna, 2026-12-02): only
-           the last part of the sentence sits in a quiet tone, the rest
-           stays full white. The tone is alpha 0.55, not lower — over the
-           #131417 background it resolves to about #8f8e8c, a measured
-           contrast of 5.6:1, which passes WCAG AA (4.5:1) at any size. */
-        .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
+        /* The middle of the sentence was a quiet alpha-0.55 tone until
+           2026-12-07, when Iryna asked for the hero's exact treatment:
+           bright phrases peach, everything else the hero's white. */
+        /* Bright phrases in the hero's peach (Iryna, 2026-12-07): "Stop
+           envisioning" and "Let me build it for you," match "websites & AI
+           solutions" in the hero; the rest of the headline is the hero's
+           white #ffffff, no grey. */
+        .cf-h .cf-peach { color: #f2908f; }
+        .cf-h .cf-q { color: #ffffff; }
         .cf-h .cf-fix-word { color: #f4f1ec; }
         /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
            comma, on its own row but inside the same paragraph - inline,
            no block gap. */
-        .cf-h .cf-sub { color: rgba(244, 241, 236, 0.55); }
+        .cf-h .cf-sub { color: #ffffff; }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
@@ -106,7 +109,9 @@ export default function ClosingFooter() {
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
-          color: inherit;
+          /* Peach like the hero accent (Iryna, 2026-12-07): the two bright
+             phrases of the headline take the hero's #f2908f. */
+          color: #f2908f;
           /* Underline removed (Iryna, 2026-12-02). */
           border-bottom: none;
           padding-bottom: 2px;
@@ -267,7 +272,7 @@ export default function ClosingFooter() {
         <div className="cf-cols">
           <div className="cf-left">
             <h2 className="cf-h">
-              Stop envisioning <span className="cf-q">how your website or automation should look.</span>
+              <span className="cf-peach">Stop envisioning</span> <span className="cf-q">how your website or automation should look.</span>
               <br />
               <span className="cf-fix">Let me build it for you,<br /><span className="cf-sub">end-to-end.</span></span>
             </h2>
