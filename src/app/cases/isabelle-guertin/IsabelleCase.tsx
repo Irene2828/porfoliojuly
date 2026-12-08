@@ -214,15 +214,14 @@ export default function IsabelleCase() {
         </div>
       </div>
 
-      {/* CLOSING */}
+      {/* CLOSING : built-with line only, centred — the CTA that sat
+          here was removed (Iryna, 2026-12-07); the contact form lives
+          in the ClosingFooter below. */}
       <div className="ic-closing">
         <p className="ic-builtwith">
           <strong>Built with:</strong>{' '}
           {study.builtWith?.replace(/^Built with:\s*/, '')}
         </p>
-        <a className="ic-cta" href="#contact-form">
-          Tell me what you need built
-        </a>
       </div>
     </div>
   );
