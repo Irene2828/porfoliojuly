@@ -778,6 +778,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: 0.84623rem !important;
           }
         }
+        /* Mobile hierarchy swap (Iryna, 2026-12-08): on phones the
+           secondary link rendered larger than the primary button
+           (14.47px vs 14px at 390px), inverting the hierarchy. In
+           the max-width: 600px band the two swap sizes exactly: the
+           primary takes the secondary's 14.47px (0.904375rem; the
+           chain factor is 1.0 in this band, so declared = rendered)
+           and the secondary drops to 14px in its own rule below.
+           Weight, letter-spacing, colour and spacing unchanged;
+           every other band untouched. */
+        @media (max-width: 600px) {
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
+            font-size: 0.904375rem !important;
+          }
+        }
         /* Secondary CTA size (Iryna, 2026-12-07): +2px rendered over
            the index.css 12.47px base at every width, through the same
            scale compensation as the primary. The link carries no
@@ -787,11 +804,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            0.88 x 1.034 at >=1600px (14.658px declared) — landing at
            +2.00px rendered at 390, 1440 and 1700 alike. The
            601-1200px tablet matching rules further below stay as
-           they are; colour, weight and letter-spacing unchanged. */
+           they are; colour, weight and letter-spacing unchanged.
+           Swap (Iryna, 2026-12-08): the max-width: 600px value is
+           now 14px — the primary takes 14.47px in this band (see
+           the swap block above), restoring the size hierarchy on
+           phones. Desktop bands keep the +2px raise. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked,
           html body #home#home.hero-freelance .hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
-            font-size: 14.47px !important;
+            font-size: 14px !important;
           }
         }
         @media (min-width: 1201px) {
