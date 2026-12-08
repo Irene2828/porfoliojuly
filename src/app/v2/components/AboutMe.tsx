@@ -7,23 +7,24 @@ export default function AboutMe() {
              gradient ends in full #EFE9E2); from there this section
              fades vertically into white, so it ends with white against
              the dark footer (Iryna, 2026-12-05). Ramp updated at her
-             word (2026-12-07, later the same evening): the transition
-             to white happens even earlier, so the section sits almost
-             entirely on white — full white is reached by 15% of the
-             height and held to the end, with the travel eased over
-             multi-stop blends (0% beige, 4% #F5F1EC, 8% #F9F7F4,
-             12% #FCFBF9, 15% white) so the transition stays smooth
-             and gentle, no band edge. This supersedes the same-day
-             30% profile and the earlier 55% linear mirror of the FAQ
-             profile. The lower 85%, including the doubled bottom
-             padding zone, is full white. Bottom padding is doubled
+             word (2026-12-07, later the same evening): start sooner
+             and smoother. The blend starts immediately at 0% — no
+             flat beige plateau — and travels as a long ease-out:
+             most movement early, a gentle tail, pure white reached
+             by 38% of the height and held to the end (0% #EFE9E2,
+             6% #F3EFE9, 12% #F6F3EF, 20% #FAF8F5, 28% #FCFBF9,
+             38% white). This supersedes the same-day 15% profile
+             (which read as an abrupt band on tall screens), the 30%
+             profile before it and the earlier 55% linear mirror of
+             the FAQ profile. The lower 62%, including the doubled
+             bottom padding zone, is full white. Bottom padding is doubled
              against the original clamp(72px, 8vw, 110px) at her word
              (2026-12-05). Same tokens as Faq. */
           --am-bg: #EFE9E2;
           --am-ink: #12110F;
           --am-muted: #6F675C;
           --am-gray: #A79E92;
-          background: linear-gradient(180deg, #EFE9E2 0%, #F5F1EC 4%, #F9F7F4 8%, #FCFBF9 12%, #FFFFFF 15%, #FFFFFF 100%);
+          background: linear-gradient(180deg, #EFE9E2 0%, #F3EFE9 6%, #F6F3EF 12%, #FAF8F5 20%, #FCFBF9 28%, #FFFFFF 38%, #FFFFFF 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
