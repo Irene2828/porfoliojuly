@@ -348,29 +348,50 @@ export default function Pricing() {
         .pk-strip-text { flex: 1 1 auto; text-align: center; }
         .pk-audit-pill {
           flex: none;
-          display: inline-flex; align-items: center; gap: 0.45rem;
-          /* Price-card button metrics (Iryna, 2026-12-06). Fill: the
-             primary gradient, like every primary button on the site
-             (Iryna, 2026-12-08 — the light off-white pill was the one
-             exception left). Ink text. No transition anywhere on this
-             block — the hover answers instantly, exactly like
-             .pk-card-btn. */
+          display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+          /* Fill: the primary gradient, like every primary button on the
+             site (Iryna, 2026-12-08 — the light off-white pill was the
+             one exception left). Ink text. No transition anywhere on
+             this block — the hover answers instantly, exactly like
+             .pk-card-btn.
+             Box metrics: EXACTLY the hero primary CTA's, rendered
+             (Iryna, 2026-12-08 — "it has to be same as hero button").
+             The hero CTA measures: font 14px/600, letter-spacing
+             0.0079em, line-height 1.65, radius 999px, border 1px solid
+             rgba(0,0,0,0.06), height 3.25rem (52px) with padding
+             0 1.88rem (30.08px) on mobile, height 3.01rem (48.16px)
+             with padding 0 1.74rem (27.84px) from 901px. From 1600px
+             the hero sits inside scale wrappers worth x1.0362 net over
+             the page zoom (its local font is cut to 13.5397px to cancel
+             that), so this pill — which has no wrappers — multiplies
+             the hero's local values by 1.0362 in that band to render
+             identically: font 13.5397x1.0362 = 14.03px, padding
+             27.84x1.0362 = 28.85px, height 48.16x1.0362 = 49.90px,
+             arrow 10x1.0362 = 10.36px. */
           background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%); color: #121316;
-          border: 1px solid transparent;
+          border: 1px solid rgba(0, 0, 0, 0.06);
           border-radius: 999px;
-          padding: 14px 20px;
-          /* Letter-spacing +0.02em rendered (Iryna, 2026-12-06):
-             same inherited-body situation as .pk-card-btn. */
+          height: 52px;
+          padding: 0 30.08px;
           letter-spacing: 0.0079em;
-          font-size: 14.5px; font-weight: 600;
+          line-height: 1.65;
+          font-size: 14px; font-weight: 600;
           white-space: nowrap;
         }
-        .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); border-color: transparent; }
+        .pk-audit-pill svg { width: 11px; height: 11px; }
+        @media (min-width: 901px) {
+          .pk-audit-pill { height: 48.16px; padding: 0 27.84px; }
+          .pk-audit-pill svg { width: 10px; height: 10px; }
+        }
+        @media (min-width: 1600px) {
+          .pk-audit-pill { font-size: 14.03px; height: 49.90px; padding: 0 28.85px; }
+          .pk-audit-pill svg { width: 10.36px; height: 10.36px; }
+        }
+        .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
         @media (max-width: 700px) {
           /* Mobile: roomier frame padding; the whole strip stays the
              tap target. */
           .pk-strip-bar { padding: 16px; }
-          .pk-audit-pill { padding: 14px 20px; }
         }
         /* Dots exist only on mobile, where they signal the card row scrolls. */
         .pk-dots { display: none; }
