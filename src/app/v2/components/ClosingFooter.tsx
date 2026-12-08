@@ -290,6 +290,12 @@ export default function ClosingFooter() {
            to 86.5px. Widths above 820px keep the values they had. */
         @media (max-width: 820px) {
           .cf-eyebrow { margin-top: 38.5px; }
+          /* Mobile button text +2px (Iryna, 2026-12-08): the Send
+             message submit takes the same +2px bump as the hero
+             primary CTA (14.47 → 16.47px there), so the primary
+             buttons share one text style on phones: 14.5 → 16.5px
+             here. Desktop keeps 14.5px. */
+          .cf-btn { font-size: 16.5px; }
         }
       `}</style>
       <div className="cf-wrap">
