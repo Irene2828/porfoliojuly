@@ -412,6 +412,14 @@ export default function Pricing() {
           .pk-audit-pill svg { width: 10.36px; height: 10.36px; }
         }
         .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
+        /* Mobile button text +2px (Iryna, 2026-12-08): the audit pill
+           takes the same +2px bump as the hero primary CTA
+           (14.47 → 16.47px there), so the primary buttons share one
+           text style on phones: 14 → 16px here. Bands above 820px
+           keep the exact hero-match values declared above. */
+        @media (max-width: 820px) {
+          .pk-audit-pill { font-size: 16px; }
+        }
         @media (max-width: 700px) {
           /* Mobile: roomier frame padding; the whole strip stays the
              tap target. */
