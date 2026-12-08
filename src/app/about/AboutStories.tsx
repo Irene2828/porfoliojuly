@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 
-type StoryPara = { text: string; chain?: boolean };
+type StoryPara = { text: string; chain?: boolean; tail?: string };
 type Story = {
   chipLabel: string;
   lead: string;
@@ -40,7 +40,7 @@ const stories: Story[] = [
       { text: "The interesting part? I paused my project for several reasons. One was that my own business needed a tech solution to scale, and when I hired someone to build it, the result was not how I had envisioned it. Back then, I wished I knew what I know now — and that the tech we have now existed." },
       { text: "I had seen a Coca-Cola website where customers could have fun generating digital sweaters for Christmas. I needed to scale my custom-made winter sweaters, and I wanted a generator clients could use themselves without losing the unique designs they wanted. Back then, the generator did not turn out the way I saw it." },
       { text: "But it led me here: I can envision your product and make it happen. One creative person who can direct AI is the personal builder your business needs to scale." },
-      { text: "I'm glad you landed on my page. Let's build something." },
+      { text: "I'm glad you landed on my page.", tail: "Let's build something." },
     ],
   },
   {
@@ -210,6 +210,12 @@ export default function AboutStories() {
                 className={para.chain ? "about-hero-desc about-hero-story-chain" : "about-hero-desc"}
               >
                 {para.text}
+                {para.tail && (
+                  <>
+                    {' '}
+                    <span className="about-hero-story-white">{para.tail}</span>
+                  </>
+                )}
               </p>
             ))}
           </div>
@@ -264,6 +270,7 @@ export default function AboutStories() {
                   {story.paras?.map((para, j) => (
                     <p key={j} className={para.chain ? "story-popover-chain" : undefined}>
                       {para.text}
+                      {para.tail ? ` ${para.tail}` : ''}
                     </p>
                   ))}
                 </div>
@@ -292,6 +299,7 @@ export default function AboutStories() {
               {stories[panelIndex].paras?.map((para, j) => (
                 <p key={j} className={para.chain ? "story-panel-chain" : undefined}>
                   {para.text}
+                  {para.tail ? ` ${para.tail}` : ''}
                 </p>
               ))}
             </div>
