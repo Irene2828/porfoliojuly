@@ -120,9 +120,10 @@ export default function ClosingFooter() {
           margin-top: 0;
           margin-bottom: 20px;
           font-size: 13px; letter-spacing: 0.26em; font-weight: 600;
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
-          -webkit-background-clip: text; background-clip: text;
-          -webkit-text-fill-color: transparent; color: transparent;
+          /* Flat quiet grey, no gradient (Iryna, 2026-12-07): the label
+             takes the footer's quiet label grey, same as the CONTACT
+             chip text above it. */
+          color: #C9CED6;
         }
         /* Eyebrow chip over the form column (Iryna, 2026-12-06): the
            shared section-chip system, dark-ground variant. */
@@ -135,7 +136,7 @@ export default function ClosingFooter() {
           text-transform: uppercase; line-height: 1.2; color: #C9CED6;
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
-        .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
+        .cf-cta-label .cf-arr { color: #C9CED6; -webkit-text-fill-color: #C9CED6; }
         /* Letter-spacing: body's inherited -0.011em plus a very slight
            +0.01em opening (Iryna, 2026-12-07) = -0.001em. */
         .cf-intro { font-size: 17.5px; line-height: 1.6; letter-spacing: -0.001em; color: #c9c7c2; max-width: 460px; margin: 0; }
