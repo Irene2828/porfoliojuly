@@ -75,7 +75,7 @@ export default function AboutMe() {
           line-height: 1.08; font-weight: 500;
           color: var(--am-ink);
         }
-        .am-h .am-h-q { color: #8D8172; }
+        .am-h .am-h-q { color: #8E8C8B; } /* keyword grey unified with the contact heading's grey (2026-12-08) */
         /* Win over the global serif/peach section-heading rules in
            index.css, the same way Faq and CaseStudyModal do. */
         .v2-theme section.am-section h2.am-h {
@@ -87,8 +87,8 @@ export default function AboutMe() {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.am-section h2.am-h .am-h-q {
-          color: #8D8172 !important;
-          -webkit-text-fill-color: #8D8172 !important;
+          color: #8E8C8B !important;
+          -webkit-text-fill-color: #8E8C8B !important;
         }
         /* Weight 500, restated at the higher specificity of
            index.css's blanket ".v2-theme section:not(#home) h2"
