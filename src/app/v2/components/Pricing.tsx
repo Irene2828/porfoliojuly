@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 
 interface Plan {
   name: string;
@@ -128,6 +128,17 @@ export default function Pricing() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     t.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
   };
+  /* Mobile tap-to-advance (Iryna, 2026-12-08): tapping a card body
+     scrolls the track to the next card, wrapping from the last back
+     to the first — the same smooth scroll the dots use. Taps landing
+     on the card's Ask link are left to the link, and the handler only
+     acts in the stacked band (max-width: 900px), so desktop clicks
+     keep their current behaviour. */
+  const handleCardTap = (i: number) => (e: MouseEvent<HTMLElement>) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    if (!window.matchMedia('(max-width: 900px)').matches) return;
+    goToCard((i + 1) % PLANS.length);
+  };
   return (
     <section className="pk-section" aria-label="Pricing" data-reveal>
       <style>{`
@@ -228,7 +239,21 @@ export default function Pricing() {
            hint. Same treatment as the cards' Scope labels — small,
            letter-spaced, muted; not a button, no pill, no hover. */
         .pk-ways-label {
-          margin-top: 22px;
+          font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
+          text-transform: uppercase; color: var(--pk-muted);
+        }
+        /* The row carries the label's 22px air under the heading
+           (Iryna, 2026-12-08). On desktop it stacks: label, then the
+           scroll hint under it. On mobile it becomes one row — label
+           left, hint opposite (see the max-width: 900px block). */
+        .pk-ways-row { margin-top: 22px; }
+        /* Quiet scroll hint (Iryna, 2026-12-08): the live card
+           counter and a small drawn arrow, in the label's own
+           treatment. The number renders the track's activeCard
+           state, so it follows scrolling and tapping alike. */
+        .pk-hint {
+          display: flex; align-items: center; gap: 8px;
+          margin-top: 12px;
           font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
           text-transform: uppercase; color: var(--pk-muted);
         }
@@ -404,6 +429,11 @@ export default function Pricing() {
           /* Narrower cards (Iryna, 2026-12-02): the next card peeks into
              view, so the row reads as scrollable at a glance. */
           .pk-card { flex-basis: min(320px, 78vw); }
+          /* Label row on mobile: label left, counter + arrow opposite. */
+          .pk-ways-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+          .pk-hint { margin-top: 0; }
+          /* Cards are tappable in this band (tap advances the track). */
+          .pk-card { cursor: pointer; }
           .pk-strip { height: 300px; }
           /* Dot gap 8px -> 16px and the button box is 24px tall with the
              visible pill drawn by ::before (WCAG 2.2 AA 2.5.8, chart
@@ -435,7 +465,16 @@ export default function Pricing() {
               <br />
               <span className="pk-g">or workflow?</span>
             </h2>
-            <div className="pk-ways-label">WAYS TO WORK WITH ME</div>
+            <div className="pk-ways-row">
+              <div className="pk-ways-label">WAYS TO WORK WITH ME</div>
+              <div className="pk-hint" aria-label={`Card ${activeCard + 1} of ${PLANS.length}`}>
+                <span>{activeCard + 1} / {PLANS.length}</span>
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <polyline points="14 5 21 12 14 19"></polyline>
+                </svg>
+              </div>
+            </div>
           </div>
 
           <div
@@ -446,7 +485,7 @@ export default function Pricing() {
             onScroll={handleTrackScroll}
           >
             {PLANS.map((plan, i) => (
-              <article className={i === activeCard ? 'pk-card pk-card-on' : 'pk-card'} key={plan.name}>
+              <article className={i === activeCard ? 'pk-card pk-card-on' : 'pk-card'} key={plan.name} onClick={handleCardTap(i)}>
                 <div className="pk-card-top">
                   <div className="pk-card-name">{plan.name}</div>
                   <div className="pk-price-row">
