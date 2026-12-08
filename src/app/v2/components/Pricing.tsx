@@ -342,12 +342,14 @@ export default function Pricing() {
         .pk-audit-pill {
           flex: none;
           display: inline-flex; align-items: center; gap: 0.45rem;
-          /* Price-card button metrics (Iryna, 2026-12-06), light at
-             rest on the dark band: off-white fill, ink text. No
-             transition anywhere on this block — the hover answers
-             instantly, exactly like .pk-card-btn. */
-          background: #F4F1EC; color: #121316;
-          border: 1px solid #F4F1EC;
+          /* Price-card button metrics (Iryna, 2026-12-06). Fill: the
+             primary gradient, like every primary button on the site
+             (Iryna, 2026-12-08 — the light off-white pill was the one
+             exception left). Ink text. No transition anywhere on this
+             block — the hover answers instantly, exactly like
+             .pk-card-btn. */
+          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%); color: #121316;
+          border: 1px solid transparent;
           border-radius: 999px;
           padding: 14px 20px;
           /* Letter-spacing +0.02em rendered (Iryna, 2026-12-06):
@@ -356,7 +358,7 @@ export default function Pricing() {
           font-size: 14.5px; font-weight: 600;
           white-space: nowrap;
         }
-        .pk-strip-hit:hover .pk-audit-pill { background: #FFFFFF; border-color: #FFFFFF; }
+        .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); border-color: transparent; }
         @media (max-width: 700px) {
           /* Mobile: roomier frame padding; the whole strip stays the
              tap target. */
