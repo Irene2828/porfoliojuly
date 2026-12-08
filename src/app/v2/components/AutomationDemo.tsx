@@ -39,7 +39,7 @@ export default function AutomationDemo() {
         .av-h {
           margin: 0;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
-          font-size: clamp(36px, 4.2vw, 58px);
+          font-size: clamp(28.8px, 3.36vw, 46.4px);
           line-height: 1.08;
           font-weight: 500;
           letter-spacing: -0.01em;
