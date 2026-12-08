@@ -73,74 +73,62 @@ export default function ClosingFooter() {
         .cf-right { flex: 1; padding-top: 14px; }
         .cf-h {
           margin: 0;
-          /* Display serif (row 37, 2026-12-06): the headline joins
-             the Cormorant display family at weight 350 / line-height
-             0.935, like the hero and "My story"; it was the sans at
-             400 / 1.22, outside both headline families. Size clamp
-             and the quiet/bright tone split are unchanged. */
-          font-family: 'Cormorant Garamond', Georgia, serif;
-          font-weight: 350;
-          /* Size copied from the About Me headline (.am-h) so the two
-             render identically at every width (Iryna, 2026-12-08);
-             line-height stays the footer's own serif 0.935 — About
-             Me's 1.08 belongs to its sans treatment and is not
-             imported. Previously clamp(30.6px, 3.24vw, 45.9px). */
+          /* The full About Me headline treatment (Iryna, 2026-12-08,
+             correction): this headline takes the .am-h spec whole —
+             Plus Jakarta Sans, weight 500, line-height 1.08, the
+             .am-h size clamp below — not just colours and size. It
+             was the Cormorant display serif at 350 / 0.935 (row 37)
+             with a 0.8px per-span stroke and -0.01em tracking of its
+             own; the stroke is gone (About Me has none) and no
+             letter-spacing is declared here, so the shared h1-h6
+             rule in index.css supplies -0.02em, exactly as .am-h
+             renders. */
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-weight: 500;
           font-size: clamp(29.94px, 3.2928vw, 46.4px);
-          line-height: 0.935;
-          /* +0.01em over the global h1-h6 tracking (Iryna, 2026-12-08):
-             -0.01em here replaces the inherited -0.02em, matching the
-             hero headline's tiny letter-spacing increase. */
-          letter-spacing: -0.01em;
-          /* Base tone is the first sentence's white (2026-12-08); the
-             spans below carry both tones explicitly. */
+          line-height: 1.08;
+          /* Base tone is white (2026-12-08); the spans below carry
+             both tones explicitly. */
           color: #ffffff;
         }
-        /* Tone split mirrors the About Me headline (Iryna, 2026-12-08):
-           first sentence pure white #ffffff, second sentence the quiet
-           grey #8D8172 of About Me's .am-h-q span — no peach in the
-           headline anymore. (Class names are historical: .cf-peach now
-           carries white, .cf-fix / .cf-sub carry the grey.) */
+        /* Tone split follows the OLD emphasis spans, not sentences
+           (Iryna, 2026-12-08, second correction): the two spans that
+           were peach #f2908f before today's changes — "Stop
+           envisioning" and "Let me build it for you," — are now pure
+           white #ffffff; everything else is the quiet NEUTRAL grey
+           #C9CED6 (the cool grey this footer's form label carried
+           before it went back to peach — the warm #8D8172 tried
+           first read beige on the black ground). No peach in the
+           headline anymore. (Class names are historical: .cf-peach
+           carries white, .cf-q the grey, .cf-fix white with its
+           nested .cf-sub in grey.) */
         .cf-h .cf-peach { color: #ffffff; }
-        .cf-h .cf-q { color: #ffffff; }
+        .cf-h .cf-q { color: #C9CED6; }
         .cf-h .cf-fix-word { color: #f4f1ec; }
-        /* Confident stroke (Iryna, 2026-12-08): 0.8px in each span's
-           own colour, declared on the spans themselves — the global
-           h1-h6 rule zeroes the h2's own stroke (!important), which
-           the spans would otherwise inherit and stay unstroked.
-           Restroked 2026-12-08 to the new tone split: white spans
-           stroke white, grey spans stroke #8D8172. */
-        .cf-h .cf-peach, .cf-h .cf-q {
-          -webkit-text-stroke-width: 0.8px !important;
-          -webkit-text-stroke-color: #ffffff !important;
-          paint-order: stroke fill;
-        }
-        .cf-h .cf-fix, .cf-h .cf-sub {
-          -webkit-text-stroke-width: 0.8px !important;
-          -webkit-text-stroke-color: #8D8172 !important;
-          paint-order: stroke fill;
-        }
-        .cf-h .cf-fix-word {
-          -webkit-text-stroke-width: 0.8px !important;
-          -webkit-text-stroke-color: #f4f1ec !important;
-          paint-order: stroke fill;
-        }
+        /* No text stroke on this headline (Iryna, 2026-12-08): the
+           0.8px per-span stroke from earlier today is removed — the
+           About Me treatment it now mirrors has none, and the global
+           h1-h6 rule already zeroes the h2's own stroke, which the
+           spans inherit. */
         /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
            comma, on its own row but inside the same paragraph - inline,
            no block gap. */
-        .cf-h .cf-sub { color: #8D8172; }
+        .cf-h .cf-sub { color: #C9CED6; }
         .cf-h .cf-fix {
           display: block;
           width: fit-content;
           margin-top: 0.95em;
           /* Same as the headline sentence (Iryna, 2026-12-01): inherits
-             the headline's family and weight (the display serif since
-             row 37, 2026-12-06), no italic. */
+             the headline's family and weight (Plus Jakarta Sans 500
+             since the About Me treatment, 2026-12-08), no italic. */
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
-          /* Quiet grey #8D8172, the second About Me sentence's tone
-             (Iryna, 2026-12-08); was the hero's peach #f2908f. */
-          color: #8D8172;
+          /* White #ffffff (Iryna, 2026-12-08): this block carries
+             "Let me build it for you," — one of the two old peach
+             emphasis spans, now white; its nested .cf-sub tail
+             ("end-to-end.") carries the quiet grey #C9CED6. */
+          color: #ffffff;
           /* Underline removed (Iryna, 2026-12-02). */
           border-bottom: none;
           padding-bottom: 2px;
