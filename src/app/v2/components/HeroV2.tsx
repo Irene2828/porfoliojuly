@@ -3854,6 +3854,108 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: calc(1.395rem * 0.7938) !important;
           }
         }
+        /* ============================================================
+           Headline stroke + letter-spacing (Iryna, 2026-12-08): the
+           homepage hero headline takes the approved "confident"
+           stroke — 0.8px in each span's own colour — plus +0.01em
+           letter-spacing against the values it replaces (measured
+           live per band before the change; see the band blocks
+           below). Stroke width/colour are declared on the spans
+           themselves: the h1's own stroke is zeroed !important by
+           Hero.css and the global h1-h6 rule in index.css, and the
+           spans would otherwise inherit that zero — the silent-
+           failure trap the mock pass hit first.
+           ============================================================ */
+        .hero-freelance .hero-statement .headline-desktop-serif,
+        .hero-freelance .hero-statement .headline-desktop-serif-normal,
+        .hero-freelance .hero-statement .headline-mobile-serif,
+        .hero-freelance .hero-statement .headline-mobile-serif-normal {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #ffffff !important;
+          paint-order: stroke fill;
+        }
+        .hero-freelance .hero-statement .headline-websites-pink {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #f2908f !important;
+          paint-order: stroke fill;
+        }
+        .hero-freelance .hero-statement .headline-freelance-punctuation,
+        .hero-freelance .hero-statement .headline-dash {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: rgba(255, 255, 255, 0.94) !important;
+          paint-order: stroke fill;
+        }
+        /* +0.01em letter-spacing — desktop band (was: h1 -0.018em,
+           line -0.015em, serif/pink -0.016em, serif-normal -0.022em,
+           punctuation -0.015em via the line; the dash inherits
+           serif-normal, before and after). Rule order matters: the
+           serif-normal rule precedes the pink rule so the dual-class
+           "&" span keeps taking the pink value, as it did before. */
+        @media (min-width: 1201px) {
+          .hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            letter-spacing: -0.008em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-desktop .headline-line {
+            letter-spacing: -0.005em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-desktop .headline-desktop-serif-normal {
+            letter-spacing: -0.012em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-desktop .headline-desktop-serif {
+            letter-spacing: -0.006em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-desktop .headline-websites-pink {
+            letter-spacing: -0.006em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-desktop .headline-freelance-punctuation {
+            letter-spacing: -0.005em !important;
+          }
+        }
+        /* +0.01em letter-spacing — mid band: every desktop span sat
+           at a uniform -0.025em here (the universal rule in
+           HeroFreelanceResponsive.css), so one bumped value covers
+           the band; the double-ID selector matches that rule's
+           specificity pattern. */
+        @media (min-width: 821px) and (max-width: 1200px) {
+          #home#home.hero-freelance .headline-desktop .headline-line,
+          #home#home.hero-freelance .headline-desktop .headline-desktop-serif,
+          #home#home.hero-freelance .headline-desktop .headline-desktop-serif-normal,
+          #home#home.hero-freelance .headline-desktop .headline-websites-pink,
+          #home#home.hero-freelance .headline-desktop .headline-freelance-punctuation,
+          #home#home.hero-freelance .headline-desktop .headline-dash {
+            letter-spacing: -0.015em !important;
+          }
+        }
+        @media (min-width: 821px) and (max-width: 900px) {
+          .hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            letter-spacing: -0.005em !important; /* h1 was -0.015em */
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          .hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            letter-spacing: -0.008em !important; /* h1 was -0.018em */
+          }
+        }
+        /* +0.01em letter-spacing — mobile band (was: h1 -0.015em,
+           line +0.01em, the serif-normal wrapper -0.01em, every leaf
+           span +0.01em). */
+        @media (max-width: 820px) {
+          .hero-freelance .hero-name-group .hero-text h1.hero-statement {
+            letter-spacing: -0.005em !important;
+          }
+          .v2-theme .hero-websites.hero-freelance .hero-text .hero-statement .headline-mobile .headline-line {
+            letter-spacing: 0.02em !important;
+          }
+          .hero-freelance .hero-text .hero-statement .headline-mobile .headline-line > .headline-mobile-serif-normal {
+            letter-spacing: 0em !important;
+          }
+          .v2-theme .hero-websites.hero-freelance .hero-text .hero-statement .headline-mobile .headline-mobile-serif,
+          .v2-theme .hero-websites.hero-freelance .hero-text .hero-statement .headline-mobile .headline-websites-pink,
+          .v2-theme .hero-websites.hero-freelance .hero-text .hero-statement .headline-mobile .headline-freelance-punctuation,
+          .v2-theme .hero-websites.hero-freelance .hero-text .hero-statement .headline-mobile .headline-dash {
+            letter-spacing: 0.02em !important;
+          }
+        }
       `}</style>
     
 
