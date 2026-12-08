@@ -83,6 +83,10 @@ export default function ClosingFooter() {
           /* 10% smaller than the original clamp(34px, 3.6vw, 51px) (Iryna, 2026-12-01). */
           font-size: clamp(30.6px, 3.24vw, 45.9px);
           line-height: 0.935;
+          /* +0.01em over the global h1-h6 tracking (Iryna, 2026-12-08):
+             -0.01em here replaces the inherited -0.02em, matching the
+             hero headline's tiny letter-spacing increase. */
+          letter-spacing: -0.01em;
           color: #f4f1ec;
         }
         /* The middle of the sentence was a quiet alpha-0.55 tone until
@@ -95,6 +99,25 @@ export default function ClosingFooter() {
         .cf-h .cf-peach { color: #f2908f; }
         .cf-h .cf-q { color: #ffffff; }
         .cf-h .cf-fix-word { color: #f4f1ec; }
+        /* Confident stroke (Iryna, 2026-12-08): 0.8px in each span's
+           own colour, declared on the spans themselves — the global
+           h1-h6 rule zeroes the h2's own stroke (!important), which
+           the spans would otherwise inherit and stay unstroked. */
+        .cf-h .cf-peach, .cf-h .cf-fix {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #f2908f !important;
+          paint-order: stroke fill;
+        }
+        .cf-h .cf-q, .cf-h .cf-sub {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #ffffff !important;
+          paint-order: stroke fill;
+        }
+        .cf-h .cf-fix-word {
+          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-color: #f4f1ec !important;
+          paint-order: stroke fill;
+        }
         /* Quiet tail of the same sentence (Iryna, 2026-12-03): after a
            comma, on its own row but inside the same paragraph - inline,
            no block gap. */
