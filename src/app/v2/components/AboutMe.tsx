@@ -57,43 +57,45 @@ export default function AboutMe() {
         }
         .am-h {
           margin: 0;
-          font-family: 'Cormorant Garamond', Georgia, serif;
-          /* Size matched to the ClosingFooter headline at Iryna's
-             word (2026-12-07): the identical clamp, so the two
-             render at exactly the same size at every width (45.9px
-             at 1440, 30.6px at 390). It was clamp(38px, 4.4vw, 64px). */
-          font-size: clamp(30.6px, 3.24vw, 45.9px);
-          /* Display treatment (row 37, 2026-12-06): line-height
-             0.935, the same as the hero / testimonial / "My story"
-             serif; this headline sat at 500 / 1.12. Weight 400 since
-             2026-12-07 (variant 3 approved by Iryna — the 350 read
-             too thin; plain weight, no text-stroke). */
-          line-height: 0.935; font-weight: 400; letter-spacing: 0;
+          /* Sans section-heading treatment (Iryna approved the
+             mockup, 2026-12-07): this headline leaves the Cormorant
+             display treatment and takes the pricing heading's spec
+             (.pk-h) exactly — same family stack, same clamp (58px
+             desktop, 37.42px floor), weight 500, line-height 1.08.
+             No letter-spacing is declared here, so the shared
+             h1–h6 rule in index.css supplies −0.02em, exactly as
+             the pricing heading renders. Previous state: Cormorant
+             at the ClosingFooter size clamp, weight 400,
+             line-height 0.935, letter-spacing 0. */
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(37.42px, 4.116vw, 58px);
+          line-height: 1.08; font-weight: 500;
           color: var(--am-ink);
         }
-        .am-h .am-h-q { color: var(--am-muted); }
+        .am-h .am-h-q { color: #8D8172; }
         /* Win over the global serif/peach section-heading rules in
            index.css, the same way Faq and CaseStudyModal do. */
         .v2-theme section.am-section h2.am-h {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
           color: #12110F !important;
           -webkit-text-fill-color: #12110F !important;
         }
         .v2-theme section.am-section h2.am-h * {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.am-section h2.am-h .am-h-q {
-          color: #6F675C !important;
-          -webkit-text-fill-color: #6F675C !important;
+          color: #8D8172 !important;
+          -webkit-text-fill-color: #8D8172 !important;
         }
-        /* Weight 400 must beat index.css's blanket
-           ".v2-theme section:not(#home) h2 { font-weight: 500
-           !important }" — mirroring its :not(#home) selector gives
-           this rule the higher specificity (row 37, 2026-12-06;
-           weight raised 350 → 400 at Iryna's word, 2026-12-07). */
+        /* Weight 500, restated at the higher specificity of
+           index.css's blanket ".v2-theme section:not(#home) h2"
+           rule so this file pins the value itself (in the serif
+           era this block pinned 400 against the blanket 500;
+           since the sans move, 2026-12-07, the headline carries
+           the standard section-heading 500). */
         .v2-theme section:not(#home) h2.am-h,
         .v2-theme section:not(#home) h2.am-h .am-h-q {
-          font-weight: 400 !important;
+          font-weight: 500 !important;
         }
         .am-copy p {
           margin: 0 0 18px;
