@@ -6,11 +6,17 @@ import './HeroFreelanceResponsive.css';
 import { openContact } from '@/app/components/ContactModal';
 import heroImage from '@/app/assets/new_me.jpg';
 
-export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'hire' | 'websites' | 'tools' | 'freelance' } = {}) {
+export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'hire' | 'websites' | 'tools' | 'freelance' | 'productDesigner' } = {}) {
   const isHire = variant === 'hire';
   const isWebsites = variant === 'websites';
   const isTools = variant === 'tools';
   const isFreelance = variant === 'freelance';
+  /* Product Designer & Builder page (chart row 45, 2026-12-09): the
+     freelance hero layout with a job-title headline. The headline is
+     set in the site's section-heading sans (Plus Jakarta Sans 500) —
+     the serif statement treatment cannot carry a 46-character title —
+     via the .hero-pd override block after the main style block. */
+  const isProductDesigner = variant === 'productDesigner';
   /* Watermark words swap (Iryna, 2026-12-05): a few seconds after load the
      three words quietly glide to each other's anchor spots and keep cycling,
      so all three carry equal weight. Deltas are measured from the words' own
@@ -19,7 +25,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
      prefers-reduced-motion: no swap, words stay at their home anchors. */
   const wmRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    if (!isFreelance) return;
+    if (!isFreelance && !isProductDesigner) return;
     const wrap = wmRef.current;
     if (!wrap) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -62,12 +68,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       if (swapInterval) window.clearInterval(swapInterval);
       window.removeEventListener('resize', onResize);
     };
-  }, [isFreelance]);
+  }, [isFreelance, isProductDesigner]);
   const heroVisualSrc = isTools ? '/assets/poster-tool/01-details-and-download.png' : heroImage.src;
   const heroVisualAlt = isTools ? 'Terry Fox Foundation poster generator' : 'Iryna Sheremeta';
     
   return (
-    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={{ backgroundColor: '#121316', background: '#121316' }}>
+    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isProductDesigner ? 'section hero-section hero-websites hero-freelance hero-pd' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={{ backgroundColor: '#121316', background: '#121316' }}>
       {/* Off-black matte theme rules */}
       <style>{`
         .hero-section,
@@ -4174,7 +4180,34 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
         }
       `}</style>
-    
+      {/* Product Designer headline treatment (chart row 45): the title
+          is set in the section-heading sans — Plus Jakarta Sans 500,
+          1.08-ish leading, white with the peach accent on "AI-native",
+          no serif, no text stroke. Scoped to .hero-pd so no other
+          variant's headline moves. */}
+      <style>{`
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          font-weight: 500 !important;
+          font-style: normal !important;
+          color: #ffffff !important;
+          -webkit-text-fill-color: #ffffff !important;
+          -webkit-text-stroke-width: 0px !important;
+          -webkit-text-stroke-color: transparent !important;
+          letter-spacing: -0.012em !important;
+          line-height: 1.14 !important;
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-desktop .pd-hl {
+          font-size: clamp(34px, 3.3vw, 47.5px) !important;
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-mobile .pd-hl {
+          font-size: clamp(30px, 8.7vw, 38px) !important;
+        }
+      `}</style>
 
       <div className="container hero-container" style={{ position: 'relative' }}>
         {/* Left side (now visually Left): Content, Headline frame, and CTAs */}
@@ -4210,6 +4243,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       <span className="headline-line">
                         <span className="headline-desktop-serif-normal">Repetitive work, turned into a tool your team runs in a minute.</span>
                       </span>
+                    ) : isProductDesigner ? (
+                      <>
+                        <span className="headline-line">
+                          <span className="pd-hl">Product Designer &amp; Builder</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">for <span className="pd-hl-pink">AI-native</span> teams</span>
+                        </span>
+                      </>
                     ) : isFreelance ? (
                       <>
                         <span className="headline-line">
@@ -4238,7 +4280,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         </span>
                       </>
                     )}
-                    {!isWebsites && !isTools && !isFreelance && (
+                    {!isWebsites && !isTools && !isFreelance && !isProductDesigner && (
                       <span className="headline-line">
                         {isHire ? (
                           <>
@@ -4292,6 +4334,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       <span className="headline-line">
                         <span className="headline-mobile-serif-normal headline-mobile-white">Repetitive work, turned into a tool your team runs in a minute.</span>
                       </span>
+                    ) : isProductDesigner ? (
+                      <>
+                        <span className="headline-line">
+                          <span className="pd-hl">Product Designer</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">&amp; Builder for</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl"><span className="pd-hl-pink">AI-native</span> teams</span>
+                        </span>
+                      </>
                     ) : isFreelance ? (
                       <span className="headline-line">
                         <span className="headline-mobile-serif-normal headline-mobile-white">
@@ -4328,7 +4382,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="headline-mobile-serif-normal">solution.</span>
                         </span>
                       </>
-                    ) : isWebsites || isTools || isFreelance ? null : (
+                    ) : isWebsites || isTools || isFreelance || isProductDesigner ? null : (
                       <>
                         <span className="headline-line">
                           <span className="headline-mobile-serif-normal">Built for one</span>
@@ -4373,6 +4427,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                         <span className="hero-body-mobile-text hero-body-light">Got a report, a form, or a follow-up that eats your week? I build the tool that does it the same way every time, so you don’t have to.</span>
                       </span>
                     </>
+                  ) : isProductDesigner ? (
+                    <>
+                      <span className="hero-body-desktop">
+                        <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
+                          <span className="hero-body-lead">From problem to solution - end-to-end.</span><br />
+                          <span className="hero-body-lead hero-body-lead-secondary">One person to research, prototype, design and build 0-1 products.</span>
+                        </span>
+                      </span>
+                      <span className="hero-body-mobile">
+                        <span className="hero-body-mobile-text hero-body-light">
+                          <span className="hero-body-mobile-row hero-body-lead">From problem to solution - end-to-end.<br /><span className="hero-body-lead-secondary">One person to research, prototype, design and build 0-1 products.</span></span>
+                        </span>
+                      </span>
+                    </>
                   ) : isFreelance ? (
                     <>
                       <span className="hero-body-desktop">
@@ -4414,7 +4482,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   marginTop: '3.51rem'
                 }}
               >
-                {isFreelance ? (
+                {(isFreelance || isProductDesigner) ? (
                   <div className="hero-primary-cta-stack">
                     <a
                       href="#contact"
@@ -4443,8 +4511,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     </svg>
                   </a>
                 )}
-                <a href={isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                <a href={isTools ? '#two-tools-one-app' : (isFreelance || isProductDesigner) ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : (isFreelance || isProductDesigner) ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
                 </a>
               </div>
             </div>
@@ -4459,12 +4527,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             ) : (
               <img src={heroVisualSrc} alt={heroVisualAlt} className="hero-image" style={{ position: 'relative', zIndex: 2 }} />
             )}
-            {isFreelance ? (
+            {(isFreelance || isProductDesigner) ? (
               <svg className="hero-portrait-arc" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
                 <path d="M 12.08 18.18 A 49.5 49.5 0 1 1 23.04 91.51" fill="none" stroke="rgba(201, 206, 214, 0.18)" strokeWidth="1" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
               </svg>
             ) : null}
-            {isFreelance ? (
+            {(isFreelance || isProductDesigner) ? (
               /* Decorative watermark words (WCAG 2.2 AA, chart row 38):
                  pure decoration at 12% opacity — hidden from assistive
                  tech so they don't read as stray words. */
