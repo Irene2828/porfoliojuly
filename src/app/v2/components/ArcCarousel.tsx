@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import CaseStudyModal from './CaseStudyModal';
+import ProofStrip from './ProofStrip';
 import { CASE_STUDIES } from './caseStudyContent';
 
 const R = 3500;
@@ -20,9 +21,11 @@ const STAGE_H = 305.39;
 const TOP_Y = 11.39;
 const CARD_W = 240;
 /* Two client cases on the same arc (Iryna, 2026-12-04): BuyUkrainian
-   moved to Build Lab as a community product. The pair sits at ±3.5° —
-   the same ~187px inter-card gap the trio had — so the spacing rhythm
-   of the section is unchanged. */
+   moved to Build Lab as a community product. The slots keep the arc
+   positions — the same ~187px inter-card gap the trio had — so the
+   spacing rhythm of the section is unchanged. The cards themselves
+   no longer rotate with the arc (Iryna, 2026-12-08: straight at
+   every width, the way they already stood on mobile). */
 /* Match the two proof columns below: 25% and 75% of the stage width. */
 const ANGLES = [-5.9, 5.9];
 
@@ -242,12 +245,6 @@ export default function ArcCarousel() {
         @media (prefers-reduced-motion: reduce) {
           .ac-track { animation: none; }
         }
-        /* Small screens and portrait tablets: the stacked cases sit
-           straight — the arc incline is a desktop-only gesture
-           (Iryna, 2026-12-04). Desktop geometry is untouched. */
-        @media (max-width: 820px), (orientation: portrait) and (max-width: 1100px) {
-          .ac-card { transform: none !important; }
-        }
         @media (max-width: 760px) {
           /* 52px renders as 56px of air above the chip — the mobile
              half of the doubling (Iryna, 2026-12-06). */
@@ -279,8 +276,18 @@ export default function ArcCarousel() {
             margin: 16px -24px 0;
           }
         }
+        /* Proof strip above the cards (Iryna, 2026-12-08, approved
+           from the mock): the stats sit between the CASES chip and
+           the cards. Spacing unit = the live chip-to-cards gap, 36px,
+           applied on both sides of the strip: chip-to-strip = chip
+           margin-bottom 18px + strip wrap padding-top 18px = 36px;
+           strip-to-cards = strip wrap padding-bottom 36px. Stat
+           typography and the centre hairline are ProofStrip's own,
+           untouched. */
+        .ac-section .pf-wrap { padding-top: 18px; padding-bottom: 36px; }
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
+      <ProofStrip />
       <div className="ac-stage">
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
@@ -288,7 +295,6 @@ export default function ArcCarousel() {
               <button
                 type="button"
                 className="ac-card"
-                style={{ transform: `rotate(${deg}deg)` }}
                 aria-label={CASE_STUDIES[i].ariaLabel}
                 onClick={() => setOpenIdx(i)}
                 ref={(el) => {
