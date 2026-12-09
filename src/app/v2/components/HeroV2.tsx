@@ -3538,14 +3538,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           will-change: transform;
         }
         /* "strategy" alone is 5% smaller on desktop (Iryna,
-           2026-12-07): 54px -> 51.3px. The <=820px override below
+           2026-12-07): 54px -> 51.3px; then another 5% (Iryna,
+           2026-12-08): 51.3px -> 48.735px. The <=820px override below
            still sets mobile to 38px, so mobile is unchanged; the
            glide-swap only moves transforms, so each word keeps its
            own size while swapping, as before. */
         html body #home#home.hero-freelance .hero-wm-strategy {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          font-size: 51.3px !important;
+          font-size: 48.735px !important;
           top: calc(100% + 6px) !important;
           left: -95% !important;
         }
@@ -3595,10 +3596,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            the rendered lift is exactly 10% of the rendered group
            height at desktop widths (verified 35.24px @1440 and
            36.44px @1700). Transform only: layout — headline, copy,
-           CTAs — does not move. Mobile (<=820px) is untouched. */
+           CTAs — does not move. Mobile (<=820px) is untouched.
+           Shifted 5% LEFT in the same transform (Iryna,
+           2026-12-08): translateX(-5%) is 5% of the container's
+           own width, and the width and the shift scale by the
+           same ancestor factors, so the rendered shift is
+           exactly 5% of the rendered group width at every
+           desktop width. The vertical lift is unchanged. */
         @media (min-width: 821px) {
           html body #home#home.hero-freelance .hero-image-container {
-            transform: translateY(-44.5px) !important;
+            transform: translateX(-5%) translateY(-44.5px) !important;
           }
         }
         /* Desktop: portrait photo + arc 5% smaller (Iryna,
@@ -4058,6 +4065,34 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-desktop * {
             color: rgba(255, 255, 255, 0.94) !important;
             -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
+          }
+        }
+        /* Body size swap (Iryna, 2026-12-08): the declared sizes
+           were unified at 17px, but this body renders through the
+           hero scale chain — x0.88 at 1201-1599px and x0.90992 at
+           1600px+ (measured word-box ratios 16.72/19 and
+           19.108/21 against the unscaled /about body) — while the
+           /about story body renders unscaled, so on screen the
+           hero body read SMALLER than /about's. The declared sizes
+           below gross the hero body up by the reciprocal of each
+           band's chain, so it renders at /about's 17px; page.css
+           grosses the /about body DOWN by the same factors, to
+           this body's old rendered size. Tracking scales with
+           size (-0.176px at 17px, divided by the chain) so the
+           rendered tracking swaps too. At <=1200px neither page
+           is scaled; both stay 17px. Line-height stays 1.65. */
+        @media (min-width: 1201px) and (max-width: 1599px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+            font-size: 19.3182px !important;
+            letter-spacing: -0.2px !important;
+          }
+        }
+        @media (min-width: 1600px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+            font-size: 18.6827px !important;
+            letter-spacing: -0.19342px !important;
           }
         }
       `}</style>
