@@ -4200,8 +4200,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           the ~66px class; the mobile size is pinned separately in
           the white-hero block below, recomputed for serif widths.
           Line structure (addition 4): three controlled lines —
-          "Intent-driven" / "Product designer & builder" (the whole
-          line in peach via .pd-hl-pink) / "for AI-native teams" —
+          "Intent-driven" / "product designer & builder" (via
+          .pd-hl-pink — peach until fix #8, now the shared #161617
+          ink) / "for AI-native teams" —
           and .headline-line is nowrap so no line can wrap
           internally. Scoped to .hero-pd so no other variant's
           headline moves. */}
@@ -4221,8 +4222,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-style: normal !important;
           font-weight: 400 !important;
           font-size: inherit !important;
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          /* Fix #8 addition (Iryna, 2026-12-09 13:58): the peach
+             line is gone — the whole PD headline takes one ink,
+             #161617, the same as lines 1 and 3. The class name is
+             historical (it carried #f2908f until this change). */
+          color: #161617 !important;
+          -webkit-text-fill-color: #161617 !important;
           -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
         }
@@ -4543,6 +4548,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              (this block is ≤820px). */
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
             font-size: 30px !important;
+            /* Fix #7 (Iryna, 2026-12-09 13:47): the mobile line
+               spacing still read as too much air, so the span
+               line-height drops from 1.0 to 0.94 in this band. On
+               its own that changes nothing visible — the line box
+               is set by the .headline-line strut (the h1's 1.22
+               line-height over its ~31.3px font, a 38.2px pitch at
+               390px) — so the ≤600px block after this one pins the
+               strut to the same 30px / 0.94. Desktop keeps 1.0.
+               Newsreader metrics check (real woff2, opsz 30 /
+               wght 400): ascent 0.735em, descent 0.265em; line 2's
+               deepest descender ('p', 0.248em) over line 3's
+               tallest ascender ('f', 0.717em) sums to 0.965em
+               against the 0.94em pitch — a ~0.75px graze at that
+               one letter pair; every other pair clears. */
+            line-height: 0.94 !important;
           }
           /* Mobile subline: the exact testimonial-body mirror
              holds at 17px through this band (the body itself is
@@ -4596,6 +4616,44 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta .hero-cta-label {
             font-weight: 500 !important;
+          }
+        }
+        /* Fix #7 (Iryna, 2026-12-09 13:47): in the 601–820px
+           band the primary pill's LABEL fell through every PD
+           size override (they cover ≥1201, ≥1600 and ≤600 only)
+           and landed on the tablet rule in
+           HeroFreelanceResponsive.css that sets .hero-cta-label
+           to 11px — while the PD secondary is pinned to 14.47px
+           in the ≤820px block above. On her phone in this band
+           the primary therefore rendered a full size step
+           SMALLER than the secondary. The band now takes the
+           same 0.904375rem (14.47px) as the ≤600px block, so the
+           two labels compute equal at every width ≤820px. The
+           button's own 14px in this band is raised with it,
+           mirroring the ≤600px block's button + span pairing. */
+        @media (min-width: 601px) and (max-width: 820px) {
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
+            font-size: 0.904375rem !important;
+          }
+        }
+        /* Fix #7 strut companion (see the line-height note in the
+           ≤820px block above): at phone widths the headline's
+           line box is the .headline-line strut, not the span's
+           own line-height — the h1 carries an inline 1.22
+           line-height over a ~31.3px inherited font, which held
+           the pitch at 38.2px no matter what the span declared.
+           Pinning the line element to the span's own 30px /
+           0.94 gives a true 28.2px pitch (before the hero
+           statement's 1.0248 zoom, ~28.9px rendered). Scoped to
+           ≤600px, the stacked-lines phone layout; the 601–820px
+           tablet flow keeps its own geometry. */
+        @media (max-width: 600px) {
+          html body #home#home.hero-freelance.hero-pd .headline-line {
+            font-size: 30px !important;
+            line-height: 0.94 !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
@@ -4652,7 +4710,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">Product designer &amp; builder</span></span>
+                          <span className="pd-hl"><span className="pd-hl-pink">product designer &amp; builder</span></span>
                         </span>
                         <span className="headline-line">
                           <span className="pd-hl">for AI-native teams</span>
@@ -4746,7 +4804,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">Product designer &amp; builder</span></span>
+                          <span className="pd-hl"><span className="pd-hl-pink">product designer &amp; builder</span></span>
                         </span>
                         <span className="headline-line">
                           <span className="pd-hl">for AI-native teams</span>
