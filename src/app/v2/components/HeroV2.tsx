@@ -4250,7 +4250,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           overflow: hidden;
           z-index: 0;
         }
-        .pd-hero-media img {
+        .pd-hero-media img,
+        .pd-hero-media video {
           position: absolute;
           inset: 0;
           width: 100%;
@@ -4735,7 +4736,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <img src="/assets/pd-hero-office.webp" alt="Iryna Sheremeta at a white desk in a glass office, pointing at floating screens showing her product work" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/pd-hero-office.webp" aria-label="Iryna Sheremeta at a white desk in a glass office, pointing at floating screens showing her product work">
+            <source src="/assets/pd-hero-office.mp4" type="video/mp4" />
+          </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
         </div>
