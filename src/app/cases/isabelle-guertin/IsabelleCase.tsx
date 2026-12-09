@@ -21,7 +21,11 @@ const ROWS: { num: string; title: string; body: string }[] = [
   },
   {
     num: '02',
-    title: 'Her voice first — French-first, bilingual',
+    /* Title replaced (chart row 46, 2026-12-09): the old title —
+       "Her voice first — French-first, bilingual" — claimed what
+       no approved source supports. The new title is the body's own
+       words; the body itself is untouched. */
+    title: 'A regulated profession — no louder brand, no promises it cannot make',
     body: challenge[2],
   },
   {
