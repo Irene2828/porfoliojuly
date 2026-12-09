@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
-export default function ClosingFooter({ pdLink = false }: { pdLink?: boolean }) {
+export default function ClosingFooter({ pdLink = false, pdVariant = false }: { pdLink?: boolean; pdVariant?: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
@@ -315,16 +315,35 @@ export default function ClosingFooter({ pdLink = false }: { pdLink?: boolean }) 
         <div className="cf-cols">
           <div className="cf-left">
             <h2 className="cf-h">
-              <span className="cf-peach">Stop envisioning</span> <span className="cf-q">how your website or automation should look.</span>
-              <br />
-              <span className="cf-fix">Let me build it for you,<br /><span className="cf-sub">end-to-end.</span></span>
+              {pdVariant ? (
+                /* PD footer headline (fix #15, Iryna 2026-12-09
+                   17:41): her words for a hiring team replace the
+                   freelance headline on /product-designer only —
+                   first sentence in the footer's ink, the last in
+                   the quiet grey the "end-to-end." span carries
+                   (.cf-sub, #8E8C8B under .pd-page). Same size,
+                   weight and line-height: the .cf-h/.cf-fix
+                   treatment is untouched. */
+                <span className="cf-fix">Need someone to close the gap between design intention and a live product in your team?<br /><span className="cf-sub">I&rsquo;d love to talk.</span></span>
+              ) : (
+                <>
+                  <span className="cf-peach">Stop envisioning</span> <span className="cf-q">how your website or automation should look.</span>
+                  <br />
+                  <span className="cf-fix">Let me build it for you,<br /><span className="cf-sub">end-to-end.</span></span>
+                </>
+              )}
             </h2>
           </div>
           <div className="cf-right">
             <span className="cf-eyebrow">Contact</span>
-            <div className="cf-cta-label">
-              SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
-            </div>
+            {/* The peach label is cut on /product-designer only
+                (fix #15, Iryna 2026-12-09 17:41); every other
+                footer keeps it. */}
+            {!pdVariant && (
+              <div className="cf-cta-label">
+                SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
+              </div>
+            )}
             <p className="cf-intro">
               Tell me what you need built or fixed. I read and reply to every message myself.
             </p>
