@@ -3887,51 +3887,38 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* ============================================================
            Headline stroke + letter-spacing (Iryna, 2026-12-08): the
            homepage hero headline takes the approved "confident"
-           stroke — 0.8px in each span's own colour — plus +0.01em
+           stroke in each span's own colour — plus +0.01em
            letter-spacing against the values it replaces (measured
            live per band before the change; see the band blocks
            below). Stroke width/colour are declared on the spans
            themselves: the h1's own stroke is zeroed !important by
            Hero.css and the global h1-h6 rule in index.css, and the
            spans would otherwise inherit that zero — the silent-
-           failure trap the mock pass hit first.
+           failure trap the mock pass hit first. Stroke width:
+           shipped at 0.8px, softened to 0.5px on mobile the same
+           day, then to 0.5px at ALL widths (Iryna, 2026-12-08
+           evening: one touch less bold on desktop too).
            ============================================================ */
         .hero-freelance .hero-statement .headline-desktop-serif,
         .hero-freelance .hero-statement .headline-desktop-serif-normal,
         .hero-freelance .hero-statement .headline-mobile-serif,
         .hero-freelance .hero-statement .headline-mobile-serif-normal {
-          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-width: 0.5px !important;
           -webkit-text-stroke-color: #ffffff !important;
           paint-order: stroke fill;
         }
         .hero-freelance .hero-statement .headline-websites-pink {
-          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-width: 0.5px !important;
           -webkit-text-stroke-color: #f2908f !important;
           paint-order: stroke fill;
         }
         .hero-freelance .hero-statement .headline-freelance-punctuation,
         .hero-freelance .hero-statement .headline-dash {
-          -webkit-text-stroke-width: 0.8px !important;
+          -webkit-text-stroke-width: 0.5px !important;
           -webkit-text-stroke-color: rgba(255, 255, 255, 0.94) !important;
           paint-order: stroke fill;
         }
-        /* Mobile stroke softening (Iryna, 2026-12-08): on phones the
-           0.8px stroke reads one touch too bold — the <=820px band
-           drops to 0.5px. Same selectors and longhands as the base
-           rules above, declared later so the band value wins inside
-           the media query; colours, weight, size, tracking and line
-           breaks untouched. Above 820px the 0.8px base stands. */
-        @media (max-width: 820px) {
-          .hero-freelance .hero-statement .headline-desktop-serif,
-          .hero-freelance .hero-statement .headline-desktop-serif-normal,
-          .hero-freelance .hero-statement .headline-mobile-serif,
-          .hero-freelance .hero-statement .headline-mobile-serif-normal,
-          .hero-freelance .hero-statement .headline-websites-pink,
-          .hero-freelance .hero-statement .headline-freelance-punctuation,
-          .hero-freelance .hero-statement .headline-dash {
-            -webkit-text-stroke-width: 0.5px !important;
-          }
-        }
+        
         /* +0.01em letter-spacing — desktop band (was: h1 -0.018em,
            line -0.015em, serif/pink -0.016em, serif-normal -0.022em,
            punctuation -0.015em via the line; the dash inherits
@@ -4049,6 +4036,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 16px !important;
+          }
+        }
+        /* Hero body colour = /about story body colour (Iryna,
+           2026-12-08 evening): the /about body is the reference —
+           rgba(255, 255, 255, 0.72), except the 601-1200 tablet
+           band where it computes rgba(255, 255, 255, 0.94). The
+           desktop body container was painted
+           var(--header-title-color) = rgba(201, 206, 214, 0.77) at
+           every width; this block replaces that colour on the
+           container and everything inside it, band by band. Size
+           and spacing already match (block above); the mobile
+           body already computes 0.72 and is untouched. */
+        html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-desktop,
+        html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-desktop * {
+          color: rgba(255, 255, 255, 0.72) !important;
+          -webkit-text-fill-color: rgba(255, 255, 255, 0.72) !important;
+        }
+        @media (min-width: 601px) and (max-width: 1200px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-desktop,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-desktop * {
+            color: rgba(255, 255, 255, 0.94) !important;
+            -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
           }
         }
       `}</style>
