@@ -195,29 +195,47 @@ export default function AboutStories() {
   const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
   const chipless = (story: Story) => story === introStory || story.chipLabel === 'The wall';
 
+  /* The intro story renders as two framed columns on desktop (Iryna,
+     2026-12-08): the blocks split right after the chain line, so
+     column 1 ends with "Notice → decide → direct → verify → ship"
+     and column 2 with the closing lines. On mobile the column
+     wrappers are display:contents and the text flows as one column,
+     word for word the same. */
+  const introBlocks: React.ReactNode[] = introStory
+    ? [
+        <p key="lead" className="about-hero-desc">
+          {introStory.lead} {introStory.text}
+        </p>,
+        ...(introStory.paras ?? []).map((para, j) => (
+          <p
+            key={j}
+            className={
+              (para.chain ? 'about-hero-desc about-hero-story-chain' : 'about-hero-desc') +
+              (para.tail ? ' about-hero-story-closing' : '')
+            }
+          >
+            {para.text}
+            {para.tail && (
+              <>
+                {' '}
+                <span className="about-hero-story-white">{para.tail}</span>
+              </>
+            )}
+          </p>
+        )),
+      ]
+    : [];
+  const introChainAt = introStory?.paras?.findIndex((p) => p.chain) ?? -1;
+  const introSplit = introChainAt >= 0 ? introChainAt + 2 : Math.ceil(introBlocks.length / 2);
+
   return (
     <div className="about-hero-interactive" ref={containerRef}>
       <div className="about-hero-intro">
         <h1 className="about-hero-title">My story</h1>
         {introStory && (
           <div className="about-hero-story">
-            <p className="about-hero-desc">
-              {introStory.lead} {introStory.text}
-            </p>
-            {introStory.paras?.map((para, j) => (
-              <p
-                key={j}
-                className={para.chain ? "about-hero-desc about-hero-story-chain" : "about-hero-desc"}
-              >
-                {para.text}
-                {para.tail && (
-                  <>
-                    {' '}
-                    <span className="about-hero-story-white">{para.tail}</span>
-                  </>
-                )}
-              </p>
-            ))}
+            <div className="about-hero-story-col">{introBlocks.slice(0, introSplit)}</div>
+            <div className="about-hero-story-col">{introBlocks.slice(introSplit)}</div>
           </div>
         )}
         <div className="about-story-cta-wrap">
@@ -230,12 +248,16 @@ export default function AboutStories() {
           </a>
         </div>
         <div className="about-story-divider" aria-hidden="true" />
-        <p className="about-hero-cta-note">
-          Tap any chip below to read more short stories that made me - me.
-        </p>
-      </div>
-
-      <div className="scattered-chips-container" ref={chipsWrapRef}>
+        {/* Third column of the desktop row (Iryna, 2026-12-08): the
+            tagline and the floating chips live here on wide screens;
+            on smaller screens this wrapper is a plain block and the
+            flow reads exactly as before — CTA, divider, tagline,
+            chips. */}
+        <div className="about-side-col">
+          <p className="about-hero-cta-note">
+            Tap any chip below to read more short stories that made me - me.
+          </p>
+          <div className="scattered-chips-container" ref={chipsWrapRef}>
         {stories.map((story, i) => chipless(story) ? null : (
           <div
             key={i}
@@ -278,6 +300,8 @@ export default function AboutStories() {
             )}
           </div>
         ))}
+          </div>
+        </div>
       </div>
 
       {panelIndex !== null && stories[panelIndex] && (
