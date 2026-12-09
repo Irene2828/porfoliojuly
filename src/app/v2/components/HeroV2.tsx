@@ -4341,20 +4341,26 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #161617 !important;
           -webkit-text-stroke-color: #161617 !important;
         }
-        /* Subline: the testimonial BODY's treatment (Iryna,
-           2026-12-09 13:19 — "See body in quote? That's how I want
-           body in hero"). Measured on this page (.tm-body, probed
-           2026-12-09): Plus Jakarta Sans via var(--font-body),
-           weight 400, ink #4a4a4f, line-height 1.65, size 17px
-           above 640px and 16px at ≤640px. The subline takes the
-           same family, weight, ink and line-height at the body's
-           size + 2px in each band: 19px here, 18px in the ≤640px
-           block after the mobile block below. (Before: the
-           quote's serif voice — Newsreader 400, 24px / 20px,
-           line-height 1.4, ink #3c3f45.) The full class chain is
-           spelled out because desktop-band rules elsewhere in
-           this file size and colour the body spans with the same
-           double-ID chain — this rule must outrank them. */
+        /* Subline: the testimonial BODY's treatment, mirrored
+           EXACTLY (Iryna, 2026-12-09 13:19 — "See body in quote?
+           That's how I want body in hero"; corrected 13:31 —
+           "hero body must match quote body", asked twice). The
+           first pass shipped the body's size + 2px (19px / 18px);
+           Iryna rejected that, so the subline now takes the
+           body's computed values with NO scaling and NO offset.
+           Measured on this page (.tm-body, probed 2026-12-09):
+           Plus Jakarta Sans via var(--font-body), weight 400,
+           ink #4a4a4f, line-height 1.65, size 17px above 640px
+           and 16px at ≤640px (the ≤820 and ≤640 blocks below),
+           letter-spacing -0.176px — the body's tracking is an
+           inherited computed px value (index.css body -0.011em
+           at 16px), identical at both of its sizes, so it is
+           mirrored in px; without this pin the hero's scaled-band
+           rules (-0.2px / -0.19342px) win on desktop. The full
+           class chain is spelled out because desktop-band rules
+           elsewhere in this file size and track the body spans
+           with the same double-ID chain — this rule must outrank
+           them. */
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
@@ -4364,8 +4370,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #4a4a4f !important;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
           font-weight: 400 !important;
-          font-size: 19px !important;
+          font-size: 17px !important;
           line-height: 1.65 !important;
+          letter-spacing: -0.176px !important;
         }
         /* Secondary CTA ("See how I work") reads dark on white. */
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
@@ -4537,18 +4544,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
             font-size: 30px !important;
           }
-          /* Mobile subline (Iryna, 2026-12-09 13:19): the
-             testimonial-body treatment holds at 19px through
-             this band (the body itself is 17px down to 640px);
-             the step down to 18px lives in the ≤640px block
-             after this media block, mirroring the body's own
-             breakpoint. */
+          /* Mobile subline: the exact testimonial-body mirror
+             holds at 17px through this band (the body itself is
+             17px down to 640px); the step down to 16px lives in
+             the ≤640px block after this media block, mirroring
+             the body's own breakpoint. */
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
-            font-size: 19px !important;
+            font-size: 17px !important;
           }
           /* Mobile CTA text alignment (Iryna, 2026-12-09 12:17):
              the secondary link sat centred under the pill
@@ -4592,16 +4598,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 500 !important;
           }
         }
-        /* Subline at ≤640px (Iryna, 2026-12-09 13:19): the
-           testimonial body steps down to 16px at this width, so
-           the subline's body + 2px lands at 18px. */
+        /* Subline at ≤640px: the testimonial body steps down
+           to 16px at this width, and the exact mirror steps
+           with it — 16px, no offset. */
         @media (max-width: 640px) {
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
-            font-size: 18px !important;
+            font-size: 16px !important;
           }
         }
       `}</style>
