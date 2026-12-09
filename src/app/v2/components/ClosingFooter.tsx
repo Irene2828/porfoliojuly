@@ -410,7 +410,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           </a>
           <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
           {pdLink ? (
-            <a className="cf-pd-link" href="/product-designer">Product designer &amp; builder</a>
+            <a className="cf-pd-link" href="/product-designer">Product design engineer</a>
           ) : null}
         </div>
       </div>
