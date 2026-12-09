@@ -783,12 +783,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            HeroFreelanceResponsive.css) and the phone band
            (<=600px, 16.47px) are unchanged, as are the other hero
            variants and every other primary button. */
+        /* -1px (Iryna, 2026-12-09): the hero primary's rendered text
+           drops one step in every band — 16px to 15px at >=1201px.
+           Declared 0.9375rem (15px) in the 1201-1599px band (net
+           factor 1.0); the >=1600px block re-compensates by the
+           same 15/16 ratio (0.96712rem x 15/16 = 0.90668rem,
+           rendering 15px through the band's 1.034 chain factor).
+           The phone band drops separately below. */
         @media (min-width: 1201px) {
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 1rem !important;
+            font-size: 0.9375rem !important;
           }
         }
         @media (min-width: 1600px) {
@@ -796,7 +803,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 0.96712rem !important;
+            font-size: 0.90668rem !important;
           }
         }
         /* Hero edge symmetry (Iryna, 2026-12-08): she likes the
@@ -859,12 +866,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            submit and the pricing audit pill, so the three primary
            buttons share one text style on phones. Desktop bands
            keep 14px; the secondary stays 14px in this band. */
+        /* -1px (Iryna, 2026-12-09): phone band follows the desktop
+           drop — 16.47px to 15.47px rendered (chain factor 1.0 in
+           this band, so declared 0.966875rem = 15.47px). The footer
+           submit and audit pill keep their own mirrored 16.47px in
+           their own files; only the hero primary drops. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 1.029375rem !important;
+            font-size: 0.966875rem !important;
           }
         }
         /* Secondary CTA size (Iryna, 2026-12-07): +2px rendered over
