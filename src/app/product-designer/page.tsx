@@ -6,7 +6,7 @@ import PdCases from '../v2/components/PdCases';
 import Testimonial from '../v2/components/Testimonial';
 import HowIWork from '../v2/components/HowIWork';
 import Faq from '../v2/components/Faq';
-import AboutMe from '../v2/components/AboutMe';
+import PdAbout from '../v2/components/PdAbout';
 import ClosingFooter from '../v2/components/ClosingFooter';
 import ScrollReveal from '../v2/components/ScrollReveal';
 import ClientWrapper from '../components/ClientWrapper';
@@ -122,7 +122,12 @@ export default function ProductDesignerPage() {
              envisioning … should look.") is hidden on this page
              only, leaving "Let me build it for you, end-to-end."
              The peach form label keeps its colour; the submit
-             keeps the shared brand gradient. */
+             keeps the shared brand gradient. Fix #15 (2026-12-09
+             17:41) supersedes the headline and the label: the
+             footer takes her team-facing headline via the
+             component's pdVariant prop, and the peach label is
+             not rendered on this page at all. The hide rules
+             below stay as inert guards. */
           .pd-page .cf-footer {
             background: #FFFFFF !important;
             color: #121316 !important;
@@ -223,10 +228,15 @@ export default function ProductDesignerPage() {
 
           <Faq faqs={PD_FAQS} />
 
-          <AboutMe />
+          {/* About section content replaced (fix #15, Iryna
+              2026-12-09 17:37): the /about tagline and story chips
+              stand here instead of the homepage About copy; the
+              section shell (.am-section) and the scoped black
+              treatment above are unchanged. */}
+          <PdAbout />
         </main>
 
-        <ClosingFooter />
+        <ClosingFooter pdVariant />
       </div>
     </ClientWrapper>
   );
