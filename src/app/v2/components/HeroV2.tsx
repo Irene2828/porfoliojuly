@@ -3565,26 +3565,37 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            below still sets mobile to 38px, so mobile is unchanged;
            the glide-swap only moves transforms, so each word keeps
            its own size while swapping, as before. */
+        /* Watermark constellation tightened 5% toward the portrait
+           (Iryna, 2026-12-08): on desktop each word's centre offset
+           from the portrait centre is scaled x0.95, so the three
+           anchors below are the old anchors moved by -5% of their
+           centre offsets (strategy left -95% -> -89.95%, top +6px ->
+           -0.46px; design 55% -> 53.17%, +120px -> +108px; build
+           -55% -> -50.63%, +215px -> +198.5px). Sizes, colours and
+           opacity are untouched; the <=820px overrides below still
+           carry the mobile anchors, so mobile does not move. The
+           glide measures offsetLeft/offsetTop at runtime, so it
+           travels between these new anchors automatically. */
         html body #home#home.hero-freelance .hero-wm-strategy {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
           font-size: 46.29825px !important;
-          top: calc(100% + 6px) !important;
-          left: -95% !important;
+          top: calc(100% - 0.46px) !important;
+          left: -89.95% !important;
         }
         html body #home#home.hero-freelance .hero-wm-design {
           color: #d6b792 !important;
           -webkit-text-fill-color: #d6b792 !important;
           font-size: 40px !important;
-          top: calc(100% + 120px) !important;
-          left: 55% !important;
+          top: calc(100% + 108px) !important;
+          left: 53.17% !important;
         }
         html body #home#home.hero-freelance .hero-wm-build {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
           font-size: 30px !important;
-          top: calc(100% + 215px) !important;
-          left: -55% !important;
+          top: calc(100% + 198.5px) !important;
+          left: -50.63% !important;
         }
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-wm-strategy {
