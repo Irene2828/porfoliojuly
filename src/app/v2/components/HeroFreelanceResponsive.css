@@ -135,6 +135,12 @@
     font-size: 11px !important;
     letter-spacing: .06em !important;
   }
+  /* -1px (Iryna, 2026-12-09): the hero PRIMARY label alone drops
+     to 10px in this band, matching the -1px drop in every other
+     band; the secondary label keeps the shared 11px above. */
+  #home#home.hero-freelance .hero-ctas-outside .face-cta .hero-cta-label {
+    font-size: 10px !important;
+  }
   #home#home.hero-freelance .hero-image-wrapper {
     position: relative !important;
     grid-column: 2 !important;
