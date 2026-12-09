@@ -4220,7 +4220,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           >=1201px 63px; 901-1200px 4.79vw; 821-900px 53.7px;
           601-820px 49.3px (white-hero block below); <=600px
           7.3vw (strut block below). Line-height untouched: 1.0
-          on desktop, 0.94 at <=820px. */}
+          on desktop, 0.94 at <=820px.
+          Fix #10 (Iryna, 2026-12-09 14:31): the mobile headline
+          still read as too small, so the lines re-break into
+          FOUR — "Intent-driven" / "product designer" /
+          "and AI builder" / "for 0-1 teams" — in BOTH the
+          desktop and mobile JSX variants (the desktop bands'
+          sizes do not move: >=1201px stays 63px, and the
+          shorter lines only gain air there). Mobile sizes
+          rise: 601-820px takes 63px and <=600px takes
+          10.26vw (40.0px at 390), both pinned in the
+          white-hero block below. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -4584,13 +4594,29 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              (this block is ≤820px). */
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
             /* Fix #9 (Iryna, 2026-12-09 14:12): this band
-               (601-820px) takes 49.3px — the largest size at
+               (601-820px) took 49.3px — the largest size at
                which the restructured line 3 fits the 537px
                column at 601px (98% target, real-Newsreader DOM
                probe). It was 30px, sized for the OLD line 2 in
                the 342px phone column. Phone widths <=600px
-               override with 7.3vw in the strut block below. */
-            font-size: 49.3px !important;
+               override with a vw rate in the strut block below.
+               Fix #10 (Iryna, 2026-12-09 14:31): the headline
+               re-breaks into FOUR lines ("Intent-driven" /
+               "product designer" / "and AI builder" /
+               "for 0-1 teams"), so the longest span is now
+               "product designer" (629.25 units at 100px,
+               desktop-variant chain) and this band rises to the
+               desktop 63px: the longest span measures ~396px
+               against the 537px column at 601px. Rendering in
+               this band needed one companion fix, in the
+               601-820px block after this one: the desktop
+               variant's lines are inline here and the PD
+               nowrap pin held all of them on ONE line that
+               overflowed and clipped (true at 49.3px already —
+               the fix #9 probe measured span widths only and
+               missed it), so the band now stacks the authored
+               rows the way the 901-1099px laptop band does. */
+            font-size: 63px !important;
             /* Fix #7 (Iryna, 2026-12-09 13:47): the mobile line
                spacing still read as too much air, so the span
                line-height drops from 1.0 to 0.94 in this band. On
@@ -4661,6 +4687,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-weight: 500 !important;
           }
         }
+        /* Fix #10 companion (Iryna, 2026-12-09 14:31): in the
+           601-820px band the desktop headline variant is the
+           visible one, but its .headline-line elements are
+           inline there (HeroFreelanceResponsive.css, 601-1200px
+           block) and the PD nowrap pin then holds every line on
+           ONE row that runs past the column and clips — probed
+           on the pre-fix build: all spans at one top, h1 height
+           a single 59.2px line at 601px. The 901-1099px laptop
+           band already solves this for the same variant by
+           stacking the authored rows (flex column + block
+           lines); this band takes the same treatment, scoped to
+           .hero-pd. The mobile variant below 601px and the
+           desktop bands above 820px are untouched. */
+        @media (min-width: 601px) and (max-width: 820px) {
+          html body #home#home.hero-freelance.hero-pd .headline-desktop {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .headline-desktop .headline-line {
+            display: block !important;
+          }
+        }
         /* Fix #7 (Iryna, 2026-12-09 13:47): in the 601–820px
            band the primary pill's LABEL fell through every PD
            size override (they cover ≥1201, ≥1600 and ≤600 only)
@@ -4701,14 +4749,25 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            span size so the 0.94 pitch scales with it. Canvas
            ink test on the real Newsreader at 28.47px / 0.94:
            minimum gap +1px (pair 2-3), +7px (pair 1-2) — no
-           collision, the same clearance fix #7 shipped. */
+           collision, the same clearance fix #7 shipped.
+           Fix #10 (Iryna, 2026-12-09 14:31 — "make headline
+           bigger even if becomes 4 lines, it's just too
+           small"): with the four-line break the longest line
+           is "product designer" (685.77 units at 100px on the
+           mobile chain), whose geometric ceiling here is
+           ~12.4vw (48px at 390). Both pins take 10.26vw —
+           40.0px at 390, 36.9px at 360, 44.1px at 430, 61.6px
+           at 600 — so the headline reads as a headline while
+           the longest line keeps ~18% air in the column
+           (274px of 342px at 390). The strut tracks the span
+           size so the 0.94 pitch scales with it. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance.hero-pd .headline-line {
-            font-size: 7.3vw !important;
+            font-size: 10.26vw !important;
             line-height: 0.94 !important;
           }
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-            font-size: 7.3vw !important;
+            font-size: 10.26vw !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
@@ -4768,7 +4827,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and AI builder for 0-1 teams</span>
+                          <span className="pd-hl">and AI builder</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">for 0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4862,7 +4924,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and AI builder for 0-1 teams</span>
+                          <span className="pd-hl">and AI builder</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">for 0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
