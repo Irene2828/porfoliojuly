@@ -2,7 +2,6 @@ import React from 'react';
 import Header from '../../components/Header';
 import ClientWrapper from '../../components/ClientWrapper';
 import BuyUkrainianCase from './BuyUkrainianCase';
-import ClosingFooter from '../../v2/components/ClosingFooter';
 import '../isabelle-guertin/page.css';
 
 export const metadata = {
@@ -23,8 +22,6 @@ export default function BuyUkrainianCasePage() {
         <main id="main-content">
           <BuyUkrainianCase />
         </main>
-
-        <ClosingFooter />
       </div>
     </ClientWrapper>
   );
