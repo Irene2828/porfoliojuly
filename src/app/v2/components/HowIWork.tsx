@@ -8,7 +8,10 @@ const STEPS = [
 /* The steps are a prop so the Product Designer page (chart row 45)
    can run her real product process in the same section design; the
    homepage keeps the default steps above, unchanged. */
-export default function HowIWork({ steps = STEPS }: { steps?: { num: string; text: string }[] } = {}) {
+/* The intro is a prop for the same reason (chart row 47): the
+   Product Designer page runs its own intro line; the homepage
+   keeps the default below, unchanged. */
+export default function HowIWork({ steps = STEPS, intro = 'You bring the problem. I bring the judgement, taste and build — and stay responsible until it works.' }: { steps?: { num: string; text: string }[]; intro?: string } = {}) {
   return (
     <section className="hw-section" id="how-it-works" aria-label="How I work" data-reveal>
       <style>{`
@@ -122,7 +125,7 @@ export default function HowIWork({ steps = STEPS }: { steps?: { num: string; tex
         </h2>
         <div className="hw-intro">
           <p className="hw-intro-sub">
-            You bring the problem. I bring the judgement, taste and build — and stay responsible until it works.
+            {intro}
           </p>
         </div>
         <div className="hw-steps">
