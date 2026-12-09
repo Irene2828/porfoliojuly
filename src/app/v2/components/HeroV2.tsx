@@ -4192,7 +4192,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           the Newsreader stack, weight 400, upright, NO text
           stroke. Line-height: the quote's 1.28 first, tightened
           to 1.08 on 2026-12-09 (fix #3 — Iryna: 1.28 read too
-          loose for a headline). The size scale is NOT redeclared
+          loose for a headline), then to 1.0 later the same day
+          (Iryna, 12:45 screenshot: the 1.08 spacing still read
+          as way too much air between the three lines). The size scale is NOT redeclared
           here: it flows from the same wrapper rules the homepage
           hero spans live under, which put the desktop headline in
           the ~66px class; the mobile size is pinned separately in
@@ -4208,7 +4210,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          line-height: 1.08 !important;
+          line-height: 1 !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
           -webkit-text-stroke-width: 0px !important;
@@ -4367,14 +4369,51 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         /* Secondary CTA type (Iryna, 2026-12-09 12:36): the "See
            how I work" text takes the SAME font-size as the primary
-           pill's label (16px computed on desktop), one weight step
-           lighter — primary 600, secondary 500. The ≤820px block
-           below steps both down a band: primary label 16.47px/500,
-           secondary 16.47px/400. */
+           pill's label, one weight step lighter — primary 600,
+           secondary 500. Both labels then dropped 2px on
+           2026-12-09 12:45 (Iryna: button text 2px smaller):
+           14px on desktop here, and the ≤820px block below takes
+           both to 14.47px (primary label /500, secondary /400). */
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked .hero-cta-label {
-          font-size: 16px !important;
+          font-size: 14px !important;
           font-weight: 500 !important;
+        }
+        /* Primary CTA type (Iryna, 2026-12-09 12:45): the pill's
+           label drops the same 2px as the secondary — rendered
+           16px to 14px on desktop, 16.47px to 14.47px on phones.
+           The shared hero rules size the label per band through
+           the hero scale chain (declared 1rem at >=1201px renders
+           16px; the >=1600px band declares 0.96712rem for the
+           same 16px; <=600px declares 1.029375rem = 16.47px,
+           chain factor 1.0). The PD overrides below
+           mirror those bands at 14/16 of the declared values, so
+           the rendered label lands on 14px / 14.47px. Weight,
+           letter-spacing, padding and the peach gradient are
+           untouched; every other hero variant keeps 16px. */
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
+            font-size: 0.875rem !important;
+          }
+        }
+        @media (min-width: 1600px) {
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
+            font-size: 0.846225rem !important;
+          }
+        }
+        @media (max-width: 600px) {
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
+            font-size: 0.904375rem !important;
+          }
         }
         /* Header on white for this page only, so header and hero
            read as one white surface. Scoped to .pd-page; the shared
@@ -4501,17 +4540,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              vertical line (verified by probe). After the
              2026-12-09 12:36 type change (secondary label up to
              the primary's 16.47px), the link's internal text
-             offset grew 0.28px, so the margin is 7.92px and
-             both text starts probe equal again. */
+             offset grew 0.28px, so the margin became 7.92px and
+             both text starts probed equal again. After the
+             2026-12-09 12:45 −2px change (both labels down to
+             14.47px), the link's internal offset shrank 0.24px
+             and its text started at 54.84 against the primary's
+             55.08, so the margin is 8.16px and the starts probe
+             equal again. */
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked {
             align-self: flex-start !important;
             justify-content: flex-start !important;
-            margin-left: 7.92px !important;
-            font-size: 16.47px !important;
+            margin-left: 8.16px !important;
+            font-size: 14.47px !important;
             font-weight: 400 !important;
           }
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
-            font-size: 16.47px !important;
+            font-size: 14.47px !important;
             font-weight: 400 !important;
           }
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
