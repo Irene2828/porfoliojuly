@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 interface Plan {
   name: string;
@@ -110,6 +110,18 @@ export default function Pricing() {
      in view; tapping a dot scrolls to that card. */
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
+  /* Counter format (Iryna, 2026-12-08): one counter element, two
+     renderings — compact "1/5" under the desktop arrow's tip, the
+     spaced "1 / 5" beside the label on mobile. The format follows
+     the same 901px band split as the CSS. */
+  const [compactCount, setCompactCount] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 901px)');
+    const update = () => setCompactCount(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   const cardStep = () => {
     const t = trackRef.current;
     const card = t?.querySelector<HTMLElement>('.pk-card');
@@ -119,7 +131,15 @@ export default function Pricing() {
     const t = trackRef.current;
     const step = cardStep();
     if (!t || !step) return;
-    setActiveCard(Math.max(0, Math.min(PLANS.length - 1, Math.round(t.scrollLeft / step))));
+    /* Scrolled to the very end, the last card is the one in view:
+       on desktop the track's max scroll falls short of the last
+       card's step multiple, so plain rounding would strand the
+       counter and dots on the fourth card (Iryna, 2026-12-08).
+       On mobile the rounding already lands on the last card, so
+       this changes nothing there. */
+    const atEnd = t.scrollLeft >= t.scrollWidth - t.clientWidth - 1;
+    const idx = atEnd ? PLANS.length - 1 : Math.round(t.scrollLeft / step);
+    setActiveCard(Math.max(0, Math.min(PLANS.length - 1, idx)));
   };
   const goToCard = (i: number) => {
     const t = trackRef.current;
@@ -242,20 +262,25 @@ export default function Pricing() {
           text-transform: uppercase; color: var(--pk-muted);
         }
         /* The row carries the label's 22px air under the heading
-           (Iryna, 2026-12-08). On desktop it stacks: label, then the
-           scroll hint under it. On mobile it becomes one row — label
-           left, hint opposite (see the max-width: 900px block). */
+           (Iryna, 2026-12-08). On desktop the hint joins the label's
+           own row as a long drawn arrow with the counter under its
+           tip (see the min-width: 901px block). On mobile it is one
+           row — label left, hint opposite (see the max-width: 900px
+           block). */
         .pk-ways-row { margin-top: 22px; }
         /* Quiet scroll hint (Iryna, 2026-12-08): the live card
-           counter and a small drawn arrow, in the label's own
-           treatment. The number renders the track's activeCard
-           state, so it follows scrolling and tapping alike. */
+           counter and a drawn arrow, in the label's own treatment.
+           The number renders the track's activeCard state, so it
+           follows scrolling and tapping alike. */
         .pk-hint {
           display: flex; align-items: center; gap: 8px;
           margin-top: 12px;
           font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
           text-transform: uppercase; color: var(--pk-muted);
         }
+        /* The long arrow lives only in the desktop band; the stacked
+           band keeps the small inline arrow (.pk-hint-sm). */
+        .pk-arrow { display: none; }
         .pk-track {
           display: flex;
           gap: 22px;
@@ -425,7 +450,9 @@ export default function Pricing() {
              tap target. */
           .pk-strip-bar { padding: 16px; }
         }
-        /* Dots exist only on mobile, where they signal the card row scrolls. */
+        /* Dots signal the card row scrolls: centred under the cards
+           on mobile, at the track's right edge on desktop (see the
+           min-width: 901px block). Hidden until a band shows them. */
         .pk-dots { display: none; }
         .pk-own {
           margin-top: 46px; text-align: center;
@@ -447,7 +474,49 @@ export default function Pricing() {
              row 38): the 8px dots measured 8x8px targets. The pill's
              size, colour and width animation are unchanged; only the
              hit area and the spacing between targets grew. */
-          .pk-dots { display: flex; justify-content: center; gap: 16px; margin-top: 2px; }
+          .pk-dots { display: flex; justify-content: center; gap: 16px; margin-top: 2px; grid-column: auto; }
+          .pk-dot {
+            width: 8px; height: 24px; border: none; padding: 0;
+            background: transparent; cursor: pointer; position: relative;
+            transition: width 0.3s ease;
+          }
+          .pk-dot::before {
+            content: ""; position: absolute; left: 0; right: 0; top: 50%;
+            height: 8px; transform: translateY(-50%); border-radius: 999px;
+            background: rgba(18, 17, 15, 0.22);
+            transition: background-color 0.3s ease;
+          }
+          .pk-dot-on { width: 22px; }
+          .pk-dot-on::before { background: var(--pk-ink); }
+        }
+        /* Desktop label row + dots (Iryna, 2026-12-08): the counter
+           leaves its stacked spot under the label. The hint becomes
+           the rest of the label's row — a long drawn arrow (hairline
+           shaft, small chevron head, the label's muted tone) running
+           from the label toward the cards, its length set by the
+           intro column: label, 24px gap, arrow to the column's right
+           edge, the grid gap beyond it. The live counter sits under
+           the arrow's tip, right-aligned to the tip, in the compact
+           1/5 form. The pagination dots join the desktop layout under
+           the track, right-aligned with the track's right edge — the
+           same pills as mobile, same active tracking and click
+           scroll, duplicated here so the mobile rules stay untouched. */
+        @media (min-width: 901px) {
+          .pk-ways-row { display: flex; align-items: flex-start; gap: 24px; }
+          .pk-ways-label { flex: none; }
+          .pk-hint {
+            flex: 1 1 auto; display: block;
+            margin-top: 0; padding-top: 4px;
+          }
+          .pk-arrow { display: flex; align-items: center; color: var(--pk-muted); }
+          .pk-arrow-shaft { flex: 1 1 auto; height: 1px; background: currentColor; }
+          .pk-arrow-head { flex: none; display: block; }
+          .pk-count { display: block; text-align: right; margin-top: 3px; }
+          .pk-hint-sm { display: none; }
+          .pk-dots {
+            display: flex; justify-content: flex-end;
+            gap: 16px; margin-top: 2px; grid-column: 2;
+          }
           .pk-dot {
             width: 8px; height: 24px; border: none; padding: 0;
             background: transparent; cursor: pointer; position: relative;
@@ -475,8 +544,14 @@ export default function Pricing() {
             <div className="pk-ways-row">
               <div className="pk-ways-label">WAYS TO WORK WITH ME</div>
               <div className="pk-hint" aria-label={`Card ${activeCard + 1} of ${PLANS.length}`}>
-                <span>{activeCard + 1} / {PLANS.length}</span>
-                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <span className="pk-arrow" aria-hidden="true">
+                  <span className="pk-arrow-shaft" />
+                  <svg className="pk-arrow-head" width="7" height="11" viewBox="0 0 7 11" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="1.5 1.5 5.5 5.5 1.5 9.5"></polyline>
+                  </svg>
+                </span>
+                <span className="pk-count">{activeCard + 1}{compactCount ? '/' : ' / '}{PLANS.length}</span>
+                <svg className="pk-hint-sm" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="3" y1="12" x2="21" y2="12"></line>
                   <polyline points="14 5 21 12 14 19"></polyline>
                 </svg>
