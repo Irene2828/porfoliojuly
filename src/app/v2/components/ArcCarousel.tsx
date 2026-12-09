@@ -224,19 +224,14 @@ export default function ArcCarousel() {
           color: #12110F;
         }
         .ac-cap-result {
-          /* Doubled air above the result line (Iryna, 2026-12-06):
-             3px -> 6px, both cards. The section's bottom room below
-             grew by the same 3px so the lines keep their clearance. */
-          margin-top: 6px;
+          /* Air above the result line (Iryna): 3px -> 6px on
+             2026-12-06, mobile doubled to 12px on 2026-12-08, and
+             desktop followed later the same day — 12px at every
+             width, both cards. */
+          margin-top: 12px;
           font-size: 15px;
           line-height: 1.45;
           color: #6F675C;
-        }
-        /* Mobile only (Iryna, 2026-12-08): the air above the grey
-           result line doubles again — 6px -> 12px, both cards.
-           Desktop keeps 6px. */
-        @media (max-width: 820px) {
-          .ac-cap-result { margin-top: 12px; }
         }
         @keyframes acDrift {
           from { transform: translateX(0); }
@@ -285,6 +280,23 @@ export default function ArcCarousel() {
            typography and the centre hairline are ProofStrip's own,
            untouched. */
         .ac-section .pf-wrap { padding-top: 18px; padding-bottom: 36px; }
+        /* Stat-over-visual centring (Iryna, 2026-12-08): each proof
+           stat centres over the case visual below it, not over its
+           strip half. The stage is min(1760px, 100%) of the section,
+           so wherever the strip runs two-column the wrap takes the
+           same box — same cap, no side padding — and its two 1fr
+           columns centre on the stage's 25% / 75%, where the card
+           slots sit (25.02% / 74.98%). The divider stays on the
+           section axis: it is the columns' shared edge, the wrap
+           centre. The stacked mobile strip keeps ProofStrip's own
+           padded box. */
+        @media (min-width: 761px) {
+          .ac-section .pf-wrap {
+            max-width: 1760px;
+            padding-left: 0;
+            padding-right: 0;
+          }
+        }
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
       <ProofStrip />
