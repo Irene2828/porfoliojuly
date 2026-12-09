@@ -4182,7 +4182,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
           is set in the section-heading sans — Plus Jakarta Sans 500,
-          1.08-ish leading, white with the peach accent on "AI-native",
+          1.08-ish leading, white with the peach accent on "AI builder",
           no serif, no text stroke. Scoped to .hero-pd so no other
           variant's headline moves. */}
       <style>{`
@@ -4246,10 +4246,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product Designer &amp; Builder</span>
+                          <span className="pd-hl">Product designer &amp; <span className="pd-hl-pink">AI builder</span></span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">for <span className="pd-hl-pink">AI-native</span> teams</span>
+                          <span className="pd-hl">for 0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4337,13 +4337,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product Designer</span>
+                          <span className="pd-hl">Product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">&amp; Builder for</span>
+                          <span className="pd-hl">&amp; <span className="pd-hl-pink">AI builder</span> for</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">AI-native</span> teams</span>
+                          <span className="pd-hl">0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
