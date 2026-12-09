@@ -206,7 +206,10 @@
 }
 
 @media (min-width: 992px) {
-  .about-footer-divider { margin-top: 40px; }
+  /* 40px -> 23.75px as part of the chips section's 25%
+     shortening (Iryna, 2026-12-08): together with the field
+     height above, the section total scales by exactly 0.75. */
+  .about-footer-divider { margin-top: 23.75px; }
 }
 
 @media (max-width: 820px) {
@@ -599,8 +602,14 @@
     max-width: 608px;
   }
 
+  /* Chips section 25% shorter (Iryna, 2026-12-08): the field
+     height scales by 0.75, and the air under it scales too
+     (footer divider margin, >=992px rule below) — the whole
+     section, field top to divider bottom, lands at 0.75x.
+     Chip anchors are % of the field, so the glide travel area
+     scales with it and every chip stays inside. */
   .scattered-chips-container {
-    height: 390px;
+    height: 292.5px;
     position: relative;
     width: min(100%, 900px);
     margin: 0 auto;
@@ -662,7 +671,7 @@
   }
 
   .scattered-chips-container {
-    height: 440px;
+    height: 330px; /* 440px x 0.75 — same 25% shortening as desktop */
     position: relative;
   }
 
@@ -1060,4 +1069,29 @@
     color: rgba(255, 255, 255, 0.94) !important;
     -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
   }
+}
+
+/* Body size swap, /about side (Iryna, 2026-12-08): this body
+   takes the hero body's old rendered size — declared 17px x
+   the hero scale chain of each band (0.88 at 1201-1599px,
+   0.90992 at 1600px+, both measured) — while HeroV2.tsx
+   grosses the hero body up to render at this body's 17px.
+   Tracking scales with size, so the rendered tracking swaps
+   too. At <=1200px neither page is scaled; both stay 17px. */
+@media (min-width: 1201px) and (max-width: 1599px) {
+  .about-hero-desc { font-size: 14.96px; letter-spacing: -0.15488px; }
+}
+@media (min-width: 1600px) {
+  .about-hero-desc { font-size: 15.4686px; letter-spacing: -0.16015px; }
+}
+
+/* Story in two columns on desktop (Iryna, 2026-12-08): the
+   text reads down the first column, then the second;
+   paragraphs (the chain line and the closing lines are their
+   own paragraphs) stay whole where possible. Size, colour
+   and leading are the story body's own, above. At <=820px
+   the story keeps its single column. */
+@media (min-width: 821px) {
+  .about-hero-story { column-count: 2; column-gap: 48px; }
+  .about-hero-story .about-hero-desc { break-inside: avoid; }
 }
