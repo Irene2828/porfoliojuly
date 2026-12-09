@@ -451,8 +451,8 @@ export default function Pricing() {
           .pk-strip-bar { padding: 16px; }
         }
         /* Dots signal the card row scrolls: centred under the cards
-           on mobile, at the track's right edge on desktop (see the
-           min-width: 901px block). Hidden until a band shows them. */
+           on mobile and on desktop alike (see the min-width: 901px
+           block). Hidden until a band shows them. */
         .pk-dots { display: none; }
         /* The dots carry a wrapper so the live counter can sit over
            them on desktop (Iryna, 2026-12-08). Outside the desktop
@@ -507,11 +507,16 @@ export default function Pricing() {
            gap — the line measures 5.3719em, the label 176.59px, so
            at the 58px cap the arrow is 110.99px and in the fluid
            band 22.111vw - 200.59px. The live counter sits over the
-           pagination dots, right-aligned with the track's right
-           edge, in the compact 1/5 form, 8px above the dots. The
-           dots join the desktop layout under the track — the same
-           pills as mobile, same active tracking and click scroll,
-           duplicated here so the mobile rules stay untouched. */
+           pagination dots, in the compact 1/5 form, 8px above the
+           dots, and the counter + dots cluster is centred under the
+           visible width of the cards (the dots wrap spans the
+           track's own grid column, so centring in the wrap centres
+           on the track's visible viewport — Iryna, 2026-12-08; it
+           was right-aligned to the track's edge earlier that day).
+           The dots join the desktop layout under the track — the
+           same pills as mobile, same active tracking and click
+           scroll, duplicated here so the mobile rules stay
+           untouched. */
         @media (min-width: 901px) {
           .pk-ways-row { display: flex; align-items: flex-start; gap: 24px; }
           .pk-ways-label { flex: none; }
@@ -529,12 +534,12 @@ export default function Pricing() {
           .pk-hint-sm { display: none; }
           .pk-dots-wrap { display: block; grid-column: 2; }
           .pk-count-dots {
-            display: block; text-align: right; margin-bottom: 8px;
+            display: block; text-align: center; margin-bottom: 8px;
             font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
             text-transform: uppercase; color: var(--pk-muted);
           }
           .pk-dots {
-            display: flex; justify-content: flex-end;
+            display: flex; justify-content: center;
             gap: 16px; margin-top: 0;
           }
           .pk-dot {
