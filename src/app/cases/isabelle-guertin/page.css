@@ -39,15 +39,14 @@
   gap: 76px;
   padding: 84px 0 96px;
 }
-/* Rendered size + line-height match the homepage hero headline
-   exactly (homepage hero grew +5% on desktop 2026-12-07, so this
-   was scaled x1.05 to 65.28px / 0.935 at desktop; mobile unchanged
-   at 39.47px / 0.968 — Iryna, 2026-12-07). */
+/* Small and quiet by Iryna's word (2026-12-09): the case hero
+   headline no longer shouts at homepage-hero scale — Cormorant
+   350 at 40px / 1.05 on desktop, 30px / 1.05 on mobile. */
 .case-page-wrapper .ic-h1 {
   font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-weight: 500;
-  font-size: 65.28px;
-  line-height: 0.935;
+  font-weight: 350;
+  font-size: 40px;
+  line-height: 1.05;
   letter-spacing: -0.01em;
   color: #121316;
   margin: 26px 0 34px;
@@ -402,7 +401,7 @@
   .case-page-wrapper .ic-wrap { padding: 0 24px; }
   .case-page-wrapper .ic-eyebrow { font-size: 10px; letter-spacing: 0.18em; }
   .case-page-wrapper .ic-hero { padding: 104px 0 56px; gap: 40px; }
-  .case-page-wrapper .ic-h1 { font-size: 39.47px; line-height: 0.968; margin: 20px 0 26px; }
+  .case-page-wrapper .ic-h1 { font-size: 30px; line-height: 1.05; margin: 20px 0 26px; }
   .case-page-wrapper .ic-intro { font-size: 17px; }
   .case-page-wrapper .ic-rows { margin-top: 40px; }
   .case-page-wrapper .ic-row { grid-template-columns: 48px 1fr; padding: 18px 0 20px; }
