@@ -978,7 +978,8 @@
    at 0.95 × the h1 clamp = clamp(52.15748px, 4.69414893vw,
    66.76567px) / 0.935 / −0.012em, weight 300 at 1201–1439
    flipping to 350 at 1440 — the hero's own flip. Stroke:
-   0.8px in the text's own colour, paint-order: stroke fill,
+   0.5px in the text's own colour (softened from 0.8px with
+   the hero, Iryna 2026-12-08 evening), paint-order: stroke fill,
    exactly the hero spans' stroke. Colour stays Iryna's pink
    #f2908f and the alignment (right, centred ≥1201px) is
    untouched — only the type treatment copies.
@@ -992,7 +993,7 @@
      spans declare theirs: the global h1–h6 rule in index.css
      zeroes the stroke shorthand !important, so a plain
      shorthand here computes to 0px. */
-  -webkit-text-stroke-width: 0.8px !important;
+  -webkit-text-stroke-width: 0.5px !important;
   -webkit-text-stroke-color: #f2908f !important;
   paint-order: stroke fill;
 }
