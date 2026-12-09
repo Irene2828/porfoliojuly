@@ -89,9 +89,9 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
       subline: 'Every city runs its own event. Every poster has to stay on brand.',
       stack: 'Codex · Antigravity · Google Stitch',
       hoverLabel: 'Tap to Zoom',
-      teaser: 'On-brand posters in minutes for teams in every city — no designer bottleneck, no waiting days.',
+      teaser: 'On-brand posters in seconds for teams in every city — no designer bottleneck, no waiting days.',
       annotations: [
-        { markerNumber: 1, title: 'Locked Template', text: 'Anyone can make an on-brand poster in minutes.' },
+        { markerNumber: 1, title: 'Locked Template', text: 'Anyone can make an on-brand poster in seconds.' },
         { markerNumber: 2, title: 'Simple by default, deep on demand', text: 'The 3-step flow covers most posters; the full editor with placement controls is one click away, not in the way.' },
         { markerNumber: 3, title: 'Approval before it ships', text: 'Nothing goes out until the event’s owner has seen it.' }
       ],
@@ -104,7 +104,7 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
         },
         { 
           chip: 'After', 
-          text: 'Minutes instead of days', 
+          text: 'Seconds instead of days', 
           sub: "One set of details fills all five formats at once, and the clean structure lets an AI agent fill the fields directly. Volunteers and managers run the whole flow themselves — and a person still previews and approves every poster before it goes out." 
         }
       ],
@@ -225,7 +225,7 @@ export default function ProjectsV2({ initialProjects = [], showWorkflowAutomatio
     },
     'v2-1': {
       title: 'Terry Fox Foundation / Internal poster tool',
-      teaser: 'On-brand posters in minutes for teams in every city. No waiting on a designer.',
+      teaser: 'On-brand posters in seconds for teams in every city. No waiting on a designer.',
     },
   };
   const getProjectCopy = (project: any) => recentProjects
