@@ -91,6 +91,13 @@ export default function ClosingFooter() {
              both tones explicitly. */
           color: #ffffff;
         }
+        /* Desktop 15% smaller (Iryna, 2026-12-08): the whole size
+           clamp scaled by 0.85 at >=821px — 46.4px renders 39.44px.
+           Mobile (<=820px) keeps the clamp above. Font, weight,
+           line-height, tracking and the span tones are untouched. */
+        @media (min-width: 821px) {
+          .cf-h { font-size: clamp(25.449px, 2.79888vw, 39.44px); }
+        }
         /* Tone split follows the OLD emphasis spans, not sentences
            (Iryna, 2026-12-08, second correction): the two spans that
            were peach #f2908f before today's changes — "Stop
