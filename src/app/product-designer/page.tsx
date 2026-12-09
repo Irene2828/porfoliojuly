@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.irynasheremeta.com/product-designer' },
   openGraph: {
     title: 'Iryna Sheremeta — Product Designer & Builder',
-    description: 'One person to research, prototype, design and build 0-1 products.',
+    description: 'I take a messy problem and turn it into a live solution - end-to-end.',
     url: 'https://www.irynasheremeta.com/product-designer',
     type: 'website',
   },
