@@ -4500,15 +4500,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            400 for black at 390px). The stroke width is now 0,
            exactly the black spans' treatment; colour, size and
            weight do not move. */
+        /* Fix #15 (Iryna, 2026-12-09 17:28): the peach is gone
+           from the PD headline — the key words ("product designer"
+           on line 2, "AI builder" on line 3) now take the quiet
+           silver-grey #8E8C8B, the same grey the contact section
+           uses, while every other span keeps the #161617 ink.
+           Treatment is unchanged: Newsreader 400, stroke-width 0,
+           the fix #14 sizes, tracking and pitch. The class name
+           stays historical. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: #8E8C8B !important;
+          -webkit-text-fill-color: #8E8C8B !important;
           -webkit-text-stroke-width: 0px !important;
-          -webkit-text-stroke-color: #f2908f !important;
+          -webkit-text-stroke-color: #8E8C8B !important;
           paint-order: stroke fill;
         }
         /* Subline: the testimonial BODY's treatment, mirrored
@@ -4657,6 +4665,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* Mobile: copy first on white, the scene below it, melting
            in from its top edge — the mock's mobile treatment. */
         @media (max-width: 820px) {
+          /* Fix #15: the copy container is flex-grow 1, so on a
+             taller phone the section's extra height lands between
+             the buttons and the scene and the gap grows with the
+             viewport. Pinning the growth keeps the button-to-scene
+             gap (the margin below, in the fix #14 block) exactly
+             as set at any viewport height. PD mobile only: the
+             media is in flow only in this band. */
+          html body #home#home.hero-freelance.hero-pd .hero-container {
+            flex-grow: 0 !important;
+          }
           .pd-hero-media {
             position: relative;
             /* Full-bleed like the mock: the section carries 24px
@@ -4937,8 +4955,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside {
             margin-top: 26.08px !important;
           }
+          /* Fix #15 (Iryna, 2026-12-09 17:28, screenshot): the
+             fix #14 doubling was measured to the media BOX and
+             overshot — on her phone the doubled 224.63px box gap
+             reads as a huge white void above the scene. Her word
+             was the gap as she sees it: button to where the photo
+             visibly begins through its top fade. Measured on the
+             pre-fix-#14 build at 390x844, that visible gap was
+             9px (box gap -3.2px plus 12.2px of fade before photo
+             content is visibly non-white); doubled, the target
+             visible gap is 18px. This margin lands the box gap
+             at about 4.3px, so the visible gap measures 18px. */
           html body #home#home.hero-freelance.hero-pd .pd-hero-media {
-            margin-top: 227.84px !important;
+            margin-top: 7.5px !important;
           }
         }
         @media (min-width: 601px) and (max-width: 820px) {
