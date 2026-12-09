@@ -3077,8 +3077,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                Halved again (Iryna, 2026-12-08): the visible band between
                the fixed header and the portrait measured 86.6px at 390px
                wide; this padding and the wrapper margin below were scaled
-               by the same factor (x0.445) so the band is now 43.3px. */
-            padding-top: 17.8px !important;
+               by the same factor (x0.445) so the band is now 43.3px.
+               Halved a third time (Iryna, 2026-12-09): the pair scaled
+               by x0.376 (17.8 -> 6.7 here, margin 16.9 -> 6.36 below)
+               so the band lands at ~21.6px; the ~8.6px constant under
+               the pair is untouched, as are all distances below the
+               portrait. */
+            padding-top: 6.7px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3753,10 +3758,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            were scaled by x0.445 - the visible header-to-portrait band
            halves (86.6 -> 43.3px at 390px). The paired content margin
            below is untouched, so the portrait-to-headline distance
-           does not change. */
+           does not change.
+           Halved again (Iryna, 2026-12-09): the pair scaled by
+           x0.376 (this margin 16.9 -> 6.36, the padding 17.8 -> 6.7)
+           so the band lands at ~21.6px at 390px. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 16.9px !important;
+            margin-top: 6.36px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
@@ -4089,23 +4097,29 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            Mobile <=820: 0em (the white wrapper span's value; the
            pink and the other leaf spans sat at +0.02em). The
            601-820 tablet band's desktop spans already sit uniform
-           at -0.025em from HeroFreelanceResponsive.css — untouched. */
+           at -0.025em from HeroFreelanceResponsive.css.
+           +0.005em in every band (Iryna, 2026-12-09: "slightly
+           slightly increase letter spacing"): >=1201 -0.012 ->
+           -0.007em, 821-1200 -0.015 -> -0.010em, mobile 0 ->
+           +0.005em; the 601-820 value in
+           HeroFreelanceResponsive.css moved -0.025 -> -0.020em
+           with it. */
         @media (min-width: 1201px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.012em !important;
+            letter-spacing: -0.007em !important;
           }
         }
         @media (min-width: 821px) and (max-width: 1200px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.015em !important;
+            letter-spacing: -0.010em !important;
           }
         }
         @media (max-width: 820px) {
           #home#home.hero-freelance .hero-text .headline-mobile,
           #home#home.hero-freelance .hero-text .headline-mobile * {
-            letter-spacing: 0em !important;
+            letter-spacing: 0.005em !important;
           }
         }
         /* Hero body takes the testimonial body's size + spacing
