@@ -3100,8 +3100,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                by x0.376 (17.8 -> 6.7 here, margin 16.9 -> 6.36 below)
                so the band lands at ~21.6px; the ~8.6px constant under
                the pair is untouched, as are all distances below the
-               portrait. */
-            padding-top: 6.7px !important;
+               portrait.
+               Raised 10% (Iryna, 2026-12-09): the pair scaled by
+               x1.165 (17.8 -> 6.7 -> 7.81 here, margin 6.36 -> 7.41
+               below) so the band lands at ~23.8px at 390px. */
+            padding-top: 7.81px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3779,10 +3782,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            does not change.
            Halved again (Iryna, 2026-12-09): the pair scaled by
            x0.376 (this margin 16.9 -> 6.36, the padding 17.8 -> 6.7)
-           so the band lands at ~21.6px at 390px. */
+           so the band lands at ~21.6px at 390px.
+           Raised 10% (Iryna, 2026-12-09): the pair scaled by
+           x1.165 (this margin 6.36 -> 7.41, the padding 6.7 -> 7.81)
+           so the band lands at ~23.8px at 390px. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 6.36px !important;
+            margin-top: 7.41px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
