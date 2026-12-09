@@ -137,7 +137,10 @@
   }
   /* -1px (Iryna, 2026-12-09): the hero PRIMARY label alone drops
      to 10px in this band, matching the -1px drop in every other
-     band; the secondary label keeps the shared 11px above. */
+     band; the secondary label keeps the shared 11px above.
+     (Redeploy touch, 2026-12-09: this file's served chunk has a
+     stable name across builds and production once kept serving
+     the pre-change copy; this comment forces a fresh build.) */
   #home#home.hero-freelance .hero-ctas-outside .face-cta .hero-cta-label {
     font-size: 10px !important;
   }
