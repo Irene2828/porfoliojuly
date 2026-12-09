@@ -4413,8 +4413,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            the headline spans use elsewhere. The compound selector
            outranks the ink rule above; size, weight and spacing
            do not move. */
+        /* Fix #12 (Iryna, 2026-12-09 15:31): "AI builder" rendered
+           PALER than "product designer" although both spans probed
+           #f2908f — the nested span is not a .pd-hl, so the .pd-hl
+           typography pin never reached it and the generic headline
+           descendant rules (.headline-desktop/.headline-mobile *)
+           set it in Cormorant Garamond at weight 300/350 instead of
+           Newsreader 400. Same fill, far thinner stems: about half
+           the full-strength pixels per character, so the word reads
+           lighter. The peach rule below now pins the .pd-hl
+           typography (family / style / weight) on BOTH peach spans,
+           so the nested span renders in the same face as line 2. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          font-style: normal !important;
+          font-weight: 400 !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
           -webkit-text-stroke-width: 0.5px !important;
