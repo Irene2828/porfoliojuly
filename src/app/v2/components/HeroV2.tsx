@@ -4189,8 +4189,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           (.tm-quote, probed 2026-12-09): Newsreader, weight 400,
           clamp(29px, 3vw, 42px) — 42px at 1440, 29px at 390 —
           line-height 1.28, ink #161617, upright. So pinned here:
-          the Newsreader stack, weight 400, upright, line-height
-          1.28, NO text stroke. The size scale is NOT redeclared
+          the Newsreader stack, weight 400, upright, NO text
+          stroke. Line-height: the quote's 1.28 first, tightened
+          to 1.08 on 2026-12-09 (fix #3 — Iryna: 1.28 read too
+          loose for a headline). The size scale is NOT redeclared
           here: it flows from the same wrapper rules the homepage
           hero spans live under, which put the desktop headline in
           the ~66px class; the mobile size is pinned separately in
@@ -4206,7 +4208,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          line-height: 1.28 !important;
+          line-height: 1.08 !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
           -webkit-text-stroke-width: 0px !important;
@@ -4363,6 +4365,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           color: #121316 !important;
           -webkit-text-fill-color: #121316 !important;
         }
+        /* Secondary CTA type (Iryna, 2026-12-09 12:36): the "See
+           how I work" text takes the SAME font-size as the primary
+           pill's label (16px computed on desktop), one weight step
+           lighter — primary 600, secondary 500. The ≤820px block
+           below steps both down a band: primary label 16.47px/500,
+           secondary 16.47px/400. */
+        html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
+        html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked .hero-cta-label {
+          font-size: 16px !important;
+          font-weight: 500 !important;
+        }
         /* Header on white for this page only, so header and hero
            read as one white surface. Scoped to .pd-page; the shared
            Header component is untouched. */
@@ -4485,11 +4498,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              + 30.08px pill padding), the link's own text sits
              22.9px inside the link's box, so 55.1 − 24 − 22.9 =
              8.2px of margin lands both labels' text on one
-             vertical line (verified by probe). */
+             vertical line (verified by probe). After the
+             2026-12-09 12:36 type change (secondary label up to
+             the primary's 16.47px), the link's internal text
+             offset grew 0.28px, so the margin is 7.92px and
+             both text starts probe equal again. */
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked {
             align-self: flex-start !important;
             justify-content: flex-start !important;
-            margin-left: 8.2px !important;
+            margin-left: 7.92px !important;
+            font-size: 16.47px !important;
+            font-weight: 400 !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
+            font-size: 16.47px !important;
+            font-weight: 400 !important;
           }
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
