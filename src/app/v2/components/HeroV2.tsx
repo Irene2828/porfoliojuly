@@ -4344,8 +4344,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         html body #home#home.hero-freelance.hero-pd .headline-line,
         html body #home#home.hero-freelance.hero-pd .pd-hl,
-        html body #home#home.hero-freelance.hero-pd .pd-hl-pink {
-          white-space: nowrap !important;
+        html body #home#home.hero-freelance.hero-pd .pd-hl-pink,
+        html body #home#home.hero-freelance.hero-pd .pd-hl .pd-hl-peach {
+          /* Fix #15 headline restructure (Iryna, 2026-12-09
+             17:56): the headline is now one continuous text —
+             "Product design engineer for AI-native teams" — that
+             wraps naturally in its column, so the nowrap pin
+             that held the old forced line breaks is released
+             for the PD hero. Only the grey span on "design
+             engineer" is marked up inside the text. The nested
+             grey span is named explicitly: the base hero's
+             nowrap otherwise still reaches it and the breaker
+             treats it as one unbreakable unit. text-wrap is
+             set alongside white-space for engines that carry
+             the mode on the separate property. */
+          white-space: normal !important;
+          text-wrap: wrap !important;
         }
       `}</style>
       {/* White hero (chart row 45, Iryna 2026-12-09: "white and image
@@ -5068,16 +5082,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven</span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl pd-hl-peach">product designer</span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl">and <span className="pd-hl-peach">AI builder</span></span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl">for 0-1 teams</span>
+                          <span className="pd-hl">Product <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5165,16 +5170,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven</span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl pd-hl-peach">product designer</span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl">and <span className="pd-hl-peach">AI builder</span></span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl">for 0-1 teams</span>
+                          <span className="pd-hl">Product <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
