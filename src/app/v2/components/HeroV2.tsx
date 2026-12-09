@@ -4128,12 +4128,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            -0.176px at <=640px (its tracking is an inherited computed
            px value, identical at both sizes, so it is mirrored in px).
            Only size and spacing change here — the hero body's colour,
-           family and weight stay exactly as they were. */
+           family and weight stay exactly as they were.
+           +0.05px tracking in every band (Iryna, 2026-12-09: body
+           letter-spacing slightly bigger): base -0.176 -> -0.126px,
+           1201-1599 -0.2 -> -0.15px, >=1600 -0.19342 -> -0.14342px. */
         html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
         html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
           font-size: 17px !important;
           line-height: 1.65 !important;
-          letter-spacing: -0.176px !important;
+          letter-spacing: -0.126px !important;
         }
         @media (max-width: 640px) {
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
@@ -4181,14 +4184,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 19.3182px !important;
-            letter-spacing: -0.2px !important;
+            letter-spacing: -0.15px !important;
           }
         }
         @media (min-width: 1600px) {
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 18.6827px !important;
-            letter-spacing: -0.19342px !important;
+            letter-spacing: -0.14342px !important;
           }
         }
       `}</style>
