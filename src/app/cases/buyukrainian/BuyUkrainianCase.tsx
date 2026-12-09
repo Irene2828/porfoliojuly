@@ -6,7 +6,11 @@ import React from 'react';
    Challenge / Decision / Result bullets are the steps' own sentences
    with punctuation-level joins only. The store count is deliberately
    not restated: the site's own pages disagree on it (28 on /hire, 34
-   in Build Lab), so no number is carried into this page. */
+   in Build Lab), so no number is carried into this page.
+   The H1 (chart row 46, 2026-12-09) raises the hardest decision —
+   the approval gate — into the same "The hardest decision was…"
+   lead frame as the other two cases, built only from this page's
+   own substance (the Decision heading's line, verbatim). */
 
 const ROWS: { num: string; title: string; body: string }[] = [
   {
@@ -59,8 +63,8 @@ export default function BuyUkrainianCase() {
             Live product <span className="ic-dot">·</span> Community
           </p>
           <h1 className="ic-h1">
-            The real product is not the map. It is{' '}
-            <em>the flows that keep the map alive.</em>
+            The hardest decision was not building the map. It was{' '}
+            <em>what could change it: nothing changes until it is approved.</em>
           </h1>
           <p className="ic-intro">
             Ukrainian-made products are sold in stores all across Canada, but
