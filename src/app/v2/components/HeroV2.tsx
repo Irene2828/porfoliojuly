@@ -3103,8 +3103,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                portrait.
                Raised 10% (Iryna, 2026-12-09): the pair scaled by
                x1.165 (17.8 -> 6.7 -> 7.81 here, margin 6.36 -> 7.41
-               below) so the band lands at ~23.8px at 390px. */
-            padding-top: 7.81px !important;
+               below) so the band lands at ~23.8px at 390px.
+               Raised 5% more (Iryna, 2026-12-09 17:14): the pair
+               scaled by x1.0782 (7.81 -> 8.42 here, margin
+               7.41 -> 7.99 below) so the band lands at ~25.0px
+               at 390px; the constant under the pair is untouched,
+               as is everything below the portrait. */
+            padding-top: 8.42px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3785,10 +3790,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            so the band lands at ~21.6px at 390px.
            Raised 10% (Iryna, 2026-12-09): the pair scaled by
            x1.165 (this margin 6.36 -> 7.41, the padding 6.7 -> 7.81)
-           so the band lands at ~23.8px at 390px. */
+           so the band lands at ~23.8px at 390px.
+           Raised 5% more (Iryna, 2026-12-09 17:14): the pair
+           scaled by x1.0782 (this margin 7.41 -> 7.99, the
+           padding 7.81 -> 8.42) so the band lands at ~25.0px
+           at 390px. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 7.41px !important;
+            margin-top: 7.99px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
@@ -4938,6 +4947,45 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside {
             margin-top: 27px !important;
+          }
+        }
+        /* Fix #14 additions 6-7 (Iryna, 2026-12-09 17:14):
+           HOMEPAGE hero only — the section compound carries
+           :not(.hero-pd), and the websites / tools variants do
+           not carry .hero-freelance at all, so nothing here can
+           reach another page. Item 6: the homepage headline's
+           line-height grows 5% relative on mobile (her
+           correction: mobile only, desktop untouched; the PD
+           headline keeps the pitch set above). Measured
+           computed ratios before: at 390px the h1 and its
+           direct spans sit at 1.26, the line strut at 1.17,
+           the spans inside a line at 1.205; at 601-820px the
+           h1 is 1.26 and everything in the desktop-variant
+           lines is 1.08. Each pin below is its band's value
+           times 1.05. */
+        @media (max-width: 600px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
+            line-height: 1.323 !important;
+          }
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-mobile {
+            line-height: 1.323 !important;
+          }
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line {
+            line-height: 1.2285 !important;
+          }
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
+            line-height: 1.26525 !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 820px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
+            line-height: 1.323 !important;
+          }
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop,
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop *,
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line,
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
+            line-height: 1.134 !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
