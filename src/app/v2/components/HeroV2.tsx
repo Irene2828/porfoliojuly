@@ -73,7 +73,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
   const heroVisualAlt = isTools ? 'Terry Fox Foundation poster generator' : 'Iryna Sheremeta';
     
   return (
-    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isProductDesigner ? 'section hero-section hero-websites hero-freelance hero-pd' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={{ backgroundColor: '#121316', background: '#121316' }}>
+    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isProductDesigner ? 'section hero-section hero-websites hero-freelance hero-pd' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={isProductDesigner ? { backgroundColor: '#ffffff', background: '#ffffff' } : { backgroundColor: '#121316', background: '#121316' }}>
       {/* Off-black matte theme rules */}
       <style>{`
         .hero-section,
@@ -4219,6 +4219,170 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           paint-order: stroke fill;
         }
       `}</style>
+      {/* White hero (chart row 45, Iryna 2026-12-09: "white and image
+          hero like we mocked up"): the PD hero leaves the dark ground
+          for the approved white mock — black serif headline on the
+          left, her office scene on the right melting into the white
+          via a horizontal gradient, no portrait circle, no arc, no
+          watermark words. Everything is scoped to .hero-pd (and the
+          header rules to the page's .pd-page root), so no other
+          variant moves. The section's own background is switched to
+          white inline in the section tag above. */}
+      <style>{`
+        html body #home#home.hero-freelance.hero-pd {
+          position: relative !important;
+          /* The base hero rule paints every hero #121316 with
+             !important, which also beats the section's inline style
+             — so the white ground is declared here, at higher
+             specificity, the same way. */
+          background: #ffffff !important;
+          background-color: #ffffff !important;
+        }
+        /* The scene: right 57% of the hero, full height, behind the
+           copy. The image itself is a quiet office photo; the two
+           fade layers do the blending the mock specified. */
+        .pd-hero-media {
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          width: 57%;
+          overflow: hidden;
+          z-index: 0;
+        }
+        .pd-hero-media img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+        }
+        .pd-hero-fade-left {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          pointer-events: none;
+          background: linear-gradient(to right,
+            #ffffff 0%,
+            rgba(255, 255, 255, 0.96) 6%,
+            rgba(255, 255, 255, 0.82) 14%,
+            rgba(255, 255, 255, 0.55) 22%,
+            rgba(255, 255, 255, 0.25) 29%,
+            rgba(255, 255, 255, 0) 36%);
+        }
+        .pd-hero-fade-bottom {
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          pointer-events: none;
+          background: linear-gradient(to top,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 255, 255, 0.35) 10%,
+            rgba(255, 255, 255, 0) 20%);
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-container {
+          z-index: 2 !important;
+        }
+        /* No portrait, arc or watermark words in this hero. */
+        html body #home#home.hero-freelance.hero-pd .hero-image-wrapper {
+          display: none !important;
+        }
+        /* Ink on white: the serif spans keep the homepage hero's
+           family, size and tracking; only the colour turns to the
+           matte black, stroke in its own colour as on the homepage. */
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+          -webkit-text-stroke-color: #121316 !important;
+        }
+        /* Subline: dark grey on white, at the hero body's own size.
+           The full class chain is spelled out because desktop-band
+           rules elsewhere in this file colour the body spans with
+           the same double-ID chain — this rule must outrank them. */
+        html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
+        html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
+        html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
+        html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
+        html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
+          color: #3c3f45 !important;
+          -webkit-text-fill-color: #3c3f45 !important;
+        }
+        /* Secondary CTA ("See how I work") reads dark on white. */
+        html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
+        html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked .hero-cta-arrow {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        /* Header on white for this page only, so header and hero
+           read as one white surface. Scoped to .pd-page; the shared
+           Header component is untouched. */
+        .pd-page .premium-header {
+          background: #ffffff !important;
+          background-color: #ffffff !important;
+          border-bottom: 1px solid rgba(18, 19, 22, 0.12) !important;
+          box-shadow: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+        .pd-page .premium-header.header-scrolled {
+          background: rgba(255, 255, 255, 0.88) !important;
+          background-color: rgba(255, 255, 255, 0.88) !important;
+          border-bottom: 1px solid rgba(18, 19, 22, 0.12) !important;
+          box-shadow: none !important;
+          backdrop-filter: blur(20px) saturate(180%) !important;
+          -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+        }
+        .pd-page .header-spacer-desktop a span:first-child {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        .pd-page .header-spacer-desktop a span:last-child {
+          color: rgba(18, 19, 22, 0.55) !important;
+          -webkit-text-fill-color: rgba(18, 19, 22, 0.55) !important;
+        }
+        .pd-page .header-nav-desktop .nav-link {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        .pd-page .premium-header .mobile-brand-name {
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
+        }
+        .pd-page .premium-header .mobile-brand-title {
+          color: rgba(18, 19, 22, 0.55) !important;
+          -webkit-text-fill-color: rgba(18, 19, 22, 0.55) !important;
+        }
+        .pd-page .hamburger-bar {
+          background-color: #121316 !important;
+        }
+        /* Mobile: copy first on white, the scene below it, melting
+           in from its top edge — the mock's mobile treatment. */
+        @media (max-width: 820px) {
+          .pd-hero-media {
+            position: relative;
+            /* Full-bleed like the mock: the section carries 24px
+               side padding at this width, the scene cancels it. */
+            width: calc(100% + 48px);
+            margin-left: -24px;
+            margin-right: -24px;
+            height: 340px;
+          }
+          .pd-hero-fade-left {
+            background: linear-gradient(to bottom,
+              #ffffff 0%,
+              rgba(255, 255, 255, 0.85) 12%,
+              rgba(255, 255, 255, 0.45) 24%,
+              rgba(255, 255, 255, 0) 38%);
+          }
+          .pd-hero-fade-bottom {
+            background: linear-gradient(to top,
+              rgba(255, 255, 255, 0.7) 0%,
+              rgba(255, 255, 255, 0) 16%);
+          }
+        }
+      `}</style>
 
       <div className="container hero-container" style={{ position: 'relative' }}>
         {/* Left side (now visually Left): Content, Headline frame, and CTAs */}
@@ -4569,6 +4733,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           </div>
         ) : null}
       </div>
+      {isProductDesigner ? (
+        <div className="pd-hero-media">
+          <img src="/assets/pd-hero-office.webp" alt="Iryna Sheremeta at a white desk in a glass office, pointing at floating screens showing her product work" />
+          <div className="pd-hero-fade-left" aria-hidden="true"></div>
+          <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
+        </div>
+      ) : null}
       <div className="hero-bottom-hairline-line"></div>
     </section>
   );
