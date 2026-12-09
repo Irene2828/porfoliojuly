@@ -4131,12 +4131,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            family and weight stay exactly as they were.
            +0.05px tracking in every band (Iryna, 2026-12-09: body
            letter-spacing slightly bigger): base -0.176 -> -0.126px,
-           1201-1599 -0.2 -> -0.15px, >=1600 -0.19342 -> -0.14342px. */
+           1201-1599 -0.2 -> -0.15px, >=1600 -0.19342 -> -0.14342px.
+           Second +0.05px step (Iryna, 2026-12-09, repeated order):
+           base -> -0.076px, 1201-1599 -> -0.10px,
+           >=1600 -> -0.09342px. */
         html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
         html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
           font-size: 17px !important;
           line-height: 1.65 !important;
-          letter-spacing: -0.126px !important;
+          letter-spacing: -0.076px !important;
         }
         @media (max-width: 640px) {
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
@@ -4184,14 +4187,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 19.3182px !important;
-            letter-spacing: -0.15px !important;
+            letter-spacing: -0.10px !important;
           }
         }
         @media (min-width: 1600px) {
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 18.6827px !important;
-            letter-spacing: -0.14342px !important;
+            letter-spacing: -0.09342px !important;
           }
         }
       `}</style>
