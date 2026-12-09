@@ -4291,18 +4291,32 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            size. The <=820px bands are pinned in the white-hero
            block below (49.3px at 601-820px, 7.3vw at <=600px). */
         @media (min-width: 821px) and (max-width: 900px) {
-          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
             font-size: 53.7px !important;
+            /* Fix #14 (Iryna, 2026-12-09 16:41): headline
+               letter-spacing tightened by 0.005em in every band.
+               This band inherited -0.010em; the pins here and in
+               the blocks below set each band to its probed
+               computed value minus 0.005em. The nested peach
+               span (AI builder) carries no .pd-hl class of its
+               own and kept the inherited tracking, so every pin
+               in this round names it explicitly as well. */
+            letter-spacing: -0.015em !important;
           }
         }
         @media (min-width: 901px) and (max-width: 1200px) {
-          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
             font-size: 4.79vw !important;
+            letter-spacing: -0.015em !important;
           }
         }
         @media (min-width: 1201px) {
-          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
             font-size: 63px !important;
+            letter-spacing: -0.012em !important;
           }
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
@@ -4466,6 +4480,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            lighter. The peach rule below now pins the .pd-hl
            typography (family / style / weight) on BOTH peach spans,
            so the nested span renders in the same face as line 2. */
+        /* Fix #14 (Iryna, 2026-12-09 16:41, her production
+           screenshot): the peach words rendered visibly THICKER
+           than the black words in the same headline. Cause: this
+           rule's 0.5px own-colour text stroke — the black .pd-hl
+           spans carry stroke-width 0, so every peach glyph grew
+           by the stroke's outer half while the black glyphs did
+           not (measured on the real Newsreader: about 590
+           full-colour px per character for peach against about
+           400 for black at 390px). The stroke width is now 0,
+           exactly the black spans' treatment; colour, size and
+           weight do not move. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -4473,7 +4498,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-weight: 400 !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          -webkit-text-stroke-width: 0.5px !important;
+          -webkit-text-stroke-width: 0px !important;
           -webkit-text-stroke-color: #f2908f !important;
           paint-order: stroke fill;
         }
@@ -4715,8 +4740,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                deepest descender ('p', 0.248em) over line 3's
                tallest ascender ('f', 0.717em) sums to 0.965em
                against the 0.94em pitch — a ~0.75px graze at that
-               one letter pair; every other pair clears. */
-            line-height: 0.94 !important;
+               one letter pair; every other pair clears.
+               Fix #14 additions (Iryna, 2026-12-09 16:47): the
+               mobile pitch tightens once more, 0.94 to 0.90 —
+               the rendered per-column ink clearance at 0.94
+               measured about 11.5px at 390px (pair 2-3, real
+               Newsreader), so the tighter pitch keeps a wide
+               margin over the 1px floor; verified on the build
+               after the change. */
+            line-height: 0.90 !important;
           }
           /* Mobile subline: the exact testimonial-body mirror
              holds at 17px through this band (the body itself is
@@ -4793,6 +4825,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .headline-desktop .headline-line {
             display: block !important;
           }
+          /* Fix #14: this band's letter-spacing pin (inherited
+             -0.020em, tightened by 0.005em like every band);
+             the nested peach span is named for the same
+             reason as in the desktop bands above. */
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            letter-spacing: -0.025em !important;
+          }
         }
         /* Fix #7 (Iryna, 2026-12-09 13:47): in the 601–820px
            band the primary pill's LABEL fell through every PD
@@ -4849,10 +4889,55 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (max-width: 600px) {
           html body #home#home.hero-freelance.hero-pd .headline-line {
             font-size: 10.26vw !important;
-            line-height: 0.94 !important;
+            /* Fix #14 additions: pitch 0.94 to 0.90, matching
+               the span pin in the ≤820px block above. */
+            line-height: 0.90 !important;
           }
-          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
             font-size: 10.26vw !important;
+            line-height: 0.90 !important;
+            /* Fix #14: this band inherited +0.005em of
+               letter-spacing; tightened by 0.005em it lands
+               on zero. */
+            letter-spacing: 0px !important;
+          }
+        }
+        /* Fix #14 additions (Iryna, 2026-12-09 16:47): tighten
+           the mobile stack and double the air under the buttons.
+           Measured at 390px before: the headline-to-subline gap
+           is the subline's margin-top, 20.16px; the
+           subline-to-buttons gap is the CTA row's margin-top,
+           34.776px; the secondary-button-to-scene gap measured
+           112.32px (the hero container's empty tail below the
+           copy on a tall viewport — the scene's own margin-top
+           is 0, and at a phone-height viewport the section no
+           longer stretches, so the tail collapses and the
+           scene all but touches the buttons). Each stack gap
+           loses a quarter. For the scene gap, Iryna's word is
+           exactly double: the margin below is sized so the
+           rendered button-to-scene gap lands on 224.64px —
+           twice the measured 112.32px — at phone height, where
+           it no longer depends on the viewport. The 601-820px
+           band's own margins (28px / 36px) lose the same
+           quarter; its button-to-scene gap is 0 and stays 0. */
+        @media (max-width: 600px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph {
+            margin-top: 15.12px !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+            margin-top: 26.08px !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .pd-hero-media {
+            margin-top: 227.84px !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 820px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph {
+            margin-top: 21px !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+            margin-top: 27px !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
