@@ -1,0 +1,233 @@
+import type { Metadata } from 'next';
+import '../portfolio-home.css';
+import Header from '../components/Header';
+import HeroV2 from '../v2/components/HeroV2';
+import PdCases from '../v2/components/PdCases';
+import Testimonial from '../v2/components/Testimonial';
+import HowIWork from '../v2/components/HowIWork';
+import Faq from '../v2/components/Faq';
+import AboutMe from '../v2/components/AboutMe';
+import ClosingFooter from '../v2/components/ClosingFooter';
+import ScrollReveal from '../v2/components/ScrollReveal';
+import ClientWrapper from '../components/ClientWrapper';
+
+/* Product Designer & Builder page (chart row 45, 2026-12-09): the
+   homepage copied as the base — same sections and design system —
+   with the row's changes only: the hero carries the Product Designer
+   headline and subline, the pricing section is not rendered, the
+   cases are the three full case studies with Read-case-study links,
+   and How I work runs her real product process. All other copy is
+   the homepage's, unchanged; she revises copy herself later. */
+
+export const metadata: Metadata = {
+  title: 'Iryna Sheremeta — Product Designer & Builder',
+  description: 'Product Designer & Builder for AI-native teams. From problem to solution - end-to-end.',
+  alternates: { canonical: 'https://www.irynasheremeta.com/product-designer' },
+  openGraph: {
+    title: 'Iryna Sheremeta — Product Designer & Builder',
+    description: 'I take a messy problem and turn it into a live solution - end-to-end.',
+    url: 'https://www.irynasheremeta.com/product-designer',
+    type: 'website',
+  },
+};
+
+/* Her real process (chart row 45, added by Iryna 2026-12-09): her
+   content verbatim; only step 4's grammar was polished, as the row
+   allows ("once the product is live"). */
+const PD_STEPS = [
+  { num: '01', text: 'Research the problem, competitors, pain points, talk to users of the product' },
+  { num: '02', text: 'Prototype fast in code' },
+  { num: '03', text: 'Design based on feedback until it feels ready to ship' },
+  { num: '04', text: 'Ship to production and see what needs changes once the product is live' },
+];
+
+/* FAQ for a hiring team, not a client (chart row 46, 2026-12-09):
+   the homepage FAQ's client frame (fees, a care plan, what a client
+   needs to start) is replaced by the questions a team asks — how
+   she works, how she verifies, what she takes on. Every answer is
+   built from the page's own approved substance: the four steps
+   above and the end-to-end line. No prices, no invented facts. */
+const PD_FAQS = [
+  {
+    question: 'How do you work?',
+    answer:
+      'I start with the problem, not the screen. I research the problem, the competitors and the pain points, and I talk to the people who use the product. Then I prototype fast in code, so the team reacts to a working thing instead of a deck. I design from that feedback until it feels ready to ship — then I ship it.',
+  },
+  {
+    question: 'How do you verify your work?',
+    answer:
+      'Against the problem it was meant to solve, in the real product. The edge cases get handled, not just the happy path — and after launch I look at what real use shows. What needs changes once the product is live is part of the work, not an afterthought.',
+  },
+  {
+    question: 'What do you take on?',
+    answer:
+      'The whole problem, end to end: research, prototype, design and build — and I stay responsible for the result. I take a messy problem and turn it into a live solution.',
+  },
+  {
+    question: 'What do you need from the team?',
+    answer:
+      'The problem, access to the people who use the product, and honest feedback on the prototype. The research, the design and the build are mine to carry.',
+  },
+  {
+    question: 'What happens after it ships?',
+    answer:
+      'Shipping is not the finish. Once the product is live, I see what needs changes — and that is where the next round of decisions comes from.',
+  },
+];
+
+export default function ProductDesignerPage() {
+  return (
+    <ClientWrapper>
+      <div className="v2-theme portfolio-home pd-page">
+        <ScrollReveal />
+        {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
+        <a className="skip-link" href="#main-content">Skip to main content</a>
+        {/* Fix #8 (Iryna, 2026-12-09 13:52): this page's section
+            grounds diverge from the homepage's — How I Work drops
+            its beige, About Me goes matte black, and the closing
+            footer closes on clean white like the hero, with its
+            headline cut to the second sentence. Every rule is
+            scoped to .pd-page; the shared components and the
+            homepage keep their defaults. */}
+        <style>{`
+          /* How I Work — no beige: the section ground is already
+             solid white in the component; the one beige token in
+             the section is the step hairline #DCD2C2, which here
+             becomes a neutral light grey. */
+          .pd-page .hw-section { background: #FFFFFF !important; }
+          .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
+          /* About Me — matte black: the beige-to-white gradient
+             is replaced by the site's matte black, and the
+             section's own tokens flip to the /about dark
+             treatment — headline white with the quiet-grey second
+             sentence (the .am-h-q #8E8C8B rule already carries
+             it), body in the #c9c7c2 class. */
+          .pd-page .am-section {
+            --am-ink: #C9C7C2;
+            --am-muted: #C9C7C2;
+            --am-gray: #8E8C8B;
+            background: #121316 !important;
+            color: #C9C7C2 !important;
+          }
+          .pd-page .am-eyebrow {
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #C9CED6 !important;
+          }
+          .v2-theme.pd-page section.am-section h2.am-h {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+          }
+          /* Closing footer — clean white, light treatment, and
+             the headline cut: the first sentence ("Stop
+             envisioning … should look.") is hidden on this page
+             only, leaving "Let me build it for you, end-to-end."
+             The peach form label keeps its colour; the submit
+             keeps the shared brand gradient. */
+          .pd-page .cf-footer {
+            background: #FFFFFF !important;
+            color: #121316 !important;
+          }
+          .pd-page .cf-h {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          .pd-page .cf-h .cf-peach,
+          .pd-page .cf-h .cf-q { display: none !important; }
+          .pd-page .cf-h > br { display: none !important; }
+          .pd-page .cf-h .cf-fix {
+            margin-top: 0 !important;
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          .pd-page .cf-h .cf-sub {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          .pd-page .cf-eyebrow {
+            border-color: rgba(18, 19, 22, 0.30) !important;
+            color: #55565A !important;
+          }
+          .pd-page .cf-intro { color: #4A4A4F !important; }
+          .pd-page .cf-field label { color: #6F675C !important; }
+          .pd-page .cf-field input,
+          .pd-page .cf-field textarea {
+            color: #121316 !important;
+            border-bottom-color: rgba(18, 19, 22, 0.28) !important;
+          }
+          .pd-page .cf-field input:focus,
+          .pd-page .cf-field textarea:focus {
+            border-bottom-color: rgba(18, 19, 22, 0.65) !important;
+          }
+          .pd-page .cf-field input::placeholder,
+          .pd-page .cf-field textarea::placeholder {
+            color: rgba(18, 19, 22, 0.38) !important;
+          }
+          .pd-page .cf-alt { color: #6F675C !important; }
+          .pd-page .cf-copy { color: #6F675C !important; }
+          .pd-page .cf-copy:hover { color: #121316 !important; }
+          .pd-page .cf-bottom {
+            border-top-color: rgba(18, 19, 22, 0.14) !important;
+            color: #6F675C !important;
+          }
+          .pd-page .cf-li { color: #6F675C !important; }
+          .pd-page .cf-li:hover { color: #121316 !important; }
+          .pd-page .cf-status-success { color: #2E7D32 !important; }
+          .pd-page .cf-status-error { color: #C62828 !important; }
+          /* FAQ ground — peach-pink, not beige (chart row 46,
+             2026-12-09, corrected item 7): the section's white →
+             #EFE9E2 fade around the white FAQ box becomes soft
+             peach-pink tones in the same fade role. The component's
+             gradient reads var(--fq-bg), so the token swap carries
+             the fade; the box's hairlines take matching soft pink
+             tones. The white box interior (--fq-panel) and every
+             text colour are unchanged. */
+          .pd-page .fq-section {
+            --fq-bg: #F9DFDD;
+            --fq-line: #EFCFCD;
+            --fq-line-soft: #F5E0DE;
+          }
+          /* About Me — double the top air (chart row 46, 2026-12-09,
+             item 8): the section's own top padding
+             clamp(20px, 3vw, 44px) doubled on this page only —
+             43.2px → 86.4px rendered at 1440, 20px → 40px at 390. */
+          .pd-page .am-section {
+            padding-top: calc(clamp(20px, 3vw, 44px) * 2) !important;
+          }
+          /* Footer Send = the hero primary (chart row 46,
+             2026-12-09, item 9): the submit takes this page's
+             peach-only gradient and hover, replacing the shared
+             pink-to-beige gradient here only, plus the same 1px
+             deeper-peach border the hero primary carries
+             (fix #11: 1px solid #e0726e). */
+          .pd-page .cf-btn {
+            background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
+            border: 1px solid #E0726E !important;
+          }
+          .pd-page .cf-btn:hover {
+            background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
+          }
+        `}</style>
+        <Header />
+        <main id="main-content">
+          <HeroV2 variant="productDesigner" />
+
+          <PdCases />
+
+          <Testimonial />
+
+          {/* Automation section removed from this page only
+              (Iryna, 2026-12-09): the homepage keeps AutomationDemo;
+              here Testimonial flows straight into How I work. */}
+
+          <HowIWork steps={PD_STEPS} />
+
+          <Faq faqs={PD_FAQS} />
+
+          <AboutMe />
+        </main>
+
+        <ClosingFooter />
+      </div>
+    </ClientWrapper>
+  );
+}

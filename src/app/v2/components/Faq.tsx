@@ -30,7 +30,11 @@ const FAQS = [
   },
 ];
 
-export default function Faq() {
+/* The homepage renders Faq with the default FAQS. A page can pass
+   its own set (the Product Designer page passes a team-facing set,
+   chart row 46, 2026-12-09) — design and placement are the
+   component's, identical either way. */
+export default function Faq({ faqs = FAQS }: { faqs?: typeof FAQS }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -155,7 +159,7 @@ export default function Faq() {
         <div className="fq-box">
           <div className="fq-hatch" aria-hidden="true" />
           <div className="fq-list">
-            {FAQS.map((faq, i) => {
+            {faqs.map((faq, i) => {
               const open = openIndex === i;
               return (
                 <div className={open ? 'fq-item fq-open' : 'fq-item'} key={faq.question}>

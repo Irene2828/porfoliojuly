@@ -277,7 +277,7 @@ export default function ToolsPageSections() {
               <img className="tools-tool-card-media" src={posterScreenshot} alt="Terry Fox Foundation poster generator" />
               <div className="tools-tool-card-copy">
                 <h3>Poster generator</h3>
-                <p>On-brand posters in minutes for teams in every city. No waiting on a designer.</p>
+                <p>On-brand posters in seconds for teams in every city. No waiting on a designer.</p>
               </div>
             </article>
             <article className="tools-tool-card">

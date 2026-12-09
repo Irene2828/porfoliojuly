@@ -6,6 +6,12 @@ import './Header.css';
 
 export default function Header() {
   const pathname = usePathname();
+  /* Product Designer page only (Iryna, 2026-12-09): its header
+     breadcrumb drops to lowercase — "/ product designer & builder /".
+     Every other page keeps the title-case breadcrumb. */
+  const brandTitle = pathname === '/product-designer'
+    ? '/ product designer & builder /'
+    : '/ Product Designer & Builder /';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCasesActive, setIsCasesActive] = useState(false);
@@ -210,7 +216,7 @@ export default function Header() {
               lineHeight: '1.2', 
               letterSpacing: '0.03em' 
             }}>
-              / Product Designer &amp; Builder /
+              {brandTitle}
             </span>
           </a>
         </div>
@@ -231,7 +237,7 @@ export default function Header() {
       <div className="mobile-header-left">
         <a href="/" aria-label="Home" className="mobile-brand-link">
           <span className="mobile-brand-name">IRYNA SHEREMETA</span>
-          <span className="mobile-brand-title">/ Product Designer &amp; Builder /</span>
+          <span className="mobile-brand-title">{brandTitle}</span>
         </a>
       </div>
 

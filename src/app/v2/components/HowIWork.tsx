@@ -5,7 +5,10 @@ const STEPS = [
   { num: '04', text: 'Handoff — you own code, domain, hosting and accounts.' },
 ];
 
-export default function HowIWork() {
+/* The steps are a prop so the Product Designer page (chart row 45)
+   can run her real product process in the same section design; the
+   homepage keeps the default steps above, unchanged. */
+export default function HowIWork({ steps = STEPS }: { steps?: { num: string; text: string }[] } = {}) {
   return (
     <section className="hw-section" id="how-it-works" aria-label="How I work" data-reveal>
       <style>{`
@@ -123,7 +126,7 @@ export default function HowIWork() {
           </p>
         </div>
         <div className="hw-steps">
-          {STEPS.map((step) => (
+          {steps.map((step) => (
             <div className="hw-step" key={step.num}>
               <div className="hw-num">{step.num}</div>
               <div className="hw-text">{step.text}</div>

@@ -2,7 +2,6 @@ import React from 'react';
 import Header from '../../components/Header';
 import ClientWrapper from '../../components/ClientWrapper';
 import IsabelleCase from './IsabelleCase';
-import ClosingFooter from '../../v2/components/ClosingFooter';
 import './page.css';
 
 export const metadata = {
@@ -23,8 +22,6 @@ export default function IsabelleCasePage() {
         <main id="main-content">
           <IsabelleCase />
         </main>
-
-        <ClosingFooter />
       </div>
     </ClientWrapper>
   );

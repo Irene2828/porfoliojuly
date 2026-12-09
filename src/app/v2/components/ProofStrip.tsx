@@ -5,7 +5,11 @@ const PROOFS = [
   { phrase: 'Hours to seconds', label: 'Terry Fox Foundation' },
 ];
 
-export default function ProofStrip() {
+/* The homepage renders ProofStrip with the default PROOFS. A page
+   can pass its own pair (the Product Designer page passes
+   decision-first phrasings, chart row 46, 2026-12-09) — the strip's
+   design and position are the component's, identical either way. */
+export default function ProofStrip({ proofs = PROOFS }: { proofs?: typeof PROOFS }) {
   return (
     <section className="pf-section" aria-label="Results" data-reveal>
       <style>{`
@@ -65,7 +69,7 @@ export default function ProofStrip() {
       `}</style>
       <div className="pf-wrap">
         <div className="pf-grid">
-          {PROOFS.map((proof) => (
+          {proofs.map((proof) => (
             <div className="pf-item" key={proof.phrase}>
               <div className="pf-phrase">{proof.phrase}</div>
               <div className="pf-label">{proof.label}</div>

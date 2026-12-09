@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
-export default function ClosingFooter() {
+export default function ClosingFooter({ pdLink = false }: { pdLink?: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
@@ -249,6 +249,12 @@ export default function ClosingFooter() {
         .cf-li { color: #8a8883; display: inline-flex; padding: 4px; }
         .cf-li:hover { color: #c9c7c2; }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
+        /* Product Designer page link (Iryna, 2026-12-09): homepage
+           footer only, passed in as a prop — the same quiet bottom-row
+           treatment as the © line (0.08em, sentence case), 4px padding
+           for the touch target like .cf-li. */
+        .cf-pd-link { color: #8a8883; text-decoration: none; letter-spacing: 0.08em; text-transform: none; padding: 4px; }
+        .cf-pd-link:hover { color: #c9c7c2; }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
            widens with the hero and header — the wrap spans the full layout
            width and the columns take the same wide box, so the left edge
@@ -384,6 +390,9 @@ export default function ClosingFooter() {
             </svg>
           </a>
           <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
+          {pdLink ? (
+            <a className="cf-pd-link" href="/product-designer">Product designer &amp; builder</a>
+          ) : null}
         </div>
       </div>
     </footer>
