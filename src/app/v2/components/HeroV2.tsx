@@ -4373,10 +4373,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
           background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
+          /* Fix #11 (Iryna, 2026-12-09 15:07): "one touch border
+             a bit" — a subtle 1px border in a deeper shade of the
+             pill's own peach (#e0726e, one step down from the
+             gradient's #f2908f) so the pill's edge reads against
+             the white hero ground. The pill already carries a 1px
+             border (the freelance rule's rgba(0,0,0,0.06)) under
+             border-box sizing, so only the colour changes and the
+             outer geometry does not move. No beige, no new colour
+             family; the shared rules and every other page keep
+             the faint neutral border. */
+          border: 1px solid #e0726e !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
           background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
+          border-color: #e0726e !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -4391,6 +4403,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           color: #161617 !important;
           -webkit-text-fill-color: #161617 !important;
           -webkit-text-stroke-color: #161617 !important;
+        }
+        /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
+           accents in the PD headline, size frozen at the fix #10
+           values — line 2 ("product designer") is wholly brand
+           peach #f2908f, and in line 3 only "AI builder" is peach
+           while "and" keeps the #161617 ink, as do lines 1 and 4.
+           Peach spans take the own-colour 0.5px stroke treatment
+           the headline spans use elsewhere. The compound selector
+           outranks the ink rule above; size, weight and spacing
+           do not move. */
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+          color: #f2908f !important;
+          -webkit-text-fill-color: #f2908f !important;
+          -webkit-text-stroke-width: 0.5px !important;
+          -webkit-text-stroke-color: #f2908f !important;
+          paint-order: stroke fill;
         }
         /* Subline: the testimonial BODY's treatment, mirrored
            EXACTLY (Iryna, 2026-12-09 13:19 — "See body in quote?
@@ -4824,10 +4853,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">product designer</span>
+                          <span className="pd-hl pd-hl-peach">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and AI builder</span>
+                          <span className="pd-hl">and <span className="pd-hl-peach">AI builder</span></span>
                         </span>
                         <span className="headline-line">
                           <span className="pd-hl">for 0-1 teams</span>
@@ -4921,10 +4950,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">product designer</span>
+                          <span className="pd-hl pd-hl-peach">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and AI builder</span>
+                          <span className="pd-hl">and <span className="pd-hl-peach">AI builder</span></span>
                         </span>
                         <span className="headline-line">
                           <span className="pd-hl">for 0-1 teams</span>
