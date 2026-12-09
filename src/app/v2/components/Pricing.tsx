@@ -110,8 +110,8 @@ export default function Pricing() {
      in view; tapping a dot scrolls to that card. */
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeCard, setActiveCard] = useState(0);
-  /* Counter format (Iryna, 2026-12-08): one counter element, two
-     renderings — compact "1/5" under the desktop arrow's tip, the
+  /* Counter format (Iryna, 2026-12-08): one counter state, two
+     renderings — compact "1/5" over the dots on desktop, the
      spaced "1 / 5" beside the label on mobile. The format follows
      the same 901px band split as the CSS. */
   const [compactCount, setCompactCount] = useState(false);
@@ -263,8 +263,8 @@ export default function Pricing() {
         }
         /* The row carries the label's 22px air under the heading
            (Iryna, 2026-12-08). On desktop the hint joins the label's
-           own row as a long drawn arrow with the counter under its
-           tip (see the min-width: 901px block). On mobile it is one
+           own row as a drawn arrow ending where the headline's text
+           ends (see the min-width: 901px block). On mobile it is one
            row — label left, hint opposite (see the max-width: 900px
            block). */
         .pk-ways-row { margin-top: 22px; }
@@ -454,6 +454,13 @@ export default function Pricing() {
            on mobile, at the track's right edge on desktop (see the
            min-width: 901px block). Hidden until a band shows them. */
         .pk-dots { display: none; }
+        /* The dots carry a wrapper so the live counter can sit over
+           them on desktop (Iryna, 2026-12-08). Outside the desktop
+           band the wrapper vanishes (display: contents) and the
+           over-dots counter stays hidden, so mobile keeps the
+           counter beside the label exactly as before. */
+        .pk-dots-wrap { display: contents; }
+        .pk-count-dots { display: none; }
         .pk-own {
           margin-top: 46px; text-align: center;
           font-size: 16.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--pk-ink);
@@ -491,16 +498,20 @@ export default function Pricing() {
         }
         /* Desktop label row + dots (Iryna, 2026-12-08): the counter
            leaves its stacked spot under the label. The hint becomes
-           the rest of the label's row — a long drawn arrow (hairline
+           the rest of the label's row — a drawn arrow (hairline
            shaft, small chevron head, the label's muted tone) running
-           from the label toward the cards, its length set by the
-           intro column: label, 24px gap, arrow to the column's right
-           edge, the grid gap beyond it. The live counter sits under
-           the arrow's tip, right-aligned to the tip, in the compact
-           1/5 form. The pagination dots join the desktop layout under
-           the track, right-aligned with the track's right edge — the
-           same pills as mobile, same active tracking and click
-           scroll, duplicated here so the mobile rules stay untouched. */
+           from the label toward the cards, ending where the
+           headline's text ends: the arrow's width is the headline's
+           second line ("or workflow?") measured in em of the
+           headline's own clamp() size, minus the label and the 24px
+           gap — the line measures 5.3719em, the label 176.59px, so
+           at the 58px cap the arrow is 110.99px and in the fluid
+           band 22.111vw - 200.59px. The live counter sits over the
+           pagination dots, right-aligned with the track's right
+           edge, in the compact 1/5 form, 8px above the dots. The
+           dots join the desktop layout under the track — the same
+           pills as mobile, same active tracking and click scroll,
+           duplicated here so the mobile rules stay untouched. */
         @media (min-width: 901px) {
           .pk-ways-row { display: flex; align-items: flex-start; gap: 24px; }
           .pk-ways-label { flex: none; }
@@ -508,14 +519,23 @@ export default function Pricing() {
             flex: 1 1 auto; display: block;
             margin-top: 0; padding-top: 4px;
           }
-          .pk-arrow { display: flex; align-items: center; color: var(--pk-muted); }
+          .pk-arrow {
+            display: flex; align-items: center; color: var(--pk-muted);
+            width: min(110.99px, calc(22.111vw - 200.59px));
+          }
           .pk-arrow-shaft { flex: 1 1 auto; height: 1px; background: currentColor; }
           .pk-arrow-head { flex: none; display: block; }
-          .pk-count { display: block; text-align: right; margin-top: 3px; }
+          .pk-count { display: none; }
           .pk-hint-sm { display: none; }
+          .pk-dots-wrap { display: block; grid-column: 2; }
+          .pk-count-dots {
+            display: block; text-align: right; margin-bottom: 8px;
+            font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--pk-muted);
+          }
           .pk-dots {
             display: flex; justify-content: flex-end;
-            gap: 16px; margin-top: 2px; grid-column: 2;
+            gap: 16px; margin-top: 0;
           }
           .pk-dot {
             width: 8px; height: 24px; border: none; padding: 0;
@@ -598,17 +618,20 @@ export default function Pricing() {
             ))}
           </div>
 
-          <div className="pk-dots">
-            {PLANS.map((plan, i) => (
-              <button
-                key={plan.name}
-                type="button"
-                className={`pk-dot${i === activeCard ? ' pk-dot-on' : ''}`}
-                aria-label={`Show ${plan.name}`}
-                aria-current={i === activeCard}
-                onClick={() => goToCard(i)}
-              />
-            ))}
+          <div className="pk-dots-wrap">
+            <span className="pk-count-dots" aria-hidden="true">{activeCard + 1}{compactCount ? '/' : ' / '}{PLANS.length}</span>
+            <div className="pk-dots">
+              {PLANS.map((plan, i) => (
+                <button
+                  key={plan.name}
+                  type="button"
+                  className={`pk-dot${i === activeCard ? ' pk-dot-on' : ''}`}
+                  aria-label={`Show ${plan.name}`}
+                  aria-current={i === activeCard}
+                  onClick={() => goToCard(i)}
+                />
+              ))}
+            </div>
           </div>
         </div>
         <div className="pk-own">You own everything: code, domain, hosting, accounts.</div>
