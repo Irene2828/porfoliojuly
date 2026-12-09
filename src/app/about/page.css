@@ -1086,12 +1086,165 @@
 }
 
 /* Story in two columns on desktop (Iryna, 2026-12-08): the
-   text reads down the first column, then the second;
-   paragraphs (the chain line and the closing lines are their
-   own paragraphs) stay whole where possible. Size, colour
-   and leading are the story body's own, above. At <=820px
-   the story keeps its single column. */
+   text reads down the first column, then the second. The
+   blocks are split in AboutStories.tsx right after the chain
+   line, so column 1 ends with the chain and column 2 with the
+   closing lines. Size, colour and leading are the story
+   body's own, above. At <=820px the story keeps its single
+   column (the wrappers stack and only the paragraph rhythm
+   below applies). */
+@media (max-width: 820px) {
+  /* The paragraph after the column break keeps the same 1em
+     rhythm the sibling rule gives every other paragraph. */
+  .about-hero-story-col + .about-hero-story-col .about-hero-desc:first-child {
+    margin-top: 1em;
+  }
+}
+
 @media (min-width: 821px) {
-  .about-hero-story { column-count: 2; column-gap: 48px; }
-  .about-hero-story .about-hero-desc { break-inside: avoid; }
+  .about-hero-story {
+    display: flex;
+    gap: 48px;
+  }
+
+  /* One hairline frame per column (Iryna, 2026-12-08, her
+     annotated screenshot): outline only — no fill, no
+     shadow — in the chips' border tone, with the 12px radius
+     the page's own cards use. Flex stretch makes the two
+     frames exactly the same height. The 27px side padding
+     keeps the text line at its pre-frame 386.5px wherever
+     the story block is 933px wide (the >=1201px row below). */
+  .about-hero-story-col {
+    flex: 1 1 0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    padding: 26px 27px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* The last block of each column is bold white (Iryna,
+     2026-12-08): the chain line closing column 1 and the
+     "I'm glad you landed on my page." paragraph closing
+     column 2. Desktop only — mobile keeps the body
+     treatment. The body font's bold is 700. */
+  .about-hero-desc.about-hero-story-chain,
+  .about-hero-desc.about-hero-story-closing {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 700;
+  }
+}
+
+/* ============================================================
+   Three-column row on wide desktop (Iryna, 2026-12-08): the
+   tagline and the floating chips move into a third column
+   beside the framed story columns, behind one vertical
+   peach-pink hairline. The tagline + chips now live in
+   .about-side-col inside the intro, so the intro's old bottom
+   margin (which used to sit between the tagline and the
+   chips section) moves onto the tagline itself at every
+   width — the visible gaps are unchanged below 1201px.
+   ============================================================ */
+.about-hero-intro { margin-bottom: 0; }
+.about-hero-cta-note { margin-bottom: 2.5rem; }
+
+@media (min-width: 768px) {
+  .about-hero-cta-note { margin-bottom: 2.75rem; }
+}
+
+@media (min-width: 992px) and (max-width: 1200px) {
+  .about-hero-cta-note { margin-bottom: 1.75rem; }
+}
+
+/* 768–1200px: the chips field keeps its page-centred 900px
+   measure even though it now sits inside the narrower intro
+   column. (Auto margins will not split a negative leftover —
+   the right margin absorbs it — so the field is centred on
+   the page with left:50% + a -50% self-translate instead:
+   the intro is itself page-centred, so the two 50% halves
+   land the field exactly where it sat as a direct child of
+   the full-width section.) */
+@media (min-width: 768px) and (max-width: 1200px) {
+  .scattered-chips-container {
+    width: min(900px, calc(100vw - 48px));
+    margin-inline: 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 1201px) {
+  /* The row spans the site content box (1267.2px, the
+     homepage sections' own measure; 1584px from 1700px up,
+     their wide formula). The intro becomes the grid: headline
+     across the top, story left, side column right, CTA across
+     the bottom. */
+  .about-hero-intro {
+    max-width: 1267.2px;
+    display: grid;
+    grid-template-columns: minmax(0, 933px) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .about-hero-title { grid-column: 1 / -1; grid-row: 1; }
+  .about-hero-story { grid-column: 1; grid-row: 2; }
+  .about-story-cta-wrap { grid-column: 1 / -1; grid-row: 3; }
+
+  /* Divider 1 is dropped at this width only: the tagline it
+     separated from the CTA now lives in column 3, and keeping
+     the line would stack two hairlines around the CTA (this
+     one and the edge-to-edge footer divider). Below 1201px
+     it stays, doing its old job. */
+  .about-story-divider { display: none; }
+
+  .about-side-col {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    /* The one vertical divider: brand peach-pink, hairline
+       weight, quiet 0.35 opacity. */
+    border-left: 1px solid rgba(242, 144, 143, 0.35);
+    padding-left: 32px;
+  }
+
+  .about-hero-cta-note {
+    margin: 0 0 1.25rem;
+    max-width: 100%;
+  }
+
+  /* The chips field fills the rest of column 3 — its height
+     is the text columns' height, and the anchors below are
+     spread down it so all four chips stay inside at every
+     glide position. */
+  .about-side-col .scattered-chips-container {
+    width: 100%;
+    height: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  /* Anchors are left-based on purpose: the glide swaps chips
+     between homes by offsetLeft, so a right-anchored home
+     would park a wider chip past the field's right edge.
+     With every home's left at most 30% across, even the
+     widest chip (173px) ends inside the 269px field. */
+  .story-item-0 { top: 2%; left: 0; right: auto; }
+  .story-item-1 { top: 26%; left: 30%; right: auto; }
+  .story-item-4 { top: 50%; left: 10%; right: auto; }
+  .story-item-5 { top: 74%; left: 20%; right: auto; }
+}
+
+@media (min-width: 1700px) {
+  .about-hero-intro { max-width: 1584px; }
+
+  /* The wider column 3 earns a wider stagger. */
+  .story-item-1 { left: 55%; }
+  .story-item-4 { left: 25%; }
+  .story-item-5 { left: 45%; }
 }
