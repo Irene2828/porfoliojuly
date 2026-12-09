@@ -195,7 +195,7 @@ export default function AboutStories() {
   const introStory = stories.find((s) => s.chipLabel === 'Clothing brand');
   const chipless = (story: Story) => story === introStory || story.chipLabel === 'The wall';
 
-  /* The intro story renders as two framed columns on desktop (Iryna,
+  /* The intro story renders as two columns on desktop (Iryna,
      2026-12-08): the blocks split right after the chain line, so
      column 1 ends with "Notice → decide → direct → verify → ship"
      and column 2 with the closing lines. On mobile the column
@@ -238,20 +238,11 @@ export default function AboutStories() {
             <div className="about-hero-story-col">{introBlocks.slice(introSplit)}</div>
           </div>
         )}
-        <div className="about-story-cta-wrap">
-          <a href="#contact-form" className="about-story-cta">
-            <span>Tell me what you need built</span>
-            <svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
-        </div>
         <div className="about-story-divider" aria-hidden="true" />
         {/* Third column of the desktop row (Iryna, 2026-12-08): the
             tagline and the floating chips live here on wide screens;
             on smaller screens this wrapper is a plain block and the
-            flow reads exactly as before — CTA, divider, tagline,
+            flow reads exactly as before — divider, tagline,
             chips. */}
         <div className="about-side-col">
           <p className="about-hero-cta-note">
