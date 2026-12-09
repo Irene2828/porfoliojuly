@@ -73,7 +73,9 @@
   #home#home.hero-freelance .headline-desktop * {
     font-size: inherit !important;
     line-height: 1.08 !important;
-    letter-spacing: -0.025em !important;
+    /* +0.005em tracking bump (Iryna, 2026-12-09), applied in every
+       band; the other bands' values live in HeroV2.tsx. */
+    letter-spacing: -0.020em !important;
     text-align: left !important;
     overflow-wrap: normal !important;
     word-break: normal !important;
