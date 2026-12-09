@@ -9,9 +9,21 @@ import { CASE_STUDIES } from '../../v2/components/caseStudyContent';
    a statement — the Foundation gave no quote, so none is implied. */
 
 const study = CASE_STUDIES.find((c) => c.id === 'terry')!;
-const challenge = study.sections.find((s) => s.label === 'Challenge')!.bullets;
+const challengeAll = study.sections.find((s) => s.label === 'Challenge')!.bullets;
 const decision = study.sections.find((s) => s.label === 'Decision')!.bullets;
 const result = study.sections.find((s) => s.label === 'Result')!.bullets;
+
+/* The rejected alternatives (chart row 46, 2026-12-09): the last
+   two Challenge bullets are not constraints — they are options she
+   weighed and set aside, so on this page they move into Decision,
+   framed as such. The wording is the Challenge text itself with
+   only the framing added; nothing is invented. The shared modal
+   content in caseStudyContent.ts keeps its original arrangement. */
+const challenge = [challengeAll[0]];
+const ALTERNATIVES = [
+  'Hiring freelancers for every small change was weighed and set aside — a charity cannot hire freelancers for every small change.',
+  'Handing volunteers the design itself was weighed and set aside — it risked the one thing the Foundation cannot afford to lose: a consistent, recognizable brand.',
+];
 
 const ROWS: { num: string; title: string; body: string }[] = [
   {
@@ -162,6 +174,9 @@ export default function TerryFoxCase() {
               Volunteers fill in fields. <em>The brand stays locked.</em>
             </h2>
             <div className="ic-paras ic-paras-under">
+              {ALTERNATIVES.map((p, i) => (
+                <p key={`alt-${i}`}>{p}</p>
+              ))}
               {decision.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
