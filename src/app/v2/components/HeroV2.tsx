@@ -799,6 +799,51 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: 0.96712rem !important;
           }
         }
+        /* Hero edge symmetry (Iryna, 2026-12-08): she likes the
+           rendered distance on the right — header right edge
+           (CONTACT's right edge) to the portrait's right edge — and
+           asked for the same rendered distance on the left, from the
+           header's left edge (the logo text) to the hero headline.
+           Measured on the live build (rendered px): right distance
+           A = 69.42 at 1440 and 322.71 at both 1700 and 1920 (the
+           >=1700 header widens to its 1536px step while the portrait
+           keeps the hero's own inset, so A is much larger there);
+           left distance B was 52.80 / 68.65 / 61.69. The whole left
+           column (.hero-content: headline, body and CTAs move as one
+           unit, staying mutually aligned) is shifted right by a
+           margin-left per band; the portrait is the reference and
+           does not move (verified: its rect is unchanged, and the
+           watermark anchors live inside the portrait container, so
+           they do not move either). A margin renders through the
+           hero chain at 0.88 px per declared px at 1201-1599px and
+           0.968 above 1600px (both probed live), hence:
+           1201-1599: +16.62 rendered = 18.89px declared;
+           1600-1699: best-fit 15px (A-B is 12.7-16.8 in this band);
+           1700-1859: +254.06 rendered = 262.46px (exact at 1700);
+           >=1860: +261.02 rendered = 269.65px (exact at 1920).
+           Scoped to .portfolio-home, so only the homepage hero
+           moves; the 821-1200px tablet grid keeps its own centred
+           geometry, and phones are untouched. */
+        @media (min-width: 1201px) and (max-width: 1599px) {
+          html body .portfolio-home #home#home.hero-freelance .hero-content {
+            margin-left: 18.89px !important;
+          }
+        }
+        @media (min-width: 1600px) and (max-width: 1699px) {
+          html body .portfolio-home #home#home.hero-freelance .hero-content {
+            margin-left: 15px !important;
+          }
+        }
+        @media (min-width: 1700px) and (max-width: 1859px) {
+          html body .portfolio-home #home#home.hero-freelance .hero-content {
+            margin-left: 262.46px !important;
+          }
+        }
+        @media (min-width: 1860px) {
+          html body .portfolio-home #home#home.hero-freelance .hero-content {
+            margin-left: 269.65px !important;
+          }
+        }
         /* Mobile hierarchy swap (Iryna, 2026-12-08): on phones the
            secondary link rendered larger than the primary button
            (14.47px vs 14px at 390px), inverting the hierarchy. In
