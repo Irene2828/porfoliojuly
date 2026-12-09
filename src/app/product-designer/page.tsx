@@ -48,6 +48,98 @@ export default function ProductDesignerPage() {
         <ScrollReveal />
         {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
+        {/* Fix #8 (Iryna, 2026-12-09 13:52): this page's section
+            grounds diverge from the homepage's — How I Work drops
+            its beige, About Me goes matte black, and the closing
+            footer closes on clean white like the hero, with its
+            headline cut to the second sentence. Every rule is
+            scoped to .pd-page; the shared components and the
+            homepage keep their defaults. */}
+        <style>{`
+          /* How I Work — no beige: the section ground is already
+             solid white in the component; the one beige token in
+             the section is the step hairline #DCD2C2, which here
+             becomes a neutral light grey. */
+          .pd-page .hw-section { background: #FFFFFF !important; }
+          .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
+          /* About Me — matte black: the beige-to-white gradient
+             is replaced by the site's matte black, and the
+             section's own tokens flip to the /about dark
+             treatment — headline white with the quiet-grey second
+             sentence (the .am-h-q #8E8C8B rule already carries
+             it), body in the #c9c7c2 class. */
+          .pd-page .am-section {
+            --am-ink: #C9C7C2;
+            --am-muted: #C9C7C2;
+            --am-gray: #8E8C8B;
+            background: #121316 !important;
+            color: #C9C7C2 !important;
+          }
+          .pd-page .am-eyebrow {
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #C9CED6 !important;
+          }
+          .v2-theme.pd-page section.am-section h2.am-h {
+            color: #FFFFFF !important;
+            -webkit-text-fill-color: #FFFFFF !important;
+          }
+          /* Closing footer — clean white, light treatment, and
+             the headline cut: the first sentence ("Stop
+             envisioning … should look.") is hidden on this page
+             only, leaving "Let me build it for you, end-to-end."
+             The peach form label keeps its colour; the submit
+             keeps the shared brand gradient. */
+          .pd-page .cf-footer {
+            background: #FFFFFF !important;
+            color: #121316 !important;
+          }
+          .pd-page .cf-h {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          .pd-page .cf-h .cf-peach,
+          .pd-page .cf-h .cf-q { display: none !important; }
+          .pd-page .cf-h > br { display: none !important; }
+          .pd-page .cf-h .cf-fix {
+            margin-top: 0 !important;
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          .pd-page .cf-h .cf-sub {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          .pd-page .cf-eyebrow {
+            border-color: rgba(18, 19, 22, 0.30) !important;
+            color: #55565A !important;
+          }
+          .pd-page .cf-intro { color: #4A4A4F !important; }
+          .pd-page .cf-field label { color: #6F675C !important; }
+          .pd-page .cf-field input,
+          .pd-page .cf-field textarea {
+            color: #121316 !important;
+            border-bottom-color: rgba(18, 19, 22, 0.28) !important;
+          }
+          .pd-page .cf-field input:focus,
+          .pd-page .cf-field textarea:focus {
+            border-bottom-color: rgba(18, 19, 22, 0.65) !important;
+          }
+          .pd-page .cf-field input::placeholder,
+          .pd-page .cf-field textarea::placeholder {
+            color: rgba(18, 19, 22, 0.38) !important;
+          }
+          .pd-page .cf-alt { color: #6F675C !important; }
+          .pd-page .cf-copy { color: #6F675C !important; }
+          .pd-page .cf-copy:hover { color: #121316 !important; }
+          .pd-page .cf-bottom {
+            border-top-color: rgba(18, 19, 22, 0.14) !important;
+            color: #6F675C !important;
+          }
+          .pd-page .cf-li { color: #6F675C !important; }
+          .pd-page .cf-li:hover { color: #121316 !important; }
+          .pd-page .cf-status-success { color: #2E7D32 !important; }
+          .pd-page .cf-status-error { color: #C62828 !important; }
+        `}</style>
         <Header />
         <main id="main-content">
           <HeroV2 variant="productDesigner" />
