@@ -4,7 +4,6 @@ import Header from '../components/Header';
 import HeroV2 from '../v2/components/HeroV2';
 import PdCases from '../v2/components/PdCases';
 import Testimonial from '../v2/components/Testimonial';
-import AutomationDemo from '../v2/components/AutomationDemo';
 import HowIWork from '../v2/components/HowIWork';
 import Faq from '../v2/components/Faq';
 import AboutMe from '../v2/components/AboutMe';
@@ -57,7 +56,9 @@ export default function ProductDesignerPage() {
 
           <Testimonial />
 
-          <AutomationDemo />
+          {/* Automation section removed from this page only
+              (Iryna, 2026-12-09): the homepage keeps AutomationDemo;
+              here Testimonial flows straight into How I work. */}
 
           <HowIWork steps={PD_STEPS} />
 

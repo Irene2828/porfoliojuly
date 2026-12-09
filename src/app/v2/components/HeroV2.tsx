@@ -4182,37 +4182,40 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
           was first set in the homepage hero's serif (fix #3), then
-          Iryna reversed it (2026-12-09, addition 3): NO serif for
-          now — the whole headline, accent included, is set in the
-          site's section-heading sans, Plus Jakarta Sans 500, upright.
-          The size scale is NOT redeclared here: it flows from the
-          same wrapper rules the homepage hero spans live under (the
-          h1 clamps, the 95% desktop wrapper size, the universal
-          weight blocks in HeroFreelanceResponsive.css and the
-          tracking-unification blocks above), so only the family and
-          feel change, not the scale. Pinned here: the family, the
-          500 weight, upright style, the two colours, and NO text
-          stroke (the serif's 0.5px stroke is removed — the sans
-          section headlines carry none). Line structure (addition 4):
-          three controlled lines — "Intent-driven" / "Product
-          designer & builder" (the whole line in peach via
-          .pd-hl-pink) / "for AI-native teams" — and .headline-line
-          is nowrap so no line can wrap internally.
-          Scoped to .hero-pd so no other variant's headline moves. */}
+          set in the section-heading sans (addition 3), and Iryna
+          reversed that again (2026-12-09 12:19, addition 2 of the
+          white-hero fix): the headline now takes the TESTIMONIAL
+          QUOTE's treatment, scaled for hero use. Measured quote
+          (.tm-quote, probed 2026-12-09): Newsreader, weight 400,
+          clamp(29px, 3vw, 42px) — 42px at 1440, 29px at 390 —
+          line-height 1.28, ink #161617, upright. So pinned here:
+          the Newsreader stack, weight 400, upright, line-height
+          1.28, NO text stroke. The size scale is NOT redeclared
+          here: it flows from the same wrapper rules the homepage
+          hero spans live under, which put the desktop headline in
+          the ~66px class; the mobile size is pinned separately in
+          the white-hero block below, recomputed for serif widths.
+          Line structure (addition 4): three controlled lines —
+          "Intent-driven" / "Product designer & builder" (the whole
+          line in peach via .pd-hl-pink) / "for AI-native teams" —
+          and .headline-line is nowrap so no line can wrap
+          internally. Scoped to .hero-pd so no other variant's
+          headline moves. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
-          font-weight: 500 !important;
+          font-weight: 400 !important;
+          line-height: 1.28 !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
           -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
-          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
-          font-weight: 500 !important;
+          font-weight: 400 !important;
           font-size: inherit !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
@@ -4327,18 +4330,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-freelance.hero-pd .hero-image-wrapper {
           display: none !important;
         }
-        /* Ink on white: the serif spans keep the homepage hero's
-           family, size and tracking; only the colour turns to the
-           matte black, stroke in its own colour as on the homepage. */
+        /* Ink on white: the headline takes the testimonial quote's
+           ink, #161617 (measured from .tm-quote, 2026-12-09). */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
-          -webkit-text-stroke-color: #121316 !important;
+          color: #161617 !important;
+          -webkit-text-fill-color: #161617 !important;
+          -webkit-text-stroke-color: #161617 !important;
         }
-        /* Subline: dark grey on white, at the hero body's own size.
-           The full class chain is spelled out because desktop-band
-           rules elsewhere in this file colour the body spans with
-           the same double-ID chain — this rule must outrank them. */
+        /* Subline: the quote's serif voice at a reading size
+           (Iryna, 2026-12-09 12:19): Newsreader 400, 24px on
+           desktop (20px on mobile, pinned in the ≤820px block
+           below), line-height 1.4; the ink stays the PD subline's
+           dark grey #3c3f45 on white. The full class chain is
+           spelled out because desktop-band rules elsewhere in
+           this file size and colour the body spans with the same
+           double-ID chain — this rule must outrank them. */
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
@@ -4346,6 +4352,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
           color: #3c3f45 !important;
           -webkit-text-fill-color: #3c3f45 !important;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          font-weight: 400 !important;
+          font-size: 24px !important;
+          line-height: 1.4 !important;
         }
         /* Secondary CTA ("See how I work") reads dark on white. */
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
@@ -4433,12 +4443,53 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             align-items: flex-start !important;
             align-self: flex-start !important;
           }
-          /* Mobile hero air (addition 3): the headline sat flush
-             under the fixed header (measured gap about 0 at 390);
-             the section's top padding grows so the gap reads
-             generous. Desktop spacing is untouched. */
+          /* Mobile hero air (addition 3, then Iryna's correction
+             2026-12-09 12:17): the generous 156px padding overshot
+             (measured header-to-headline gap 73.2px at 390 — "too
+             much"); the padding drops to 119px so the visible gap
+             lands at a calm ~36px. Desktop spacing is untouched. */
           html body #home#home.hero-freelance.hero-pd {
-            padding-top: 156px !important;
+            padding-top: 119px !important;
+          }
+          /* Mobile headline fit (Iryna, 2026-12-09 12:17 + 12:19):
+             at the desktop-flowed 38.51px the pink line overflowed
+             the 342px column (507.8px wide in the sans). In the
+             serif, 31px still measured 344.8px for the pink line —
+             2.8px over the column — so all three lines take 30px,
+             which puts the widest line at ~334px, inside the
+             column with margin. (Sandbox measures use its fallback
+             serif; Newsreader itself is narrower, so the fit
+             holds with more air on a real device.) Same size on
+             every line, nowrap kept; desktop sizes are untouched
+             (this block is ≤820px). */
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+            font-size: 30px !important;
+          }
+          /* Mobile subline: the quote-serif reading size steps
+             down to 20px (24px above 820px, in the subline rule
+             outside this block). */
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
+            font-size: 20px !important;
+          }
+          /* Mobile CTA text alignment (Iryna, 2026-12-09 12:17):
+             the secondary link sat centred under the pill
+             (align-self: center) with its text starting ~64px
+             right of the primary label's text. It now starts from
+             the row's left edge with an 8.2px offset — the exact
+             remainder from the measurements: the primary label's
+             text starts at 55.1px (24px column edge + 1px border
+             + 30.08px pill padding), the link's own text sits
+             22.9px inside the link's box, so 55.1 − 24 − 22.9 =
+             8.2px of margin lands both labels' text on one
+             vertical line (verified by probe). */
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked {
+            align-self: flex-start !important;
+            justify-content: flex-start !important;
+            margin-left: 8.2px !important;
           }
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
@@ -4736,7 +4787,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       className="btn prefooter-btn-primary face-cta"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                     >
-                      <span className="hero-cta-label">Tell me what you need built</span>
+                      <span className="hero-cta-label">{isProductDesigner ? 'Let’s build together' : 'Tell me what you need built'}</span>
                       <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
