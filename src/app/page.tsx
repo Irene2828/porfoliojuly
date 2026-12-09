@@ -55,7 +55,7 @@ export default function HomePage() {
           <AboutMe />
         </main>
 
-        <ClosingFooter />
+        <ClosingFooter pdLink />
       </div>
     </ClientWrapper>
   );
