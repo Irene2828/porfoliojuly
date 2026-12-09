@@ -252,7 +252,17 @@ export default function PdCases() {
         }
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
-      <ProofStrip />
+      {/* Proof strip, decision-first (chart row 46, 2026-12-09): on
+          this page the business result does not headline the cases —
+          each line names the decision first and the result as its
+          consequence, in the cards' own approved words below. The
+          homepage strip keeps its result-first pair. */}
+      <ProofStrip
+        proofs={[
+          { phrase: 'Trust carried over — calls every day', label: 'Isabelle Guertin' },
+          { phrase: 'Design locked in — posters in seconds', label: 'Terry Fox Foundation' },
+        ]}
+      />
       <div className="ac-stage">
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
