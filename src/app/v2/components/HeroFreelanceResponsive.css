@@ -74,7 +74,13 @@
     font-size: inherit !important;
     line-height: 1.08 !important;
     /* +0.005em tracking bump (Iryna, 2026-12-09), applied in every
-       band; the other bands' values live in HeroV2.tsx. */
+       band; the other bands' values live in HeroV2.tsx.
+       Redeploy note (2026-12-09): this chunk's URL is stable across
+       builds, and a parallel preview deployment re-uploaded the
+       pre-bump copy under the same path after the production push,
+       so production kept serving -.025em at 601-820px. This comment
+       rides a fresh production build so the deployment's own copy
+       of the chunk (with -.020em) is the latest upload. */
     letter-spacing: -0.020em !important;
     text-align: left !important;
     overflow-wrap: normal !important;
