@@ -4182,9 +4182,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
           is set in the section-heading sans — Plus Jakarta Sans 500,
-          1.08-ish leading, white with the peach accent on "AI builder",
-          no serif, no text stroke. Scoped to .hero-pd so no other
-          variant's headline moves. */}
+          1.08-ish leading, white with the peach accent on "builds",
+          no serif, no text stroke. The accent span carries the full
+          font treatment itself (fix #2, 2026-12-09): a colour-only
+          rule let a serif-italic rule elsewhere win on the span, so
+          family, weight, style, tracking and size are all pinned
+          here to match its neighbours exactly. Scoped to .hero-pd
+          so no other variant's headline moves. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
@@ -4198,8 +4202,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           line-height: 1.14 !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+          font-weight: 500 !important;
+          font-style: normal !important;
+          font-size: inherit !important;
+          letter-spacing: -0.012em !important;
+          line-height: 1.14 !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
+          -webkit-text-stroke-width: 0px !important;
+          -webkit-text-stroke-color: transparent !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-desktop .pd-hl {
           font-size: clamp(34px, 3.3vw, 47.5px) !important;
@@ -4246,10 +4258,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product designer &amp; <span className="pd-hl-pink">AI builder</span></span>
+                          <span className="pd-hl">Product designer who <span className="pd-hl-pink">builds</span> &mdash;</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">for 0-1 teams</span>
+                          <span className="pd-hl">for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4340,10 +4352,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">&amp; <span className="pd-hl-pink">AI builder</span> for</span>
+                          <span className="pd-hl">who <span className="pd-hl-pink">builds</span> &mdash; for</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">0-1 teams</span>
+                          <span className="pd-hl">AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4431,13 +4443,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">From problem to solution - end-to-end.</span><br />
-                          <span className="hero-body-lead hero-body-lead-secondary">One person to research, prototype, design and build 0-1 products.</span>
+                          <span className="hero-body-lead">I take a messy problem and turn it into a product solution through research, prototype, design and build &mdash; end to end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">From problem to solution - end-to-end.<br /><span className="hero-body-lead-secondary">One person to research, prototype, design and build 0-1 products.</span></span>
+                          <span className="hero-body-mobile-row hero-body-lead">I take a messy problem and turn it into a product solution through research, prototype, design and build &mdash; end to end.</span>
                         </span>
                       </span>
                     </>
