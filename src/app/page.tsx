@@ -3,7 +3,6 @@ import './portfolio-home.css';
 import Header from './components/Header';
 import HeroV2 from './v2/components/HeroV2';
 import ArcCarousel from './v2/components/ArcCarousel';
-import ProofStrip from './v2/components/ProofStrip';
 import Testimonial from './v2/components/Testimonial';
 import AutomationDemo from './v2/components/AutomationDemo';
 import Pricing from './v2/components/Pricing';
@@ -40,8 +39,6 @@ export default function HomePage() {
           <HeroV2 variant="freelance" />
 
           <ArcCarousel />
-
-          <ProofStrip />
 
           <Testimonial />
 
