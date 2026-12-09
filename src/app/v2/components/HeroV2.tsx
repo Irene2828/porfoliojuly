@@ -4205,7 +4205,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           ink) / "for AI-native teams" —
           and .headline-line is nowrap so no line can wrap
           internally. Scoped to .hero-pd so no other variant's
-          headline moves. */}
+          headline moves.
+          Fix #9 (Iryna, 2026-12-09 14:12): the lines are
+          restructured to "Intent-driven" / "product designer" /
+          "and AI builder for 0-1 teams" (the .pd-hl-pink span is
+          gone; all three lines take the one #161617 ink) and the
+          size is now pinned per band below — each the largest
+          value at which the longest line, the new line 3, still
+          fits its column at 98% (DOM probes on the real
+          Newsreader, 2026-12-09). Honest arithmetic: line 3
+          measures 1141.31 units at 100px against the old line
+          2's 1080.27, so the desktop cap DROPS from the flowed
+          66.77px to 63px even as the smaller bands grow:
+          >=1201px 63px; 901-1200px 4.79vw; 821-900px 53.7px;
+          601-820px 49.3px (white-hero block below); <=600px
+          7.3vw (strut block below). Line-height untouched: 1.0
+          on desktop, 0.94 at <=820px. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -4216,6 +4231,27 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #ffffff !important;
           -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
+        }
+        /* Fix #9 sizes (see the block comment above): per band,
+           the largest size at which the restructured line 3 fits
+           its column at 98%. The shared h1 clamp still runs
+           underneath; these span pins outrank the inherited
+           size. The <=820px bands are pinned in the white-hero
+           block below (49.3px at 601-820px, 7.3vw at <=600px). */
+        @media (min-width: 821px) and (max-width: 900px) {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+            font-size: 53.7px !important;
+          }
+        }
+        @media (min-width: 901px) and (max-width: 1200px) {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+            font-size: 4.79vw !important;
+          }
+        }
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+            font-size: 63px !important;
+          }
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -4547,7 +4583,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
              every line, nowrap kept; desktop sizes are untouched
              (this block is ≤820px). */
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-            font-size: 30px !important;
+            /* Fix #9 (Iryna, 2026-12-09 14:12): this band
+               (601-820px) takes 49.3px — the largest size at
+               which the restructured line 3 fits the 537px
+               column at 601px (98% target, real-Newsreader DOM
+               probe). It was 30px, sized for the OLD line 2 in
+               the 342px phone column. Phone widths <=600px
+               override with 7.3vw in the strut block below. */
+            font-size: 49.3px !important;
             /* Fix #7 (Iryna, 2026-12-09 13:47): the mobile line
                spacing still read as too much air, so the span
                line-height drops from 1.0 to 0.94 in this band. On
@@ -4649,11 +4692,23 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            0.94 gives a true 28.2px pitch (before the hero
            statement's 1.0248 zoom, ~28.9px rendered). Scoped to
            ≤600px, the stacked-lines phone layout; the 601–820px
-           tablet flow keeps its own geometry. */
+           tablet flow keeps its own geometry.
+           Fix #9 (2026-12-09 14:12): both pins move from the
+           flat 30px to 7.3vw — the largest rate at which the
+           restructured line 3 fits the phone column (viewport
+           minus 48px) at 98% across 360-600px: 28.5px at 390,
+           31.4px at 430, 43.8px at 600. The strut tracks the
+           span size so the 0.94 pitch scales with it. Canvas
+           ink test on the real Newsreader at 28.47px / 0.94:
+           minimum gap +1px (pair 2-3), +7px (pair 1-2) — no
+           collision, the same clearance fix #7 shipped. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance.hero-pd .headline-line {
-            font-size: 30px !important;
+            font-size: 7.3vw !important;
             line-height: 0.94 !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
+            font-size: 7.3vw !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
@@ -4710,10 +4765,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">product designer &amp; builder</span></span>
+                          <span className="pd-hl">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">for AI-native teams</span>
+                          <span className="pd-hl">and AI builder for 0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4804,10 +4859,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                           <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">product designer &amp; builder</span></span>
+                          <span className="pd-hl">product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">for AI-native teams</span>
+                          <span className="pd-hl">and AI builder for 0-1 teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
