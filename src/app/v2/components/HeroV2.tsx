@@ -3256,9 +3256,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             scale: 0.94 !important;
           }
         }
+        /* Homepage hero headline font: Newsreader (Iryna, 2026-12-09).
+           She loves the testimonial quote font and asked for it here too.
+           Only the family changes - sizes, weights, letter-spacing and
+           the 0.5px stroke all stay exactly as they were. */
         html body #home#home.hero-freelance .headline-desktop .headline-line *,
         html body #home#home.hero-freelance .headline-mobile .headline-line * {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
         }
         /* Freelance hero primary CTA: brand peach gradient pill
            (Iryna, 2026-12-01: gradient again, not frosted white).
