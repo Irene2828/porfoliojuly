@@ -4181,43 +4181,42 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
-          is set in the section-heading sans — Plus Jakarta Sans 500,
-          1.08-ish leading, white with the peach accent on "builds",
-          no serif, no text stroke. The accent span carries the full
-          font treatment itself (fix #2, 2026-12-09): a colour-only
-          rule let a serif-italic rule elsewhere win on the span, so
-          family, weight, style, tracking and size are all pinned
-          here to match its neighbours exactly. Scoped to .hero-pd
-          so no other variant's headline moves. */}
+          is set in the homepage hero's own serif — Cormorant Garamond
+          (fix #3 addition, Iryna 2026-12-09: her real hero font, not
+          the section-heading sans the first passes used). Size, weight
+          and letter-spacing are NOT redeclared here: they flow from
+          the same wrapper rules the homepage hero spans live under
+          (the h1 clamps, the 95% desktop wrapper size, the universal
+          weight blocks in HeroFreelanceResponsive.css and the
+          tracking-unification blocks above), so this headline tracks
+          the homepage hero at every breakpoint by construction.
+          Pinned here is only what those shared rules do not give the
+          PD spans: the family itself, upright style, the two colours,
+          and the homepage's 0.5px stroke in each span's own colour
+          (the homepage declares its stroke per span class, and the
+          h1's own stroke is zeroed by Hero.css / index.css, so the
+          spans must carry it themselves). The accent "Intent-driven"
+          is serif and upright, like the homepage's peach span.
+          Scoped to .hero-pd so no other variant's headline moves. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          font-weight: 500 !important;
+          font-family: 'Cormorant Garamond', Georgia, serif !important;
           font-style: normal !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
-          -webkit-text-stroke-width: 0px !important;
-          -webkit-text-stroke-color: transparent !important;
-          letter-spacing: -0.012em !important;
-          line-height: 1.14 !important;
+          -webkit-text-stroke-width: 0.5px !important;
+          -webkit-text-stroke-color: #ffffff !important;
+          paint-order: stroke fill;
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
-          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          font-weight: 500 !important;
+          font-family: 'Cormorant Garamond', Georgia, serif !important;
           font-style: normal !important;
           font-size: inherit !important;
-          letter-spacing: -0.012em !important;
-          line-height: 1.14 !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          -webkit-text-stroke-width: 0px !important;
-          -webkit-text-stroke-color: transparent !important;
-        }
-        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-desktop .pd-hl {
-          font-size: clamp(34px, 3.3vw, 47.5px) !important;
-        }
-        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-mobile .pd-hl {
-          font-size: clamp(30px, 8.7vw, 38px) !important;
+          -webkit-text-stroke-width: 0.5px !important;
+          -webkit-text-stroke-color: #f2908f !important;
+          paint-order: stroke fill;
         }
       `}</style>
 
@@ -4258,10 +4257,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product designer who <span className="pd-hl-pink">builds</span> &mdash;</span>
+                          <span className="pd-hl"><span className="pd-hl-pink">Intent-driven</span> product designer</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">for AI-native teams</span>
+                          <span className="pd-hl">and builder for</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4349,10 +4351,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product designer</span>
+                          <span className="pd-hl"><span className="pd-hl-pink">Intent-driven</span></span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">who <span className="pd-hl-pink">builds</span> &mdash; for</span>
+                          <span className="pd-hl">product designer</span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl">and builder for</span>
                         </span>
                         <span className="headline-line">
                           <span className="pd-hl">AI-native teams</span>
@@ -4443,12 +4448,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">I take a messy problem and turn it into a product solution through research, prototype, design and build &mdash; end to end.</span>
+                          <span className="hero-body-lead">I take a messy problem and turn it into a live solution - end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">I take a messy problem and turn it into a product solution through research, prototype, design and build &mdash; end to end.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">I take a messy problem and turn it into a live solution - end-to-end.</span>
                         </span>
                       </span>
                     </>
