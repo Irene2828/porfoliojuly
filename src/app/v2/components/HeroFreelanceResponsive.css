@@ -192,30 +192,32 @@
   #home#home.hero-freelance .hero-ctas-outside { justify-content: center !important; }
 }
 
-/* All headline words share the lighter base weight for each screen size. */
+/* All headline words share the lighter base weight for each screen size.
+   One touch less bold (Iryna, 2026-12-09): every band one step down —
+   350 bands to 300, 300 bands to 250. */
 @media (max-width: 600px) {
   #home#home.hero-freelance .headline-mobile,
   #home#home.hero-freelance .headline-mobile * {
-    font-weight: 300 !important;
+    font-weight: 250 !important;
   }
 }
 @media (min-width: 601px) and (max-width: 1200px) {
   #home#home.hero-freelance .headline-desktop,
   #home#home.hero-freelance .headline-desktop * {
-    font-weight: 350 !important;
+    font-weight: 300 !important;
   }
 }
 @media (min-width: 1201px) {
   #home#home.hero-freelance .headline-desktop,
   #home#home.hero-freelance .headline-desktop * {
-    font-weight: 350 !important;
+    font-weight: 300 !important;
   }
 }
 
 @media (min-width: 1201px) and (max-width: 1439px) {
   #home#home.hero-freelance .headline-desktop,
   #home#home.hero-freelance .headline-desktop * {
-    font-weight: 300 !important;
+    font-weight: 250 !important;
   }
 }
 
