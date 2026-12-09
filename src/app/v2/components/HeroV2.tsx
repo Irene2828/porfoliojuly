@@ -770,12 +770,33 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-weight: 600 !important;
           letter-spacing: 0.0079em !important;
         }
+        /* Desktop +2px (Iryna, 2026-12-08): the freelance hero
+           primary's rendered text rises from 14px to 16px at
+           >=1201px. Declared 1rem (16px) in the 1201-1599px band,
+           where the 0.88 container scale and the button's 1.13636
+           counter-scale cancel (net 1.0); the >=1600px block below
+           re-compensates for that band's net 1.034 chain factor
+           (1rem / 1.034 = 0.96712rem declared, rendering 16px).
+           Weight, letter-spacing, padding and the gradient are
+           untouched — the pill grows with its text. The tablet
+           band (601-1200px, 11px labels in
+           HeroFreelanceResponsive.css) and the phone band
+           (<=600px, 16.47px) are unchanged, as are the other hero
+           variants and every other primary button. */
+        @media (min-width: 1201px) {
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
+          html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
+          html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
+            font-size: 1rem !important;
+          }
+        }
         @media (min-width: 1600px) {
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta,
           html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
           html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-            font-size: 0.84623rem !important;
+            font-size: 0.96712rem !important;
           }
         }
         /* Mobile hierarchy swap (Iryna, 2026-12-08): on phones the
@@ -3539,14 +3560,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         /* "strategy" alone is 5% smaller on desktop (Iryna,
            2026-12-07): 54px -> 51.3px; then another 5% (Iryna,
-           2026-12-08): 51.3px -> 48.735px. The <=820px override below
-           still sets mobile to 38px, so mobile is unchanged; the
-           glide-swap only moves transforms, so each word keeps its
-           own size while swapping, as before. */
+           2026-12-08): 51.3px -> 48.735px; then another 5% (Iryna,
+           2026-12-08): 48.735px -> 46.29825px. The <=820px override
+           below still sets mobile to 38px, so mobile is unchanged;
+           the glide-swap only moves transforms, so each word keeps
+           its own size while swapping, as before. */
         html body #home#home.hero-freelance .hero-wm-strategy {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          font-size: 48.735px !important;
+          font-size: 46.29825px !important;
           top: calc(100% + 6px) !important;
           left: -95% !important;
         }
