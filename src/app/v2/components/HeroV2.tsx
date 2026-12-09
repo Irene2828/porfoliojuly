@@ -4341,11 +4341,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #161617 !important;
           -webkit-text-stroke-color: #161617 !important;
         }
-        /* Subline: the quote's serif voice at a reading size
-           (Iryna, 2026-12-09 12:19): Newsreader 400, 24px on
-           desktop (20px on mobile, pinned in the ≤820px block
-           below), line-height 1.4; the ink stays the PD subline's
-           dark grey #3c3f45 on white. The full class chain is
+        /* Subline: the testimonial BODY's treatment (Iryna,
+           2026-12-09 13:19 — "See body in quote? That's how I want
+           body in hero"). Measured on this page (.tm-body, probed
+           2026-12-09): Plus Jakarta Sans via var(--font-body),
+           weight 400, ink #4a4a4f, line-height 1.65, size 17px
+           above 640px and 16px at ≤640px. The subline takes the
+           same family, weight, ink and line-height at the body's
+           size + 2px in each band: 19px here, 18px in the ≤640px
+           block after the mobile block below. (Before: the
+           quote's serif voice — Newsreader 400, 24px / 20px,
+           line-height 1.4, ink #3c3f45.) The full class chain is
            spelled out because desktop-band rules elsewhere in
            this file size and colour the body spans with the same
            double-ID chain — this rule must outrank them. */
@@ -4354,12 +4360,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
-          color: #3c3f45 !important;
-          -webkit-text-fill-color: #3c3f45 !important;
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          color: #4a4a4f !important;
+          -webkit-text-fill-color: #4a4a4f !important;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
           font-weight: 400 !important;
-          font-size: 24px !important;
-          line-height: 1.4 !important;
+          font-size: 19px !important;
+          line-height: 1.65 !important;
         }
         /* Secondary CTA ("See how I work") reads dark on white. */
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
@@ -4414,6 +4420,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
             font-size: 0.904375rem !important;
           }
+        }
+        /* Primary CTA tracking (Iryna, 2026-12-09 13:21): the
+           pill's label takes the secondary link's letter-spacing.
+           The secondary computes 0.12em at both probed widths
+           (1.68px at its 14px desktop size, 1.7364px at its
+           14.47px phone size), so the primary label is pinned to
+           the same 0.12em in every band — it was 0.0079em. Size,
+           weight and the peach gradient are unchanged; only the
+           tracking moves. */
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary span,
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta span {
+          letter-spacing: 0.12em !important;
         }
         /* Header on white for this page only, so header and hero
            read as one white surface. Scoped to .pd-page; the shared
@@ -4517,15 +4537,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
             font-size: 30px !important;
           }
-          /* Mobile subline: the quote-serif reading size steps
-             down to 20px (24px above 820px, in the subline rule
-             outside this block). */
+          /* Mobile subline (Iryna, 2026-12-09 13:19): the
+             testimonial-body treatment holds at 19px through
+             this band (the body itself is 17px down to 640px);
+             the step down to 18px lives in the ≤640px block
+             after this media block, mirroring the body's own
+             breakpoint. */
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
           html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
-            font-size: 20px !important;
+            font-size: 19px !important;
           }
           /* Mobile CTA text alignment (Iryna, 2026-12-09 12:17):
              the secondary link sat centred under the pill
@@ -4567,6 +4590,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
           html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta .hero-cta-label {
             font-weight: 500 !important;
+          }
+        }
+        /* Subline at ≤640px (Iryna, 2026-12-09 13:19): the
+           testimonial body steps down to 16px at this width, so
+           the subline's body + 2px lands at 18px. */
+        @media (max-width: 640px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph span,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
+            font-size: 18px !important;
           }
         }
       `}</style>
