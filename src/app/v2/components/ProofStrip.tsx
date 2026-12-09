@@ -31,9 +31,12 @@ export default function ProofStrip() {
           text-align: center;
           padding: 10px 24px;
         }
-        /* Match each result to the center of its case visual above. */
-        .pf-item:first-child { transform: translateX(clamp(-52px, -3.7vw, -24px)); }
-        .pf-item:nth-child(2) { transform: translateX(clamp(14px, 2vw, 28px)); }
+        /* Centred on the section axis (Iryna, 2026-12-08): the strip
+           now sits above the cards, so the two columns stay mirror-
+           equal around the wrap centre and the divider (the second
+           item's left border) lands exactly on the CASES chip's axis.
+           The old per-item translateX offsets dated from when the
+           strip sat below the cards, matching their arc centres. */
         .pf-item + .pf-item {
           border-left: 1px solid #e7e2da;
         }
@@ -54,8 +57,6 @@ export default function ProofStrip() {
           .pf-grid { grid-template-columns: 1fr; }
           .pf-wrap { padding-top: 6px; }
           .pf-item { padding: 18px 12px; }
-          .pf-item:first-child,
-          .pf-item:nth-child(2) { transform: none; }
           .pf-item + .pf-item {
             border-left: none;
             border-top: 1px solid #e7e2da;
