@@ -4181,42 +4181,48 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
-          is set in the homepage hero's own serif — Cormorant Garamond
-          (fix #3 addition, Iryna 2026-12-09: her real hero font, not
-          the section-heading sans the first passes used). Size, weight
-          and letter-spacing are NOT redeclared here: they flow from
-          the same wrapper rules the homepage hero spans live under
-          (the h1 clamps, the 95% desktop wrapper size, the universal
+          was first set in the homepage hero's serif (fix #3), then
+          Iryna reversed it (2026-12-09, addition 3): NO serif for
+          now — the whole headline, accent included, is set in the
+          site's section-heading sans, Plus Jakarta Sans 500, upright.
+          The size scale is NOT redeclared here: it flows from the
+          same wrapper rules the homepage hero spans live under (the
+          h1 clamps, the 95% desktop wrapper size, the universal
           weight blocks in HeroFreelanceResponsive.css and the
-          tracking-unification blocks above), so this headline tracks
-          the homepage hero at every breakpoint by construction.
-          Pinned here is only what those shared rules do not give the
-          PD spans: the family itself, upright style, the two colours,
-          and the homepage's 0.5px stroke in each span's own colour
-          (the homepage declares its stroke per span class, and the
-          h1's own stroke is zeroed by Hero.css / index.css, so the
-          spans must carry it themselves). The accent "Intent-driven"
-          is serif and upright, like the homepage's peach span.
+          tracking-unification blocks above), so only the family and
+          feel change, not the scale. Pinned here: the family, the
+          500 weight, upright style, the two colours, and NO text
+          stroke (the serif's 0.5px stroke is removed — the sans
+          section headlines carry none). Line structure (addition 4):
+          three controlled lines — "Intent-driven" / "Product
+          designer & builder" (the whole line in peach via
+          .pd-hl-pink) / "for AI-native teams" — and .headline-line
+          is nowrap so no line can wrap internally.
           Scoped to .hero-pd so no other variant's headline moves. */}
       <style>{`
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
           font-style: normal !important;
+          font-weight: 500 !important;
           color: #ffffff !important;
           -webkit-text-fill-color: #ffffff !important;
-          -webkit-text-stroke-width: 0.5px !important;
-          -webkit-text-stroke-color: #ffffff !important;
+          -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: 'Plus Jakarta Sans', -apple-system, 'system-ui', 'Segoe UI', Roboto, sans-serif !important;
           font-style: normal !important;
+          font-weight: 500 !important;
           font-size: inherit !important;
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
-          -webkit-text-stroke-width: 0.5px !important;
-          -webkit-text-stroke-color: #f2908f !important;
+          -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
+        }
+        html body #home#home.hero-freelance.hero-pd .headline-line,
+        html body #home#home.hero-freelance.hero-pd .pd-hl,
+        html body #home#home.hero-freelance.hero-pd .pd-hl-pink {
+          white-space: nowrap !important;
         }
       `}</style>
       {/* White hero (chart row 45, Iryna 2026-12-09: "white and image
@@ -4260,6 +4266,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           object-position: center;
           display: block;
         }
+        /* The zoom clip's subject sits in the left of the frame:
+           anchor the crop to the left so her face is fully inside
+           the media instead of half-cropped at its left edge (the
+           poster still keeps the centred crop). */
+        .pd-hero-media video {
+          object-position: left center;
+        }
+        /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
+           and read as an abrupt wash that reached her face. The
+           curve now drops fast over the bright office at the very
+           edge, is down to a whisper before it reaches her, and
+           tails to fully transparent at 60% of the media width —
+           no visible band or step anywhere. */
         .pd-hero-fade-left {
           position: absolute;
           inset: 0;
@@ -4267,11 +4286,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           pointer-events: none;
           background: linear-gradient(to right,
             #ffffff 0%,
-            rgba(255, 255, 255, 0.96) 6%,
-            rgba(255, 255, 255, 0.82) 14%,
-            rgba(255, 255, 255, 0.55) 22%,
-            rgba(255, 255, 255, 0.25) 29%,
-            rgba(255, 255, 255, 0) 36%);
+            rgba(255, 255, 255, 0.90) 3%,
+            rgba(255, 255, 255, 0.66) 7%,
+            rgba(255, 255, 255, 0.40) 12%,
+            rgba(255, 255, 255, 0.22) 17%,
+            rgba(255, 255, 255, 0.12) 23%,
+            rgba(255, 255, 255, 0.06) 30%,
+            rgba(255, 255, 255, 0.03) 38%,
+            rgba(255, 255, 255, 0.012) 47%,
+            rgba(255, 255, 255, 0) 58%);
         }
         .pd-hero-fade-bottom {
           position: absolute;
@@ -4282,6 +4305,20 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.85) 0%,
             rgba(255, 255, 255, 0.35) 10%,
             rgba(255, 255, 255, 0) 20%);
+        }
+        /* PD hero CTA: no beige (Iryna, 2026-12-09) — on this page
+           the primary pill's gradient stays inside the peach family;
+           the shared beige-to-peach rules above are untouched, so
+           every other page and the footer keep the site gradient.
+           Hover is the same quiet shift, one step lighter, still
+           peach only. Size, shape and the dark label are unchanged. */
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
+          background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
+        html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
+          background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -4373,14 +4410,45 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .pd-hero-fade-left {
             background: linear-gradient(to bottom,
               #ffffff 0%,
-              rgba(255, 255, 255, 0.85) 12%,
-              rgba(255, 255, 255, 0.45) 24%,
-              rgba(255, 255, 255, 0) 38%);
+              rgba(255, 255, 255, 0.72) 6%,
+              rgba(255, 255, 255, 0.42) 12%,
+              rgba(255, 255, 255, 0.20) 18%,
+              rgba(255, 255, 255, 0.08) 25%,
+              rgba(255, 255, 255, 0.03) 33%,
+              rgba(255, 255, 255, 0) 45%);
           }
           .pd-hero-fade-bottom {
             background: linear-gradient(to top,
               rgba(255, 255, 255, 0.7) 0%,
               rgba(255, 255, 255, 0) 16%);
+          }
+          /* Mobile CTA row (Iryna, 2026-12-09, addition 2): the row
+             aligns to the headline's left edge instead of centring,
+             and the primary label drops one weight step (600 to
+             500). Desktop keeps the centred row and 600. The row is
+             a shrink-wrapped flex item centred by its parent, so it
+             is the row's own align-self that moves it to the edge. */
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+            justify-content: flex-start !important;
+            align-items: flex-start !important;
+            align-self: flex-start !important;
+          }
+          /* Mobile hero air (addition 3): the headline sat flush
+             under the fixed header (measured gap about 0 at 390);
+             the section's top padding grows so the gap reads
+             generous. Desktop spacing is untouched. */
+          html body #home#home.hero-freelance.hero-pd {
+            padding-top: 156px !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            font-weight: 500 !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta .hero-cta-label {
+            font-weight: 500 !important;
           }
         }
       `}</style>
@@ -4422,13 +4490,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">Intent-driven</span> product designer</span>
+                          <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and builder for</span>
+                          <span className="pd-hl"><span className="pd-hl-pink">Product designer &amp; builder</span></span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">AI-native teams</span>
+                          <span className="pd-hl">for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4516,16 +4584,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl"><span className="pd-hl-pink">Intent-driven</span></span>
+                          <span className="pd-hl">Intent-driven</span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">product designer</span>
+                          <span className="pd-hl"><span className="pd-hl-pink">Product designer &amp; builder</span></span>
                         </span>
                         <span className="headline-line">
-                          <span className="pd-hl">and builder for</span>
-                        </span>
-                        <span className="headline-line">
-                          <span className="pd-hl">AI-native teams</span>
+                          <span className="pd-hl">for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -4613,12 +4678,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">I take a messy problem and turn it into a live solution - end-to-end.</span>
+                          <span className="hero-body-lead">Research, design and build for teams creating AI-first products — driven by user intent above all.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">I take a messy problem and turn it into a live solution - end-to-end.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">Research, design and build for teams creating AI-first products — driven by user intent above all.</span>
                         </span>
                       </span>
                     </>
@@ -4736,8 +4801,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" poster="/assets/pd-hero-office.webp" aria-label="Iryna Sheremeta at a white desk in a glass office, pointing at floating screens showing her product work">
-            <source src="/assets/pd-hero-office.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/pd-hero-office.webp" aria-label="Iryna Sheremeta at a white desk in a glass office, pulling a floating screen closer, then typing on her laptop">
+            <source src="/assets/pd-hero-zoom.webm" type="video/webm" />
+            <source src="/assets/pd-hero-zoom.mp4" type="video/mp4" />
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
