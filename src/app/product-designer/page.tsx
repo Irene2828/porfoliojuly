@@ -41,6 +41,40 @@ const PD_STEPS = [
   { num: '04', text: 'Ship to production and see what needs changes once the product is live' },
 ];
 
+/* FAQ for a hiring team, not a client (chart row 46, 2026-12-09):
+   the homepage FAQ's client frame (fees, a care plan, what a client
+   needs to start) is replaced by the questions a team asks — how
+   she works, how she verifies, what she takes on. Every answer is
+   built from the page's own approved substance: the four steps
+   above and the end-to-end line. No prices, no invented facts. */
+const PD_FAQS = [
+  {
+    question: 'How do you work?',
+    answer:
+      'I start with the problem, not the screen. I research the problem, the competitors and the pain points, and I talk to the people who use the product. Then I prototype fast in code, so the team reacts to a working thing instead of a deck. I design from that feedback until it feels ready to ship — then I ship it.',
+  },
+  {
+    question: 'How do you verify your work?',
+    answer:
+      'Against the problem it was meant to solve, in the real product. The edge cases get handled, not just the happy path — and after launch I look at what real use shows. What needs changes once the product is live is part of the work, not an afterthought.',
+  },
+  {
+    question: 'What do you take on?',
+    answer:
+      'The whole problem, end to end: research, prototype, design and build — and I stay responsible for the result. I take a messy problem and turn it into a live solution.',
+  },
+  {
+    question: 'What do you need from the team?',
+    answer:
+      'The problem, access to the people who use the product, and honest feedback on the prototype. The research, the design and the build are mine to carry.',
+  },
+  {
+    question: 'What happens after it ships?',
+    answer:
+      'Shipping is not the finish. Once the product is live, I see what needs changes — and that is where the next round of decisions comes from.',
+  },
+];
+
 export default function ProductDesignerPage() {
   return (
     <ClientWrapper>
@@ -139,6 +173,39 @@ export default function ProductDesignerPage() {
           .pd-page .cf-li:hover { color: #121316 !important; }
           .pd-page .cf-status-success { color: #2E7D32 !important; }
           .pd-page .cf-status-error { color: #C62828 !important; }
+          /* FAQ ground — peach-pink, not beige (chart row 46,
+             2026-12-09, corrected item 7): the section's white →
+             #EFE9E2 fade around the white FAQ box becomes soft
+             peach-pink tones in the same fade role. The component's
+             gradient reads var(--fq-bg), so the token swap carries
+             the fade; the box's hairlines take matching soft pink
+             tones. The white box interior (--fq-panel) and every
+             text colour are unchanged. */
+          .pd-page .fq-section {
+            --fq-bg: #F9DFDD;
+            --fq-line: #EFCFCD;
+            --fq-line-soft: #F5E0DE;
+          }
+          /* About Me — double the top air (chart row 46, 2026-12-09,
+             item 8): the section's own top padding
+             clamp(20px, 3vw, 44px) doubled on this page only —
+             43.2px → 86.4px rendered at 1440, 20px → 40px at 390. */
+          .pd-page .am-section {
+            padding-top: calc(clamp(20px, 3vw, 44px) * 2) !important;
+          }
+          /* Footer Send = the hero primary (chart row 46,
+             2026-12-09, item 9): the submit takes this page's
+             peach-only gradient and hover, replacing the shared
+             pink-to-beige gradient here only, plus the same 1px
+             deeper-peach border the hero primary carries
+             (fix #11: 1px solid #e0726e). */
+          .pd-page .cf-btn {
+            background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
+            border: 1px solid #E0726E !important;
+          }
+          .pd-page .cf-btn:hover {
+            background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
@@ -154,7 +221,7 @@ export default function ProductDesignerPage() {
 
           <HowIWork steps={PD_STEPS} />
 
-          <Faq />
+          <Faq faqs={PD_FAQS} />
 
           <AboutMe />
         </main>
