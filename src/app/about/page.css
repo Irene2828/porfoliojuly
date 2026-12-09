@@ -75,9 +75,23 @@
 }
 
 @media (min-width: 1201px) {
-  /* Desktop: centred (Iryna, 2026-12-06). Hero style from 1201px up:
-     line-height 0.935, letter-spacing -0.016em. */
-  .about-hero-title { text-align: center; line-height: 0.935; letter-spacing: -0.016em; }
+  /* Desktop: LEFT-aligned, flush with the header logo's left
+     edge (Iryna, 2026-12-08 — supersedes the 2026-12-06
+     centring). The intro grid spans the same content box as
+     the header, so left-aligned text starts exactly on the
+     logo's left edge; verified by measurement at 1440/1700.
+     Below 1201px the headline keeps its right alignment.
+     Hero style from 1201px up: line-height 0.935,
+     letter-spacing -0.016em. */
+  .about-hero-title { text-align: left; line-height: 0.935; letter-spacing: -0.016em; padding-left: 28.16px; }
+}
+
+@media (min-width: 1700px) {
+  /* At this width the header's own box runs wider than the
+     intro grid, so the logo's text start sits only 8.9px
+     inside the headline's box (measured) — the indent follows
+     it, keeping the two left edges on one axis. */
+  .about-hero-title { padding-left: 8.9px; }
 }
 
 @media (min-width: 1201px) and (max-width: 1439px) {
@@ -223,84 +237,11 @@
   .about-footer-divider { margin-top: -24px; }
 }
 
-/* CTA under the intro story: the hero primary button, centred
-   (Iryna, 2026-12-05). Mirrors HeroV2's freelance .face-cta final
-   treatment — gradient pill, dark ink label, quiet hover. */
-.about-story-cta-wrap {
-  text-align: center;
-  margin-top: 2.25rem;
-}
-
-.about-story-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  height: 3.01rem;
-  padding: 0 1.74rem;
-  box-sizing: border-box;
-  background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
-  color: #121316;
-  -webkit-text-fill-color: #121316;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 999px;
-  box-shadow: none;
-  font-family: var(--font-label), sans-serif;
-  /* Text size and letter spacing match the price-card buttons
-     (Iryna, 2026-12-06): 0.90625rem (14.5px) / 0.0079em, up from
-     0.72rem / 0.08em. */
-  font-size: 0.90625rem;
-  font-weight: 700;
-  letter-spacing: 0.0079em;
-  /* Sentence case like every button on the site (chart row 33,
-     2026-12-06) — the label text itself carries the case. */
-  text-transform: none;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.about-story-cta span {
-  color: #121316;
-  -webkit-text-fill-color: #121316;
-  font-size: 0.90625rem;
-  font-weight: 700;
-  letter-spacing: 0.0079em;
-  white-space: nowrap;
-  display: inline-block;
-  line-height: 1;
-}
-
-.about-story-cta svg {
-  stroke: #121316;
-  flex-shrink: 0;
-}
-
-.about-story-cta:hover {
-  background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%);
-  border-color: rgba(0, 0, 0, 0.06);
-  color: #121316;
-  -webkit-text-fill-color: #121316;
-  box-shadow: none;
-}
-
-@media (max-width: 900px) {
-  .about-story-cta {
-    height: 3.25rem;
-    padding: 0 1.88rem;
-    /* Same 14.5px as the price-card buttons on mobile too (Iryna,
-       2026-12-06) — was 0.78rem. */
-    font-size: 0.90625rem;
-    gap: 0.49rem;
-  }
-  .about-story-cta span {
-    font-size: 0.90625rem;
-  }
-  .about-story-cta svg {
-    width: 11px;
-    height: 11px;
-  }
-}
+/* The in-page CTA under the intro story was removed at Iryna's
+   word (2026-12-08): the flow is headline → story → divider →
+   tagline/chips → footer divider → ClosingFooter. Its styles are
+   gone with the element; the footer's own contact form is the
+   page's one conversion point. */
 
 /* Chips container */
 .scattered-chips-container {
@@ -990,8 +931,9 @@
    0.5px in the text's own colour (softened from 0.8px with
    the hero, Iryna 2026-12-08 evening), paint-order: stroke fill,
    exactly the hero spans' stroke. Colour stays Iryna's pink
-   #f2908f and the alignment (right, centred ≥1201px) is
-   untouched — only the type treatment copies.
+   #f2908f; the alignment was right with ≥1201px centred when
+   this mirror was written, and is now left ≥1201px (Iryna,
+   2026-12-08) — only the type treatment copies.
    ============================================================ */
 .about-hero-title {
   font-size: 10.6vw;
@@ -1017,18 +959,26 @@
     letter-spacing: -0.025em;
   }
 }
+/* Headline 15% smaller on desktop (Iryna, 2026-12-08): the
+   three ≥821px sizes below are the hero-mirror values × 0.85
+   (66.76567px → 56.7508195px at 1440px). This deliberately
+   breaks the headline = hero size equality at her word; the
+   style mirror (weight per band, line-height, em-based
+   letter-spacing — which scales with the size on its own —
+   the 0.5px stroke, pink, alignment) is untouched. Bands
+   below 821px keep the hero sizes. */
 @media (min-width: 821px) {
   .about-hero-title {
-    font-size: clamp(39.69px, 5.67vw, 47.25px);
+    font-size: clamp(33.7365px, 4.8195vw, 40.1625px);
     letter-spacing: -0.015em;
   }
 }
 @media (min-width: 901px) {
-  .about-hero-title { font-size: 4.2525vw; }
+  .about-hero-title { font-size: 3.614625vw; }
 }
 @media (min-width: 1201px) {
   .about-hero-title {
-    font-size: clamp(52.15748px, 4.69414893vw, 66.76567px);
+    font-size: clamp(44.333858px, 3.9900266vw, 56.7508195px);
     font-weight: 300;
     line-height: 0.935;
     letter-spacing: -0.012em;
@@ -1107,32 +1057,38 @@
     gap: 48px;
   }
 
-  /* One hairline frame per column (Iryna, 2026-12-08, her
-     annotated screenshot): outline only — no fill, no
-     shadow — in the chips' border tone, with the 12px radius
-     the page's own cards use. Flex stretch makes the two
-     frames exactly the same height. The 27px side padding
-     keeps the text line at its pre-frame 386.5px wherever
-     the story block is 933px wide (the >=1201px row below). */
+  /* Plain text columns (Iryna, 2026-12-08): the hairline
+     frames that briefly wrapped each column are removed at
+     her word — no border, no radius. The frame padding stays
+     as ordinary space, with 1px added to each side to replace
+     the removed 1px border, so the columns keep the exact
+     geometry they had framed: same widths, same 386.5px text
+     line wherever the story block is 933px wide (the
+     >=1201px row below), same start positions. */
   .about-hero-story-col {
     flex: 1 1 0;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 12px;
-    padding: 26px 27px;
-    background: transparent;
-    box-shadow: none;
+    padding: 26px 28px;
   }
+
+  /* Body one touch less bold (Iryna, 2026-12-08): the story
+     paragraphs drop 400 → 300 in these columns. Scoped to
+     ≥821px — at ≤820px the single column keeps 400 (the CSS
+     structure allows the split: this block never applied
+     there). */
+  .about-hero-desc { font-weight: 300; }
 
   /* The last block of each column is bold white (Iryna,
      2026-12-08): the chain line closing column 1 and the
      "I'm glad you landed on my page." paragraph closing
-     column 2. Desktop only — mobile keeps the body
-     treatment. The body font's bold is 700. */
+     column 2 — one touch lighter with the body (2026-12-08):
+     700 → 600, still white and still the strongest element
+     in the columns. Desktop only — mobile keeps the body
+     treatment. */
   .about-hero-desc.about-hero-story-chain,
   .about-hero-desc.about-hero-story-closing {
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
-    font-weight: 700;
+    font-weight: 600;
   }
 }
 
@@ -1179,8 +1135,7 @@
   /* The row spans the site content box (1267.2px, the
      homepage sections' own measure; 1584px from 1700px up,
      their wide formula). The intro becomes the grid: headline
-     across the top, story left, side column right, CTA across
-     the bottom. */
+     across the top, story left, side column right. */
   .about-hero-intro {
     max-width: 1267.2px;
     display: grid;
@@ -1191,13 +1146,13 @@
 
   .about-hero-title { grid-column: 1 / -1; grid-row: 1; }
   .about-hero-story { grid-column: 1; grid-row: 2; }
-  .about-story-cta-wrap { grid-column: 1 / -1; grid-row: 3; }
 
   /* Divider 1 is dropped at this width only: the tagline it
-     separated from the CTA now lives in column 3, and keeping
-     the line would stack two hairlines around the CTA (this
-     one and the edge-to-edge footer divider). Below 1201px
-     it stays, doing its old job. */
+     separated now lives in column 3, and the in-page CTA it
+     also fenced is removed (2026-12-08), so keeping the line
+     would leave a stray hairline between the story row and
+     the edge-to-edge footer divider. Below 1201px it stays,
+     doing its old job. */
   .about-story-divider { display: none; }
 
   .about-side-col {
