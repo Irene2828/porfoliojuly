@@ -24,7 +24,6 @@ const CARDS = [
     src: '/isabelle-desktop-flow.mp4',
     poster: '/isabelle-mobile-static.png',
     name: 'R. Guertin & Associés',
-    outcome: 'I noticed trust had to carry over. The legacy domain kept its weight while the flow was rebuilt to convert.',
     result: 'Calls every day from new clients — sometimes three a day.',
     resultHeadline: 'Trust carried over — calls every day',
     resultLabel: 'Isabelle Guertin',
@@ -35,7 +34,6 @@ const CARDS = [
     src: '/terry-fox-flow.mp4',
     poster: '/terry-fox-desktop-static.png',
     name: 'Terry Fox Foundation',
-    outcome: 'I noticed the designer was the bottleneck. I locked the design into a system volunteers could safely use themselves.',
     result: 'Hours of repetitive work became custom posters in seconds.',
     resultHeadline: 'Design locked in — posters in seconds',
     resultLabel: 'Terry Fox Foundation',
@@ -46,7 +44,6 @@ const CARDS = [
     src: '/buyukrainian-desktop-flow.mp4',
     poster: '/assets/buyukrainian-desktop.jpg',
     name: 'BuyUkrainian.ca',
-    outcome: 'Ukrainian-made products are sold in stores all across Canada, but there was no one place to find them.',
     result: 'Live today — the community feeds it, one person operates it.',
     resultHeadline: 'One map for a whole community — live and growing',
     resultLabel: 'BuyUkrainian.ca',
@@ -125,10 +122,10 @@ export default function PdCases() {
           -webkit-font-smoothing: antialiased;
         }
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 247px; }
+          .ac-section { padding-bottom: 172px; }
         }
         @media (min-width: 1101px) {
-          .ac-section { padding-bottom: 171px; }
+          .ac-section { padding-bottom: 96px; }
         }
         .ac-eyebrow-row { text-align: center; padding-top: 60px; }
         .ac-eyebrow {
@@ -182,14 +179,8 @@ export default function PdCases() {
           color: #12110F;
           line-height: 1.35;
         }
-        .ac-cap-outcome {
-          margin-top: 10px;
-          font-size: 15px;
-          line-height: 1.45;
-          color: #12110F;
-        }
         .ac-cap-result {
-          margin-top: 12px;
+          margin-top: 10px;
           font-size: 15px;
           line-height: 1.45;
           color: #6F675C;
@@ -282,7 +273,6 @@ export default function PdCases() {
               </div>
               <div className="ac-cap">
                 <div className="ac-cap-name">{CARDS[i].name}</div>
-                <div className="ac-cap-outcome">{CARDS[i].outcome}</div>
                 <div className="ac-cap-result">{CARDS[i].result}</div>
                 <div className="pd-result-card">
                   <div className="pd-result-phrase">{CARDS[i].resultHeadline}</div>
