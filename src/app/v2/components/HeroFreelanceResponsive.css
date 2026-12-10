@@ -293,6 +293,10 @@
 
   /* Final desktop cascade override for the homepage websites hero. */
   @media (min-width: 1201px) {
+    /* Lift the portrait and its watermark treatment together on desktop. */
+    html body .v2-theme #home#home.hero-section.hero-websites.hero-freelance .hero-image-wrapper {
+      top: -5vh !important;
+    }
     html body .v2-theme #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
       font-size: clamp(52.157px, 4.66554vw, 66.766px) !important;
     }
