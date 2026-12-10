@@ -141,10 +141,11 @@ export default function ProductDesignerPage() {
             color: #121316 !important;
           }
           /* PD contact — one centred column (Iryna, 2026-12-09):
-             headline, chip, intro and form stack in a single
-             680px column on this page only; the homepage footer
-             keeps its two columns. Form labels stay left inside
-             the centred 560px form column. */
+             headline and form stack in a single 680px column on
+             this page only (the CONTACT ME chip and intro are
+             cut in the component's pdVariant); the homepage
+             footer keeps its two columns. Form labels stay left
+             inside the centred 560px form column. */
           .pd-page .cf-cols {
             flex-direction: column !important;
             align-items: center !important;
@@ -169,13 +170,8 @@ export default function ProductDesignerPage() {
             margin-left: auto !important;
             margin-right: auto !important;
           }
-          .pd-page .cf-eyebrow { margin-top: 0 !important; }
-          .pd-page .cf-intro {
-            max-width: 560px !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-          }
           .pd-page .cf-form {
+            margin-top: 0 !important;
             max-width: 560px !important;
             margin-left: auto !important;
             margin-right: auto !important;
@@ -268,11 +264,6 @@ export default function ProductDesignerPage() {
           @media (min-width: 821px) {
             .pd-page .cf-h .cf-tail { margin-top: 0.85em; }
           }
-          .pd-page .cf-eyebrow {
-            border-color: rgba(18, 19, 22, 0.30) !important;
-            color: #55565A !important;
-          }
-          .pd-page .cf-intro { color: #4A4A4F !important; }
           .pd-page .cf-field label { color: #6F675C !important; }
           .pd-page .cf-field input,
           .pd-page .cf-field textarea {
