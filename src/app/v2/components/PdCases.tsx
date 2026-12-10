@@ -212,7 +212,7 @@ export default function PdCases() {
           font-weight: 600;
           letter-spacing: 0.01em;
           line-height: 1.3;
-          color: #c83304;
+          color: #8E8C8B;
           text-decoration: none;
         }
         .pd-case-link:hover, .pd-case-link:focus-visible {
@@ -220,7 +220,7 @@ export default function PdCases() {
           text-underline-offset: 4px;
         }
         .pd-case-link:focus-visible {
-          outline: 2px solid #c83304;
+          outline: 2px solid #8E8C8B;
           outline-offset: 3px;
         }
         @keyframes acDrift {
