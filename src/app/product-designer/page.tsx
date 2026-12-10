@@ -229,16 +229,16 @@ export default function ProductDesignerPage() {
           }
           /* Footer Send = the hero primary (chart row 46,
              2026-12-09, item 9): the submit takes this page's
-             peach-only gradient and hover, replacing the shared
-             pink-to-beige gradient here only, plus the same 1px
-             deeper-peach border the hero primary carries
-             (fix #11: 1px solid #e0726e). */
+             silver-to-white gradient and hover, replacing the
+             shared pink-to-beige gradient here only, plus the
+             same 1px deeper-silver border the hero primary
+             carries (1px solid #b8b8c0). */
           .pd-page .cf-btn {
-            background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
-            border: 1px solid #E0726E !important;
+            background: linear-gradient(315deg, #cfcfd3 0%, #f4f4f5 100%) !important;
+            border: 1px solid #b8b8c0 !important;
           }
           .pd-page .cf-btn:hover {
-            background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
+            background: linear-gradient(315deg, #dcdce0 0%, #ffffff 100%) !important;
           }
         `}</style>
         <Header />
