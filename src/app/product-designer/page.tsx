@@ -294,11 +294,8 @@ export default function ProductDesignerPage() {
 
           <PdCases />
 
-          <Testimonial />
-
           {/* Automation section removed from this page only
-              (Iryna, 2026-12-09): the homepage keeps AutomationDemo;
-              here Testimonial flows straight into How I work. */}
+              (Iryna, 2026-12-09): the homepage keeps AutomationDemo. */}
 
           <HowIWork steps={PD_STEPS} intro={PD_INTRO} splitGrey />
 
@@ -312,6 +309,10 @@ export default function ProductDesignerPage() {
               section shell (.am-section) and the scoped black
               treatment above are unchanged. */}
           <PdAbout />
+
+          {/* Testimonial sits directly above the contact section
+              (Iryna, 2026-12-09). */}
+          <Testimonial />
         </main>
 
         <ClosingFooter pdVariant />
