@@ -136,6 +136,42 @@ export default function ProductDesignerPage() {
           .pd-page .cf-h {
             color: #121316 !important;
             -webkit-text-fill-color: #121316 !important;
+            /* PD hero headline typography scaled 20% down
+               (Iryna, 2026-12-09): Newsreader 400, hero sizes
+               x0.8 per band (63px -> 50.4px >=1201px,
+               4.79vw -> 3.832vw 901-1200px, 53.7px -> 42.96px
+               821-900px, 63px -> 50.4px 601-820px,
+               10.26vw -> 8.208vw <=600px), hero line-height
+               (1 desktop, 0.90 <=820px) and tracking. The
+               "Let's talk." tail inherits the same treatment. */
+            font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+            font-style: normal !important;
+            font-weight: 400 !important;
+            font-size: 50.4px !important;
+            line-height: 1 !important;
+            letter-spacing: -0.012em !important;
+          }
+          .pd-page .cf-h .cf-fix,
+          .pd-page .cf-h .cf-mid,
+          .pd-page .cf-h .cf-tail {
+            font-family: inherit !important;
+            font-style: normal !important;
+            font-weight: 400 !important;
+            font-size: inherit !important;
+            line-height: inherit !important;
+            letter-spacing: inherit !important;
+          }
+          @media (min-width: 901px) and (max-width: 1200px) {
+            .pd-page .cf-h { font-size: 3.832vw !important; letter-spacing: -0.015em !important; }
+          }
+          @media (min-width: 821px) and (max-width: 900px) {
+            .pd-page .cf-h { font-size: 42.96px !important; letter-spacing: -0.015em !important; }
+          }
+          @media (min-width: 601px) and (max-width: 820px) {
+            .pd-page .cf-h { font-size: 50.4px !important; line-height: 0.90 !important; letter-spacing: -0.025em !important; }
+          }
+          @media (max-width: 600px) {
+            .pd-page .cf-h { font-size: 8.208vw !important; line-height: 0.90 !important; letter-spacing: 0 !important; }
           }
           .pd-page .cf-h .cf-peach,
           .pd-page .cf-h .cf-q { display: none !important; }
@@ -172,10 +208,10 @@ export default function ProductDesignerPage() {
             display: block;
             color: #161617 !important;
             -webkit-text-fill-color: #161617 !important;
-            margin-top: 0.268em;
+            margin-top: 0.85em;
           }
           @media (min-width: 821px) {
-            .pd-page .cf-h .cf-tail { margin-top: 0.254em; }
+            .pd-page .cf-h .cf-tail { margin-top: 0.85em; }
           }
           .pd-page .cf-eyebrow {
             border-color: rgba(18, 19, 22, 0.30) !important;
