@@ -97,11 +97,12 @@ export default function ProductDesignerPage() {
              becomes a neutral light grey. */
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
-          /* Head block centred (Iryna, 2026-12-09): eyebrow chip,
-             heading and intro line; the step columns stay left. */
-          .pd-page .hw-wrap { text-align: center; }
-          .pd-page .hw-intro { margin-left: auto; margin-right: auto; }
-          .pd-page .hw-intro-sub { margin-left: auto; margin-right: auto; }
+          /* Head block left-aligned again (Iryna, 2026-12-09):
+             eyebrow chip, heading and intro line back to the
+             left, like the step columns. */
+          .pd-page .hw-wrap { text-align: left; }
+          .pd-page .hw-intro { margin-left: 0; margin-right: 0; }
+          .pd-page .hw-intro-sub { margin-left: 0; margin-right: 0; }
           .pd-page .hw-steps { text-align: left; }
           /* About Me — matte black: the beige-to-white gradient
              is replaced by the site's matte black, and the
@@ -309,6 +310,24 @@ export default function ProductDesignerPage() {
             --fq-bg: #F9DFDD;
             --fq-line: #EFCFCD;
             --fq-line-soft: #F5E0DE;
+          }
+          /* About Me centred (Iryna, 2026-12-09): eyebrow chip
+             and heading centred; the questions frame is a
+             centred 60%-width column on desktop with its text
+             left-aligned inside; near full width on mobile. */
+          .pd-page .fq-wrap { text-align: center; }
+          .pd-page .fq-head {
+            justify-content: center;
+            text-align: center;
+          }
+          .pd-page .fq-box {
+            width: 60%;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+          }
+          @media (max-width: 900px) {
+            .pd-page .fq-box { width: 100%; }
           }
           /* About Me — double the top air (chart row 46, 2026-12-09,
              item 8): the section's own top padding
