@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 const FAQS = [
   {
@@ -34,7 +34,7 @@ const FAQS = [
    its own set (the Product Designer page passes a team-facing set,
    chart row 46, 2026-12-09) — design and placement are the
    component's, identical either way. */
-export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ', heading }: { faqs?: typeof FAQS; hideFootLink?: boolean; eyebrow?: string; heading?: string }) {
+export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ', heading }: { faqs?: typeof FAQS; hideFootLink?: boolean; eyebrow?: string; heading?: ReactNode }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
