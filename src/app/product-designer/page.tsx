@@ -97,6 +97,12 @@ export default function ProductDesignerPage() {
              becomes a neutral light grey. */
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
+          /* Head block centred (Iryna, 2026-12-09): eyebrow chip,
+             heading and intro line; the step columns stay left. */
+          .pd-page .hw-wrap { text-align: center; }
+          .pd-page .hw-intro { margin-left: auto; margin-right: auto; }
+          .pd-page .hw-intro-sub { margin-left: auto; margin-right: auto; }
+          .pd-page .hw-steps { text-align: left; }
           /* About Me — matte black: the beige-to-white gradient
              is replaced by the site's matte black, and the
              section's own tokens flip to the /about dark
