@@ -4451,31 +4451,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.35) 10%,
             rgba(255, 255, 255, 0) 20%);
         }
-        /* PD hero CTA: no beige (Iryna, 2026-12-09) — on this page
-           the primary pill's gradient stays inside the peach family;
-           the shared beige-to-peach rules above are untouched, so
-           every other page and the footer keep the site gradient.
-           Hover is the same quiet shift, one step lighter, still
-           peach only. Size, shape and the dark label are unchanged. */
+        /* PD hero CTA (Iryna, 2026-12-09): silver grey with a white
+           gradient instead of pink — a light silver ramp at the same
+           315deg angle, hover shifted one step lighter the same way
+           the old peach hover related to its rest. The shared
+           beige-to-peach rules above are untouched, so every other
+           page keeps the site gradient. Size, shape and the dark
+           label are unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #f2908f 0%, #f6a5a3 100%) !important;
-          /* Fix #11 (Iryna, 2026-12-09 15:07): "one touch border
-             a bit" — a subtle 1px border in a deeper shade of the
-             pill's own peach (#e0726e, one step down from the
-             gradient's #f2908f) so the pill's edge reads against
-             the white hero ground. The pill already carries a 1px
-             border (the freelance rule's rgba(0,0,0,0.06)) under
-             border-box sizing, so only the colour changes and the
-             outer geometry does not move. No beige, no new colour
-             family; the shared rules and every other page keep
-             the faint neutral border. */
-          border: 1px solid #e0726e !important;
+          background: linear-gradient(315deg, #cfcfd3 0%, #f4f4f5 100%) !important;
+          /* A subtle 1px border one step deeper than the
+             gradient's dark stop (#b8b8c0 against #cfcfd3) so the
+             pill's edge reads against the white hero ground. The
+             pill already carries a 1px border (the freelance rule's
+             rgba(0,0,0,0.06)) under border-box sizing, so only the
+             colour changes and the outer geometry does not move. */
+          border: 1px solid #b8b8c0 !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #f59d9c 0%, #f8b3b1 100%) !important;
-          border-color: #e0726e !important;
+          background: linear-gradient(315deg, #dcdce0 0%, #ffffff 100%) !important;
+          border-color: #b8b8c0 !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
