@@ -97,6 +97,16 @@ export default function ProductDesignerPage() {
              becomes a neutral light grey. */
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
+          /* Align the product hero copy and actions with the desktop
+             header's left content edge. */
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-name-group {
+              transform: translateX(-15px) !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+              transform: translateX(-35px) !important;
+            }
+          }
           /* Accessible dusty-rose hero accents: the pink is darkened
              enough to remain readable on the white hero ground. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
