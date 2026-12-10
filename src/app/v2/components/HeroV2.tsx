@@ -3112,8 +3112,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                Raised 10% more (Iryna, 2026-12-09 19:12): the +5%
                was not enough - the pair scaled by x1.1524
                (8.42 -> 9.70 here, margin 7.99 -> 9.21 below)
-               so the band lands at ~27.5px at 390px. */
-            padding-top: 9.70px !important;
+               so the band lands at ~27.5px at 390px.
+               Doubled (Iryna, 2026-12-09 19:57): the merged
+               one-paragraph hero body frees the room - the pair
+               scaled by x2.4527 (9.70 -> 23.79 here, margin
+               9.21 -> 22.59 below) so the band doubles from
+               ~27.5px to ~55px at 390px; the ~8.6px constant
+               under the pair is untouched. */
+            padding-top: 23.79px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3802,10 +3808,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            Raised 10% more (Iryna, 2026-12-09 19:12): the pair
            scaled by x1.1524 (this margin 7.99 -> 9.21, the
            padding 8.42 -> 9.70) so the band lands at ~27.5px
-           at 390px. */
+           at 390px.
+           Doubled (Iryna, 2026-12-09 19:57): the pair scaled
+           by x2.4527 (this margin 9.21 -> 22.59, the padding
+           9.70 -> 23.79) so the band doubles from ~27.5px to
+           ~55px at 390px. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 9.21px !important;
+            margin-top: 22.59px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
@@ -4497,6 +4507,44 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #454546 !important;
           -webkit-text-stroke-color: #454546 !important;
         }
+        /* Fix #19 (Iryna, 2026-12-09 19:57): a thin underline
+           under "design engineer" in the hibiscus colour
+           sampled from the hero video frames (#f37f5d, the
+           cross-frame median of the saturated petal pixels),
+           drawn with the same hand-drawn ::after treatment as
+           the homepage headline's "yours." underline: relative
+           inline-block host, 2px curved stroke at -0.12em,
+           1.5px at <=900px. The nested span is pinned to the
+           headline's Newsreader 400 like the tail span (the
+           fix #12 trap). */
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under {
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+          font-style: normal !important;
+          font-weight: 400 !important;
+          -webkit-text-stroke-width: 0px !important;
+          position: relative !important;
+          display: inline-block !important;
+        }
+        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under::after {
+          content: '';
+          position: absolute;
+          left: 7%;
+          right: 1%;
+          bottom: -0.12em;
+          height: 0.08em;
+          border-top: 2px solid #f37f5d;
+          border-radius: 50%;
+          opacity: 0.9;
+          transform: rotate(-3deg);
+          transform-origin: left center;
+          pointer-events: none;
+        }
+        @media (max-width: 900px) {
+          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under::after {
+            bottom: -0.14em;
+            border-top-width: 1.5px;
+          }
+        }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
            values — line 2 ("product designer") is wholly brand
@@ -5113,7 +5161,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven <span className="pd-hl-under">design engineer</span> <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5201,7 +5249,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven <span className="pd-hl-under">design engineer</span> <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5302,13 +5350,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners whose hands are full running the business.</span><br />
-                          <span className="hero-body-lead hero-body-lead-secondary">Hand me the problem &mdash; I design and build the finished solution, end to end.</span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business. From business problem to designed and built solution, end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business.<br /><span className="hero-body-lead-secondary">Hand me the problem &mdash; I design and build the finished solution, end to end.</span></span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From business problem to designed and built solution, end-to-end.</span>
                         </span>
                       </span>
                     </>
