@@ -60,6 +60,9 @@ export default function HomePage() {
           html body .portfolio-home:not(.pd-page) .fq-h,
           html body .portfolio-home:not(.pd-page) .am-h,
           html body .portfolio-home:not(.pd-page) footer#contact .cf-h { line-height: 1 !important; }
+
+          html { scroll-behavior: smooth; }
+          @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         `}</style>
         <Header />
         <main id="main-content">
