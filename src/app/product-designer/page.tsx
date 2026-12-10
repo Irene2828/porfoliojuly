@@ -172,10 +172,10 @@ export default function ProductDesignerPage() {
             display: block;
             color: #161617 !important;
             -webkit-text-fill-color: #161617 !important;
-            margin-top: 0.134em;
+            margin-top: 0.268em;
           }
           @media (min-width: 821px) {
-            .pd-page .cf-h .cf-tail { margin-top: 0.127em; }
+            .pd-page .cf-h .cf-tail { margin-top: 0.254em; }
           }
           .pd-page .cf-eyebrow {
             border-color: rgba(18, 19, 22, 0.30) !important;
@@ -264,11 +264,11 @@ export default function ProductDesignerPage() {
               (Iryna, 2026-12-09): the homepage keeps AutomationDemo;
               here Testimonial flows straight into How I work. */}
 
-          <HowIWork steps={PD_STEPS} intro={PD_INTRO} />
+          <HowIWork steps={PD_STEPS} intro={PD_INTRO} splitGrey />
 
           {/* The FAQ closing link is cut on this page only
               (fix #16, Iryna 2026-12-09 18:50). */}
-          <Faq faqs={PD_FAQS} hideFootLink />
+          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading="If you asked, I'd say:" />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips
