@@ -163,7 +163,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
         }
         .hero-websites .hero-frame-paragraph .hero-body-bold {
-          letter-spacing: 0.025em !important;
+          letter-spacing: 0.04em !important;
         }
         @media (min-width: 901px) {
           .v2-theme .hero-websites .hero-frame-paragraph .hero-body-bold,
@@ -4181,7 +4181,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 1201px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: 0.008em !important;
+            letter-spacing: 0.02em !important;
           }
         }
         @media (min-width: 821px) and (max-width: 1200px) {
@@ -4201,6 +4201,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           #home#home.hero-freelance .hero-text .headline-desktop * {
             letter-spacing: -0.010em !important;
           }
+        }
+        @media (max-width: 820px) {
+          #home#home.hero-freelance .hero-text .headline-mobile,
+          #home#home.hero-freelance .hero-text .headline-mobile * { line-height: 1.12 !important; }
+        }
+        @media (min-width: 821px) {
+          #home#home.hero-freelance .hero-text .headline-desktop,
+          #home#home.hero-freelance .hero-text .headline-desktop * { line-height: 1.08 !important; }
         }
         /* Hero body takes the testimonial body's size + spacing
            (Iryna, 2026-12-08): .tm-body measures 17px / line-height
