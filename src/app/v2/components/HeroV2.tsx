@@ -4461,31 +4461,33 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.35) 10%,
             rgba(255, 255, 255, 0) 20%);
         }
-        /* PD hero CTA. Fix #20 (Iryna, 2026-12-09 20:05): the
-           silver-white ramp (fixes #17/#18) is replaced by the
-           hibiscus flower colour #f37f5d sampled from the hero
-           video frames in fix #19, built exactly like the
-           previous pink treatment: rest #f37f5d to its lighter
-           tint #f79471 at the same 315deg angle, hover shifted
-           lighter in the same relation (#f68c6a to #f9a27f),
-           and a 1px border one step deeper than the base
-           (#e1613c). The shared beige-to-peach rules above are
+        /* PD hero CTA. Fix #21 (Iryna, 2026-12-09 20:14): the
+           saturated flower ramp of fix #20 read too dark — the
+           hibiscus on screen is light, its petals fading to pale
+           highlights. Rest is now built from the sampled LIGHT
+           petal tones of the same hero frames: base #f8a88c
+           (lightest-quartile petal median) dissolving at the
+           same 315deg angle into near-white #fff8f4; hover
+           shifts lighter in the same relation (#fab59a, the
+           lightest-decile petal tone, to #ffffff); the 1px
+           border stays one step deeper than the base but soft
+           (#e68a6b). The shared beige-to-peach rules above are
            untouched, so every other page keeps the site
            gradient. Size, shape and the dark label are
            unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #f37f5d 0%, #f79471 100%) !important;
+          background: linear-gradient(315deg, #f8a88c 0%, #fff8f4 100%) !important;
           /* The pill already carries a 1px border (the freelance
              rule's rgba(0,0,0,0.06)) under border-box sizing, so
              only the colour changes and the outer geometry does
              not move. */
-          border: 1px solid #e1613c !important;
+          border: 1px solid #e68a6b !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #f68c6a 0%, #f9a27f 100%) !important;
-          border-color: #e1613c !important;
+          background: linear-gradient(315deg, #fab59a 0%, #ffffff 100%) !important;
+          border-color: #e68a6b !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
