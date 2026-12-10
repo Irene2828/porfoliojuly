@@ -12,7 +12,7 @@ export default function Header() {
      Designer page keeps its lowercase slash styling; every
      other page keeps the title-case slash styling. */
   const brandTitle = pathname === '/product-designer'
-    ? '/ montreal · remote /'
+    ? '/ Montreal · remote /'
     : '/ Montreal · Remote /';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
