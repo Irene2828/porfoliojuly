@@ -31,14 +31,15 @@ export const metadata: Metadata = {
   },
 };
 
-/* Her real process (chart row 45, added by Iryna 2026-12-09): her
-   content verbatim; only step 4's grammar was polished, as the row
-   allows ("once the product is live"). */
+/* How I work copy (chart row 47, 2026-12-09): the intro and the
+   four steps are the row's text verbatim — design-engineer /
+   vibes-designer framing, no company names. */
+const PD_INTRO = 'I learn what users need by building, not speculating.';
 const PD_STEPS = [
-  { num: '01', text: 'Research the problem, competitors, pain points, talk to users of the product' },
-  { num: '02', text: 'Prototype fast in code' },
-  { num: '03', text: 'Design based on feedback until it feels ready to ship' },
-  { num: '04', text: 'Ship to production and see what needs changes once the product is live' },
+  { num: '01', text: 'Start from the problem — competitors, pain points, real users. No perfect spec? I write the spec by building the first version.' },
+  { num: '02', text: 'Prototype in code, fast. My delivery is a live link, not a deck — Figma is for strategy and assets, the product is the source of truth.' },
+  { num: '03', text: 'Design from feedback — user interviews, real usage, edge cases — until it feels ready. Detail and feel are the job, not decoration.' },
+  { num: '04', text: 'Ship to production and keep learning from the live product. Agents do the repetitive work; judgement stays mine.' },
 ];
 
 /* FAQ for a hiring team, not a client (chart row 46, 2026-12-09):
@@ -224,7 +225,7 @@ export default function ProductDesignerPage() {
               (Iryna, 2026-12-09): the homepage keeps AutomationDemo;
               here Testimonial flows straight into How I work. */}
 
-          <HowIWork steps={PD_STEPS} />
+          <HowIWork steps={PD_STEPS} intro={PD_INTRO} />
 
           <Faq faqs={PD_FAQS} />
 
