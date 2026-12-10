@@ -232,13 +232,16 @@ export default function ProductDesignerPage() {
              silver-to-white gradient and hover, replacing the
              shared pink-to-beige gradient here only, plus the
              same 1px deeper-silver border the hero primary
-             carries (1px solid #b8b8c0). */
+             carries. Fix #18 (Iryna, 2026-12-09 19:53): the ramp
+             lightened with the hero primary — #e4e4e7 to
+             #f7f7f8, border 1px solid #cdccd4 — identical on
+             both buttons. */
           .pd-page .cf-btn {
-            background: linear-gradient(315deg, #cfcfd3 0%, #f4f4f5 100%) !important;
-            border: 1px solid #b8b8c0 !important;
+            background: linear-gradient(315deg, #e4e4e7 0%, #f7f7f8 100%) !important;
+            border: 1px solid #cdccd4 !important;
           }
           .pd-page .cf-btn:hover {
-            background: linear-gradient(315deg, #dcdce0 0%, #ffffff 100%) !important;
+            background: linear-gradient(315deg, #f1f1f4 0%, #ffffff 100%) !important;
           }
         `}</style>
         <Header />
