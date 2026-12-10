@@ -2049,7 +2049,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-websites .hero-text .hero-statement .headline-mobile .headline-mobile-accent:not(.headline-websites-pink),
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-mobile-serif-normal,
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-mobile-accent:not(.headline-websites-pink) {
-            letter-spacing: -0.010em !important;
+            letter-spacing: 0em !important;
           }
           .v2-theme .hero-websites .hero-text .hero-statement .headline-mobile .headline-line > .headline-mobile-white.headline-websites-yours,
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-line > .headline-mobile-white.headline-websites-yours {
@@ -4181,19 +4181,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 1201px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.002em !important;
+            letter-spacing: 0.008em !important;
           }
         }
         @media (min-width: 821px) and (max-width: 1200px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.005em !important;
+            letter-spacing: 0.005em !important;
           }
         }
         @media (max-width: 820px) {
           #home#home.hero-freelance .hero-text .headline-mobile,
           #home#home.hero-freelance .hero-text .headline-mobile * {
-            letter-spacing: 0.015em !important;
+            letter-spacing: 0.025em !important;
           }
         }
         @media (min-width: 601px) and (max-width: 820px) {
