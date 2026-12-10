@@ -657,13 +657,25 @@ export default function ProductDesignerPage() {
           .pd-page .pd-stories { padding-top: clamp(40px, 6vw, 88px) !important; padding-bottom: clamp(72px, 8vw, 110px) !important; }
 
 
-          /* Uniform section rhythm (Iryna 2026-12-10) */
-          .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:clamp(72px,8vw,110px)!important;padding-bottom:clamp(72px,8vw,110px)!important;}
+          /* Spacing system (2026-12-10): ONE token owns every
+             section boundary. Shells carry no vertical padding;
+             inner wraps carry exactly --pd-section top/bottom,
+             so nothing doubles. Mobile token is the same rhythm
+             at phone scale; case gap sits below it. */
+          .pd-page{--pd-section:clamp(56px,7vw,96px);--pd-case-gap:64px;}
+          .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:0!important;padding-bottom:0!important;}
+          .pd-page .hw-section,.pd-page .fq-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
+          .pd-page .pd-cases .ac-eyebrow-row{padding-top:var(--pd-section)!important;}
+          .pd-page .pd-cases{padding-bottom:var(--pd-section)!important;}
+          .pd-page .am-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
+          .pd-page .tm-wrap{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
+          .pd-page footer#contact .cf-wrap{padding-top:var(--pd-section)!important;}
+          .pd-page footer#contact .cf-bottom{margin-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           @media(max-width:760px){
-            .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:72px!important;padding-bottom:72px!important;}
+            .pd-page{--pd-section:56px;}
             .pd-page .cf-h{text-align:left!important;}
-            .pd-page .pd-cases .ac-grid,.pd-page .pd-cases [class*=grid]{gap:48px!important;row-gap:48px!important;}
-            .pd-page .pd-result-card{margin-bottom:48px!important;}
+            .pd-page .pd-cases .ac-track{gap:var(--pd-case-gap)!important;padding-bottom:0!important;}
+            .pd-page .pd-fourth{margin-top:var(--pd-case-gap)!important;padding-bottom:0!important;}
           }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
