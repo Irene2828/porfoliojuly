@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import ProofStrip from './ProofStrip';
 
 /* Cases section for the Product Designer page (chart row 45,
-   2026-12-09): the homepage cases design — same eyebrow, proof
-   strip, arc stage, cards and captions — with THREE cases and a
+   2026-12-09): the homepage cases design — same eyebrow,
+   stage, cards and captions — with THREE cases, one result card
+   under each case, and a
    "Read case study" link under each one that opens the full case
    page (no modal on this page). The homepage keeps its two-card
    modal version in ArcCarousel, untouched. */
@@ -26,6 +26,8 @@ const CARDS = [
     name: 'R. Guertin & Associés',
     outcome: 'I noticed trust had to carry over. The legacy domain kept its weight while the flow was rebuilt to convert.',
     result: 'Calls every day from new clients — sometimes three a day.',
+    resultHeadline: 'Trust carried over — calls every day',
+    resultLabel: 'Isabelle Guertin',
     href: '/cases/isabelle-guertin',
     ariaLabel: 'Read the Isabelle Guertin case study',
   },
@@ -35,6 +37,8 @@ const CARDS = [
     name: 'Terry Fox Foundation',
     outcome: 'I noticed the designer was the bottleneck. I locked the design into a system volunteers could safely use themselves.',
     result: 'Hours of repetitive work became custom posters in seconds.',
+    resultHeadline: 'Design locked in — posters in seconds',
+    resultLabel: 'Terry Fox Foundation',
     href: '/cases/terry-fox-foundation',
     ariaLabel: 'Read the Terry Fox Foundation case study',
   },
@@ -44,6 +48,8 @@ const CARDS = [
     name: 'BuyUkrainian.ca',
     outcome: 'Ukrainian-made products are sold in stores all across Canada, but there was no one place to find them.',
     result: 'Live today — the community feeds it, one person operates it.',
+    resultHeadline: 'One map for a whole community — live and growing',
+    resultLabel: 'BuyUkrainian.ca',
     href: '/cases/buyukrainian',
     ariaLabel: 'Read the BuyUkrainian case study',
   },
@@ -52,7 +58,9 @@ const CARDS = [
 function slotStyle(deg: number) {
   const th = (deg * Math.PI) / 180;
   const x = STAGE_W / 2 + R * Math.sin(th);
-  const y = TOP_Y + R * (1 - Math.cos(th));
+  /* Images top-aligned in the row (Iryna, 2026-12-09): every slot
+     shares the same top edge instead of following the arc down. */
+  const y = TOP_Y;
   return {
     left: `${(((x - CARD_W / 2) / STAGE_W) * 100).toFixed(3)}%`,
     top: `${((y / STAGE_H) * 100).toFixed(3)}%`,
@@ -117,10 +125,10 @@ export default function PdCases() {
           -webkit-font-smoothing: antialiased;
         }
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 179px; }
+          .ac-section { padding-bottom: 247px; }
         }
         @media (min-width: 1101px) {
-          .ac-section { padding-bottom: 103px; }
+          .ac-section { padding-bottom: 171px; }
         }
         .ac-eyebrow-row { text-align: center; padding-top: 60px; }
         .ac-eyebrow {
@@ -175,7 +183,7 @@ export default function PdCases() {
           line-height: 1.35;
         }
         .ac-cap-outcome {
-          margin-top: 5px;
+          margin-top: 10px;
           font-size: 15px;
           line-height: 1.45;
           color: #12110F;
@@ -184,6 +192,27 @@ export default function PdCases() {
           margin-top: 12px;
           font-size: 15px;
           line-height: 1.45;
+          color: #6F675C;
+        }
+        /* Result card under the silver-grey text, above the link
+           (Iryna, 2026-12-09): the old top proof strip moved into
+           each case, one result per project. */
+        .pd-result-card {
+          margin-top: 18px;
+          padding-top: 16px;
+          border-top: 1px solid #e7e2da;
+        }
+        .pd-result-phrase {
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: -0.015em;
+          line-height: 1.25;
+          color: #12110F;
+        }
+        .pd-result-label {
+          margin-top: 7px;
+          font-size: 13.5px;
+          line-height: 1.5;
           color: #6F675C;
         }
         /* Read-case-study link under each case (chart row 45): drawn
@@ -242,27 +271,8 @@ export default function PdCases() {
             margin: 16px -24px 0;
           }
         }
-        .ac-section .pf-wrap { padding-top: 18px; padding-bottom: 36px; }
-        @media (min-width: 761px) {
-          .ac-section .pf-wrap {
-            max-width: 1760px;
-            padding-left: 0;
-            padding-right: 0;
-          }
-        }
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
-      {/* Proof strip, decision-first (chart row 46, 2026-12-09): on
-          this page the business result does not headline the cases —
-          each line names the decision first and the result as its
-          consequence, in the cards' own approved words below. The
-          homepage strip keeps its result-first pair. */}
-      <ProofStrip
-        proofs={[
-          { phrase: 'Trust carried over — calls every day', label: 'Isabelle Guertin' },
-          { phrase: 'Design locked in — posters in seconds', label: 'Terry Fox Foundation' },
-        ]}
-      />
       <div className="ac-stage">
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
@@ -274,6 +284,10 @@ export default function PdCases() {
                 <div className="ac-cap-name">{CARDS[i].name}</div>
                 <div className="ac-cap-outcome">{CARDS[i].outcome}</div>
                 <div className="ac-cap-result">{CARDS[i].result}</div>
+                <div className="pd-result-card">
+                  <div className="pd-result-phrase">{CARDS[i].resultHeadline}</div>
+                  <div className="pd-result-label">{CARDS[i].resultLabel}</div>
+                </div>
                 <a className="pd-case-link" href={CARDS[i].href} aria-label={CARDS[i].ariaLabel}>
                   <ReadIcon />
                   <span>Read case study</span>
