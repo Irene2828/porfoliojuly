@@ -231,17 +231,17 @@ export default function ProductDesignerPage() {
              2026-12-09, item 9): the submit takes this page's
              hero-primary gradient and hover plus the same 1px
              border, replacing the shared pink-to-beige gradient
-             here only — identical on both buttons. Fix #20
-             (Iryna, 2026-12-09 20:05): the flower colour
-             #f37f5d family, as on the hero primary — rest
-             #f37f5d to #f79471, hover #f68c6a to #f9a27f,
-             border 1px solid #e1613c. */
+             here only — identical on both buttons. Fix #21
+             (Iryna, 2026-12-09 20:14): the light petal ramp,
+             as on the hero primary — rest #f8a88c to #fff8f4,
+             hover #fab59a to #ffffff, border 1px solid
+             #e68a6b. */
           .pd-page .cf-btn {
-            background: linear-gradient(315deg, #f37f5d 0%, #f79471 100%) !important;
-            border: 1px solid #e1613c !important;
+            background: linear-gradient(315deg, #f8a88c 0%, #fff8f4 100%) !important;
+            border: 1px solid #e68a6b !important;
           }
           .pd-page .cf-btn:hover {
-            background: linear-gradient(315deg, #f68c6a 0%, #f9a27f 100%) !important;
+            background: linear-gradient(315deg, #fab59a 0%, #ffffff 100%) !important;
           }
         `}</style>
         <Header />
