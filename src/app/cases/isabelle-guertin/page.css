@@ -418,3 +418,14 @@
   .case-page-wrapper .ic-quote { font-size: 30px; }
   .case-page-wrapper .ic-closing { padding: 44px 0 64px; gap: 32px; }
 }
+
+/* Back link to /product-designer (Iryna, 2026-12-10): case pages
+   opened from the product-designer page must lead back to it. */
+.case-page-wrapper .ic-back-wrap { padding-top: 28px; }
+.case-page-wrapper .ic-back {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  color: #6f675c; text-decoration: none;
+}
+.case-page-wrapper .ic-back:hover,
+.case-page-wrapper .ic-back:focus-visible { color: #121316; text-decoration: underline; }
