@@ -20,6 +20,9 @@ export default function BuyUkrainianCasePage() {
         <Header />
 
         <main id="main-content">
+          <div className="ic-wrap ic-back-wrap">
+            <a className="ic-back" href="/product-designer">&larr; Back to product design</a>
+          </div>
           <BuyUkrainianCase />
         </main>
       </div>
