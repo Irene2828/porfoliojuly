@@ -104,6 +104,26 @@ export default function ProductDesignerPage() {
           .pd-page .hw-intro { margin-left: 0; margin-right: 0; }
           .pd-page .hw-intro-sub { margin-left: 0; margin-right: 0; }
           .pd-page .hw-steps { text-align: left; }
+          /* Swap intro/column text styles (Iryna, 2026-12-09):
+             the intro line takes the column body style
+             (17.5px / 500 / 1.45 / ink), the column body takes
+             the intro style (17px / 400 / 1.6). The columns'
+             black/grey split is kept — first part ink, rest
+             #6F675C — so the split and its contrast survive
+             the swap. */
+          .pd-page .hw-intro-sub {
+            font-size: 17.5px !important;
+            font-weight: 500 !important;
+            line-height: 1.45 !important;
+            letter-spacing: -0.01em !important;
+            color: #12110F !important;
+          }
+          .pd-page .hw-text {
+            font-size: 17px !important;
+            font-weight: 400 !important;
+            line-height: 1.6 !important;
+            letter-spacing: normal !important;
+          }
           /* Double the spacing over the Process eyebrow on this
              page only (Iryna, 2026-12-09): the component's
              effective top padding is entry-space minus the
