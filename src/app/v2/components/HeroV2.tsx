@@ -5426,12 +5426,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution,<br /><span className="hero-endtoend">end-to-end.</span></span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business. I take your problem, design and build a solution for it end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From problem to solution, <span className="hero-endtoend">end-to-end.</span></span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. I take your problem, design and build a solution for it end-to-end.</span>
                         </span>
                       </span>
                     </>

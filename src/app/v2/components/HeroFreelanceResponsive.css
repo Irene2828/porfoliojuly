@@ -271,15 +271,56 @@
    looser tracking, and a 5% smaller portrait. Tablet and mobile retain
    their established geometry. */
 @media (min-width: 1201px) {
-  #home#home.hero-freelance .hero-statement,
-  #home#home.hero-freelance .hero-name-group .hero-text h1.hero-statement {
-    font-size: clamp(53.865px, 4.84785vw, 68.951px) !important;
+    html body #home#home.hero-freelance .hero-statement,
+    html body #home#home.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+      font-size: clamp(48.613px, 4.37519vw, 62.228px) !important;
   }
-  #home#home.hero-freelance .headline-desktop,
-  #home#home.hero-freelance .headline-desktop * {
-    letter-spacing: -0.005em !important;
+    html body #home#home.hero-freelance .headline-desktop,
+    html body #home#home.hero-freelance .headline-desktop *,
+    html body #home#home.hero-freelance .headline-desktop .headline-line {
+      letter-spacing: -0.001em !important;
+    }
+    html body #home#home.hero-freelance .hero-frame-paragraph,
+    html body #home#home.hero-freelance .hero-frame-paragraph *,
+    html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-light,
+    html body #home#home.hero-freelance .hero-frame-paragraph .hero-body-lead {
+      letter-spacing: 0.025em !important;
   }
   #home#home.hero-freelance .hero-image-container {
     scale: 0.855 !important;
   }
 }
+
+  /* Final desktop cascade override for the homepage websites hero. */
+  @media (min-width: 1201px) {
+    html body .v2-theme #home#home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+      font-size: clamp(52.157px, 4.66554vw, 66.766px) !important;
+    }
+    html body .v2-theme #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+    html body .v2-theme #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+      letter-spacing: 0.025em !important;
+    }
+    html body #home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+      font-size: clamp(52.157px, 4.66554vw, 66.766px) !important;
+    }
+    html body .v2-theme #home.hero-section.hero-websites.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+      font-size: clamp(52.157px, 4.66554vw, 66.766px) !important;
+    }
+    html body #home.hero-section.hero-websites.hero-freelance .headline-desktop,
+    html body #home.hero-section.hero-websites.hero-freelance .headline-desktop *,
+    html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-line {
+      letter-spacing: -0.001em !important;
+    }
+    html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+    html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph *,
+    html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-light,
+    html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-lead {
+      letter-spacing: 0.025em !important;
+    }
+    html body .v2-theme #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+    html body .v2-theme #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span,
+    html body .v2-theme #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-light,
+    html body .v2-theme #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-body-lead {
+      letter-spacing: 0.025em !important;
+    }
+  }
