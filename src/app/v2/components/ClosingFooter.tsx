@@ -28,6 +28,17 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && json.ok) {
         form.reset();
+        try {
+          const ctx = new (window.AudioContext || (window as any).webkitAudioContext)();
+          [880, 1318.5].forEach((f, i) => {
+            const o = ctx.createOscillator(); const g = ctx.createGain();
+            o.frequency.value = f; o.type = 'sine';
+            g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.12);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.35);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(ctx.currentTime + i * 0.12); o.stop(ctx.currentTime + i * 0.12 + 0.4);
+          });
+        } catch {}
         setStatus({ kind: 'success', message: 'Message sent. I read and reply to every message myself.' });
       } else {
         setStatus({ kind: 'error', message: json.error || 'Could not send. Please try again or email me directly.' });
