@@ -522,6 +522,47 @@ export default function ProductDesignerPage() {
             background: #F5E0DE !important;
             border-color: #F5E0DE !important;
           }
+          /* Ground the product-designer contact/footer in the same
+             matte black as the About Me section. */
+          .pd-page .cf-footer {
+            background: #121316 !important;
+            color: #F4F1EC !important;
+          }
+          .pd-page .cf-h,
+          .pd-page .cf-h .cf-fix,
+          .pd-page .cf-h .cf-tail,
+          .pd-page .cf-h .cf-tail-ink {
+            color: rgba(244, 241, 236, 0.8) !important;
+            -webkit-text-fill-color: rgba(244, 241, 236, 0.8) !important;
+          }
+          .pd-page .cf-h .cf-mid,
+          .pd-page .cf-h .cf-tail-muted {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          .pd-page .cf-field label { color: #C9C7C2 !important; }
+          .pd-page .cf-field input,
+          .pd-page .cf-field textarea {
+            color: #F4F1EC !important;
+            border-bottom-color: rgba(244, 241, 236, 0.28) !important;
+          }
+          .pd-page .cf-field input:focus,
+          .pd-page .cf-field textarea:focus {
+            border-bottom-color: rgba(244, 241, 236, 0.65) !important;
+          }
+          .pd-page .cf-field input::placeholder,
+          .pd-page .cf-field textarea::placeholder {
+            color: rgba(244, 241, 236, 0.5) !important;
+          }
+          .pd-page .cf-alt,
+          .pd-page .cf-copy { color: #C9C7C2 !important; }
+          .pd-page .cf-copy:hover { color: #F4F1EC !important; }
+          .pd-page .cf-bottom {
+            border-top-color: rgba(244, 241, 236, 0.14) !important;
+            color: #8A8883 !important;
+          }
+          .pd-page .cf-li { color: #8A8883 !important; }
+          .pd-page .cf-li:hover { color: #C9C7C2 !important; }
         `}</style>
         <Header />
         <main id="main-content">
