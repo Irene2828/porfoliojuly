@@ -104,6 +104,13 @@ export default function ProductDesignerPage() {
           .pd-page .hw-intro { margin-left: 0; margin-right: 0; }
           .pd-page .hw-intro-sub { margin-left: 0; margin-right: 0; }
           .pd-page .hw-steps { text-align: left; }
+          /* Double the spacing over the Process eyebrow on this
+             page only (Iryna, 2026-12-09): the component's
+             effective top padding is entry-space minus the
+             eyebrow's 40px, so double that whole value. */
+          .v2-theme.pd-page #how-it-works.hw-section {
+            padding-top: calc((var(--section-entry-space, 5.1rem) - 40px) * 2) !important;
+          }
           /* About Me — matte black: the beige-to-white gradient
              is replaced by the site's matte black, and the
              section's own tokens flip to the /about dark
