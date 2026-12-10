@@ -5138,6 +5138,30 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             font-size: 16px !important;
           }
         }
+
+        /* Fast polish 2026-12-09 (Iryna): main hero letter-spacing
+           slightly up; PD desktop subline + See how I work +2px. */
+        html body #home#home.hero-freelance:not(.hero-pd) .hero-statement .headline-desktop *,
+        html body #home#home.hero-freelance:not(.hero-pd) .hero-statement .headline-mobile * {
+          letter-spacing: 0em !important;
+        }
+        @media (min-width: 901px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-frame-paragraph .hero-body-lead {
+            letter-spacing: 0.026em !important;
+          }
+          html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-desktop .hero-body-lead {
+            font-size: 19px !important;
+          }
+          html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
+          html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked .hero-cta-label {
+            font-size: 16px !important;
+          }
+        }
+        @media (max-width: 900px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-frame-paragraph .hero-body-mobile .hero-body-lead {
+            letter-spacing: 0.012em !important;
+          }
+        }
       `}</style>
 
       <div className="container hero-container" style={{ position: 'relative' }}>
@@ -5366,7 +5390,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution, end-to-end.</span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution,<br />end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
