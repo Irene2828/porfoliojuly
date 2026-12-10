@@ -5402,12 +5402,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">Research, design and build for teams creating products for the AI era.<br />Driven by human behaviour, visual craft and agentic building.</span>
+                          <span className="hero-body-lead">Research, design and build for teams creating products for the AI era.<br />From messy problem to solution — through live builds and design in code.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">Research, design and build for teams creating products for the AI era. Driven by human behaviour, visual craft and agentic building.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">Research, design and build for teams creating products for the AI era. From messy problem to solution — through live builds and design in code.</span>
                         </span>
                       </span>
                     </>
