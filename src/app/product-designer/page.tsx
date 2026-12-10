@@ -95,6 +95,17 @@ export default function ProductDesignerPage() {
              solid white in the component; the one beige token in
              the section is the step hairline #DCD2C2, which here
              becomes a neutral light grey. */
+          /* Mobile stacked CTAs: align text, not button width —
+             secondary link text starts where primary pill text starts. */
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+              align-items: flex-start !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
+              padding-left: 1.88rem !important;
+              margin-left: 0 !important;
+            }
+          }
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
           /* Align the product hero copy and actions with the desktop
