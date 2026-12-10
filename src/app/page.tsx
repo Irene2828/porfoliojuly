@@ -35,29 +35,29 @@ export default function HomePage() {
             visually hidden until keyboard focus; styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <style>{`
-          .portfolio-home:not(.pd-page) .hero-statement,
-          .portfolio-home:not(.pd-page) .hero-statement *,
-          .portfolio-home:not(.pd-page) .hw-h,
-          .portfolio-home:not(.pd-page) .fq-h,
-          .portfolio-home:not(.pd-page) .tm-quote,
-          .portfolio-home:not(.pd-page) .am-h,
-          .portfolio-home:not(.pd-page) .cf-h,
-          .portfolio-home:not(.pd-page) .cf-h * {
+          html body .portfolio-home:not(.pd-page) #home#home .hero-statement,
+          html body .portfolio-home:not(.pd-page) #home#home .hero-statement *,
+          html body .portfolio-home:not(.pd-page) .hw-h,
+          html body .portfolio-home:not(.pd-page) .fq-h,
+          html body .portfolio-home:not(.pd-page) .tm-quote,
+          html body .portfolio-home:not(.pd-page) .am-h,
+          html body .portfolio-home:not(.pd-page) footer#contact .cf-h,
+          html body .portfolio-home:not(.pd-page) footer#contact .cf-h * {
             font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
             font-weight: 400 !important;
             letter-spacing: 0 !important;
             -webkit-text-stroke-width: 0 !important;
           }
-          .portfolio-home:not(.pd-page) .hero-statement,
-          .portfolio-home:not(.pd-page) .hero-statement * { line-height: 1 !important; }
+          html body .portfolio-home:not(.pd-page) #home#home .hero-statement,
+          html body .portfolio-home:not(.pd-page) #home#home .hero-statement * { line-height: 1 !important; }
           @media (max-width: 820px) {
-            .portfolio-home:not(.pd-page) .hero-statement,
-            .portfolio-home:not(.pd-page) .hero-statement * { line-height: 0.95 !important; }
+            html body .portfolio-home:not(.pd-page) #home#home .hero-statement,
+            html body .portfolio-home:not(.pd-page) #home#home .hero-statement * { line-height: 0.95 !important; }
           }
-          .portfolio-home:not(.pd-page) .hw-h,
-          .portfolio-home:not(.pd-page) .fq-h,
-          .portfolio-home:not(.pd-page) .am-h,
-          .portfolio-home:not(.pd-page) .cf-h { line-height: 1 !important; }
+          html body .portfolio-home:not(.pd-page) .hw-h,
+          html body .portfolio-home:not(.pd-page) .fq-h,
+          html body .portfolio-home:not(.pd-page) .am-h,
+          html body .portfolio-home:not(.pd-page) footer#contact .cf-h { line-height: 1 !important; }
         `}</style>
         <Header />
         <main id="main-content">
