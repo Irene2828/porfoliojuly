@@ -361,11 +361,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
             {/* The peach label is cut on /product-designer only
                 (fix #15, Iryna 2026-12-09 17:41); every other
                 footer keeps it. */}
-            {!pdVariant && (
-              <div className="cf-cta-label">
-                SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
-              </div>
-            )}
+            
             {/* Intro cut on /product-designer only
                 (Iryna, 2026-12-09); every other footer keeps it. */}
             {!pdVariant && (
