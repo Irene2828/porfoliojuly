@@ -27,6 +27,7 @@ import { useEffect } from 'react';
 export default function ScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
+    document.querySelectorAll<HTMLElement>('.pd-page .pd-cases, .pd-page footer#contact').forEach((el) => el.setAttribute('data-reveal', ''));
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (!('IntersectionObserver' in window)) {
       return;
@@ -51,7 +52,7 @@ export default function ScrollReveal() {
           }
         }
       },
-      { threshold: 0, rootMargin: '0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
     );
     els.forEach((el) => io.observe(el));
     /* Jump safety: a teleport scroll (End key, anchor jump, fast fling)
@@ -62,7 +63,7 @@ export default function ScrollReveal() {
     let ticking = false;
     const sweep = () => {
       pending.forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight) {
+        if (el.getBoundingClientRect().bottom < 0) {
           reveal(el, true);
         }
       });
