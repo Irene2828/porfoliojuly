@@ -656,6 +656,15 @@ export default function ProductDesignerPage() {
           .pd-page .cf-h .cf-tail { font-size: 0.847em !important; }
           .pd-page .pd-stories { padding-top: clamp(40px, 6vw, 88px) !important; padding-bottom: clamp(72px, 8vw, 110px) !important; }
 
+
+          /* Uniform section rhythm (Iryna 2026-12-10) */
+          .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:clamp(72px,8vw,110px)!important;padding-bottom:clamp(72px,8vw,110px)!important;}
+          @media(max-width:760px){
+            .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:72px!important;padding-bottom:72px!important;}
+            .pd-page .cf-h{text-align:left!important;}
+            .pd-page .pd-cases .ac-grid,.pd-page .pd-cases [class*=grid]{gap:48px!important;row-gap:48px!important;}
+            .pd-page .pd-result-card{margin-bottom:48px!important;}
+          }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         `}</style>
