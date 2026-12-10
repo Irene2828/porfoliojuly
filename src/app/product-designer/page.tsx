@@ -383,7 +383,7 @@ export default function ProductDesignerPage() {
 
           {/* Testimonial sits directly above the contact section
               (Iryna, 2026-12-09). */}
-          <Testimonial />
+          <Testimonial eyebrow="In client’s words" />
         </main>
 
         <ClosingFooter pdVariant />
