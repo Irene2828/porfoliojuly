@@ -229,16 +229,24 @@ export default function ProductDesignerPage() {
           }
           /* Footer Send = the hero primary (chart row 46,
              2026-12-09, item 9): the submit takes this page's
-             hero-primary gradient and hover plus the same 1px
-             border, replacing the shared pink-to-beige gradient
+             hero-primary gradient and hover plus the same border
+             treatment, replacing the shared pink-to-beige gradient
              here only — identical on both buttons. Fix #22
              (Iryna, 2026-12-09 20:33): the sunlit petal ramp,
              as on the hero primary — rest #fc8f6d to #fff6ec,
              hover #fdaa8d to #ffffff, border 1px solid
-             #f6c3ab (a soft tint lighter than the base). */
+             #f6c3ab (a soft tint lighter than the base).
+             Fix #23 (Iryna, 2026-12-09 20:50): the border is
+             removed entirely, as on the hero primary. The width
+             is a set 78% under border-box, so it cannot move;
+             the height is padding-driven, so the vertical
+             padding takes the removed 1px per side (16px ->
+             17px) and the outer size is unchanged. */
           .pd-page .cf-btn {
             background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
-            border: 1px solid #f6c3ab !important;
+            border: none !important;
+            border-width: 0 !important;
+            padding: 17px 34px !important;
           }
           .pd-page .cf-btn:hover {
             background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
