@@ -3704,6 +3704,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             left: -115% !important;
           }
         }
+        /* Mobile: no watermark words at all (Iryna, 2026-12-09
+           20:52) — the layer does not render at <=820px. The
+           desktop constellation and its swap glide above are
+           untouched. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-freelance .hero-watermark-words {
+            display: none !important;
+          }
+        }
         @media (prefers-reduced-motion: reduce) {
           html body #home#home.hero-freelance .hero-wm {
             transition: none !important;
@@ -4154,7 +4163,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            -0.007em, 821-1200 -0.015 -> -0.010em, mobile 0 ->
            +0.005em; the 601-820 value in
            HeroFreelanceResponsive.css moved -0.025 -> -0.020em
-           with it. */
+           with it.
+           Another +0.005em, MOBILE ONLY (Iryna, 2026-12-09
+           20:52): the <=820 rule below moves +0.005 -> +0.010em
+           (that is the render at <=600, where the mobile spans
+           show), and the 601-820 block after it lifts the desktop
+           spans rendered in that band from -0.020em (the
+           responsive file's value) to -0.015em. The 821+ bands
+           are untouched. */
         @media (min-width: 1201px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
@@ -4170,7 +4186,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (max-width: 820px) {
           #home#home.hero-freelance .hero-text .headline-mobile,
           #home#home.hero-freelance .hero-text .headline-mobile * {
-            letter-spacing: 0.005em !important;
+            letter-spacing: 0.01em !important;
+          }
+        }
+        @media (min-width: 601px) and (max-width: 820px) {
+          #home#home.hero-freelance .hero-text .headline-desktop,
+          #home#home.hero-freelance .hero-text .headline-desktop * {
+            letter-spacing: -0.015em !important;
           }
         }
         /* Hero body takes the testimonial body's size + spacing
@@ -4196,6 +4218,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
           html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
             font-size: 16px !important;
+          }
+        }
+        /* Third +0.05px step, MOBILE ONLY (Iryna, 2026-12-09
+           20:52): at <=820px the base -0.076px above becomes
+           -0.026px. The 1201+ bands keep their own values. */
+        @media (max-width: 820px) {
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph,
+          html body #home#home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph span {
+            letter-spacing: -0.026px !important;
           }
         }
         /* Hero body colour = /about story body colour (Iryna,
@@ -4475,20 +4506,30 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            reads as a gentle edge, not an outline. The shared
            beige-to-peach rules above are untouched, so every
            other page keeps the site gradient. Size, shape and
-           the dark label are unchanged. */
+           the dark label are unchanged.
+           Fix #23 (Iryna, 2026-12-09 20:50): the border goes
+           entirely — none at rest or hover. The pill's height is
+           fixed per band under border-box, so it cannot move;
+           its width is auto (content + padding), so the removed
+           1px per side is returned as padding — the base band's
+           1.88rem here, the >=901px band's 1.74rem in the media
+           block right below — and the outer size is unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
           background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
-          /* The pill already carries a 1px border (the freelance
-             rule's rgba(0,0,0,0.06)) under border-box sizing, so
-             only the colour changes and the outer geometry does
-             not move. */
-          border: 1px solid #f6c3ab !important;
+          border: none !important;
+          border-width: 0 !important;
+          padding: 0 calc(1.88rem + 1px) !important;
+        }
+        @media (min-width: 901px) {
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
+            padding: 0 calc(1.74rem + 1px) !important;
+          }
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
           background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
-          border-color: #f6c3ab !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -5369,7 +5410,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       className="btn prefooter-btn-primary face-cta"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                     >
-                      <span className="hero-cta-label">{isProductDesigner ? 'Let’s build together' : 'Tell me what you need built'}</span>
+                      <span className="hero-cta-label">{isProductDesigner ? 'Let’s talk projects' : 'Tell me what you need built'}</span>
                       <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
