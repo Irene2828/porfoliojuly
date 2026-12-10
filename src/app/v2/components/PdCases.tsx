@@ -119,15 +119,15 @@ export default function PdCases() {
           -webkit-font-smoothing: antialiased;
         }
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 145px; }
+          .ac-section { padding-bottom: calc(300px - 10vw); }
         }
         @media (min-width: 1101px) {
-          .ac-section { padding-bottom: 69px; }
+          .ac-section { padding-bottom: calc(230px - 8vw); }
         }
         .ac-eyebrow-row { text-align: center; padding-top: 60px; }
         .ac-eyebrow {
           display: inline-flex; align-items: center;
-          margin: 0 0 18px; padding: 4px 10px;
+          margin: 0 0 36px; padding: 4px 10px;
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
@@ -191,6 +191,7 @@ export default function PdCases() {
           border-top: 1px solid #e7e2da;
         }
         .pd-result-phrase {
+          min-height: 2.5em;
           font-size: 20px;
           font-weight: 500;
           letter-spacing: -0.015em;
@@ -211,7 +212,7 @@ export default function PdCases() {
           font-weight: 600;
           letter-spacing: 0.01em;
           line-height: 1.3;
-          color: #12110F;
+          color: #c83304;
           text-decoration: none;
         }
         .pd-case-link:hover, .pd-case-link:focus-visible {
@@ -219,7 +220,7 @@ export default function PdCases() {
           text-underline-offset: 4px;
         }
         .pd-case-link:focus-visible {
-          outline: 2px solid #f2908f;
+          outline: 2px solid #c83304;
           outline-offset: 3px;
         }
         @keyframes acDrift {
@@ -246,6 +247,7 @@ export default function PdCases() {
             position: static;
             width: min(240px, 72vw);
           }
+          .pd-result-phrase { min-height: 0; }
           .ac-cap {
             left: auto;
             transform: none;
