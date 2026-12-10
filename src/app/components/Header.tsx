@@ -6,12 +6,14 @@ import './Header.css';
 
 export default function Header() {
   const pathname = usePathname();
-  /* Product Designer page only (Iryna, 2026-12-09): its header
-     breadcrumb drops to lowercase — "/ product design engineer for AI-native teams /" (title updated 2026-12-09 17:50).
-     Every other page keeps the title-case breadcrumb. */
+  /* Fix #16 (Iryna, 2026-12-09 18:48): the under-name line no
+     longer carries her title — it reads "Montreal · remote",
+     the two words separated by a middle dot. The Product
+     Designer page keeps its lowercase slash styling; every
+     other page keeps the title-case slash styling. */
   const brandTitle = pathname === '/product-designer'
-    ? '/ product design engineer for AI-native teams /'
-    : '/ Product Designer & Builder /';
+    ? '/ montreal · remote /'
+    : '/ Montreal · Remote /';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCasesActive, setIsCasesActive] = useState(false);
