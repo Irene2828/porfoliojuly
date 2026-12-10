@@ -589,6 +589,11 @@ export default function ProductDesignerPage() {
             color: rgba(244, 241, 236, 0.8) !important;
             -webkit-text-fill-color: rgba(244, 241, 236, 0.8) !important;
           }
+          .pd-page .cf-h .cf-key,
+          .pd-page .cf-h .cf-tail-ink {
+            color: #F9DFDD !important;
+            -webkit-text-fill-color: #F9DFDD !important;
+          }
           .pd-page .cf-field label { color: #C9C7C2 !important; }
           .pd-page .cf-field input,
           .pd-page .cf-field textarea {
