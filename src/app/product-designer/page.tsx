@@ -107,39 +107,48 @@ export default function ProductDesignerPage() {
               transform: translateX(-15px) !important;
             }
           }
-          /* Arched hero melt (Iryna, 2026-12-09 screenshot): the
-             straight left fade gains two soft radial bows at the
-             media's top-left and bottom-left corners, so the white
-             ground curves into the scene instead of meeting it on
-             a vertical line. The linear melt stays underneath at
-             full strength, so headline readability is unchanged;
-             the radials only extend the white a little further at
-             the corners and die out well before her face. Desktop
-             only — the mobile top fade is untouched. */
+          /* Hero melt (Iryna, 2026-12-09): the scene itself fades
+             out into the white ground — no white overlay band, so
+             no vertical seam where the media box used to start.
+             The media box widens from 57% to 85% of the hero and
+             the video's object-position shifts right by the same
+             28vw, so the framing (her face, the desk) stays
+             exactly where it was; the extra left strip is empty
+             room for the mask to breathe in. The mask is one
+             radial ellipse (see below): transparent where the
+             video frame begins, opaque before her face, with
+             the fade edge arcing at the top-left and
+             bottom-left corners instead of running straight.
+             Both white overlay divs are switched off on
+             desktop. Mobile keeps its top fade untouched. */
           @media (min-width: 901px) {
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-left {
-              background:
-                radial-gradient(ellipse 38% 36% at 0% 0%,
-                  rgba(255, 255, 255, 0.95) 0%,
-                  rgba(255, 255, 255, 0.55) 34%,
-                  rgba(255, 255, 255, 0.18) 56%,
-                  rgba(255, 255, 255, 0) 74%),
-                radial-gradient(ellipse 38% 36% at 0% 100%,
-                  rgba(255, 255, 255, 0.95) 0%,
-                  rgba(255, 255, 255, 0.55) 34%,
-                  rgba(255, 255, 255, 0.18) 56%,
-                  rgba(255, 255, 255, 0) 74%),
-                linear-gradient(to right,
-                  #ffffff 0%,
-                  rgba(255, 255, 255, 0.90) 3%,
-                  rgba(255, 255, 255, 0.66) 7%,
-                  rgba(255, 255, 255, 0.40) 12%,
-                  rgba(255, 255, 255, 0.22) 17%,
-                  rgba(255, 255, 255, 0.12) 23%,
-                  rgba(255, 255, 255, 0.06) 30%,
-                  rgba(255, 255, 255, 0.03) 38%,
-                  rgba(255, 255, 255, 0.012) 47%,
-                  rgba(255, 255, 255, 0) 58%) !important;
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-media {
+              width: 85% !important;
+              /* Single-layer radial mask: multi-layer
+                 mask-composite intersect rendered as a union in
+                 Chromium (alpha jumped at the video frame edge),
+                 so the arch is baked into one ellipse instead.
+                 Centre right of the box, transparent at the
+                 video frame's left edge on the middle line,
+                 opaque before her face; at the top/bottom the
+                 ellipse pushes the fade right, so the edge arcs. */
+              -webkit-mask-image: radial-gradient(ellipse 65% 92% at 86% 50%,
+                #000000 62%,
+                rgba(0, 0, 0, 0.65) 70%,
+                rgba(0, 0, 0, 0.25) 76%,
+                transparent 82%);
+              mask-image: radial-gradient(ellipse 65% 92% at 86% 50%,
+                #000000 62%,
+                rgba(0, 0, 0, 0.65) 70%,
+                rgba(0, 0, 0, 0.25) 76%,
+                transparent 82%);
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-media video {
+              object-position: 28vw center !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-left,
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-bottom {
+              display: none !important;
             }
           }
           /* Accessible dusty-rose hero accents: the pink is darkened
