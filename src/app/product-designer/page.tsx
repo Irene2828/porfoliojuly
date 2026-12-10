@@ -102,7 +102,8 @@ export default function ProductDesignerPage() {
               align-items: flex-start !important;
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
-              padding-left: 1.88rem !important;
+              padding-left: 0 !important;
+              align-self: flex-start !important;
               margin-left: 0 !important;
             }
           }
@@ -625,6 +626,14 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
             color: rgba(244, 241, 236, 0.8) !important;
             -webkit-text-fill-color: rgba(244, 241, 236, 0.8) !important;
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-key,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
+            color: #F9DFDD !important;
+            -webkit-text-fill-color: #F9DFDD !important;
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer::before {
+            display: none !important;
           }
         `}</style>
         <Header />
