@@ -107,6 +107,41 @@ export default function ProductDesignerPage() {
               transform: translateX(-15px) !important;
             }
           }
+          /* Arched hero melt (Iryna, 2026-12-09 screenshot): the
+             straight left fade gains two soft radial bows at the
+             media's top-left and bottom-left corners, so the white
+             ground curves into the scene instead of meeting it on
+             a vertical line. The linear melt stays underneath at
+             full strength, so headline readability is unchanged;
+             the radials only extend the white a little further at
+             the corners and die out well before her face. Desktop
+             only — the mobile top fade is untouched. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-left {
+              background:
+                radial-gradient(ellipse 38% 36% at 0% 0%,
+                  rgba(255, 255, 255, 0.95) 0%,
+                  rgba(255, 255, 255, 0.55) 34%,
+                  rgba(255, 255, 255, 0.18) 56%,
+                  rgba(255, 255, 255, 0) 74%),
+                radial-gradient(ellipse 38% 36% at 0% 100%,
+                  rgba(255, 255, 255, 0.95) 0%,
+                  rgba(255, 255, 255, 0.55) 34%,
+                  rgba(255, 255, 255, 0.18) 56%,
+                  rgba(255, 255, 255, 0) 74%),
+                linear-gradient(to right,
+                  #ffffff 0%,
+                  rgba(255, 255, 255, 0.90) 3%,
+                  rgba(255, 255, 255, 0.66) 7%,
+                  rgba(255, 255, 255, 0.40) 12%,
+                  rgba(255, 255, 255, 0.22) 17%,
+                  rgba(255, 255, 255, 0.12) 23%,
+                  rgba(255, 255, 255, 0.06) 30%,
+                  rgba(255, 255, 255, 0.03) 38%,
+                  rgba(255, 255, 255, 0.012) 47%,
+                  rgba(255, 255, 255, 0) 58%) !important;
+            }
+          }
           /* Accessible dusty-rose hero accents: the pink is darkened
              enough to remain readable on the white hero ground. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
@@ -308,7 +343,9 @@ export default function ProductDesignerPage() {
           .pd-page .cf-cols {
             flex-direction: column !important;
             align-items: center !important;
-            gap: 44px !important;
+            /* +28px air under "I'm here. Let's talk." before the
+               form (Iryna, 2026-12-09): 44px -> 72px column gap. */
+            gap: 72px !important;
             width: min(680px, 100%) !important;
             max-width: 680px !important;
             margin-left: auto !important;
