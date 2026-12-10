@@ -11,7 +11,7 @@ const STEPS = [
 /* The intro is a prop for the same reason (chart row 47): the
    Product Designer page runs its own intro line; the homepage
    keeps the default below, unchanged. */
-export default function HowIWork({ steps = STEPS, intro = 'You bring the problem. I bring the judgement, taste and build — and stay responsible until it works.' }: { steps?: { num: string; text: string }[]; intro?: string } = {}) {
+export default function HowIWork({ steps = STEPS, intro = 'You bring the problem. I bring the judgement, taste and build — and stay responsible until it works.', splitGrey = false }: { steps?: { num: string; text: string }[]; intro?: string; splitGrey?: boolean } = {}) {
   return (
     <section className="hw-section" id="how-it-works" aria-label="How I work" data-reveal>
       <style>{`
@@ -106,6 +106,7 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
              (WCAG 2.2 AA, chart row 38). */
           color: #6F675C;
         }
+        .hw-text .hw-grey { color: #6F675C; }
         .hw-text {
           margin-top: 12px;
           font-size: 17.5px;
@@ -132,7 +133,7 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
           {steps.map((step) => (
             <div className="hw-step" key={step.num}>
               <div className="hw-num">{step.num}</div>
-              <div className="hw-text">{step.text}</div>
+              <div className="hw-text">{splitGrey ? (() => { const dash = step.text.indexOf(' — '); const cut = dash >= 0 ? dash + 3 : step.text.indexOf('. ') + 2; return <>{step.text.slice(0, cut)}<span className="hw-grey">{step.text.slice(cut)}</span></>; })() : step.text}</div>
             </div>
           ))}
         </div>

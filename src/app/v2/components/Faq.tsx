@@ -34,7 +34,7 @@ const FAQS = [
    its own set (the Product Designer page passes a team-facing set,
    chart row 46, 2026-12-09) — design and placement are the
    component's, identical either way. */
-export default function Faq({ faqs = FAQS, hideFootLink = false }: { faqs?: typeof FAQS; hideFootLink?: boolean }) {
+export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ', heading }: { faqs?: typeof FAQS; hideFootLink?: boolean; eyebrow?: string; heading?: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -149,10 +149,10 @@ export default function Faq({ faqs = FAQS, hideFootLink = false }: { faqs?: type
         }
       `}</style>
       <div className="fq-wrap">
-        <span className="fq-eyebrow">FAQ</span>
+        <span className="fq-eyebrow">{eyebrow}</span>
         <div className="fq-head">
           <h2 className="fq-h">
-            Questions, <span className="fq-g">answered</span>
+            {heading ?? <>Questions, <span className="fq-g">answered</span></>}
           </h2>
         </div>
 
