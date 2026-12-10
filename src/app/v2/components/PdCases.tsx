@@ -188,7 +188,6 @@ export default function PdCases() {
         .pd-result-card {
           margin-top: 18px;
           padding-top: 16px;
-          border-top: 1px solid #e7e2da;
         }
         .pd-result-phrase {
           min-height: 2.5em;
@@ -199,8 +198,8 @@ export default function PdCases() {
           color: #12110F;
         }
         /* Read-case-study link under each case (chart row 45): drawn
-           read icon + the site's drawn arrow, quiet text-link
-           treatment, underline only on hover/focus. */
+           read icon + the site's drawn arrow only, no text label
+           (Iryna, 2026-12-09); aria-label carries the name. */
         .pd-case-link {
           display: inline-flex;
           align-items: center;
@@ -214,10 +213,6 @@ export default function PdCases() {
           line-height: 1.3;
           color: #8E8C8B;
           text-decoration: none;
-        }
-        .pd-case-link:hover, .pd-case-link:focus-visible {
-          text-decoration: underline;
-          text-underline-offset: 4px;
         }
         .pd-case-link:focus-visible {
           outline: 2px solid #8E8C8B;
@@ -272,7 +267,6 @@ export default function PdCases() {
                 </div>
                 <a className="pd-case-link" href={CARDS[i].href} aria-label={CARDS[i].ariaLabel}>
                   <ReadIcon />
-                  <span>Read case study</span>
                   <ArrowIcon />
                 </a>
               </div>

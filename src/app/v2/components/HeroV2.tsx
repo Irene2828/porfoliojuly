@@ -4466,8 +4466,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         /* The zoom clip's subject sits in the left of the frame:
            anchor the crop to the left so her face is fully inside
-           the media instead of half-cropped at its left edge (the
-           poster still keeps the centred crop). */
+           the media instead of half-cropped at its left edge. */
         .pd-hero-media video {
           object-position: left center;
         }
@@ -5460,7 +5459,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                       className="btn prefooter-btn-primary face-cta"
                       style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
                     >
-                      <span className="hero-cta-label">{isProductDesigner ? 'Let’s talk' : 'Tell me what you need built'}</span>
+                      <span className="hero-cta-label">{isProductDesigner ? 'Let’s talk projects' : 'Tell me what you need built'}</span>
                       <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
@@ -5525,7 +5524,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" poster="/assets/pd-hero-office.webp" aria-label="Iryna Sheremeta at a white desk in a glass office, pulling a floating screen closer, then typing on her laptop">
+          <video autoPlay muted loop playsInline preload="auto" aria-label="Iryna Sheremeta at a white desk in a glass office, pulling a floating screen closer, then typing on her laptop">
             <source src="/assets/pd-hero-zoom.webm" type="video/webm" />
             <source src="/assets/pd-hero-zoom.mp4" type="video/mp4" />
           </video>
