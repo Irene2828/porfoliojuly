@@ -3671,21 +3671,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-text-fill-color: #f2908f !important;
           font-size: 46.29825px !important;
           top: calc(100% - 0.46px) !important;
-          left: -89.95% !important;
+          left: -85.45% !important;
         }
         html body #home#home.hero-freelance .hero-wm-design {
           color: #d6b792 !important;
           -webkit-text-fill-color: #d6b792 !important;
           font-size: 40px !important;
-          top: calc(100% + 108px) !important;
-          left: 53.17% !important;
+          top: calc(100% + 102.6px) !important;
+          left: 50.51% !important;
         }
         html body #home#home.hero-freelance .hero-wm-build {
           color: #f2908f !important;
           -webkit-text-fill-color: #f2908f !important;
           font-size: 30px !important;
-          top: calc(100% + 198.5px) !important;
-          left: -50.63% !important;
+          top: calc(100% + 188.6px) !important;
+          left: -48.1% !important;
         }
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-wm-strategy {
@@ -4387,6 +4387,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
             font-size: 63px !important;
             letter-spacing: -0.012em !important;
+          }
+        }
+        /* Desktop-only two-row lock for the product-designer hero.
+           The mobile JSX keeps its existing three-line reading rhythm. */
+        @media (min-width: 901px) {
+          html body #home#home.hero-freelance.hero-pd .headline-desktop > .headline-line {
+            display: block !important;
+            white-space: nowrap !important;
           }
         }
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl-pink {
@@ -5226,7 +5234,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product driven<br /><span className="pd-hl-peach">design engineer</span><br />for AI-native teams</span>
+                          <span className="pd-hl">Product driven <span className="pd-hl-peach">design</span></span>
+                        </span>
+                        <span className="headline-line">
+                          <span className="pd-hl"><span className="pd-hl-peach">engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (

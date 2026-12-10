@@ -124,6 +124,99 @@ export default function ProductDesignerPage() {
             line-height: 1.6 !important;
             letter-spacing: normal !important;
           }
+          /* Quiet heading treatment (Iryna, 2026-12-09): the
+             product-designer page uses the same grey emphasis as
+             the word "work" throughout its major headings. */
+          html body .v2-theme.pd-page section.hw-section h2.hw-h,
+          html body .v2-theme.pd-page section.hw-section h2.hw-h *,
+          html body .v2-theme.pd-page section.fq-section h2.fq-h,
+          html body .v2-theme.pd-page section.fq-section h2.fq-h *,
+          html body .v2-theme.pd-page .tm-quote,
+          html body .v2-theme.pd-page .cf-h,
+          html body .v2-theme.pd-page .cf-h .cf-fix,
+          html body .v2-theme.pd-page .cf-h .cf-mid,
+          html body .v2-theme.pd-page .cf-h .cf-tail {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          html body .v2-theme.pd-page .tm-name {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          html body .v2-theme.pd-page .pd-stories-tagline {
+            font-size: calc(clamp(14px, 1.05vw, 15px) + 2px) !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .pd-stories-tagline {
+              white-space: nowrap !important;
+              width: max-content !important;
+              max-width: none !important;
+              margin-left: auto !important;
+              margin-right: auto !important;
+            }
+          }
+          /* Section eyebrow marker: a short primary-pink divider sits
+             above every section label on this page. */
+          .pd-page .hw-eyebrow::before,
+          .pd-page .fq-eyebrow::before,
+          .pd-page .tm-eyebrow::before,
+          .pd-page .am-eyebrow::before,
+          .pd-page .ac-eyebrow::before,
+          .pd-page .av-eyebrow::before,
+          .pd-page .pk-eyebrow::before,
+          .pd-page .cf-eyebrow::before {
+            content: none !important;
+          }
+          .pd-page .hw-eyebrow,
+          .pd-page .fq-eyebrow,
+          .pd-page .tm-eyebrow,
+          .pd-page .am-eyebrow,
+          .pd-page .ac-eyebrow,
+          .pd-page .av-eyebrow,
+          .pd-page .pk-eyebrow,
+          .pd-page .cf-eyebrow {
+            position: relative;
+          }
+          .pd-page .hw-eyebrow,
+          .pd-page .fq-eyebrow,
+          .pd-page .tm-eyebrow,
+          .pd-page .am-eyebrow,
+          .pd-page .ac-eyebrow,
+          .pd-page .av-eyebrow,
+          .pd-page .pk-eyebrow,
+          .pd-page .cf-eyebrow {
+            border-color: #F9DFDD !important;
+          }
+          .pd-page .hw-step {
+            border-top-color: #F9DFDD !important;
+          }
+          .pd-page .pd-result-card {
+            display: none !important;
+          }
+          @media (min-width: 761px) {
+            .pd-page .pd-cases .ac-card {
+              width: 115% !important;
+              margin-left: -7.5% !important;
+            }
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer::before {
+            content: '';
+            display: block;
+            width: 75%;
+            height: 2px;
+            margin: 0 auto 24px;
+            background: #F9DFDD;
+          }
+          html body .v2-theme.pd-page .cf-h .cf-tail {
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
+          /* Case result stats should match the muted case names beneath
+             each visual, rather than the darker card headlines. */
+          .pd-page .pd-result-phrase {
+            color: #6F675C !important;
+            -webkit-text-fill-color: #6F675C !important;
+          }
           /* Double the spacing over the Process eyebrow on this
              page only (Iryna, 2026-12-09): the component's
              effective top padding is entry-space minus the
@@ -378,6 +471,19 @@ export default function ProductDesignerPage() {
           .pd-page .cf-btn:hover {
             background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
           }
+          /* Shared FAQ pink token for both primary actions. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body .v2-theme.pd-page .cf-btn {
+            background: #F9DFDD !important;
+            border-color: #F9DFDD !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
+          html body .v2-theme.pd-page .cf-btn:hover {
+            background: #F5E0DE !important;
+            border-color: #F5E0DE !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
@@ -392,7 +498,7 @@ export default function ProductDesignerPage() {
 
           {/* The FAQ closing link is cut on this page only
               (fix #16, Iryna 2026-12-09 18:50). */}
-          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>If you asked, <span className="fq-g">I&rsquo;d say:</span></>} />
+          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>Briefly, who I am:</>} />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips

@@ -266,3 +266,20 @@
     padding-top: calc(var(--freelance-heading-size) * .19) !important;
   }
 }
+
+/* Desktop refinement (Iryna, 2026-12-09): slightly smaller hero type,
+   looser tracking, and a 5% smaller portrait. Tablet and mobile retain
+   their established geometry. */
+@media (min-width: 1201px) {
+  #home#home.hero-freelance .hero-statement,
+  #home#home.hero-freelance .hero-name-group .hero-text h1.hero-statement {
+    font-size: clamp(53.865px, 4.84785vw, 68.951px) !important;
+  }
+  #home#home.hero-freelance .headline-desktop,
+  #home#home.hero-freelance .headline-desktop * {
+    letter-spacing: -0.005em !important;
+  }
+  #home#home.hero-freelance .hero-image-container {
+    scale: 0.855 !important;
+  }
+}
