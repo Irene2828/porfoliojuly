@@ -104,7 +104,7 @@ export default function ProductDesignerPage() {
               transform: translateX(-15px) !important;
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
-              transform: translateX(-35px) !important;
+              transform: translateX(-15px) !important;
             }
           }
           /* Accessible dusty-rose hero accents: the pink is darkened
