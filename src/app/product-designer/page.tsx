@@ -458,6 +458,7 @@ export default function ProductDesignerPage() {
             --fq-bg: #F9DFDD;
             --fq-line: #EFCFCD;
             --fq-line-soft: #F5E0DE;
+            background: linear-gradient(to bottom, var(--fq-bg) 0%, #FFFFFF 100%) !important;
           }
           /* About Me centred (Iryna, 2026-12-09): eyebrow chip
              and heading centred; the questions frame is a
