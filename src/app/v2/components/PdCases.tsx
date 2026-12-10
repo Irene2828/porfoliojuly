@@ -173,7 +173,7 @@ export default function PdCases() {
           font-size: 17px;
           font-weight: 500;
           letter-spacing: -0.01em;
-          color: #12110F;
+          color: #6F675C;
           line-height: 1.35;
         }
         .ac-cap-result {
