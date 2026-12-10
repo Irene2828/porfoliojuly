@@ -218,6 +218,8 @@ export default function ProductDesignerPage() {
             .pd-page .pd-cases .ac-card {
               width: 115% !important;
               margin-left: -7.5% !important;
+              transform: scale(1.1) !important;
+              transform-origin: center center !important;
             }
           }
           html body .v2-theme.pd-page footer#contact.cf-footer::before {
