@@ -4522,6 +4522,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            Treatment is unchanged: Newsreader 400, stroke-width 0,
            the fix #14 sizes, tracking and pitch. The class name
            stays historical. */
+        /* Fix #16 (Iryna, 2026-12-09 18:48): the grey moves to
+           the tail of the headline — "Product design engineer"
+           is now all #161617 ink and "for AI-native teams"
+           takes this #8E8C8B grey; the markup moves the
+           .pd-hl-peach span onto the tail phrase. Treatment
+           unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -5082,7 +5088,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
+                          <span className="pd-hl">Product design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5170,7 +5176,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
+                          <span className="pd-hl">Product design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
