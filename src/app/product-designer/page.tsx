@@ -97,11 +97,16 @@ export default function ProductDesignerPage() {
              becomes a neutral light grey. */
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
-          /* Test the primary pink on the first desktop hero headline line. */
+          /* Accessible dusty-rose hero accents: the pink is darkened
+             enough to remain readable on the white hero ground. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:nth-child(2) .pd-hl {
+            color: #A24F5A !important;
+            -webkit-text-fill-color: #A24F5A !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl .pd-hl-peach {
-            color: #F9DFDD !important;
-            -webkit-text-fill-color: #F9DFDD !important;
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
           }
           /* Head block left-aligned again (Iryna, 2026-12-09):
              eyebrow chip, heading and intro line back to the
