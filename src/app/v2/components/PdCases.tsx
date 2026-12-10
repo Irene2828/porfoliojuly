@@ -124,7 +124,7 @@ export default function PdCases() {
         @media (min-width: 1101px) {
           .ac-section { padding-bottom: calc(230px - 8vw); }
         }
-        .ac-eyebrow-row { text-align: center; padding-top: 60px; }
+        .ac-eyebrow-row { text-align: center; padding-top: 120px; }
         .ac-eyebrow {
           display: inline-flex; align-items: center;
           margin: 0 0 36px; padding: 4px 10px;
@@ -235,7 +235,7 @@ export default function PdCases() {
           .ac-track { animation: none; }
         }
         @media (max-width: 760px) {
-          .ac-eyebrow-row { padding-top: 52px; }
+          .ac-eyebrow-row { padding-top: 104px; }
           .ac-section { padding-bottom: 0; }
           .ac-stage { aspect-ratio: auto; }
           .ac-track {
