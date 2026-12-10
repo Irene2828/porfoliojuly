@@ -139,6 +139,54 @@ export default function ProductDesignerPage() {
             background: #FFFFFF !important;
             color: #121316 !important;
           }
+          /* PD contact — one centred column (Iryna, 2026-12-09):
+             headline, chip, intro and form stack in a single
+             680px column on this page only; the homepage footer
+             keeps its two columns. Form labels stay left inside
+             the centred 560px form column. */
+          .pd-page .cf-cols {
+            flex-direction: column !important;
+            align-items: center !important;
+            gap: 44px !important;
+            width: min(680px, 100%) !important;
+            max-width: 680px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            text-align: center !important;
+          }
+          @media (min-width: 1700px) {
+            .pd-page .cf-cols { width: min(680px, calc(100% - 64px)) !important; }
+          }
+          .pd-page .cf-left,
+          .pd-page .cf-right {
+            flex: none !important;
+            width: 100% !important;
+          }
+          .pd-page .cf-right { padding-top: 0 !important; }
+          .pd-page .cf-h { text-align: center !important; }
+          .pd-page .cf-h .cf-fix {
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+          .pd-page .cf-eyebrow { margin-top: 0 !important; }
+          .pd-page .cf-intro {
+            max-width: 560px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
+          .pd-page .cf-form {
+            max-width: 560px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            text-align: left !important;
+          }
+          .pd-page .cf-status { text-align: center !important; }
+          .pd-page .cf-bottom {
+            width: min(680px, 100%) !important;
+            max-width: 680px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
           .pd-page .cf-h {
             color: #121316 !important;
             -webkit-text-fill-color: #121316 !important;
