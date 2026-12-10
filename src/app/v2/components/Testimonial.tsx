@@ -1,4 +1,4 @@
-export default function Testimonial() {
+export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: string }) {
   return (
     <section className="tm-section" aria-label="Client testimonial" data-reveal="fade">
       <style>{`
@@ -79,7 +79,7 @@ export default function Testimonial() {
         }
       `}</style>
       <div className="tm-wrap">
-        <span className="tm-eyebrow">Testimonial</span>
+        <span className="tm-eyebrow">{eyebrow}</span>
         <div className="tm-mark" aria-hidden="true">&ldquo;</div>
         <blockquote className="tm-quote">
           What sets her apart is her ability to go beyond what&rsquo;s asked, anticipate needs, and offer thoughtful solutions.
