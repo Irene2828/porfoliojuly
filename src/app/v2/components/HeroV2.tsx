@@ -4516,6 +4516,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.012) 47%,
             rgba(255, 255, 255, 0) 58%);
         }
+        .pd-hero-scroll-copy {
+          position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+          z-index: 3; white-space: nowrap; color: #ffffff; font-size: 12px;
+          letter-spacing: 0.02em; text-shadow: 0 1px 8px rgba(0,0,0,0.45); pointer-events: none;
+        }
         .pd-hero-fade-bottom {
           position: absolute;
           inset: 0;
@@ -5556,6 +5561,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
+          <div className="pd-hero-scroll-copy">keep scrolling while I keep building... ;)</div>
         </div>
       ) : null}
       <div className="hero-bottom-hairline-line"></div>
