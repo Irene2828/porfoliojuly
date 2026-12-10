@@ -4461,33 +4461,31 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.35) 10%,
             rgba(255, 255, 255, 0) 20%);
         }
-        /* PD hero CTA (Iryna, 2026-12-09): silver grey with a white
-           gradient instead of pink — a light silver ramp at the same
-           315deg angle, hover shifted one step lighter the same way
-           the old peach hover related to its rest. The shared
-           beige-to-peach rules above are untouched, so every other
-           page keeps the site gradient. Size, shape and the dark
-           label are unchanged. */
+        /* PD hero CTA. Fix #20 (Iryna, 2026-12-09 20:05): the
+           silver-white ramp (fixes #17/#18) is replaced by the
+           hibiscus flower colour #f37f5d sampled from the hero
+           video frames in fix #19, built exactly like the
+           previous pink treatment: rest #f37f5d to its lighter
+           tint #f79471 at the same 315deg angle, hover shifted
+           lighter in the same relation (#f68c6a to #f9a27f),
+           and a 1px border one step deeper than the base
+           (#e1613c). The shared beige-to-peach rules above are
+           untouched, so every other page keeps the site
+           gradient. Size, shape and the dark label are
+           unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          /* Fix #18 (Iryna, 2026-12-09 19:53): the ramp's dark
-             stop read too dark — the whole pill now sits in the
-             light silver-white family (#e4e4e7 to #f7f7f8), the
-             same subtle 315deg ramp, hover shifted lighter in
-             the same relation as before. */
-          background: linear-gradient(315deg, #e4e4e7 0%, #f7f7f8 100%) !important;
-          /* A subtle 1px border one step deeper than the
-             gradient's dark stop (#cdccd4 against #e4e4e7) so the
-             pill's edge reads against the white hero ground. The
-             pill already carries a 1px border (the freelance rule's
-             rgba(0,0,0,0.06)) under border-box sizing, so only the
-             colour changes and the outer geometry does not move. */
-          border: 1px solid #cdccd4 !important;
+          background: linear-gradient(315deg, #f37f5d 0%, #f79471 100%) !important;
+          /* The pill already carries a 1px border (the freelance
+             rule's rgba(0,0,0,0.06)) under border-box sizing, so
+             only the colour changes and the outer geometry does
+             not move. */
+          border: 1px solid #e1613c !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #f1f1f4 0%, #ffffff 100%) !important;
-          border-color: #cdccd4 !important;
+          background: linear-gradient(315deg, #f68c6a 0%, #f9a27f 100%) !important;
+          border-color: #e1613c !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -4496,54 +4494,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-freelance.hero-pd .hero-image-wrapper {
           display: none !important;
         }
-        /* Ink on white: the headline takes the testimonial quote's
-           ink, #161617 (measured from .tm-quote, 2026-12-09).
-           Fix #18 (Iryna, 2026-12-09 19:53): the black is 20%
-           less black — lightened 20% toward white, #161617 to
-           #454546. Only the black spans move; the grey tail
-           (#8E8C8B) is unchanged. */
+        /* Ink on white. Fix #20 (Iryna, 2026-12-09 20:05): the
+           headline's black is the #161617 ink at 80% opacity —
+           rgba(22,22,23,0.8), which computes to rgb(69,69,69)
+           on the white hero ground. It covers "Intent-driven"
+           and the tail "for AI-native teams"; "design engineer"
+           takes the #8E8C8B grey at the colour rule below. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: #454546 !important;
-          -webkit-text-fill-color: #454546 !important;
-          -webkit-text-stroke-color: #454546 !important;
-        }
-        /* Fix #19 (Iryna, 2026-12-09 19:57): a thin underline
-           under "design engineer" in the hibiscus colour
-           sampled from the hero video frames (#f37f5d, the
-           cross-frame median of the saturated petal pixels),
-           drawn with the same hand-drawn ::after treatment as
-           the homepage headline's "yours." underline: relative
-           inline-block host, 2px curved stroke at -0.12em,
-           1.5px at <=900px. The nested span is pinned to the
-           headline's Newsreader 400 like the tail span (the
-           fix #12 trap). */
-        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under {
-          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
-          font-style: normal !important;
-          font-weight: 400 !important;
-          -webkit-text-stroke-width: 0px !important;
-          position: relative !important;
-          display: inline-block !important;
-        }
-        html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under::after {
-          content: '';
-          position: absolute;
-          left: 7%;
-          right: 1%;
-          bottom: -0.12em;
-          height: 0.08em;
-          border-top: 2px solid #f37f5d;
-          border-radius: 50%;
-          opacity: 0.9;
-          transform: rotate(-3deg);
-          transform-origin: left center;
-          pointer-events: none;
-        }
-        @media (max-width: 900px) {
-          html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-under::after {
-            bottom: -0.14em;
-            border-top-width: 1.5px;
-          }
+          color: rgba(22, 22, 23, 0.8) !important;
+          -webkit-text-fill-color: rgba(22, 22, 23, 0.8) !important;
+          -webkit-text-stroke-color: rgba(22, 22, 23, 0.8) !important;
         }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
@@ -4595,6 +4555,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            AI-native teams"; the colour split is unchanged
            ("Intent-driven design engineer" in the #161617 ink,
            the tail in this grey). */
+        /* Fix #20 (Iryna, 2026-12-09 20:05): the grey moves
+           back onto the key words — "design engineer" takes
+           this #8E8C8B (the markup moves the .pd-hl-peach span
+           back onto it) and the tail returns to the headline
+           ink, now rgba(22,22,23,0.8). The fix #19 hibiscus
+           underline under "design engineer" is removed
+           entirely; the flower colour moves to the CTA. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -5161,7 +5128,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven <span className="pd-hl-under">design engineer</span> <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5249,7 +5216,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven <span className="pd-hl-under">design engineer</span> <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5350,12 +5317,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners whose hands are full running the business. From business problem to designed and built solution, end-to-end.</span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution, end-to-end.</span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From business problem to designed and built solution, end-to-end.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From problem to solution, end-to-end.</span>
                         </span>
                       </span>
                     </>
