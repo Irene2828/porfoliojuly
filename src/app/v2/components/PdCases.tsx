@@ -4,8 +4,8 @@ import { useEffect, useRef } from 'react';
 
 /* Cases section for the Product Designer page (chart row 45,
    2026-12-09): the homepage cases design — same eyebrow,
-   stage, cards and captions — with THREE cases, one result card
-   under each case, and a
+   stage, cards and captions — with THREE cases, one result
+   headline above each visual, and a
    "Read case study" link under each one that opens the full case
    page (no modal on this page). The homepage keeps its two-card
    modal version in ArcCarousel, untouched. */
@@ -182,12 +182,18 @@ export default function PdCases() {
           line-height: 1.45;
           color: #6F675C;
         }
-        /* Result card under the silver-grey text, above the link
-           (Iryna, 2026-12-09): the old top proof strip moved into
-           each case, one result per project. */
+        /* Result headline right above the visual (Iryna,
+           2026-12-09): one result per project, same centred
+           measure as the caption below the visual. Reserved
+           height keeps the three visuals top-aligned even when
+           a headline wraps to fewer lines. */
         .pd-result-card {
-          margin-top: 18px;
-          padding-top: 16px;
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+          width: min(340px, 23.6vw);
+          margin: 0 0 18px;
+          text-align: center;
         }
         .pd-result-phrase {
           min-height: 2.5em;
@@ -196,6 +202,9 @@ export default function PdCases() {
           letter-spacing: -0.015em;
           line-height: 1.25;
           color: #12110F;
+        }
+        @media (min-width: 761px) and (max-width: 1100px) {
+          .pd-result-phrase { min-height: 3.75em; }
         }
         /* Read-case-study link under each case (chart row 45): drawn
            read icon + the site's drawn arrow only, no text label
@@ -242,6 +251,12 @@ export default function PdCases() {
             position: static;
             width: min(240px, 72vw);
           }
+          .pd-result-card {
+            left: auto;
+            transform: none;
+            width: auto;
+            margin: 0 -24px 16px;
+          }
           .pd-result-phrase { min-height: 0; }
           .ac-cap {
             left: auto;
@@ -256,15 +271,15 @@ export default function PdCases() {
         <div className="ac-track">
           {ANGLES.map((deg, i) => (
             <div key={deg} className="ac-slot" style={slotStyle(deg)}>
+              <div className="pd-result-card">
+                <div className="pd-result-phrase">{CARDS[i].resultHeadline}</div>
+              </div>
               <div className="ac-card">
                 <TrioVideo src={CARDS[i].src} poster={CARDS[i].poster} />
               </div>
               <div className="ac-cap">
                 <div className="ac-cap-name">{CARDS[i].name}</div>
                 <div className="ac-cap-result">{CARDS[i].result}</div>
-                <div className="pd-result-card">
-                  <div className="pd-result-phrase">{CARDS[i].resultHeadline}</div>
-                </div>
                 <a className="pd-case-link" href={CARDS[i].href} aria-label={CARDS[i].ariaLabel}>
                   <ReadIcon />
                   <ArrowIcon />

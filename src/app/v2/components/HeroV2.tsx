@@ -5226,7 +5226,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
+                          <span className="pd-hl">0-1 <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5314,7 +5314,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Intent-driven <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
+                          <span className="pd-hl">0-1 <span className="pd-hl-peach">design engineer</span> for AI-native teams</span>
                         </span>
                       </>
                     ) : isFreelance ? (
