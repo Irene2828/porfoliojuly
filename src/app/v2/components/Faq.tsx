@@ -34,7 +34,7 @@ const FAQS = [
    its own set (the Product Designer page passes a team-facing set,
    chart row 46, 2026-12-09) — design and placement are the
    component's, identical either way. */
-export default function Faq({ faqs = FAQS }: { faqs?: typeof FAQS }) {
+export default function Faq({ faqs = FAQS, hideFootLink = false }: { faqs?: typeof FAQS; hideFootLink?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -182,11 +182,16 @@ export default function Faq({ faqs = FAQS }: { faqs?: typeof FAQS }) {
           <div className="fq-hatch" aria-hidden="true" />
         </div>
 
-        <div className="fq-foot">
-          <a className="fq-side" href="#contact-form">
-            Ask me a question <span aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
-          </a>
-        </div>
+        {/* The closing "Ask me a question" link is cut on the
+            Product Designer page only (fix #16, Iryna 2026-12-09
+            18:50); the homepage keeps it. */}
+        {!hideFootLink && (
+          <div className="fq-foot">
+            <a className="fq-side" href="#contact-form">
+              Ask me a question <span aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );
