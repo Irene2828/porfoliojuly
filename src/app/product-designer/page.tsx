@@ -97,6 +97,12 @@ export default function ProductDesignerPage() {
              becomes a neutral light grey. */
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
+          /* Test the primary pink on the first desktop hero headline line. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl .pd-hl-peach {
+            color: #F9DFDD !important;
+            -webkit-text-fill-color: #F9DFDD !important;
+          }
           /* Head block left-aligned again (Iryna, 2026-12-09):
              eyebrow chip, heading and intro line back to the
              left, like the step columns. */
