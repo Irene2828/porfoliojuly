@@ -149,6 +149,34 @@ export default function ProductDesignerPage() {
             color: #8E8C8B !important;
             -webkit-text-fill-color: #8E8C8B !important;
           }
+          /* Fix #16 (Iryna, 2026-12-09 18:51): the middle of the
+             PD footer headline — "close the gap between design
+             intention and a live product" — takes the silver grey
+             #8E8C8B; the tail "I'd love to talk." returns to black
+             ink #161617 on its own line, with the air above it
+             doubled against the old <br/> spacing. Measured on
+             the built page (ink rows, before → after): the old
+             ink-to-ink gap between the last sentence line and
+             the tail was 4px at 390 (29.94px font) and 6px at
+             1440 (39.44px font); the margins below add exactly
+             one more gap at each width — 0.134em ≈ +4.0px in
+             the mobile band, 0.127em ≈ +5.0px at ≥821px (the
+             block tail's line box sits ~1px lower than the old
+             inline tail's did, so 5px of margin lands the
+             rendered doubling there). */
+          .pd-page .cf-h .cf-mid {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          .pd-page .cf-h .cf-tail {
+            display: block;
+            color: #161617 !important;
+            -webkit-text-fill-color: #161617 !important;
+            margin-top: 0.134em;
+          }
+          @media (min-width: 821px) {
+            .pd-page .cf-h .cf-tail { margin-top: 0.127em; }
+          }
           .pd-page .cf-eyebrow {
             border-color: rgba(18, 19, 22, 0.30) !important;
             color: #55565A !important;
@@ -227,7 +255,9 @@ export default function ProductDesignerPage() {
 
           <HowIWork steps={PD_STEPS} intro={PD_INTRO} />
 
-          <Faq faqs={PD_FAQS} />
+          {/* The FAQ closing link is cut on this page only
+              (fix #16, Iryna 2026-12-09 18:50). */}
+          <Faq faqs={PD_FAQS} hideFootLink />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips
