@@ -10,8 +10,9 @@ import { stories } from '../../about/storiesData';
    (src/app/about/storiesData.ts), same behaviour: tap opens the
    story popover, chips glide/swap like the hero watermark words,
    reduced motion rests. The section keeps the .am-section shell so
-   this page's scoped treatment stands: matte-black ground, the
-   ABOUT ME eyebrow chip and the doubled top padding (page.tsx).
+   this page's scoped treatment stands: matte-black ground and the
+   doubled top padding (page.tsx). The ABOUT ME eyebrow chip was
+   cut on this page only (fix #16, Iryna 2026-12-09 18:50).
    Everything here is scoped under .pd-stories; /about and the
    homepage AboutMe are untouched. */
 export default function PdAbout() {
@@ -64,7 +65,18 @@ export default function PdAbout() {
         const target = homes[(i + cycle) % items.length];
         const home = homes[i];
         if (!target || !home) return;
-        item.style.transform = `translate(${target.x - home.x}px, ${target.y - home.y}px)`;
+        let dx = target.x - home.x;
+        /* Fix #16 containment: a chip wider than the chip that
+           owns its target anchor would overshoot the field's
+           edge by the width difference mid-glide, so the glide
+           is clamped — every chip stays fully inside the field
+           at any width. */
+        const chip = item.querySelector<HTMLElement>('.pd-story-chip');
+        if (chip) {
+          const chipLeft = home.x + chip.offsetLeft;
+          dx = Math.max(-chipLeft, Math.min(dx, wrap.clientWidth - chipLeft - chip.offsetWidth));
+        }
+        item.style.transform = `translate(${dx}px, ${target.y - home.y}px)`;
       });
     };
     const measure = () => {
@@ -284,6 +296,19 @@ export default function PdAbout() {
             flex-direction: column;
             align-items: center;
           }
+          /* Fix #16 containment (Iryna, 2026-12-09 18:50, her
+             screenshot): the desktop anchor offsets (the top /
+             left / right percentages on the item classes) were
+             never reset in this block, so as relative offsets
+             they shoved the in-flow items sideways — item-5's
+             left: 48% pushed its chip, "The spider web", off the
+             right screen edge. In flow the anchors are inert:
+             position comes from the column layout and the
+             per-chip align-self stagger below. */
+          .pd-story-item-0, .pd-story-item-1,
+          .pd-story-item-4, .pd-story-item-5 {
+            top: auto; left: auto; right: auto;
+          }
           .pd-story-item-0 .pd-story-chip { align-self: flex-start; margin-left: 6%; }
           .pd-story-item-1 .pd-story-chip { align-self: flex-end; margin-right: 6%; }
           .pd-story-item-4 .pd-story-chip { align-self: flex-start; margin-left: 8%; }
@@ -306,7 +331,6 @@ export default function PdAbout() {
         }
       `}</style>
       <div className="am-wrap">
-        <p className="am-eyebrow">About me</p>
         <div ref={containerRef}>
           <p className="pd-stories-tagline">
             Tap any chip below to read more short stories that made me - me.
