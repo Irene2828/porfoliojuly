@@ -211,6 +211,22 @@ export default function ProductDesignerPage() {
             color: rgba(18, 19, 22, 0.8) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
           }
+          html body .v2-theme.pd-page .cf-h .cf-fix {
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
+          html body .v2-theme.pd-page .cf-h .cf-mid {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          html body .v2-theme.pd-page .cf-h .cf-tail-muted {
+            color: #8E8C8B !important;
+            -webkit-text-fill-color: #8E8C8B !important;
+          }
+          html body .v2-theme.pd-page .cf-h .cf-tail-ink {
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
           /* Case result stats should match the muted case names beneath
              each visual, rather than the darker card headlines. */
           .pd-page .pd-result-phrase {
