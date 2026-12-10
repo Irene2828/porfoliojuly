@@ -37,6 +37,8 @@ export default function HomePage() {
         <style>{`
           html body .portfolio-home:not(.pd-page) #home#home .hero-statement,
           html body .portfolio-home:not(.pd-page) #home#home .hero-statement *,
+          html body .portfolio-home:not(.pd-page) .pk-h,
+          html body .portfolio-home:not(.pd-page) .av-h,
           html body .portfolio-home:not(.pd-page) .hw-h,
           html body .portfolio-home:not(.pd-page) .fq-h,
           html body .portfolio-home:not(.pd-page) .tm-quote,
