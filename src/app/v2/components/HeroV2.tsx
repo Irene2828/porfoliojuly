@@ -4460,19 +4460,24 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            label are unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #cfcfd3 0%, #f4f4f5 100%) !important;
+          /* Fix #18 (Iryna, 2026-12-09 19:53): the ramp's dark
+             stop read too dark — the whole pill now sits in the
+             light silver-white family (#e4e4e7 to #f7f7f8), the
+             same subtle 315deg ramp, hover shifted lighter in
+             the same relation as before. */
+          background: linear-gradient(315deg, #e4e4e7 0%, #f7f7f8 100%) !important;
           /* A subtle 1px border one step deeper than the
-             gradient's dark stop (#b8b8c0 against #cfcfd3) so the
+             gradient's dark stop (#cdccd4 against #e4e4e7) so the
              pill's edge reads against the white hero ground. The
              pill already carries a 1px border (the freelance rule's
              rgba(0,0,0,0.06)) under border-box sizing, so only the
              colour changes and the outer geometry does not move. */
-          border: 1px solid #b8b8c0 !important;
+          border: 1px solid #cdccd4 !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #dcdce0 0%, #ffffff 100%) !important;
-          border-color: #b8b8c0 !important;
+          background: linear-gradient(315deg, #f1f1f4 0%, #ffffff 100%) !important;
+          border-color: #cdccd4 !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -4482,11 +4487,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           display: none !important;
         }
         /* Ink on white: the headline takes the testimonial quote's
-           ink, #161617 (measured from .tm-quote, 2026-12-09). */
+           ink, #161617 (measured from .tm-quote, 2026-12-09).
+           Fix #18 (Iryna, 2026-12-09 19:53): the black is 20%
+           less black — lightened 20% toward white, #161617 to
+           #454546. Only the black spans move; the grey tail
+           (#8E8C8B) is unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: #161617 !important;
-          -webkit-text-fill-color: #161617 !important;
-          -webkit-text-stroke-color: #161617 !important;
+          color: #454546 !important;
+          -webkit-text-fill-color: #454546 !important;
+          -webkit-text-stroke-color: #454546 !important;
         }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
