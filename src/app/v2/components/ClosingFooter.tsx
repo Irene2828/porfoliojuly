@@ -325,14 +325,13 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
                    weight and line-height: the .cf-h/.cf-fix
                    treatment is untouched. */
                 /* Fix #16 (Iryna, 2026-12-09 18:51): the grey moves
-                   into the middle of the sentence — "close the gap
-                   between design intention and a live product"
-                   takes the silver grey (.cf-mid, #8E8C8B under
-                   .pd-page) while "Need someone to" and "in your
-                   team?" keep the dark ink; and the tail returns
+                   into the middle of the sentence — "someone to
+                   ship design intent" takes the silver grey
+                   (.cf-mid, #8E8C8B under .pd-page) while "Need"
+                   and "?" keep the dark ink; and the tail returns
                    to black on its own line with doubled air above
                    it (.cf-tail under .pd-page in page.tsx). */
-                <span className="cf-fix">Need <span className="cf-mid">someone to close the gap between design intention and a live product</span> in your team?<span className="cf-tail">Let&rsquo;s talk.</span></span>
+                <span className="cf-fix">Need <span className="cf-mid">someone to ship design intent</span>?<span className="cf-tail">Let&rsquo;s talk.</span></span>
               ) : (
                 <>
                   <span className="cf-peach">Stop envisioning</span> <span className="cf-q">how your website or automation should look.</span>
