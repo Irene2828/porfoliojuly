@@ -4279,6 +4279,18 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: -0.09342px !important;
           }
         }
+
+        /* Fast polish batch 3 (Iryna, 2026-12-09): end-to-end never
+           hyphen-splits; desktop hero text+buttons 5% left. */
+        .hero-endtoend { white-space: nowrap !important; }
+        @media (min-width: 1201px) and (max-width: 1699px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text,
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-ctas { translate: calc(110px - 5vw) 0 !important; }
+        }
+        @media (min-width: 1700px) {
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-text,
+          html body #home#home.hero-freelance:not(.hero-pd) .hero-ctas { translate: -5vw 0 !important; }
+        }
       `}</style>
       {/* Product Designer headline treatment (chart row 45): the title
           was first set in the homepage hero's serif (fix #3), then
@@ -5390,12 +5402,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     <>
                       <span className="hero-body-desktop">
                         <span className="hero-body-row hero-body-light" style={{ fontWeight: 400 }}>
-                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution,<br />end-to-end.</span>
+                          <span className="hero-body-lead">For owners whose hands are full running the business. From problem to solution,<br /><span className="hero-endtoend">end-to-end.</span></span>
                         </span>
                       </span>
                       <span className="hero-body-mobile">
                         <span className="hero-body-mobile-text hero-body-light">
-                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From problem to solution, end-to-end.</span>
+                          <span className="hero-body-mobile-row hero-body-lead">For owners whose hands are full running the business. From problem to solution, <span className="hero-endtoend">end-to-end.</span></span>
                         </span>
                       </span>
                     </>
