@@ -26,7 +26,6 @@ const CARDS = [
     name: 'R. Guertin & Associés',
     result: 'Calls every day from new clients — sometimes three a day.',
     resultHeadline: 'Trust carried over — calls every day',
-    resultLabel: 'Isabelle Guertin',
     href: '/cases/isabelle-guertin',
     ariaLabel: 'Read the Isabelle Guertin case study',
   },
@@ -36,7 +35,6 @@ const CARDS = [
     name: 'Terry Fox Foundation',
     result: 'Hours of repetitive work became custom posters in seconds.',
     resultHeadline: 'Design locked in — posters in seconds',
-    resultLabel: 'Terry Fox Foundation',
     href: '/cases/terry-fox-foundation',
     ariaLabel: 'Read the Terry Fox Foundation case study',
   },
@@ -46,7 +44,6 @@ const CARDS = [
     name: 'BuyUkrainian.ca',
     result: 'Live today — the community feeds it, one person operates it.',
     resultHeadline: 'One map for a whole community — live and growing',
-    resultLabel: 'BuyUkrainian.ca',
     href: '/cases/buyukrainian',
     ariaLabel: 'Read the BuyUkrainian case study',
   },
@@ -122,10 +119,10 @@ export default function PdCases() {
           -webkit-font-smoothing: antialiased;
         }
         @media (min-width: 761px) and (max-width: 1100px) {
-          .ac-section { padding-bottom: 172px; }
+          .ac-section { padding-bottom: 145px; }
         }
         @media (min-width: 1101px) {
-          .ac-section { padding-bottom: 96px; }
+          .ac-section { padding-bottom: 69px; }
         }
         .ac-eyebrow-row { text-align: center; padding-top: 60px; }
         .ac-eyebrow {
@@ -200,12 +197,6 @@ export default function PdCases() {
           line-height: 1.25;
           color: #12110F;
         }
-        .pd-result-label {
-          margin-top: 7px;
-          font-size: 13.5px;
-          line-height: 1.5;
-          color: #6F675C;
-        }
         /* Read-case-study link under each case (chart row 45): drawn
            read icon + the site's drawn arrow, quiet text-link
            treatment, underline only on hover/focus. */
@@ -276,7 +267,6 @@ export default function PdCases() {
                 <div className="ac-cap-result">{CARDS[i].result}</div>
                 <div className="pd-result-card">
                   <div className="pd-result-phrase">{CARDS[i].resultHeadline}</div>
-                  <div className="pd-result-label">{CARDS[i].resultLabel}</div>
                 </div>
                 <a className="pd-case-link" href={CARDS[i].href} aria-label={CARDS[i].ariaLabel}>
                   <ReadIcon />
