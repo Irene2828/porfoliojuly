@@ -530,15 +530,12 @@ export default function ProductDesignerPage() {
           }
           .pd-page .cf-h,
           .pd-page .cf-h .cf-fix,
+          .pd-page .cf-h .cf-mid,
           .pd-page .cf-h .cf-tail,
+          .pd-page .cf-h .cf-tail-muted,
           .pd-page .cf-h .cf-tail-ink {
             color: rgba(244, 241, 236, 0.8) !important;
             -webkit-text-fill-color: rgba(244, 241, 236, 0.8) !important;
-          }
-          .pd-page .cf-h .cf-mid,
-          .pd-page .cf-h .cf-tail-muted {
-            color: #8E8C8B !important;
-            -webkit-text-fill-color: #8E8C8B !important;
           }
           .pd-page .cf-field label { color: #C9C7C2 !important; }
           .pd-page .cf-field input,
@@ -563,6 +560,15 @@ export default function ProductDesignerPage() {
           }
           .pd-page .cf-li { color: #8A8883 !important; }
           .pd-page .cf-li:hover { color: #C9C7C2 !important; }
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-mid,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-muted,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
+            color: rgba(244, 241, 236, 0.8) !important;
+            -webkit-text-fill-color: rgba(244, 241, 236, 0.8) !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
