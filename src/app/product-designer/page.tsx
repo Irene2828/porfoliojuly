@@ -646,6 +646,12 @@ export default function ProductDesignerPage() {
             line-height: 1 !important;
             letter-spacing: -0.005em !important;
           }
+          @media (max-width: 760px) {
+            .pd-page .pd-cases .ac-card {
+              width: 128% !important;
+              margin-left: -14% !important;
+            }
+          }
         `}</style>
         <Header />
         <main id="main-content">
