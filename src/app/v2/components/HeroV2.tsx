@@ -4171,28 +4171,35 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            spans rendered in that band from -0.020em (the
            responsive file's value) to -0.015em. The 821+ bands
            are untouched. */
+        /* +0.005em in every band (Iryna, 2026-12-10: headline read
+           too tight against the testimonial quote's spacing; the
+           quote inherits body tracking -0.011em, already tighter
+           than the hero in every band, so the step loosens toward
+           her read rather than copying the ratio literally):
+           >=1201 -0.007 -> -0.002em, 821-1200 -0.010 -> -0.005em,
+           mobile +0.010 -> +0.015em, 601-820 -0.015 -> -0.010em. */
         @media (min-width: 1201px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.007em !important;
+            letter-spacing: -0.002em !important;
           }
         }
         @media (min-width: 821px) and (max-width: 1200px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.010em !important;
+            letter-spacing: -0.005em !important;
           }
         }
         @media (max-width: 820px) {
           #home#home.hero-freelance .hero-text .headline-mobile,
           #home#home.hero-freelance .hero-text .headline-mobile * {
-            letter-spacing: 0.01em !important;
+            letter-spacing: 0.015em !important;
           }
         }
         @media (min-width: 601px) and (max-width: 820px) {
           #home#home.hero-freelance .hero-text .headline-desktop,
           #home#home.hero-freelance .hero-text .headline-desktop * {
-            letter-spacing: -0.015em !important;
+            letter-spacing: -0.010em !important;
           }
         }
         /* Hero body takes the testimonial body's size + spacing
