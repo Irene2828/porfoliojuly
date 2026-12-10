@@ -342,11 +342,11 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
             </h2>
           </div>
           <div className="cf-right">
-            {/* Eyebrow renamed on /product-designer only
-                (fix #16, Iryna 2026-12-09 18:51): "CONTACT ME";
+            {/* Eyebrow cut on /product-designer only
+                (Iryna, 2026-12-09): no "CONTACT ME" chip there;
                 every other footer keeps "CONTACT" (the chip's
                 uppercase treatment comes from .cf-eyebrow). */}
-            <span className="cf-eyebrow">{pdVariant ? 'Contact me' : 'Contact'}</span>
+            {!pdVariant && <span className="cf-eyebrow">Contact</span>}
             {/* The peach label is cut on /product-designer only
                 (fix #15, Iryna 2026-12-09 17:41); every other
                 footer keeps it. */}
@@ -355,9 +355,13 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
                 SEND YOUR PROBLEM MY WAY <span className="cf-arr" aria-hidden="true">&darr;</span>
               </div>
             )}
-            <p className="cf-intro">
-              Tell me what you need built or fixed. I read and reply to every message myself.
-            </p>
+            {/* Intro cut on /product-designer only
+                (Iryna, 2026-12-09); every other footer keeps it. */}
+            {!pdVariant && (
+              <p className="cf-intro">
+                Tell me what you need built or fixed. I read and reply to every message myself.
+              </p>
+            )}
             <form className="cf-form" id="contact-form" onSubmit={handleSubmit}>
               <div className="cf-field">
                 <label htmlFor="cf-name">YOUR NAME</label>
