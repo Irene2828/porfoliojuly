@@ -49,6 +49,19 @@ const CARDS = [
   },
 ];
 
+/* Fourth case (Iryna, 2026-12-09): the Netflix discovery concept,
+   centred under the three shipped cases. Honest label — concept
+   prototype, not client work. Visual and copy reuse the Build Lab
+   "Reducing decision fatigue" concept (src/app/lab/page.tsx). */
+const FOURTH = {
+  src: '/lab/decision-fatigue.mp4',
+  poster: '/lab/decision-fatigue-poster.jpg',
+  name: 'Netflix discovery — concept prototype',
+  result: 'Intent-driven AI discovery — start from tonight’s mood, not the catalogue.',
+  href: '/cases/netflix-discovery',
+  ariaLabel: 'Read the Netflix discovery concept case study',
+};
+
 function slotStyle(deg: number) {
   const th = (deg * Math.PI) / 180;
   const x = STAGE_W / 2 + R * Math.sin(th);
@@ -227,6 +240,16 @@ export default function PdCases() {
           outline: 2px solid #8E8C8B;
           outline-offset: 3px;
         }
+        /* Fourth case centred under the trio: same card and caption
+           language, in normal flow below the stage. The top margin
+           clears the trio captions, which overflow the stage into
+           the section's bottom padding zone. */
+        .pd-fourth {
+          width: min(240px, 72vw);
+          margin: clamp(130px, 12.5vw, 180px) auto 0;
+          text-align: center;
+        }
+        .pd-fourth .ac-cap { width: min(340px, 86vw); }
         @keyframes acDrift {
           from { transform: translateX(0); }
           to { transform: translateX(-12px); }
@@ -264,6 +287,8 @@ export default function PdCases() {
             width: auto;
             margin: 16px -24px 0;
           }
+          .pd-fourth { margin-top: 96px; padding-bottom: 48px; }
+          .pd-fourth .ac-cap { width: auto; margin: 16px -24px 0; }
         }
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
@@ -287,6 +312,19 @@ export default function PdCases() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+      <div className="pd-fourth">
+        <div className="ac-card">
+          <TrioVideo src={FOURTH.src} poster={FOURTH.poster} />
+        </div>
+        <div className="ac-cap">
+          <div className="ac-cap-name">{FOURTH.name}</div>
+          <div className="ac-cap-result">{FOURTH.result}</div>
+          <a className="pd-case-link" href={FOURTH.href} aria-label={FOURTH.ariaLabel}>
+            <ReadIcon />
+            <ArrowIcon />
+          </a>
         </div>
       </div>
     </section>
