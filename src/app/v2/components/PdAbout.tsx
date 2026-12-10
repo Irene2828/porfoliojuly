@@ -133,7 +133,7 @@ export default function PdAbout() {
           color: #C9C7C2;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
-          padding: clamp(20px, 3vw, 44px) 0 clamp(144px, 16vw, 220px);
+          padding: clamp(20px, 3vw, 44px) 0 clamp(72px, 8vw, 110px);
         }
         @media (max-width: 900px) {
           .pd-stories { padding-bottom: 72px; }

@@ -5176,17 +5176,17 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
 
         /* Fast polish 2026-12-09 (Iryna): PD hero headline,
-           subline and buttons 5% right on desktop. Mirrors the
-           mainpage 5%-left shift: PD keeps its 110px inner-frame
-           offset below 1700 and gains 5vw on top; at 1700+ the
-           shift is a plain 5vw. Mainpage and mobile untouched. */
+           subline and buttons 10% left from the previous +5vw
+           position on desktop (net -5vw): PD keeps its 110px
+           inner-frame offset below 1700 minus 5vw; at 1700+
+           the shift is a plain -5vw. Mainpage/mobile untouched. */
         @media (min-width: 1201px) and (max-width: 1699px) {
           html body #home#home.hero-freelance.hero-pd .hero-text,
-          html body #home#home.hero-freelance.hero-pd .hero-ctas { translate: calc(110px + 5vw) 0 !important; }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas { translate: calc(110px - 5vw) 0 !important; }
         }
         @media (min-width: 1700px) {
           html body #home#home.hero-freelance.hero-pd .hero-text,
-          html body #home#home.hero-freelance.hero-pd .hero-ctas { translate: 5vw 0 !important; }
+          html body #home#home.hero-freelance.hero-pd .hero-ctas { translate: -5vw 0 !important; }
         }
       `}</style>
 
