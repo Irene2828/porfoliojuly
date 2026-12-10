@@ -3108,8 +3108,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                scaled by x1.0782 (7.81 -> 8.42 here, margin
                7.41 -> 7.99 below) so the band lands at ~25.0px
                at 390px; the constant under the pair is untouched,
-               as is everything below the portrait. */
-            padding-top: 8.42px !important;
+               as is everything below the portrait.
+               Raised 10% more (Iryna, 2026-12-09 19:12): the +5%
+               was not enough - the pair scaled by x1.1524
+               (8.42 -> 9.70 here, margin 7.99 -> 9.21 below)
+               so the band lands at ~27.5px at 390px. */
+            padding-top: 9.70px !important;
           }
           html body #home#home.hero-freelance .hero-image-container {
             transform-origin: right center !important;
@@ -3794,10 +3798,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            Raised 5% more (Iryna, 2026-12-09 17:14): the pair
            scaled by x1.0782 (this margin 7.41 -> 7.99, the
            padding 7.81 -> 8.42) so the band lands at ~25.0px
+           at 390px.
+           Raised 10% more (Iryna, 2026-12-09 19:12): the pair
+           scaled by x1.1524 (this margin 7.99 -> 9.21, the
+           padding 8.42 -> 9.70) so the band lands at ~27.5px
            at 390px. */
         @media (max-width: 820px) {
           html body #home#home.hero-freelance .hero-image-wrapper {
-            margin-top: 7.99px !important;
+            margin-top: 9.21px !important;
           }
         }
         /* Mobile: paired with the wrapper margin above - together they
@@ -4528,6 +4536,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            takes this #8E8C8B grey; the markup moves the
            .pd-hl-peach span onto the tail phrase. Treatment
            unchanged. */
+        /* Fix #17 (Iryna, 2026-12-09 19:12): the wording
+           changes again - "Intent-driven design engineer for
+           AI-native teams"; the colour split is unchanged
+           ("Intent-driven design engineer" in the #161617 ink,
+           the tail in this grey). */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
@@ -5012,29 +5025,35 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            h1 is 1.26 and everything in the desktop-variant
            lines is 1.08. Each pin below is its band's value
            times 1.05. */
+        /* Fix #17 (Iryna, 2026-12-09 19:12): the +5% read too
+           loose on her phone - every pin in the two mobile
+           blocks below is its fix #14 value times 0.90
+           (1.323 -> 1.1907, 1.2285 -> 1.10565,
+           1.26525 -> 1.138725, 1.134 -> 1.0206).
+           Desktop untouched. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
-            line-height: 1.323 !important;
+            line-height: 1.1907 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-mobile {
-            line-height: 1.323 !important;
+            line-height: 1.1907 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line {
-            line-height: 1.2285 !important;
+            line-height: 1.10565 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
-            line-height: 1.26525 !important;
+            line-height: 1.138725 !important;
           }
         }
         @media (min-width: 601px) and (max-width: 820px) {
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
-            line-height: 1.323 !important;
+            line-height: 1.1907 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop *,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
-            line-height: 1.134 !important;
+            line-height: 1.0206 !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
@@ -5088,7 +5107,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
@@ -5176,7 +5195,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     ) : isProductDesigner ? (
                       <>
                         <span className="headline-line">
-                          <span className="pd-hl">Product design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
+                          <span className="pd-hl">Intent-driven design engineer <span className="pd-hl-peach">for AI-native teams</span></span>
                         </span>
                       </>
                     ) : isFreelance ? (
