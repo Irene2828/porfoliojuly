@@ -106,6 +106,8 @@ export default function ProductDesignerPage() {
               margin-left: 0 !important;
             }
           }
+          /* More air above In client's words chip (Iryna): double top padding. */
+          .pd-page .tm-section { padding-top: calc((clamp(76px, 8.5vw, 120px) - 40px) * 2) !important; }
           .pd-page .hw-section { background: #FFFFFF !important; }
           .pd-page .hw-step { border-top-color: #E4E4E1 !important; }
           /* Align the product hero copy and actions with the desktop
