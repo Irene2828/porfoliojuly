@@ -635,6 +635,17 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page footer#contact.cf-footer::before {
             display: none !important;
           }
+          /* Section headings: same Newsreader as hero/contact,
+             tracking freer at smaller size (Iryna 2026-12-10). */
+          .pd-page .hw-h,
+          .pd-page .fq-h,
+          .pd-page .tm-quote,
+          .pd-page .pd-stories-tagline {
+            font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
+            letter-spacing: -0.005em !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
