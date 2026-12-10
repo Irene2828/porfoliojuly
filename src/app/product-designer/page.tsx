@@ -652,6 +652,12 @@ export default function ProductDesignerPage() {
               margin-left: -14% !important;
             }
           }
+          .pd-page .cf-h .cf-fix { font-size: 1.18em !important; }
+          .pd-page .cf-h .cf-tail { font-size: 0.847em !important; }
+          .pd-page .pd-stories { padding-top: clamp(40px, 6vw, 88px) !important; padding-bottom: clamp(72px, 8vw, 110px) !important; }
+
+          html { scroll-behavior: smooth; }
+          @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
         `}</style>
         <Header />
         <main id="main-content">
