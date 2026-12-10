@@ -4461,33 +4461,34 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             rgba(255, 255, 255, 0.35) 10%,
             rgba(255, 255, 255, 0) 20%);
         }
-        /* PD hero CTA. Fix #21 (Iryna, 2026-12-09 20:14): the
-           saturated flower ramp of fix #20 read too dark — the
-           hibiscus on screen is light, its petals fading to pale
-           highlights. Rest is now built from the sampled LIGHT
-           petal tones of the same hero frames: base #f8a88c
-           (lightest-quartile petal median) dissolving at the
-           same 315deg angle into near-white #fff8f4; hover
-           shifts lighter in the same relation (#fab59a, the
-           lightest-decile petal tone, to #ffffff); the 1px
-           border stays one step deeper than the base but soft
-           (#e68a6b). The shared beige-to-peach rules above are
-           untouched, so every other page keeps the site
-           gradient. Size, shape and the dark label are
-           unchanged. */
+        /* PD hero CTA. Fix #22 (Iryna, 2026-12-09 20:33): the
+           pale ramp of fix #21 read pale-dull on its dark side —
+           she wants more sunshine in the colour and a subtler
+           border. Rest is rebuilt from the SUNLIT petal band of
+           the same hero frames (the bright warm range above the
+           petal median): base #fc8f6d (median of the brightest
+           quartile of petal pixels) dissolving at the same
+           315deg angle into warm near-white #fff6ec; hover
+           shifts lighter in the same relation (#fdaa8d to
+           #ffffff). The 1px border is now a soft tint of the
+           same family, LIGHTER than the base (#f6c3ab), so it
+           reads as a gentle edge, not an outline. The shared
+           beige-to-peach rules above are untouched, so every
+           other page keeps the site gradient. Size, shape and
+           the dark label are unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #f8a88c 0%, #fff8f4 100%) !important;
+          background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
           /* The pill already carries a 1px border (the freelance
              rule's rgba(0,0,0,0.06)) under border-box sizing, so
              only the colour changes and the outer geometry does
              not move. */
-          border: 1px solid #e68a6b !important;
+          border: 1px solid #f6c3ab !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #fab59a 0%, #ffffff 100%) !important;
-          border-color: #e68a6b !important;
+          background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
+          border-color: #f6c3ab !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -5054,29 +5055,34 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            (1.323 -> 1.1907, 1.2285 -> 1.10565,
            1.26525 -> 1.138725, 1.134 -> 1.0206).
            Desktop untouched. */
+        /* Fix #22 (Iryna, 2026-12-09 20:33): a tiny bit closer
+           again - every pin in the two mobile blocks below is
+           its fix #17 value times 0.98 (1.1907 -> 1.166886,
+           1.10565 -> 1.083537, 1.138725 -> 1.115951,
+           1.0206 -> 1.000188). Desktop untouched. */
         @media (max-width: 600px) {
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
-            line-height: 1.1907 !important;
+            line-height: 1.166886 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-mobile {
-            line-height: 1.1907 !important;
+            line-height: 1.166886 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line {
-            line-height: 1.10565 !important;
+            line-height: 1.083537 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
-            line-height: 1.138725 !important;
+            line-height: 1.115951 !important;
           }
         }
         @media (min-width: 601px) and (max-width: 820px) {
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .hero-statement {
-            line-height: 1.1907 !important;
+            line-height: 1.166886 !important;
           }
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-desktop *,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line,
           html body #home#home.hero-freelance:not(.hero-pd) .hero-text .headline-line * {
-            line-height: 1.0206 !important;
+            line-height: 1.000188 !important;
           }
         }
         /* Subline at ≤640px: the testimonial body steps down
