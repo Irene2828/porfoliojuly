@@ -74,6 +74,7 @@ export default function HomePage() {
             html body .portfolio-home:not(.pd-page) #home#home .hero-image-container {
               margin-left: 0 !important;
               margin-right: auto !important;
+              transform-origin: left center !important;
             }
             html body .portfolio-home:not(.pd-page) #home .hero-ctas-outside {
               align-self: flex-start !important;
