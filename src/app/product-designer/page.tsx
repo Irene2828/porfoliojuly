@@ -642,7 +642,7 @@ export default function ProductDesignerPage() {
           .pd-page .tm-quote,
           @media (min-width: 901px) {
             .pd-page .cf-wrap { max-width: none !important; } .pd-page .cf-cols { width: min(1280px, calc(100% - 64px)) !important; max-width: 1280px !important; }
-            .pd-page footer#contact .cf-h { width: 100% !important; max-width: 1280px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 1280px !important; }
+            .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 1280px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 1280px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 1280px !important; }
           }
           .pd-page .pd-stories-tagline {
             font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
