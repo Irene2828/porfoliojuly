@@ -69,7 +69,6 @@ export default function HomePage() {
           @media (max-width: 760px) {
             html body .portfolio-home:not(.pd-page) #home#home .hero-image-wrapper {
               justify-content: flex-start !important;
-              align-self: flex-start !important;
             }
             html body .portfolio-home:not(.pd-page) #home#home .hero-image-container {
               margin-left: 0 !important;
