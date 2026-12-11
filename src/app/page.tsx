@@ -63,6 +63,31 @@ export default function HomePage() {
 
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+          /* Mobile hero (Iryna 2026-12-10): portrait and primary
+             button align to the headline's left edge; header and
+             secondary link position stay as they are. */
+          @media (max-width: 760px) {
+            html body .portfolio-home:not(.pd-page) #home .hero-image-wrapper {
+              justify-content: flex-start !important;
+            }
+            html body .portfolio-home:not(.pd-page) #home .hero-image-container {
+              margin-left: 0 !important;
+              margin-right: auto !important;
+            }
+            html body .portfolio-home:not(.pd-page) #home .hero-ctas-outside {
+              align-self: flex-start !important;
+              align-items: flex-start !important;
+              width: 100% !important;
+            }
+            html body .portfolio-home:not(.pd-page) #home .hero-primary-cta-stack {
+              align-self: flex-start !important;
+              align-items: flex-start !important;
+            }
+            html body .portfolio-home:not(.pd-page) #home .btn-secondary-stacked {
+              align-self: flex-start !important;
+              margin-left: 84px !important;
+            }
+          }
         `}</style>
         <Header />
         <main id="main-content">
