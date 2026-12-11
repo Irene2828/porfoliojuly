@@ -662,7 +662,8 @@ export default function ProductDesignerPage() {
              inner wraps carry exactly --pd-section top/bottom,
              so nothing doubles. Mobile token is the same rhythm
              at phone scale; case gap sits below it. */
-          .pd-page{--pd-section:clamp(56px,7vw,96px);--pd-case-gap:64px;}
+          .pd-page{--pd-section:clamp(56px,7vw,96px);--pd-case-gap:64px;--pd-eyebrow-gap:24px;}
+          .pd-page .ac-eyebrow,.pd-page .hw-eyebrow,.pd-page .fq-eyebrow,.pd-page .tm-eyebrow{margin-bottom:var(--pd-eyebrow-gap)!important;}
           .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:0!important;padding-bottom:0!important;}
           .pd-page .hw-section,.pd-page .fq-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page .pd-cases .ac-eyebrow-row{padding-top:var(--pd-section)!important;}
