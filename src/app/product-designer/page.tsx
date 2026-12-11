@@ -695,6 +695,31 @@ export default function ProductDesignerPage() {
           .pd-page .pd-hero-media video {
             pointer-events: none !important;
           }
+          /* Approved mockups (Iryna 2026-12-10): contact uses the
+             hero headline size and line spacing; chip tagline uses
+             the How I work intro style, keeping its own colour. */
+          .pd-page footer#contact .cf-h,
+          .pd-page footer#contact .cf-h .cf-fix,
+          .pd-page footer#contact .cf-h .cf-tail {
+            font-size: 63px !important;
+            line-height: 1.034 !important;
+            letter-spacing: normal !important;
+          }
+          @media (max-width: 600px) {
+            .pd-page footer#contact .cf-h,
+            .pd-page footer#contact .cf-h .cf-fix,
+            .pd-page footer#contact .cf-h .cf-tail {
+              font-size: 10.26vw !important;
+              line-height: 1.022 !important;
+            }
+          }
+          .pd-page .pd-stories-tagline {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            font-size: 17.5px !important;
+            font-weight: 500 !important;
+            line-height: 1.45 !important;
+            letter-spacing: -0.01em !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
