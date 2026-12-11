@@ -245,7 +245,7 @@ export default function PdCases() {
            clears the trio captions, which overflow the stage into
            the section's bottom padding zone. */
         .pd-fourth {
-          width: min(240px, 72vw);
+          width: min(293.33px, 16.667vw, 72vw);
           margin: clamp(130px, 12.5vw, 180px) auto 0;
           text-align: center;
         }
