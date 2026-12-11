@@ -130,31 +130,6 @@ export default function ProductDesignerPage() {
              the radials only extend the white a little further at
              the corners and die out well before her face. Desktop
              only — the mobile top fade is untouched. */
-          @media (min-width: 901px) {
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-left {
-              background:
-                radial-gradient(ellipse 38% 36% at 0% 0%,
-                  rgba(255, 255, 255, 0.95) 0%,
-                  rgba(255, 255, 255, 0.55) 34%,
-                  rgba(255, 255, 255, 0.18) 56%,
-                  rgba(255, 255, 255, 0) 74%),
-                radial-gradient(ellipse 38% 36% at 0% 100%,
-                  rgba(255, 255, 255, 0.95) 0%,
-                  rgba(255, 255, 255, 0.55) 34%,
-                  rgba(255, 255, 255, 0.18) 56%,
-                  rgba(255, 255, 255, 0) 74%),
-                linear-gradient(to right,
-                  #ffffff 0%,
-                  rgba(255, 255, 255, 0.90) 3%,
-                  rgba(255, 255, 255, 0.66) 7%,
-                  rgba(255, 255, 255, 0.40) 12%,
-                  rgba(255, 255, 255, 0.22) 17%,
-                  rgba(255, 255, 255, 0.12) 23%,
-                  rgba(255, 255, 255, 0.06) 30%,
-                  rgba(255, 255, 255, 0.03) 38%,
-                  rgba(255, 255, 255, 0.012) 47%,
-                  rgba(255, 255, 255, 0) 58%) !important;
-            }
           }
           /* Accessible dusty-rose hero accents: the pink is darkened
              enough to remain readable on the white hero ground. */
@@ -724,7 +699,32 @@ export default function ProductDesignerPage() {
             line-height: 1.45 !important;
             letter-spacing: -0.01em !important;
           }
-        `}</style>
+                  @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-fade-left {
+              background:
+                radial-gradient(ellipse 38% 36% at 0% 0%,
+                  rgba(255, 255, 255, 0.95) 0%,
+                  rgba(255, 255, 255, 0.55) 34%,
+                  rgba(255, 255, 255, 0.18) 56%,
+                  rgba(255, 255, 255, 0) 74%),
+                radial-gradient(ellipse 38% 36% at 0% 100%,
+                  rgba(255, 255, 255, 0.95) 0%,
+                  rgba(255, 255, 255, 0.55) 34%,
+                  rgba(255, 255, 255, 0.18) 56%,
+                  rgba(255, 255, 255, 0) 74%),
+                linear-gradient(to right,
+                  #ffffff 0%,
+                  rgba(255, 255, 255, 0.90) 3%,
+                  rgba(255, 255, 255, 0.66) 7%,
+                  rgba(255, 255, 255, 0.40) 12%,
+                  rgba(255, 255, 255, 0.22) 17%,
+                  rgba(255, 255, 255, 0.12) 23%,
+                  rgba(255, 255, 255, 0.06) 30%,
+                  rgba(255, 255, 255, 0.03) 38%,
+                  rgba(255, 255, 255, 0.012) 47%,
+                  rgba(255, 255, 255, 0) 58%) !important;
+            }
+`}</style>
         <Header />
         <main id="main-content">
           <HeroV2 variant="productDesigner" />
