@@ -342,7 +342,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
                    and "?" keep the dark ink; and the tail returns
                    to black on its own line with doubled air above
                    it (.cf-tail under .pd-page in page.tsx). */
-                <span className="cf-fix">Need someone to <span className="cf-mid"><span className="cf-key">ship design intent</span>, not just its mockup?</span><span className="cf-tail"><span className="cf-tail-ink">Let&rsquo;s talk.</span></span></span>
+                <span className="cf-fix">Need someone to <span className="cf-mid"><span className="cf-key">ship design intent</span>, not just the mockup?</span><span className="cf-tail"><span className="cf-tail-ink">Let&rsquo;s talk.</span></span></span>
               ) : (
                 <>
                   <span className="cf-peach">Stop envisioning</span> <span className="cf-q">how your website or automation should look.</span>
