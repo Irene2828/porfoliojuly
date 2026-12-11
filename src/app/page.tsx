@@ -91,6 +91,8 @@ export default function HomePage() {
               padding-left: 0 !important;
               justify-content: flex-start !important;
               align-items: flex-start !important;
+              justify-items: start !important;
+              text-align: left !important;
             }
             html body .portfolio-home:not(.pd-page) #home .btn-secondary-stacked .hero-cta-label {
               margin-left: 0 !important;
