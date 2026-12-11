@@ -679,6 +679,21 @@ export default function ProductDesignerPage() {
           }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+          /* Mobile scroll safety: keep the document as the only vertical
+             scroller and let touch drags pass through the hero video. */
+          html, body {
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+            height: auto !important;
+            touch-action: pan-y !important;
+          }
+          .pd-page .pd-hero-media,
+          .pd-page .pd-hero-media video {
+            touch-action: pan-y !important;
+          }
+          .pd-page .pd-hero-media video {
+            pointer-events: none !important;
+          }
         `}</style>
         <Header />
         <main id="main-content">
