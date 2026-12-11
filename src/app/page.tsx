@@ -67,10 +67,11 @@ export default function HomePage() {
              button align to the headline's left edge; header and
              secondary link position stay as they are. */
           @media (max-width: 760px) {
-            html body .portfolio-home:not(.pd-page) #home .hero-image-wrapper {
+            html body .portfolio-home:not(.pd-page) #home#home .hero-image-wrapper {
               justify-content: flex-start !important;
+              align-self: flex-start !important;
             }
-            html body .portfolio-home:not(.pd-page) #home .hero-image-container {
+            html body .portfolio-home:not(.pd-page) #home#home .hero-image-container {
               margin-left: 0 !important;
               margin-right: auto !important;
             }
