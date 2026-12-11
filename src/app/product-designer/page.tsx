@@ -722,7 +722,7 @@ export default function ProductDesignerPage() {
           }
                   @media (min-width: 901px) {
             .pd-page .cf-wrap { max-width: none !important; } .pd-page .cf-cols { width: min(1020px, calc(100% - 64px)) !important; max-width: 1020px !important; }
-            .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 1020px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 1020px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 1020px !important; line-height: 0.89 !important; } .pd-page .tm-section { background: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 18%, #FDF1EF 48%, #FDF1EF 100%) !important; } .pd-page .tm-eyebrow { background: #FFFFFF !important; }
+            .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 1020px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 1020px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 1020px !important; font-size: clamp(60px, 5.4vw, 76.8px) !important; line-height: 0.921 !important; letter-spacing: -0.018em !important; } .pd-page .tm-section { background: #FDF1EF !important; } .pd-page .tm-eyebrow { background: #FFFFFF !important; }
           }
 `}</style>
         <Header />
