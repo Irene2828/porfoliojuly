@@ -640,6 +640,10 @@ export default function ProductDesignerPage() {
           .pd-page .hw-h,
           .pd-page .fq-h,
           .pd-page .tm-quote,
+          @media (min-width: 901px) {
+            .pd-page .cf-cols { width: min(1120px, calc(100% - 64px)) !important; max-width: 1120px !important; }
+            .pd-page footer#contact .cf-h .cf-fix { max-width: 1120px !important; }
+          }
           .pd-page .pd-stories-tagline {
             font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
             font-weight: 400 !important;
