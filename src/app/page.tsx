@@ -87,7 +87,9 @@ export default function HomePage() {
             }
             html body .portfolio-home:not(.pd-page) #home .btn-secondary-stacked {
               align-self: flex-start !important;
-              margin-left: 45px !important;
+              margin-left: 0 !important;
+              padding-left: 0 !important;
+              justify-content: flex-start !important;
             }
           }
         `}</style>
