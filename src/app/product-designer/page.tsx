@@ -736,6 +736,7 @@ export default function ProductDesignerPage() {
             .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 50.4px !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; }
           }
           .pd-page footer#contact .cf-bottom { padding-bottom: calc(var(--pd-section) / 2) !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label { font-size: 16px !important; }
 `}</style>
         <Header />
         <main id="main-content">
