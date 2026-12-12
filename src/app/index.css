@@ -2322,3 +2322,11 @@ summary:focus-visible {
   outline: 2px solid #f2908f;
   outline-offset: 2px;
 }
+
+/* Iryna 2026-12-11: Newsreader is the only heading font site-wide. */
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body h1 *, html body h2 *, html body h3 *, html body h4 *, html body h5 *, html body h6 *,
+html body .hero-statement, html body .hero-statement *,
+html body .cf-h, html body .cf-h * {
+  font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+}
