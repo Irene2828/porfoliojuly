@@ -724,6 +724,17 @@ export default function ProductDesignerPage() {
             .pd-page .cf-wrap { max-width: none !important; } .pd-page .cf-cols { width: min(920px, calc(100% - 64px)) !important; max-width: 920px !important; }
             .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 920px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 920px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 920px !important; font-size: clamp(46px, 3.9vw, 56px) !important; line-height: 1.18 !important; letter-spacing: -0.018em !important; font-family: Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page .hero-statement, .pd-page .headline-line { font-family: Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page footer#contact .cf-h .cf-tail { font-size: clamp(46px, 3.9vw, 56px) !important; line-height: 1.18 !important; font-family: Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page .tm-section { background: #FCEFED !important; } .pd-page .tm-eyebrow { background: #FFFFFF !important; } html body .v2-theme.pd-page .tm-quote { color: rgba(0,0,0,0.8) !important; -webkit-text-fill-color: rgba(0,0,0,0.8) !important; }
           }
+          /* Iryna 2026-12-11: only "designer" grey in hero headline;
+             contact headline exactly hero size/spacing; footer
+             space under the copyright line halved. */
+          .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
+          @media (min-width: 901px) and (max-width: 1200px) {
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 4.79vw !important; line-height: 1.08 !important; letter-spacing: -0.015em !important; }
+          }
+          @media (min-width: 1201px) {
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 63px !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; }
+          }
+          .pd-page footer#contact .cf-bottom { padding-bottom: calc(var(--pd-section) / 2) !important; }
 `}</style>
         <Header />
         <main id="main-content">
