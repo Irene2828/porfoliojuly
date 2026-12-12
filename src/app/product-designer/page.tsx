@@ -728,11 +728,12 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach { font-family: Newsreader, "Source Serif 4", Georgia, serif !important; }
           @media (min-width: 901px) and (max-width: 1200px) {
-            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 3.832vw !important; line-height: 1.08 !important; letter-spacing: -0.015em !important; }
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 4.79vw !important; line-height: 1.08 !important; letter-spacing: -0.015em !important; }
           }
           @media (min-width: 1201px) {
-            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 50.4px !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; }
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 63px !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; }
           }
           .pd-page footer#contact .cf-bottom { padding-bottom: calc(var(--pd-section) / 2) !important; }
 `}</style>
