@@ -88,7 +88,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* Websites hero headline: italic pink "Custom" and "yours.", everything else white (all screens) */
         .hero-websites .hero-text .hero-statement .headline-desktop *,
         .hero-websites .hero-text .hero-statement .headline-mobile * {
-          font-family: 'Cormorant Garamond', Georgia, serif !important;
+          font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-weight: 300 !important;
         }
         .hero-websites .hero-text .hero-statement .headline-desktop-accent,
@@ -2027,7 +2027,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-websites .hero-text .hero-statement .headline-mobile .headline-line *,
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-line,
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-line * {
-            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
             font-size: 100% !important;
             font-weight: 300 !important;
             letter-spacing: 0.010em !important;
