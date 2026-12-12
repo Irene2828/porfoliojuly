@@ -245,11 +245,11 @@ export default function PdCases() {
            clears the trio captions, which overflow the stage into
            the section's bottom padding zone. */
         .pd-fourth {
-          width: min(288.3px, 16.38vw, 72vw);
+          width: min(331.5px, 18.84vw, 82.8vw);
           margin: clamp(130px, 12.5vw, 180px) auto 0;
           text-align: center;
         }
-        .pd-fourth .ac-cap { width: min(340px, 86vw); }
+        .pd-fourth .ac-cap { width: min(391px, 86vw); }
         @keyframes acDrift {
           from { transform: translateX(0); }
           to { transform: translateX(-12px); }
