@@ -87,7 +87,7 @@ export default function NetflixCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Challenge</p>
+            <p className="ic-eyebrow">Business opportunity</p>
             <h2 className="ic-h2">
               Choosing takes longer <em>than watching.</em>
             </h2>
@@ -100,7 +100,16 @@ export default function NetflixCase() {
             </p>
             <p>
               The stake is quiet churn — when choosing takes longer than
-              watching, the evening ends with nothing played.
+              watching, the evening ends with nothing played. The metrics I
+              would move are time-to-play and abandonment: how fast a tired
+              user presses play, and how rarely they give up.
+            </p>
+            <p>
+              My investigation was honest and small: my own evenings as a
+              daily user, then what Netflix is already testing — an AI
+              Discover theme picker on TV and natural-language mood search
+              on iOS. The gap I saw: neither starts from tonight’s intent,
+              and neither carries a rejection across home and discovery.
             </p>
           </div>
         </div>
@@ -121,7 +130,7 @@ export default function NetflixCase() {
             </div>
           </div>
           <div>
-            <p className="ic-eyebrow">Decision</p>
+            <p className="ic-eyebrow">Design decision</p>
             <h2 className="ic-h2">
               No search bar. <em>Intent first.</em>
             </h2>
@@ -132,7 +141,8 @@ export default function NetflixCase() {
                 — guidance without taking the shelf away.
               </p>
               <p>
-                A perception prototype, not a live AI system: the 80/20 split
+                The constraint I set myself: a perception prototype, not a
+                live AI system — the 80/20 split
                 is deliberate — mood chips answer instantly, no LLM — so the
                 interaction has to feel right before any AI is added.
               </p>
@@ -149,7 +159,7 @@ export default function NetflixCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Result</p>
+            <p className="ic-eyebrow">Impact</p>
             <h2 className="ic-h2">
               A prototype that asks <em>before it recommends.</em>
             </h2>
@@ -158,7 +168,9 @@ export default function NetflixCase() {
                 This is a concept prototype, not shipped product and not
                 client work — no usage numbers exist, so none are claimed.
                 What it proves is the interaction: intent in human words, a
-                shortlist with reasons, one-tap tuning.
+                shortlist with reasons, one-tap tuning. What I learned:
+                guidance only earns trust when the shelf stays visible and
+                every title says why it fits tonight.
               </p>
               <p>
                 Netflix is testing in this direction — an AI Discover theme
