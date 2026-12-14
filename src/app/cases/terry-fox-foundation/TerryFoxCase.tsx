@@ -104,7 +104,7 @@ export default function TerryFoxCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Challenge</p>
+            <p className="ic-eyebrow">Why it mattered</p>
             <h2 className="ic-h2">
               Every poster waited on <em>one designer.</em>
             </h2>
@@ -169,7 +169,7 @@ export default function TerryFoxCase() {
             </div>
           </div>
           <div>
-            <p className="ic-eyebrow">Decision</p>
+            <p className="ic-eyebrow">The call I made</p>
             <h2 className="ic-h2">
               Volunteers fill in fields. <em>The brand stays locked.</em>
             </h2>
@@ -189,7 +189,7 @@ export default function TerryFoxCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Result</p>
+            <p className="ic-eyebrow">What changed</p>
             <h2 className="ic-h2">
               Hours of work became <em>posters in seconds.</em>
             </h2>
@@ -223,7 +223,7 @@ export default function TerryFoxCase() {
       {/* STATEMENT — her own approved result lines, not a client quote */}
       <div className="ic-quote-sec">
         <div className="ic-quote-card">
-          <p className="ic-eyebrow ic-eyebrow-light">Result</p>
+          <p className="ic-eyebrow ic-eyebrow-light">What changed</p>
           <blockquote className="ic-quote">
             Volunteers create on-brand posters themselves — hours of repetitive
             work became <em>custom posters in seconds.</em>
