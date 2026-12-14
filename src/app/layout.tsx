@@ -1,6 +1,21 @@
 import type { Metadata } from 'next';
 import './index.css';
 import CursorTrail from './v2/components/CursorTrail';
+import { Newsreader } from 'next/font/google';
+
+/* Headline font preloaded and self-hosted (2026-12-14): the Google
+   Fonts stylesheet loads six families with display=swap, so the hero
+   headline painted in a fallback serif and swapped twice on load.
+   next/font preloads Newsreader and metric-matches the fallback, so
+   the headline paints once. The PD page references it through
+   --font-newsreader; other pages keep the stylesheet version. */
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
+  display: 'swap',
+  preload: true,
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.irynasheremeta.com'),
@@ -73,7 +88,7 @@ export default function RootLayout({
     process.env.VERCEL_ENV === 'preview' && process.env.NODE_ENV === 'production';
 
   return (
-    <html lang="en">
+    <html lang="en" className={newsreader.variable}>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
