@@ -212,7 +212,7 @@ export default function Header() {
             </span>
             <span className="header-brand-title" style={{ 
               fontFamily: 'var(--font-heading), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif', 
-              fontSize: '13px', 
+              fontSize: '13.65px', 
               fontWeight: 400, 
               color: 'var(--header-title-color, rgba(201, 206, 214, 0.77))',
               lineHeight: '1.2', 
