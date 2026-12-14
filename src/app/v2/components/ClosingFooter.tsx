@@ -325,6 +325,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
       <div className="cf-wrap">
         <div className="cf-cols">
           <div className="cf-left">
+            {pdVariant && <span className="cf-eyebrow">Contact me</span>}
             <h2 className="cf-h">
               {pdVariant ? (
                 /* PD footer headline (fix #15, Iryna 2026-12-09
