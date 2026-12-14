@@ -741,6 +741,12 @@ export default function ProductDesignerPage() {
           .pd-page .hw-eyebrow, .pd-page .fq-eyebrow, .pd-page .tm-eyebrow, .pd-page .am-eyebrow, .pd-page .ac-eyebrow, .pd-page .av-eyebrow, .pd-page .pk-eyebrow, .pd-page .cf-eyebrow { font-size: 10.5px !important; }
           .pd-page footer#contact .cf-bottom { position: relative; border-top-color: transparent !important; }
           .pd-page footer#contact .cf-bottom::before { content: ''; position: absolute; top: -1px; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(244,241,236,0.14); }
+          /* Scroll copy over the hero video (Iryna, 2026-12-14): white
+             text on the white bottom fade was unreadable. Tahoe-style
+             liquid glass pill instead — frosted, bright edge, dark ink
+             — premium and legible over any frame. */
+          .pd-page .pd-hero-scroll-copy { color: #1d1d1f !important; text-shadow: none !important; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.65); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 24px rgba(18,19,22,0.10); }
+          .pd-page .pd-scroll-arrow { color: #1d1d1f !important; }
 `}</style>
         <Header />
         <main id="main-content">
