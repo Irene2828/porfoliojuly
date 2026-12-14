@@ -205,7 +205,7 @@ export default function CaseStudyModal({
           <p className="csm-p csm-lead">{study.lead}</p>
           {study.sections.map((section) => (
             <div className="csm-section" key={section.label}>
-              <p className="csm-section-label">{section.label}</p>
+              <p className="csm-section-label">{{ Challenge: 'Why it mattered', Decision: 'The call I made', Result: 'What changed' }[section.label] ?? section.label}</p>
               <ul className="csm-list">
                 {section.bullets.map((bullet) => (
                   <li className="csm-li" key={bullet}>
