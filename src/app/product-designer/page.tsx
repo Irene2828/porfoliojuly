@@ -739,6 +739,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label { font-size: 16px !important; letter-spacing: 0.01em !important; }
           .pd-page footer#contact .cf-btn { font-size: 16px !important; }
           .pd-page .hw-eyebrow, .pd-page .fq-eyebrow, .pd-page .tm-eyebrow, .pd-page .am-eyebrow, .pd-page .ac-eyebrow, .pd-page .av-eyebrow, .pd-page .pk-eyebrow, .pd-page .cf-eyebrow { font-size: 10.5px !important; }
+          .pd-page footer#contact .cf-bottom { position: relative; border-top-color: transparent !important; }
+          .pd-page footer#contact .cf-bottom::before { content: ''; position: absolute; top: -1px; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(244,241,236,0.14); }
 `}</style>
         <Header />
         <main id="main-content">
