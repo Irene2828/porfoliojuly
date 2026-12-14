@@ -109,7 +109,7 @@ export default function BuyUkrainianCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Challenge</p>
+            <p className="ic-eyebrow">Why it mattered</p>
             <h2 className="ic-h2">
               No one place <em>to find them.</em>
             </h2>
@@ -181,7 +181,7 @@ export default function BuyUkrainianCase() {
             </div>
           </div>
           <div>
-            <p className="ic-eyebrow">Decision</p>
+            <p className="ic-eyebrow">The call I made</p>
             <h2 className="ic-h2">
               Nothing changes <em>until it is approved.</em>
             </h2>
@@ -198,7 +198,7 @@ export default function BuyUkrainianCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Result</p>
+            <p className="ic-eyebrow">What changed</p>
             <h2 className="ic-h2">
               One inbox <em>runs the whole site.</em>
             </h2>
