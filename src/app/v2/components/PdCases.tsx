@@ -38,8 +38,8 @@ const CASES = [
     src: '/lab/decision-fatigue.mp4',
     poster: '/lab/decision-fatigue-poster.jpg',
     name: 'Netflix discovery — concept prototype',
-    result: 'Intent-driven AI discovery — start from tonight’s mood, not the catalogue.',
-    resultHeadline: '',
+    result: 'Concept prototype: measure time-to-play and abandonment, not clicks.',
+    resultHeadline: 'Intent first — a shortlist, not a catalogue',
     href: '/cases/netflix-discovery',
     ariaLabel: 'Read the Netflix discovery concept case study',
   },
@@ -147,7 +147,7 @@ export default function PdCases() {
   };
 
   return (
-    <section className="ac-section pd-cases" id="selected-work" aria-label="Selected work">
+    <section className="ac-section pd-cases" id="selected-work" aria-label="Case studies">
       <style>{`
         .ac-section {
           background: #ffffff;
@@ -237,7 +237,7 @@ export default function PdCases() {
           }
         }
       `}</style>
-      <div className="ac-eyebrow-row"><span className="ac-eyebrow">Cases</span></div>
+      <div className="ac-eyebrow-row"><span className="ac-eyebrow">Case studies</span></div>
       <div className="pd-rows">
         <div className="pd-row-one">{rowOne.map((i) => renderCase(i, false))}</div>
         <div className="pd-row-two">{renderCase(featured, true)}</div>
