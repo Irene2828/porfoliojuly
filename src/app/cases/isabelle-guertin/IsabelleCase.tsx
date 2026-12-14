@@ -96,7 +96,7 @@ export default function IsabelleCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Challenge</p>
+            <p className="ic-eyebrow">Why it mattered</p>
             <h2 className="ic-h2">
               A practice she had led with her father, <em>now on her own.</em>
             </h2>
@@ -154,7 +154,7 @@ export default function IsabelleCase() {
             </div>
           </div>
           <div>
-            <p className="ic-eyebrow">Decision</p>
+            <p className="ic-eyebrow">The call I made</p>
             <h2 className="ic-h2">
               Point at the exact place. <em>No string of calls.</em>
             </h2>
@@ -171,7 +171,7 @@ export default function IsabelleCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Result</p>
+            <p className="ic-eyebrow">What changed</p>
             <h2 className="ic-h2">
               Found through ChatGPT — <em>by the problem, not the name.</em>
             </h2>
@@ -209,7 +209,7 @@ export default function IsabelleCase() {
       {/* QUOTE */}
       <div className="ic-quote-sec">
         <div className="ic-quote-card">
-          <p className="ic-eyebrow ic-eyebrow-light">Result</p>
+          <p className="ic-eyebrow ic-eyebrow-light">What changed</p>
           <blockquote className="ic-quote">
             “Within weeks of launch, calls from potential clients every day —{' '}
             <em>sometimes as many as three a day.</em>”
