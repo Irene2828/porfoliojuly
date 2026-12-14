@@ -87,7 +87,7 @@ export default function NetflixCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Business opportunity</p>
+            <p className="ic-eyebrow">Why it mattered</p>
             <h2 className="ic-h2">
               Choosing takes longer <em>than watching.</em>
             </h2>
@@ -130,7 +130,7 @@ export default function NetflixCase() {
             </div>
           </div>
           <div>
-            <p className="ic-eyebrow">Design decision</p>
+            <p className="ic-eyebrow">The call I made</p>
             <h2 className="ic-h2">
               No search bar. <em>Intent first.</em>
             </h2>
@@ -159,7 +159,7 @@ export default function NetflixCase() {
       <section className="ic-section">
         <div className="ic-secgrid">
           <div>
-            <p className="ic-eyebrow">Impact</p>
+            <p className="ic-eyebrow">What I would measure</p>
             <h2 className="ic-h2">
               A prototype that asks <em>before it recommends.</em>
             </h2>
