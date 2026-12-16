@@ -737,41 +737,38 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
-          /* Hibiscus, sunlit (Iryna, 2026-12-16): warm sunny
-             coral whitened with a white gradient — the sunlit
-             petal ramp, never the flat deep tone. Headline
-             carries the gradient in the text itself (tail kept
-             visible on white); primary buttons and eyebrow
-             chips take the full ramp to warm near-white with
-             dark labels, as the approved CTA did. */
+          /* Black 80% (Iryna, 2026-12-16): hero headline,
+             primary buttons and eyebrow chips all in the same
+             ink — rgba(18,19,22,0.8); white labels on the
+             filled buttons and chips. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
-            background: linear-gradient(315deg, #f97e57 0%, #ffb59a 100%) !important;
-            -webkit-background-clip: text !important;
-            background-clip: text !important;
-            color: transparent !important;
-            -webkit-text-fill-color: transparent !important;
-            -webkit-text-stroke-color: transparent !important;
+            background: none !important;
+            -webkit-background-clip: border-box !important;
+            background-clip: border-box !important;
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-stroke-color: rgba(18, 19, 22, 0.8) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page .cf-btn {
-            background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
+            background: rgba(18, 19, 22, 0.8) !important;
             border-color: transparent !important;
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
+            background: rgba(18, 19, 22, 0.92) !important;
             border-color: transparent !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
@@ -782,10 +779,10 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .av-eyebrow,
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
-            background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
+            background: rgba(18, 19, 22, 0.8) !important;
             border-color: transparent !important;
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach { font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; }
           @media (min-width: 901px) and (max-width: 1200px) {
