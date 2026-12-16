@@ -257,6 +257,12 @@ export default function ProductDesignerPage() {
           .pd-page .cf-eyebrow {
             border-color: #F9DFDD !important;
           }
+          /* Double the spacing over the footer headline
+             (Iryna, 2026-12-16): chip-to-headline gap
+             18px -> 36px on this page only. */
+          .pd-page .cf-eyebrow {
+            margin-bottom: 36px !important;
+          }
           .pd-page .hw-step {
             border-top-color: #F9DFDD !important;
           }
