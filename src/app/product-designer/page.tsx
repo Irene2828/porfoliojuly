@@ -771,6 +771,30 @@ export default function ProductDesignerPage() {
             background: rgba(18, 19, 22, 0.92) !important;
             border-color: transparent !important;
           }
+          /* On the dark footer the button inverts: white fill,
+             dark label (Iryna, 2026-12-16). The footer chip
+             follows, or black 80% would vanish on black. */
+          html body .v2-theme.pd-page footer#contact .cf-btn {
+            background: #ffffff !important;
+            border-color: transparent !important;
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
+          html body .v2-theme.pd-page footer#contact .cf-btn .cf-cta-label,
+          html body .v2-theme.pd-page footer#contact .cf-btn .cf-arr {
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
+          html body .v2-theme.pd-page footer#contact .cf-btn:hover {
+            background: rgba(255, 255, 255, 0.88) !important;
+            border-color: transparent !important;
+          }
+          html body .v2-theme.pd-page footer#contact .cf-eyebrow {
+            background: #ffffff !important;
+            border-color: transparent !important;
+            color: rgba(18, 19, 22, 0.8) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.8) !important;
+          }
           html body .v2-theme.pd-page .hw-eyebrow,
           html body .v2-theme.pd-page .fq-eyebrow,
           html body .v2-theme.pd-page .tm-eyebrow,
