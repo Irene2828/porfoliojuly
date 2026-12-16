@@ -4378,7 +4378,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 821px) and (max-width: 900px) {
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            font-size: 53.7px !important;
+            font-size: 59.07px !important;
             /* Fix #14 (Iryna, 2026-12-09 16:41): headline
                letter-spacing tightened by 0.005em in every band.
                This band inherited -0.010em; the pins here and in
@@ -4393,14 +4393,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 901px) and (max-width: 1200px) {
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            font-size: 4.79vw !important;
+            font-size: 5.269vw !important;
             letter-spacing: -0.015em !important;
           }
         }
         @media (min-width: 1201px) {
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            font-size: 63px !important;
+            font-size: 69.3px !important;
             letter-spacing: -0.012em !important;
           }
         }
