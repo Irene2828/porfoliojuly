@@ -737,6 +737,50 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
+          /* Hero headline in the hibiscus colour (Iryna,
+             2026-12-16): sampled from the flower in the hero
+             video, deeper petal tone #e06351 so the large serif
+             stays legible on white. Whole headline, one colour. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach {
+            color: #e06351 !important;
+            -webkit-text-fill-color: #e06351 !important;
+          }
+          /* Primary buttons + eyebrow chips in the same hibiscus
+             (Iryna, 2026-12-16): solid #e06351 fill, white text. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
+          html body .v2-theme.pd-page .cf-btn {
+            background: #e06351 !important;
+            border-color: #e06351 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
+          html body .v2-theme.pd-page .cf-btn .cf-cta-label,
+          html body .v2-theme.pd-page .cf-btn .cf-arr {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
+          html body .v2-theme.pd-page .cf-btn:hover {
+            background: #d3543f !important;
+            border-color: #d3543f !important;
+          }
+          html body .v2-theme.pd-page .hw-eyebrow,
+          html body .v2-theme.pd-page .fq-eyebrow,
+          html body .v2-theme.pd-page .tm-eyebrow,
+          html body .v2-theme.pd-page .am-eyebrow,
+          html body .v2-theme.pd-page .ac-eyebrow,
+          html body .v2-theme.pd-page .av-eyebrow,
+          html body .v2-theme.pd-page .pk-eyebrow,
+          html body .v2-theme.pd-page .cf-eyebrow {
+            background: #e06351 !important;
+            border-color: #e06351 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach { font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; }
           @media (min-width: 901px) and (max-width: 1200px) {
             .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 3.832vw !important; line-height: 1.08 !important; letter-spacing: -0.015em !important; }
