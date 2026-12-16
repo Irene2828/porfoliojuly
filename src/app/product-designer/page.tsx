@@ -815,7 +815,10 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
             letter-spacing: 0.01em !important;
           }
-          html body .v2-theme.pd-page .prefooter-btn-primary .hero-cta-arrow,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-arrow {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
           html body .v2-theme.pd-page .btn-secondary-stacked .hero-cta-arrow,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
             color: inherit !important;
