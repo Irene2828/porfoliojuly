@@ -79,16 +79,49 @@ export default function PdCases() {
   const [featured, setFeatured] = useState(3);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const firstRects = useRef<Map<number, DOMRect> | null>(null);
+  /* Hover intent + animation lock (Iryna, 2026-12-16: the swap
+     felt too fast and glitchy). A card must be hovered for a
+     beat before it promotes, and no new promotion starts while
+     a FLIP is still running — cards sliding under a stationary
+     cursor used to retrigger mouseenter mid-flight, and rects
+     captured mid-transform made the next swap jump. */
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lockUntil = useRef(0);
+  const hovered = useRef<number | null>(null);
 
   const promote = (i: number) => {
     if (i === featured) return;
     if (typeof window !== 'undefined' && window.innerWidth <= 760) return;
+    if (Date.now() < lockUntil.current) {
+      /* Still animating: retry once it settles, if the cursor
+         is still on this card. */
+      const wait = lockUntil.current - Date.now() + 30;
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+      hoverTimer.current = setTimeout(() => {
+        if (hovered.current === i) promote(i);
+      }, wait);
+      return;
+    }
+    lockUntil.current = Date.now() + 980;
     const rects = new Map<number, DOMRect>();
     itemRefs.current.forEach((el, idx) => {
       if (el) rects.set(idx, el.getBoundingClientRect());
     });
     firstRects.current = rects;
     setFeatured(i);
+  };
+
+  const onHover = (i: number) => {
+    hovered.current = i;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => {
+      if (hovered.current === i) promote(i);
+    }, 140);
+  };
+
+  const onLeave = (i: number) => {
+    if (hovered.current === i) hovered.current = null;
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
   };
 
   useLayoutEffect(() => {
@@ -110,7 +143,7 @@ export default function PdCases() {
           { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
           { transform: 'translate(0, 0) scale(1, 1)' },
         ],
-        { duration: 650, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        { duration: 950, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
       );
     });
   }, [featured]);
@@ -131,7 +164,7 @@ export default function PdCases() {
         ) : (
           <div className="pd-result-card pd-result-empty" aria-hidden="true"><div className="pd-result-phrase" /></div>
         )}
-        <div className="ac-card" onMouseEnter={() => promote(i)}>
+        <div className="ac-card" onMouseEnter={() => onHover(i)} onMouseLeave={() => onLeave(i)}>
           <TrioVideo src={c.src} poster={c.poster} />
         </div>
         <div className="ac-cap">
