@@ -744,13 +744,15 @@ export default function ProductDesignerPage() {
              visible on white); primary buttons and eyebrow
              chips take the full ramp to warm near-white with
              dark labels, as the approved CTA did. */
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl,
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach {
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
             background: linear-gradient(315deg, #f97e57 0%, #ffb59a 100%) !important;
             -webkit-background-clip: text !important;
             background-clip: text !important;
             color: transparent !important;
             -webkit-text-fill-color: transparent !important;
+            -webkit-text-stroke-color: transparent !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
