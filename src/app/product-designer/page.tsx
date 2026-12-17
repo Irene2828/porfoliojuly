@@ -741,63 +741,39 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
-          /* Black 95% (Iryna, 2026-12-16): hero headline,
-             primary buttons and eyebrow chips all in the same
-             ink — rgba(18,19,22,0.95); white labels on the
-             filled buttons and chips. */
+          /* Silver (Iryna, 2026-12-17): hero headline in a
+             readable silver grey; primary buttons and eyebrow
+             chips in light silver with a white glow in the
+             middle, not at the sides. Dark labels. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
             background: none !important;
             -webkit-background-clip: border-box !important;
             background-clip: border-box !important;
-            color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-stroke-color: rgba(18, 19, 22, 0.95) !important;
+            color: #717478 !important;
+            -webkit-text-fill-color: #717478 !important;
+            -webkit-text-stroke-color: #717478 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page .cf-btn {
-            background: rgba(18, 19, 22, 0.95) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #d9dadc 72%) !important;
             border-color: transparent !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: rgba(18, 19, 22, 1) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #c9cacc 72%) !important;
             border-color: transparent !important;
-          }
-          /* On the dark footer the button inverts: white fill,
-             dark label (Iryna, 2026-12-16). The footer chip
-             follows, or black 95% would vanish on black. */
-          html body .v2-theme.pd-page footer#contact .cf-btn {
-            background: #ffffff !important;
-            border-color: transparent !important;
-            color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
-          }
-          html body .v2-theme.pd-page footer#contact .cf-btn .cf-cta-label,
-          html body .v2-theme.pd-page footer#contact .cf-btn .cf-arr {
-            color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
-          }
-          html body .v2-theme.pd-page footer#contact .cf-btn:hover {
-            background: rgba(255, 255, 255, 0.88) !important;
-            border-color: transparent !important;
-          }
-          html body .v2-theme.pd-page footer#contact .cf-eyebrow {
-            background: #ffffff !important;
-            border-color: transparent !important;
-            color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
           html body .v2-theme.pd-page .fq-eyebrow,
@@ -807,10 +783,10 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .av-eyebrow,
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
-            background: rgba(18, 19, 22, 0.95) !important;
+            background: radial-gradient(ellipse 90% 220% at 50% 50%, #ffffff 0%, #d9dadc 72%) !important;
             border-color: transparent !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
@@ -821,13 +797,13 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-arrow,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-arrow path {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-            stroke: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+            stroke: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover .hero-cta-arrow,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover .hero-cta-arrow path {
-            stroke: #ffffff !important;
+            stroke: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page .btn-secondary-stacked .hero-cta-arrow,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
