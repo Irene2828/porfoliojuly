@@ -679,7 +679,30 @@ export default function ProductDesignerPage() {
           /* Hero -> Case studies chip gap = cases -> Process
              chip gap (Iryna, 2026-12-17; measured at 1440:
              99px vs 86px, so 13px less here). */
-          .pd-page .pd-cases .ac-eyebrow-row{padding-top:calc(var(--pd-section) - 13px)!important;}
+          .pd-page .pd-cases .ac-eyebrow-row{padding-top:calc((var(--pd-section) - 13px) * 2)!important;}
+          /* Silver grounds (Iryna, 2026-12-17): testimonial and
+             FAQ sections trade the pink for a silver gradient;
+             contact heading white + silver, no pink. */
+          html body .v2-theme.pd-page .tm-section {
+            background: linear-gradient(180deg, #f2f2f3 0%, #d9dadc 100%) !important;
+          }
+          html body .v2-theme.pd-page .fq-section {
+            --fq-bg: #e3e4e6 !important;
+            background: linear-gradient(180deg, #f2f2f3 0%, #d9dadc 100%) !important;
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-mid,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-muted {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-key,
+          html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
+            color: #b9bbbe !important;
+            -webkit-text-fill-color: #b9bbbe !important;
+          }
           .pd-page .pd-cases{padding-bottom:var(--pd-section)!important;}
           .pd-page .am-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page .tm-wrap{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
