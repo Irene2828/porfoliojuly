@@ -676,6 +676,10 @@ export default function ProductDesignerPage() {
           .pd-page .pd-cases,.pd-page .hw-section,.pd-page .fq-section,.pd-page .am-section,.pd-page .tm-section,.pd-page footer#contact.cf-footer{padding-top:0!important;padding-bottom:0!important;}
           .pd-page .hw-section,.pd-page .fq-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page .pd-cases .ac-eyebrow-row{padding-top:var(--pd-section)!important;}
+          /* Hero -> Case studies chip gap = cases -> Process
+             chip gap (Iryna, 2026-12-17; measured at 1440:
+             99px vs 86px, so 13px less here). */
+          .pd-page .pd-cases .ac-eyebrow-row{padding-top:calc(var(--pd-section) - 13px)!important;}
           .pd-page .pd-cases{padding-bottom:var(--pd-section)!important;}
           .pd-page .am-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page .tm-wrap{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
