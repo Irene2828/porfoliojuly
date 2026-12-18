@@ -680,15 +680,15 @@ export default function ProductDesignerPage() {
              chip gap (Iryna, 2026-12-17; measured at 1440:
              99px vs 86px, so 13px less here). */
           .pd-page .pd-cases .ac-eyebrow-row{padding-top:calc((var(--pd-section) - 13px) * 2)!important;}
-          /* Silver grounds (Iryna, 2026-12-17): testimonial and
-             FAQ sections trade the pink for a silver gradient;
-             contact heading white + silver, no pink. */
+          /* Dusty-pink grounds back (Iryna, 2026-12-18):
+             testimonial and FAQ pink gradient again; contact
+             heading white + dusty pink. */
           html body .v2-theme.pd-page .tm-section {
-            background: linear-gradient(180deg, #f2f2f3 0%, #d9dadc 100%) !important;
+            background: linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
           }
           html body .v2-theme.pd-page .fq-section {
-            --fq-bg: #e3e4e6 !important;
-            background: linear-gradient(180deg, #f2f2f3 0%, #d9dadc 100%) !important;
+            --fq-bg: #f6e3e5 !important;
+            background: linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
           }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
@@ -700,8 +700,8 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-key,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
-            color: #b9bbbe !important;
-            -webkit-text-fill-color: #b9bbbe !important;
+            color: #e8c4c9 !important;
+            -webkit-text-fill-color: #e8c4c9 !important;
           }
           .pd-page .pd-cases{padding-bottom:var(--pd-section)!important;}
           .pd-page .am-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
@@ -764,10 +764,10 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
-          /* Silver (Iryna, 2026-12-17): hero headline in a
-             readable silver grey; primary buttons and eyebrow
-             chips in light silver with a white glow in the
-             middle, not at the sides. Dark labels. */
+          /* Dusty pink (Iryna, 2026-12-18): back to the dusty-pink
+             buttons and chips — it was better. White glow in
+             the middle kept. Headline stays readable silver
+             grey. Dark labels. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
@@ -781,7 +781,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page .cf-btn {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #d9dadc 72%) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #e6bcc1 72%) !important;
             border-color: transparent !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
@@ -795,7 +795,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #c9cacc 72%) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #dbabb2 72%) !important;
             border-color: transparent !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
@@ -806,10 +806,30 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .av-eyebrow,
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
-            background: radial-gradient(ellipse 90% 220% at 50% 50%, #ffffff 0%, #d9dadc 72%) !important;
+            background: radial-gradient(ellipse 90% 220% at 50% 50%, #ffffff 0%, #e6bcc1 72%) !important;
             border-color: transparent !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+          }
+          /* Hero video left edge (Iryna, 2026-12-18): no abrupt
+             vertical line where the white fade meets the video —
+             the video itself dissolves to transparent at its
+             left edge, and the white fade runs wider and
+             smoother over it. */
+          html body .v2-theme.pd-page .pd-hero-media video {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.65) 13%, #000 22%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.65) 13%, #000 22%) !important;
+          }
+          html body .v2-theme.pd-page .pd-hero-fade-left {
+            background: linear-gradient(to right,
+              #ffffff 0%,
+              rgba(255,255,255,0.92) 8%,
+              rgba(255,255,255,0.72) 16%,
+              rgba(255,255,255,0.48) 26%,
+              rgba(255,255,255,0.28) 38%,
+              rgba(255,255,255,0.14) 52%,
+              rgba(255,255,255,0.05) 68%,
+              rgba(255,255,255,0) 85%) !important;
           }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
