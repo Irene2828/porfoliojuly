@@ -688,7 +688,7 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page .fq-section {
             --fq-bg: #f6e3e5 !important;
-            background: linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f3d9dc 100%) !important;
           }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
@@ -765,8 +765,8 @@ export default function ProductDesignerPage() {
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
           /* Dusty pink (Iryna, 2026-12-18): back to the dusty-pink
-             buttons and chips — it was better. White glow in
-             the middle kept. Headline stays readable silver
+             buttons and chips — it was better. No white in
+             them: the glow is a lighter pink, not white. Headline stays readable silver
              grey. Dark labels. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
@@ -781,7 +781,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page .cf-btn {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #e6bcc1 72%) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #f0d3d7 0%, #e0aeb5 72%) !important;
             border-color: transparent !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
@@ -795,7 +795,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #ffffff 0%, #dbabb2 72%) !important;
+            background: radial-gradient(ellipse 90% 160% at 50% 50%, #e8c6cb 0%, #d69ea6 72%) !important;
             border-color: transparent !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
@@ -806,7 +806,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .av-eyebrow,
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
-            background: radial-gradient(ellipse 90% 220% at 50% 50%, #ffffff 0%, #e6bcc1 72%) !important;
+            background: radial-gradient(ellipse 90% 220% at 50% 50%, #f0d3d7 0%, #e0aeb5 72%) !important;
             border-color: transparent !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
@@ -831,6 +831,7 @@ export default function ProductDesignerPage() {
               rgba(255,255,255,0.05) 68%,
               rgba(255,255,255,0) 85%) !important;
           }
+          html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
              (Iryna, 2026-12-16). */
