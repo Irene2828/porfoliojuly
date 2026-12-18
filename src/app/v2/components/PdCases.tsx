@@ -102,7 +102,7 @@ export default function PdCases() {
       }, wait);
       return;
     }
-    lockUntil.current = Date.now() + 980;
+    lockUntil.current = Date.now() + 1280;
     const rects = new Map<number, DOMRect>();
     itemRefs.current.forEach((el, idx) => {
       if (el) rects.set(idx, el.getBoundingClientRect());
@@ -116,7 +116,7 @@ export default function PdCases() {
     if (hoverTimer.current) clearTimeout(hoverTimer.current);
     hoverTimer.current = setTimeout(() => {
       if (hovered.current === i) promote(i);
-    }, 140);
+    }, 180);
   };
 
   const onLeave = (i: number) => {
@@ -133,17 +133,22 @@ export default function PdCases() {
       const a = first.get(idx);
       if (!el || !a) return;
       const b = el.getBoundingClientRect();
-      const dx = a.left - b.left;
-      const dy = a.top - b.top;
+      /* Centre-based FLIP (Iryna, 2026-12-18: premium, not
+         jumpy): cards travel centre to centre and grow around
+         their own centre, slow in and slow out over 1250ms —
+         no corner-anchored lurch, no fast ease-out snap. */
+      const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+      const dy = a.top + a.height / 2 - (b.top + b.height / 2);
       const sx = a.width / b.width;
       const sy = a.height / b.height;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01) return;
+      el.getAnimations().forEach((an) => an.cancel());
       el.animate(
         [
           { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
           { transform: 'translate(0, 0) scale(1, 1)' },
         ],
-        { duration: 950, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        { duration: 1250, easing: 'cubic-bezier(0.65, 0, 0.2, 1)' }
       );
     });
   }, [featured]);
