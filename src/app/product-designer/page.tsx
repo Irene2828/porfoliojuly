@@ -812,6 +812,31 @@ export default function ProductDesignerPage() {
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
+          /* Contact button (Iryna, 2026-12-18): white outline,
+             no fill, white text; white fill only on hover. */
+          html body .v2-theme.pd-page .cf-btn {
+            background: transparent !important;
+            border: 1px solid #ffffff !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            transition: background 0.35s ease, color 0.35s ease !important;
+          }
+          html body .v2-theme.pd-page .cf-btn .cf-cta-label,
+          html body .v2-theme.pd-page .cf-btn .cf-arr {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+          }
+          html body .v2-theme.pd-page .cf-btn:hover {
+            background: #ffffff !important;
+            border: 1px solid #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+          }
+          html body .v2-theme.pd-page .cf-btn:hover .cf-cta-label,
+          html body .v2-theme.pd-page .cf-btn:hover .cf-arr {
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+          }
           /* Hero video left edge (Iryna, 2026-12-18): no abrupt
              vertical line where the white fade meets the video —
              the video itself dissolves to transparent at its
