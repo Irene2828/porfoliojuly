@@ -764,9 +764,9 @@ export default function ProductDesignerPage() {
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
           .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
-          /* Dusty pink (Iryna, 2026-12-18): back to the dusty-pink
-             buttons and chips — it was better. No white in
-             them: the glow is a lighter pink, not white. Headline stays readable silver
+          /* Outline (Iryna, 2026-12-18): primary buttons and all
+             section chips white fill, thin black border,
+             black text. Contact button white fill, black text. Headline stays readable silver
              grey. Dark labels. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line:nth-child(2) .pd-hl,
@@ -781,8 +781,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page .cf-btn {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #f0d3d7 0%, #e0aeb5 72%) !important;
-            border-color: transparent !important;
+            background: #ffffff !important;
+            border: 1px solid rgba(18, 19, 22, 0.95) !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
@@ -795,8 +795,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: radial-gradient(ellipse 90% 160% at 50% 50%, #e8c6cb 0%, #d69ea6 72%) !important;
-            border-color: transparent !important;
+            background: #f4f4f5 !important;
+            border: 1px solid rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
           html body .v2-theme.pd-page .fq-eyebrow,
@@ -806,8 +806,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .av-eyebrow,
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
-            background: radial-gradient(ellipse 90% 220% at 50% 50%, #f0d3d7 0%, #e0aeb5 72%) !important;
-            border-color: transparent !important;
+            background: #ffffff !important;
+            border: 1px solid rgba(18, 19, 22, 0.95) !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
