@@ -807,7 +807,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .pk-eyebrow,
           html body .v2-theme.pd-page .cf-eyebrow {
             background: #ffffff !important;
-            border: 1px solid rgba(18, 19, 22, 0.95) !important;
+            /* Apple hairline (Iryna, 2026-12-18): thin, quiet */
+            border: 1px solid rgba(18, 19, 22, 0.16) !important;
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
