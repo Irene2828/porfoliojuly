@@ -837,6 +837,12 @@ export default function ProductDesignerPage() {
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
+          /* Contact headline lock (Iryna, 2026-12-19): on
+             desktop "not just the mockup?" is its own row, so
+             the sentence never breaks mid-thought. */
+          @media (min-width: 1024px) {
+            html body .v2-theme.pd-page .cf-row2 { display: block !important; }
+          }
           /* Hero video left edge (Iryna, 2026-12-18): no abrupt
              vertical line where the white fade meets the video —
              the video itself dissolves to transparent at its
