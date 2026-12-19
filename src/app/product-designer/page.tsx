@@ -684,7 +684,7 @@ export default function ProductDesignerPage() {
              testimonial and FAQ pink gradient again; contact
              heading white + dusty pink. */
           html body .v2-theme.pd-page .tm-section {
-            background: linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
+            background: radial-gradient(ellipse 70% 90% at 88% 108%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
           }
           html body .v2-theme.pd-page .fq-section {
             --fq-bg: #f6e3e5 !important;
@@ -838,6 +838,12 @@ export default function ProductDesignerPage() {
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
+          /* FAQ clean (Iryna, 2026-12-19): no diagonal hatch
+             over the first question, no pink dividers between
+             questions. */
+          html body .v2-theme.pd-page .fq-hatch { display: none !important; }
+          html body .v2-theme.pd-page .fq-list { border-top: none !important; border-bottom: none !important; }
+          html body .v2-theme.pd-page .fq-item { border-bottom: none !important; }
           /* Contact headline lock (Iryna, 2026-12-19): on
              desktop "not just the mockup?" is its own row, so
              the sentence never breaks mid-thought. */
@@ -853,20 +859,18 @@ export default function ProductDesignerPage() {
             /* Lighter (Iryna, 2026-12-19): the video read too
                dark against the white left side. */
             filter: brightness(1.14) contrast(0.96) saturate(0.94) !important;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.45) 16%, rgba(0,0,0,0.75) 24%, #000 34%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.45) 16%, rgba(0,0,0,0.75) 24%, #000 34%) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.30) 6%, rgba(0,0,0,0.68) 12%, #000 20%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.30) 6%, rgba(0,0,0,0.68) 12%, #000 20%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-fade-left {
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.94) 10%,
-              rgba(255,255,255,0.80) 20%,
-              rgba(255,255,255,0.60) 32%,
-              rgba(255,255,255,0.40) 45%,
-              rgba(255,255,255,0.22) 58%,
-              rgba(255,255,255,0.10) 72%,
-              rgba(255,255,255,0.03) 85%,
-              rgba(255,255,255,0) 96%) !important;
+              rgba(255,255,255,0.90) 6%,
+              rgba(255,255,255,0.66) 12%,
+              rgba(255,255,255,0.40) 20%,
+              rgba(255,255,255,0.20) 30%,
+              rgba(255,255,255,0.08) 42%,
+              rgba(255,255,255,0) 56%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
