@@ -688,7 +688,7 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page .fq-section {
             --fq-bg: #f6e3e5 !important;
-            background: linear-gradient(180deg, #ffffff 0%, #f3d9dc 100%) !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f8e6e8 100%) !important;
           }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
@@ -812,19 +812,20 @@ export default function ProductDesignerPage() {
             color: rgba(18, 19, 22, 0.95) !important;
             -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
-          /* Contact button (Iryna, 2026-12-18): white outline,
-             no fill, white text; white fill only on hover. */
+          /* Contact button (Iryna, 2026-12-19): pink-white
+             gradient fill at rest, dark text; white fill on
+             hover. */
           html body .v2-theme.pd-page .cf-btn {
-            background: transparent !important;
+            background: linear-gradient(180deg, #ffffff 0%, #f3d9dc 100%) !important;
             border: 1px solid #ffffff !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
             transition: background 0.35s ease, color 0.35s ease !important;
           }
           html body .v2-theme.pd-page .cf-btn .cf-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
           }
           html body .v2-theme.pd-page .cf-btn:hover {
             background: #ffffff !important;
