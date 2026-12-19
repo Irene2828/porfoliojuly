@@ -850,19 +850,23 @@ export default function ProductDesignerPage() {
              left edge, and the white fade runs wider and
              smoother over it. */
           html body .v2-theme.pd-page .pd-hero-media video {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.65) 13%, #000 22%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 6%, rgba(0,0,0,0.65) 13%, #000 22%) !important;
+            /* Lighter (Iryna, 2026-12-19): the video read too
+               dark against the white left side. */
+            filter: brightness(1.14) contrast(0.96) saturate(0.94) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.45) 16%, rgba(0,0,0,0.75) 24%, #000 34%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 8%, rgba(0,0,0,0.45) 16%, rgba(0,0,0,0.75) 24%, #000 34%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-fade-left {
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.92) 8%,
-              rgba(255,255,255,0.72) 16%,
-              rgba(255,255,255,0.48) 26%,
-              rgba(255,255,255,0.28) 38%,
-              rgba(255,255,255,0.14) 52%,
-              rgba(255,255,255,0.05) 68%,
-              rgba(255,255,255,0) 85%) !important;
+              rgba(255,255,255,0.94) 10%,
+              rgba(255,255,255,0.80) 20%,
+              rgba(255,255,255,0.60) 32%,
+              rgba(255,255,255,0.40) 45%,
+              rgba(255,255,255,0.22) 58%,
+              rgba(255,255,255,0.10) 72%,
+              rgba(255,255,255,0.03) 85%,
+              rgba(255,255,255,0) 96%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
