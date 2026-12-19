@@ -42,37 +42,36 @@ const PD_STEPS = [
   { num: '04', text: 'Ship to production and keep learning from the live product. Agents do the repetitive work; judgement stays mine.' },
 ];
 
-/* FAQ for a hiring team, not a client (chart row 46, 2026-12-09):
-   the homepage FAQ's client frame (fees, a care plan, what a client
-   needs to start) is replaced by the questions a team asks — how
-   she works, how she verifies, what she takes on. Every answer is
-   built from the page's own approved substance: the four steps
-   above and the end-to-end line. No prices, no invented facts. */
+/* About-me FAQ (Iryna, 2026-12-19): not a client FAQ and not the
+   automation frame — five questions that reveal her as a product
+   designer who builds: what she notices, how she chooses what to
+   design first, how she handles disagreement, what running her own
+   business taught her, and where AI stops and her judgement starts. */
 const PD_FAQS = [
   {
-    question: 'How do you work?',
+    question: 'What do you notice in a product that others miss?',
     answer:
-      'I start with the problem, not the screen. I research the problem, the competitors and the pain points, and I talk to the people who use the product. Then I prototype fast in code, so the team reacts to a working thing instead of a deck. I design from that feedback until it feels ready to ship — then I ship it.',
+      'I notice where people hesitate, abandon, or invent a workaround. That moment usually tells me more than the brief. I start with the friction, then work back to the screen, flow, or feature that should remove it.',
   },
   {
-    question: 'How do you verify your work?',
+    question: 'How do you decide what to design first?',
     answer:
-      'Against the problem it was meant to solve, in the real product. The edge cases get handled, not just the happy path — and after launch I look at what real use shows. What needs changes once the product is live is part of the work, not an afterthought.',
+      'I look for the riskiest assumption between the business goal and the user need. If we are wrong there, polish will not save it. I prototype that part first, in code, so the team can react to a real product instead of debating a mockup.',
   },
   {
-    question: 'What do you take on?',
+    question: 'What do you do when you disagree with the brief?',
     answer:
-      'The whole problem, end to end: research, prototype, design and build — and I stay responsible for the result. I take a messy problem and turn it into a live solution.',
+      'I do not argue from taste. I check the problem, talk to users, look at competitors, and bring back evidence. If the brief is right, I design it well. If it solves the wrong thing, I say so before we spend weeks building it.',
   },
   {
-    question: 'What do you need from the team?',
+    question: 'What did running your own business teach you that a design course did not?',
     answer:
-      'The problem, access to the people who use the product, and honest feedback on the prototype. The research, the design and the build are mine to carry.',
+      'That every decision costs money, time, or trust. It taught me to ask what changes if we ship this, who it helps, and what can wait. A beautiful product nobody needs is still a failed product.',
   },
   {
-    question: 'What happens after it ships?',
+    question: 'Where does AI stop and your design judgement start?',
     answer:
-      'Shipping is not the finish. Once the product is live, I see what needs changes — and that is where the next round of decisions comes from.',
+      'AI helps me explore faster: research, variants, prototypes, edge cases. I set the intent, constraints, and standard for what feels right. Taste is not generated. It is chosen, tested, and defended.',
   },
 ];
 
