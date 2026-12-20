@@ -857,19 +857,21 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .pd-hero-media video {
             /* Lighter (Iryna, 2026-12-19): the video read too
                dark against the white left side. */
-            filter: brightness(1.14) contrast(0.96) saturate(0.94) !important;
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.30) 6%, rgba(0,0,0,0.68) 12%, #000 20%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.30) 6%, rgba(0,0,0,0.68) 12%, #000 20%) !important;
+            /* Row 52 (Iryna 2026-12-20): no brightness shift, no mask —
+               one melt only, the fade div below. */
+            filter: none !important;
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
           }
           html body .v2-theme.pd-page .pd-hero-fade-left {
+            /* Gentle melt done by ~30% of media width (row 52). */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.90) 6%,
-              rgba(255,255,255,0.66) 12%,
-              rgba(255,255,255,0.40) 20%,
-              rgba(255,255,255,0.20) 30%,
-              rgba(255,255,255,0.08) 42%,
-              rgba(255,255,255,0) 56%) !important;
+              rgba(255,255,255,0.78) 5%,
+              rgba(255,255,255,0.42) 11%,
+              rgba(255,255,255,0.16) 17%,
+              rgba(255,255,255,0.05) 23%,
+              rgba(255,255,255,0) 30%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
