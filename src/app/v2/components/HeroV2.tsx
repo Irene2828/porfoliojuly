@@ -4479,7 +4479,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           top: 0;
           right: 0;
           bottom: 0;
-          width: 57%;
+          /* 48% keeps container ~4:5 at desktop hero height, so the
+             4:5 export fills without re-cropping the subject. */
+          width: 48%;
           overflow: hidden;
           z-index: 0;
         }
