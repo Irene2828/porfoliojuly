@@ -715,6 +715,12 @@ export default function ProductDesignerPage() {
             .pd-page .pd-cases .ac-track{gap:var(--pd-case-gap)!important;padding-bottom:0!important;}
             .pd-page .pd-fourth{margin-top:var(--pd-case-gap)!important;padding-bottom:0!important;}
           }
+          /* Iryna 2026-12-20: header edges align with case row 1
+             edges (78..1202 at 1280 = 6.1% margins); black About
+             and testimonial content widen to the same line. */
+          .pd-page .premium-header { padding-left: 6.1% !important; padding-right: 6.1% !important; }
+          .pd-page .pd-stories .am-wrap { max-width: none !important; padding-left: 6.1% !important; padding-right: 6.1% !important; }
+          .pd-page .tm-wrap { max-width: none !important; padding-left: 6.1% !important; padding-right: 6.1% !important; }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
           /* Mobile scroll safety: keep the document as the only vertical
