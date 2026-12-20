@@ -4501,7 +4501,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         .pd-hero-media video {
           object-fit: cover;
           /* Subject sits right of frame centre in several scenes. */
-          object-position: 68% center;
+          object-position: center;
         }
         /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
            and read as an abrupt wash that reached her face. The
