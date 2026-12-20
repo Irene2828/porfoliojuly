@@ -4473,18 +4473,15 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           /* Iryna 2026-12-20: scene must fit top/bottom, not tower
              over the hero; and it enters together with the headline,
              never before nav/copy. */
-          top: 6%;
+          /* Row 52 rework (Iryna 2026-12-20): 4:5 export fills the
+             full hero height; no delayed fade-in — the scene is
+             simply there with the headline, one load. */
+          top: 0;
           right: 0;
-          bottom: 6%;
+          bottom: 0;
           width: 57%;
           overflow: hidden;
           z-index: 0;
-          opacity: 0;
-          animation: pdHeroMediaIn 1.1s ease 0.45s forwards;
-        }
-        @keyframes pdHeroMediaIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
         }
         .pd-hero-media img,
         .pd-hero-media video {
@@ -4500,9 +4497,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            anchor the crop to the left so her face is fully inside
            the media instead of half-cropped at its left edge. */
         .pd-hero-media video {
-          /* Iryna 2026-12-20: show the whole 16:9 frame, no cropped
-             sides; white page shows above/below inside the media. */
-          object-fit: contain;
+          object-fit: cover;
           object-position: center;
         }
         /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
@@ -5562,8 +5557,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
-            <source src="/assets/about-hero-loop.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-v2-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
+            <source src="/assets/about-hero-v2.webm" type="video/webm" />
+            <source src="/assets/about-hero-v2.mp4" type="video/mp4" />
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
