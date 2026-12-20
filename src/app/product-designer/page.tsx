@@ -63,16 +63,6 @@ const PD_FAQS = [
     answer:
       'I do not argue from taste. I check the problem, talk to users, look at competitors, and bring back evidence. If the brief is right, I design it well. If it solves the wrong thing, I say so before we spend weeks building it.',
   },
-  {
-    question: 'What did running your own business teach you that a design course did not?',
-    answer:
-      'That every decision costs money, time, or trust. It taught me to ask what changes if we ship this, who it helps, and what can wait. A beautiful product nobody needs is still a failed product.',
-  },
-  {
-    question: 'Where does AI stop and your design judgement start?',
-    answer:
-      'AI helps me explore faster: research, variants, prototypes, edge cases. I set the intent, constraints, and standard for what feels right. Taste is not generated. It is chosen, tested, and defended.',
-  },
 ];
 
 export default function ProductDesignerPage() {
@@ -732,6 +722,13 @@ export default function ProductDesignerPage() {
           .pd-page footer#contact .cf-bottom::before { border-top-color: #000000 !important; }
           @media (min-width: 901px) {
             .pd-page footer#contact .cf-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; }
+          }
+          @media (max-width: 760px) {
+            /* Iryna 2026-12-20 mobile: half spacing over Process
+               chip, FAQ heading centred, questions +2px. */
+            .pd-page .hw-section { padding-top: calc(var(--pd-section) / 2) !important; }
+            .pd-page .fq-head { align-items: center !important; text-align: center !important; } .pd-page .fq-h { text-align: center !important; }
+            .pd-page .fq-q { font-size: 17.5px !important; }
           }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
