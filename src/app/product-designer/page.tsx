@@ -882,17 +882,17 @@ export default function ProductDesignerPage() {
                into the hero right side — long soft melt to 58%. */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.92) 8%,
-              rgba(255,255,255,0.74) 18%,
-              rgba(255,255,255,0.52) 28%,
-              rgba(255,255,255,0.32) 38%,
-              rgba(255,255,255,0.16) 47%,
-              rgba(255,255,255,0.05) 54%,
-              rgba(255,255,255,0) 58%) !important;
+              rgba(255,255,255,0.95) 14%,
+              rgba(255,255,255,0.82) 28%,
+              rgba(255,255,255,0.62) 42%,
+              rgba(255,255,255,0.40) 54%,
+              rgba(255,255,255,0.20) 64%,
+              rgba(255,255,255,0.06) 72%,
+              rgba(255,255,255,0) 76%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-media img {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.75) 30%, #000 46%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.75) 30%, #000 46%) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.78) 54%, #000 66%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.78) 54%, #000 66%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
