@@ -5561,9 +5561,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-v2-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
-            <source src="/assets/about-hero-v2.webm" type="video/webm" />
-            <source src="/assets/about-hero-v2.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-v3-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
+            <source src="/assets/about-hero-v3.webm" type="video/webm" />
+            <source src="/assets/about-hero-v3.mp4" type="video/mp4" />
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
