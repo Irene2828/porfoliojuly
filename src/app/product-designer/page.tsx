@@ -721,6 +721,12 @@ export default function ProductDesignerPage() {
           .pd-page .premium-header { padding-left: 6.1% !important; padding-right: 6.1% !important; }
           .pd-page .pd-stories .am-wrap { max-width: none !important; padding-left: 6.1% !important; padding-right: 6.1% !important; }
           .pd-page .tm-wrap { max-width: none !important; padding-left: 6.1% !important; padding-right: 6.1% !important; }
+          /* Iryna 2026-12-20: FAQ frame loses pink border and white
+             fill — answers sit on the section gradient itself. */
+          html body .v2-theme.pd-page .fq-box { border: none !important; background: transparent !important; }
+          html body .v2-theme.pd-page .fq-item { background: transparent !important; }
+          /* Footer bottom border dark grey, almost black. */
+          .pd-page footer#contact .cf-bottom::before { border-top-color: #2a2b2e !important; }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
           /* Mobile scroll safety: keep the document as the only vertical
