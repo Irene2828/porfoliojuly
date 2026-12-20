@@ -4476,12 +4476,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           /* Row 52 rework (Iryna 2026-12-20): 4:5 export fills the
              full hero height; no delayed fade-in — the scene is
              simply there with the headline, one load. */
-          top: 0;
-          right: 0;
-          bottom: 0;
-          /* 48% keeps container ~4:5 at desktop hero height, so the
-             4:5 export fills without re-cropping the subject. */
-          width: 48%;
+          /* Iryna 2026-12-20 on real MacBook Air: full-height frame
+             overflowed the hero right edge and pixelated at that
+             size. Smaller frame inside the right side instead. */
+          top: 9%;
+          right: 3%;
+          bottom: 9%;
+          width: 38%;
           overflow: hidden;
           z-index: 0;
         }
@@ -5561,9 +5562,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-v3-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
-            <source src="/assets/about-hero-v3.webm" type="video/webm" />
-            <source src="/assets/about-hero-v3.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-v4-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
+            <source src="/assets/about-hero-v4.webm" type="video/webm" />
+            <source src="/assets/about-hero-v4.mp4" type="video/mp4" />
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
