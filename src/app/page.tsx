@@ -99,6 +99,13 @@ export default function HomePage() {
               margin-left: 0 !important;
               padding-left: 0 !important;
             }
+            /* Iryna 2026-12-20: swap hero gaps — header-to-image
+               becomes the old image-to-headline gap (96px) and
+               image-to-headline the old header gap (55px), a
+               41px shift; CTA2 text aligns with CTA1 text. */
+            html body .portfolio-home:not(.pd-page) #home#home .hero-image-wrapper { margin-top: 41px !important; }
+            html body .portfolio-home:not(.pd-page) #home#home .hero-statement { margin-top: -41px !important; }
+            html body .portfolio-home:not(.pd-page) #home .btn-secondary-stacked { padding-left: 55px !important; }
           }
         `}</style>
         <Header />
