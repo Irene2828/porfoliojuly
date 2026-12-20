@@ -683,7 +683,8 @@ export default function ProductDesignerPage() {
              testimonial and FAQ pink gradient again; contact
              heading white + dusty pink. */
           html body .v2-theme.pd-page .tm-section {
-            background: radial-gradient(ellipse 55% 75% at 92% 112%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, #fcefed 0%, #f3d9dc 100%) !important;
+            /* Pink lightened 45% toward white (Iryna 2026-12-20). */
+            background: radial-gradient(ellipse 55% 75% at 92% 112%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg, #fef7f6 0%, #f8ebec 100%) !important;
           }
           html body .v2-theme.pd-page .fq-section {
             /* Pink lightened 30% toward white (Iryna 2026-12-20). */
