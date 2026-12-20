@@ -4500,7 +4500,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            the media instead of half-cropped at its left edge. */
         .pd-hero-media video {
           object-fit: cover;
-          object-position: center;
+          /* Subject sits right of frame centre in several scenes. */
+          object-position: 68% center;
         }
         /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
            and read as an abrupt wash that reached her face. The
@@ -4822,7 +4823,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             width: calc(100% + 48px);
             margin-left: -24px;
             margin-right: -24px;
-            height: 340px;
+            /* 4:5 export: taller box so cover does not zoom-crop her. */
+            height: min(118vw, 520px);
           }
           .pd-hero-fade-left {
             background: linear-gradient(to bottom,
