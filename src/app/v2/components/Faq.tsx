@@ -121,7 +121,7 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
           width: 100%;
           display: flex; align-items: center; justify-content: space-between; gap: 16px;
           background: none; border: none; cursor: pointer; text-align: left;
-          font: inherit; font-size: 16.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--fq-ink);
+          font: inherit; font-size: 16.5px; font-weight: 600; letter-spacing: 0.005em; /* readability Iryna 2026-12-20 */ color: var(--fq-ink);
           padding: 21px 26px;
         }
         .fq-toggle {
@@ -140,7 +140,7 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
         .fq-bar-v { width: 1.6px; height: 10px; transform: translate(-50%, -50%); }
         .fq-a { display: none; padding: 0 26px 24px; }
         .fq-item.fq-open .fq-a { display: block; }
-        .fq-a p { margin: 0; max-width: 880px; font-size: 14px; line-height: 1.6; color: var(--fq-muted); }
+        .fq-a p { margin: 0; max-width: 880px; font-size: 16px; /* +2px Iryna 2026-12-20 */ line-height: 1.6; color: var(--fq-muted); }
         @media (max-width: 900px) {
           .fq-head { flex-direction: column; align-items: flex-start; gap: 14px; }
           .fq-side { padding-bottom: 0; }
