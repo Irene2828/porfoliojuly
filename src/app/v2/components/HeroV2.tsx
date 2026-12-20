@@ -4491,7 +4491,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            anchor the crop to the left so her face is fully inside
            the media instead of half-cropped at its left edge. */
         .pd-hero-media video {
-          object-position: left center;
+          /* About loop subject sits centre (Iryna, 2026-12-20) */
+          object-position: center;
         }
         /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
            and read as an abrupt wash that reached her face. The
@@ -5551,9 +5552,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline preload="auto" aria-label="Iryna Sheremeta at a white desk in a glass office, pulling a floating screen closer, then typing on her laptop">
-            <source src="/assets/pd-hero-zoom.webm" type="video/webm" />
-            <source src="/assets/pd-hero-zoom.mp4" type="video/mp4" />
+          <video autoPlay muted loop playsInline preload="auto" poster="/assets/about-hero-poster.jpg" aria-label="Illustrated story of Iryna's life as one continuous building journey, from childhood blocks to working at a laptop">
+            <source src="/assets/about-hero-loop.mp4" type="video/mp4" />
           </video>
           <div className="pd-hero-fade-left" aria-hidden="true"></div>
           <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
