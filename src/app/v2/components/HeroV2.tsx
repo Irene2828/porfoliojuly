@@ -4470,12 +4470,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            fade layers do the blending the mock specified. */
         .pd-hero-media {
           position: absolute;
-          top: 0;
+          /* Iryna 2026-12-20: scene must fit top/bottom, not tower
+             over the hero; and it enters together with the headline,
+             never before nav/copy. */
+          top: 6%;
           right: 0;
-          bottom: 0;
+          bottom: 6%;
           width: 57%;
           overflow: hidden;
           z-index: 0;
+          opacity: 0;
+          animation: pdHeroMediaIn 1.1s ease 0.45s forwards;
+        }
+        @keyframes pdHeroMediaIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
         }
         .pd-hero-media img,
         .pd-hero-media video {
@@ -4505,17 +4514,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           inset: 0;
           z-index: 2;
           pointer-events: none;
+          /* Iryna 2026-12-20: the wide melt read as fog reaching the
+             centre. Narrower and gentler: done by 32% of the media. */
           background: linear-gradient(to right,
             #ffffff 0%,
-            rgba(255, 255, 255, 0.90) 3%,
-            rgba(255, 255, 255, 0.66) 7%,
-            rgba(255, 255, 255, 0.40) 12%,
-            rgba(255, 255, 255, 0.22) 17%,
-            rgba(255, 255, 255, 0.12) 23%,
-            rgba(255, 255, 255, 0.06) 30%,
-            rgba(255, 255, 255, 0.03) 38%,
-            rgba(255, 255, 255, 0.012) 47%,
-            rgba(255, 255, 255, 0) 58%);
+            rgba(255, 255, 255, 0.82) 4%,
+            rgba(255, 255, 255, 0.48) 9%,
+            rgba(255, 255, 255, 0.20) 15%,
+            rgba(255, 255, 255, 0.07) 21%,
+            rgba(255, 255, 255, 0.02) 26%,
+            rgba(255, 255, 255, 0) 32%);
         }
         .pd-hero-fade-bottom {
           position: absolute;
