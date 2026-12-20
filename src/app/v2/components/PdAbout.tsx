@@ -174,7 +174,7 @@ export default function PdAbout() {
         .pd-chips {
           position: relative;
           width: min(100%, 560px);
-          margin: 30px 0 0;
+          margin: 60px 0 0; /* doubled under tagline, Iryna 2026-12-20 */
           height: 300px;
         }
         .pd-story-item {
