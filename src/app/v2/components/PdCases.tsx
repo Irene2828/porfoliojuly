@@ -102,10 +102,11 @@ export default function PdCases() {
       }, wait);
       return;
     }
-    lockUntil.current = Date.now() + 1280;
+    lockUntil.current = Date.now() + 1630;
     const rects = new Map<number, DOMRect>();
     itemRefs.current.forEach((el, idx) => {
-      if (el) rects.set(idx, el.getBoundingClientRect());
+      const card = el?.querySelector<HTMLElement>('.ac-card');
+      if (card) rects.set(idx, card.getBoundingClientRect());
     });
     firstRects.current = rects;
     setFeatured(i);
@@ -131,8 +132,14 @@ export default function PdCases() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     itemRefs.current.forEach((el, idx) => {
       const a = first.get(idx);
-      if (!el || !a) return;
-      const b = el.getBoundingClientRect();
+      const card = el?.querySelector<HTMLElement>('.ac-card');
+      if (!el || !card || !a) return;
+      const b = card.getBoundingClientRect();
+      /* Text never scales (Iryna 2026-12-20): captions crossfade
+         while only the card image travels and grows. */
+      el.querySelectorAll<HTMLElement>('.ac-cap, .pd-result-card').forEach((t) => {
+        t.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 1600, easing: 'ease' });
+      });
       /* Centre-based FLIP (Iryna, 2026-12-18: premium, not
          jumpy): cards travel centre to centre and grow around
          their own centre, slow in and slow out over 1250ms —
@@ -142,8 +149,8 @@ export default function PdCases() {
       const sx = a.width / b.width;
       const sy = a.height / b.height;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01) return;
-      el.getAnimations().forEach((an) => an.cancel());
-      el.animate(
+      card.getAnimations().forEach((an) => an.cancel());
+      card.animate(
         [
           { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
           { transform: 'translate(0, 0) scale(1, 1)' },
