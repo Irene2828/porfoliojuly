@@ -148,7 +148,7 @@ export default function PdCases() {
           { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` },
           { transform: 'translate(0, 0) scale(1, 1)' },
         ],
-        { duration: 1250, easing: 'cubic-bezier(0.65, 0, 0.2, 1)' }
+        { duration: 1600, easing: 'cubic-bezier(0.65, 0, 0.2, 1)' }
       );
     });
   }, [featured]);
@@ -213,8 +213,8 @@ export default function PdCases() {
         .pd-row-two {
           display: flex;
           justify-content: center;
-          margin-top: clamp(72px, 7vw, 120px);
         }
+        .pd-row-one { margin-top: clamp(72px, 7vw, 120px); }
         .pd-case {
           width: min(240px, 16.667vw);
           margin: 0 auto;
@@ -222,7 +222,7 @@ export default function PdCases() {
           transform-origin: top left;
           will-change: transform;
         }
-        .pd-case-large { width: min(331.5px, 18.84vw); }
+        .pd-case-large { width: min(431px, 24.5vw); /* +30% Iryna 2026-12-20 */ }
         .ac-card {
           width: 100%;
           aspect-ratio: 16 / 10.5;
@@ -238,14 +238,14 @@ export default function PdCases() {
           position: relative; left: 50%; transform: translateX(-50%);
           width: min(340px, 23.6vw); margin: 16px 0 0; text-align: center;
         }
-        .pd-case-large .ac-cap { width: min(391px, 86vw); }
+        .pd-case-large .ac-cap { width: min(508px, 86vw); }
         .ac-cap-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #6F675C; line-height: 1.35; }
         .ac-cap-result { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #6F675C; }
         .pd-result-card {
           position: relative; left: 50%; transform: translateX(-50%);
           width: min(340px, 23.6vw); margin: 0 0 18px; text-align: center;
         }
-        .pd-case-large .pd-result-card { width: min(391px, 86vw); }
+        .pd-case-large .pd-result-card { width: min(508px, 86vw); }
         .pd-result-phrase {
           min-height: 2.5em; font-size: 20px; font-weight: 500;
           letter-spacing: -0.015em; line-height: 1.25; color: #12110F;
@@ -277,8 +277,10 @@ export default function PdCases() {
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Case studies</span></div>
       <div className="pd-rows">
-        <div className="pd-row-one">{rowOne.map((i) => renderCase(i, false))}</div>
+        {/* Flipped (Iryna 2026-12-20): featured case centred in
+            row 1, larger; hovering a row-2 case brings it here. */}
         <div className="pd-row-two">{renderCase(featured, true)}</div>
+        <div className="pd-row-one">{rowOne.map((i) => renderCase(i, false))}</div>
       </div>
     </section>
   );
