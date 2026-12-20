@@ -730,6 +730,14 @@ export default function ProductDesignerPage() {
             .pd-page .fq-head { align-items: center !important; text-align: center !important; } .pd-page .fq-h { text-align: center !important; }
             .pd-page .fq-q { font-size: 17.5px !important; }
           }
+          @media (max-width: 900px) {
+            /* Iryna 2026-12-20: no left fade on mobile, bottom only. */
+            html body .v2-theme.pd-page .pd-hero-fade-left { display: none !important; }
+            html body .v2-theme.pd-page .pd-hero-media img {
+              -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+              mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+            }
+          }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
           /* Mobile scroll safety: keep the document as the only vertical
