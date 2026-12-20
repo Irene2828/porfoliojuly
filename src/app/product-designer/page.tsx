@@ -890,16 +890,15 @@ export default function ProductDesignerPage() {
                completes by 38%, image solid sooner on the right. */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.85) 6%,
-              rgba(255,255,255,0.58) 14%,
-              rgba(255,255,255,0.32) 22%,
-              rgba(255,255,255,0.14) 30%,
-              rgba(255,255,255,0.04) 35%,
-              rgba(255,255,255,0) 38%) !important;
+              rgba(255,255,255,0.72) 4%,
+              rgba(255,255,255,0.40) 9%,
+              rgba(255,255,255,0.16) 15%,
+              rgba(255,255,255,0.04) 19%,
+              rgba(255,255,255,0) 22%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-media img {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 10%, rgba(0,0,0,0.82) 20%, #000 30%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 10%, rgba(0,0,0,0.82) 20%, #000 30%) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
