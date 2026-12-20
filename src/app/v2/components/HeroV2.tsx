@@ -4500,7 +4500,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            anchor the crop to the left so her face is fully inside
            the media instead of half-cropped at its left edge. */
         .pd-hero-media video {
-          /* About loop subject sits centre (Iryna, 2026-12-20) */
+          /* Iryna 2026-12-20: show the whole 16:9 frame, no cropped
+             sides; white page shows above/below inside the media. */
+          object-fit: contain;
           object-position: center;
         }
         /* The melt (Iryna, 2026-12-09): the first pass ended at 36%
