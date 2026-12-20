@@ -166,10 +166,15 @@ export default function PdAbout() {
         }
         /* Chips field and chips: the /about values (page.css),
            scoped under .pd-stories with pd- class names. */
+        /* Iryna 2026-12-20: headline + chips left, story video right. */
+        .pd-about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px, 5vw, 80px); align-items: center; }
+        .pd-about-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block; }
+        @media (max-width: 900px) { .pd-about-grid { grid-template-columns: 1fr; } }
+        .pd-stories-tagline { margin: 0; text-align: left; font-size: clamp(22px, 2vw, 30px); line-height: 1.3; color: #ffffff; max-width: 520px; }
         .pd-chips {
           position: relative;
-          width: min(100%, 900px);
-          margin: 30px auto 0;
+          width: min(100%, 560px);
+          margin: 30px 0 0;
           height: 300px;
         }
         .pd-story-item {
@@ -330,7 +335,7 @@ export default function PdAbout() {
           .pd-popover-body { max-height: 140px; }
         }
       `}</style>
-      <div className="am-wrap">
+      <div className="am-wrap pd-about-grid">
         <div ref={containerRef}>
           <p className="pd-stories-tagline">
             Tap any chip below to read more short stories that made me - me.
@@ -379,6 +384,12 @@ export default function PdAbout() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="pd-about-video">
+          <video autoPlay muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
+            <source src="/assets/about-story-hero.webm" type="video/webm" />
+            <source src="/assets/about-story-hero.mp4" type="video/mp4" />
+          </video>
         </div>
       </div>
     </section>
