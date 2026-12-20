@@ -872,14 +872,21 @@ export default function ProductDesignerPage() {
             mask-image: none !important;
           }
           html body .v2-theme.pd-page .pd-hero-fade-left {
-            /* Gentle melt done by ~30% of media width (row 52). */
+            /* Iryna 2026-12-20: fade starts earlier, flawless blend
+               into the hero right side — long soft melt to 58%. */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.78) 5%,
-              rgba(255,255,255,0.42) 11%,
-              rgba(255,255,255,0.16) 17%,
-              rgba(255,255,255,0.05) 23%,
-              rgba(255,255,255,0) 30%) !important;
+              rgba(255,255,255,0.92) 8%,
+              rgba(255,255,255,0.74) 18%,
+              rgba(255,255,255,0.52) 28%,
+              rgba(255,255,255,0.32) 38%,
+              rgba(255,255,255,0.16) 47%,
+              rgba(255,255,255,0.05) 54%,
+              rgba(255,255,255,0) 58%) !important;
+          }
+          html body .v2-theme.pd-page .pd-hero-media img {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.75) 30%, #000 46%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, rgba(0,0,0,0.75) 30%, #000 46%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
