@@ -727,6 +727,12 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .fq-item { background: transparent !important; }
           /* Footer bottom border dark grey, almost black. */
           .pd-page footer#contact .cf-bottom::before { border-top-color: #2a2b2e !important; }
+          /* Iryna 2026-12-20: footer top border black; copyright
+             to the right on desktop only. */
+          .pd-page footer#contact .cf-bottom::before { border-top-color: #000000 !important; }
+          @media (min-width: 901px) {
+            .pd-page footer#contact .cf-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; }
+          }
           html { scroll-behavior: smooth; }
           @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
           /* Mobile scroll safety: keep the document as the only vertical
