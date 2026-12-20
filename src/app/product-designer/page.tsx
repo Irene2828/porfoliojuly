@@ -886,19 +886,20 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .pd-hero-fade-left {
             /* Iryna 2026-12-20: fade starts earlier, flawless blend
                into the hero right side — long soft melt to 58%. */
+            /* Fade zone shifted LEFT (Iryna 2026-12-20): melt
+               completes by 38%, image solid sooner on the right. */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.95) 14%,
-              rgba(255,255,255,0.82) 28%,
-              rgba(255,255,255,0.62) 42%,
-              rgba(255,255,255,0.40) 54%,
-              rgba(255,255,255,0.20) 64%,
-              rgba(255,255,255,0.06) 72%,
-              rgba(255,255,255,0) 76%) !important;
+              rgba(255,255,255,0.85) 6%,
+              rgba(255,255,255,0.58) 14%,
+              rgba(255,255,255,0.32) 22%,
+              rgba(255,255,255,0.14) 30%,
+              rgba(255,255,255,0.04) 35%,
+              rgba(255,255,255,0) 38%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-media img {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.78) 54%, #000 66%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.45) 38%, rgba(0,0,0,0.78) 54%, #000 66%) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 10%, rgba(0,0,0,0.82) 20%, #000 30%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 10%, rgba(0,0,0,0.82) 20%, #000 30%) !important;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
