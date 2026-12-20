@@ -269,16 +269,18 @@ export default function PdCases() {
           .pd-rows { display: flex; flex-direction: column; }
           .pd-row-one, .pd-row-two { display: contents; }
           .pd-case, .pd-case-large {
-            width: min(331.5px, 86vw);
-            margin: 0 auto 96px;
+            /* Narrower on mobile (Iryna 2026-12-20): frames fit
+               the width with air on both sides. */
+            width: min(300px, 76vw);
+            margin: 0 auto 80px;
           }
           .pd-result-card, .pd-case-large .pd-result-card {
-            left: auto; transform: none; width: auto; margin: 0 -24px 16px;
+            left: auto; transform: none; width: auto; margin: 0 0 16px;
           }
           .pd-result-phrase { min-height: 0; }
           .pd-result-empty { display: none; }
           .ac-cap, .pd-case-large .ac-cap {
-            left: auto; transform: none; width: auto; margin: 16px -24px 0;
+            left: auto; transform: none; width: auto; margin: 16px 0 0;
           }
         }
       `}</style>
