@@ -915,6 +915,15 @@ export default function ProductDesignerPage() {
               mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
             }
           }
+          @media (max-width: 900px) {
+            /* Iryna 2026-12-21: mobile hero image smaller, centred. */
+            html body .v2-theme.pd-page #home#home .pd-hero-media {
+              height: 46vh !important; max-height: 420px !important;
+            }
+            html body .v2-theme.pd-page #home#home .pd-hero-media img {
+              object-position: center center !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
