@@ -1016,7 +1016,7 @@ export default function ProductDesignerPage() {
           }
           /* Iryna 2026-12-21: spacing over Copy email tripled
              (22px -> 66px). */
-          html body .v2-theme.pd-page footer#contact .cf-alt { margin-top: 66px !important; }
+          html body .v2-theme.pd-page footer#contact .cf-alt { margin-top: 22px !important; padding-bottom: 66px !important; }
           @media (min-width: 901px) {
             /* Iryna 2026-12-21: hero image lighter on desktop. */
             html body .v2-theme.pd-page #home#home .pd-hero-media img {
