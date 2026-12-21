@@ -1080,7 +1080,7 @@ export default function ProductDesignerPage() {
               object-fit: cover !important; object-position: 78% center !important;
             }
             html body .v2-theme.pd-page #home#home .pd-hero-white-overlay {
-              background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.18) 68%, rgba(255,255,255,0.10) 100%) !important;
+              background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.18) 68%, rgba(255,255,255,0) 100%) !important;
             }
           }
           /* Iryna 2026-12-21: section spacing proportional to
