@@ -1126,6 +1126,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home .pd-swap-b { font-weight: 500 !important; }
           html body .v2-theme.pd-page #home#home .pd-swap-a { animation: pd-swap-a 9s ease-in-out infinite !important; }
           @keyframes pd-swap-a { 0%,55% {transform:translateY(0);opacity:1} 65%,85% {transform:translateY(-110%);opacity:0} 95%,100% {transform:translateY(0);opacity:1} }
+          html body .v2-theme.pd-page #home#home .pd-hl-peach { font-weight: 500 !important; animation: none !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
