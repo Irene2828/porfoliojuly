@@ -82,7 +82,7 @@ export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: str
         <span className="tm-eyebrow">{eyebrow}</span>
         <div className="tm-mark" aria-hidden="true">&ldquo;</div>
         <blockquote className="tm-quote">
-          What sets her apart is her ability to go beyond what&rsquo;s asked, anticipate needs, and offer thoughtful solutions.
+          What sets her apart is her ability to go beyond what&rsquo;s asked,<span className="tm-br" /> anticipate needs, and offer thoughtful solutions.
         </blockquote>
         <p className="tm-body">
           Working with Iryna was a great experience from start to finish. She is professional, patient, and truly listens to her clients. She delivered a website that perfectly reflects my business and values. I couldn&rsquo;t be happier with the result and highly recommend her services!
