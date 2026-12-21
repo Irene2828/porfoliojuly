@@ -1043,6 +1043,16 @@ export default function ProductDesignerPage() {
             background: rgba(255,255,255,0.28) !important;
             pointer-events: none !important;
           }
+          /* Iryna 2026-12-21: About heading as in mockup —
+             large white serif. */
+          html body .v2-theme.pd-page .pd-stories-tagline {
+            font-size: clamp(32px, 3.4vw, 46px) !important;
+            line-height: 1.15 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            white-space: normal !important;
+            max-width: 520px !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
