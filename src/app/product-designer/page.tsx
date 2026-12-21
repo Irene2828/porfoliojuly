@@ -1031,6 +1031,18 @@ export default function ProductDesignerPage() {
             -webkit-text-fill-color: #121316 !important;
             -webkit-text-stroke-color: #121316 !important;
           }
+          /* Iryna 2026-12-21: typing loop as subtle hero bg,
+             full-size white overlay over it. */
+          html body .v2-theme.pd-page #home#home .pd-hero-media video {
+            width: 100% !important; height: 100% !important;
+            object-fit: cover !important; object-position: center !important;
+            display: block !important;
+          }
+          html body .v2-theme.pd-page #home#home .pd-hero-white-overlay {
+            position: absolute !important; inset: 0 !important;
+            background: rgba(255,255,255,0.28) !important;
+            pointer-events: none !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
