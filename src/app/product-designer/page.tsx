@@ -954,6 +954,12 @@ export default function ProductDesignerPage() {
             color: #717478 !important;
             -webkit-text-fill-color: #717478 !important;
           }
+          /* Iryna 2026-12-21: try desktop hero without fade. */
+          html body .v2-theme.pd-page #home#home .pd-hero-fade-left { display: none !important; }
+          html body .v2-theme.pd-page #home#home .pd-hero-media img {
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
