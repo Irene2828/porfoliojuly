@@ -893,17 +893,18 @@ export default function ProductDesignerPage() {
                into the hero right side — long soft melt to 58%. */
             /* Fade zone shifted LEFT (Iryna 2026-12-20): melt
                completes by 38%, image solid sooner on the right. */
+            /* Iryna 2026-12-21: fade ends earlier, right side
+               cleaner and wider. */
             background: linear-gradient(to right,
               #ffffff 0%,
-              rgba(255,255,255,0.72) 4%,
-              rgba(255,255,255,0.40) 9%,
-              rgba(255,255,255,0.16) 15%,
-              rgba(255,255,255,0.04) 19%,
-              rgba(255,255,255,0) 22%) !important;
+              rgba(255,255,255,0.55) 3%,
+              rgba(255,255,255,0.22) 7%,
+              rgba(255,255,255,0.06) 11%,
+              rgba(255,255,255,0) 14%) !important;
           }
           html body .v2-theme.pd-page .pd-hero-media img {
-            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
-            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 4%, rgba(0,0,0,0.92) 8%, #000 11%) !important;
+            mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.65) 4%, rgba(0,0,0,0.92) 8%, #000 11%) !important;
           }
           @media (max-width: 900px) {
             /* Iryna 2026-12-21: NO left fade on mobile, bottom
