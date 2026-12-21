@@ -1107,7 +1107,7 @@ export default function ProductDesignerPage() {
              buttons; hero primary = contact primary. */
           @media (max-width: 900px) {
             html body .v2-theme.pd-page #home#home .pd-hero-media {
-              margin-top: -72px !important;
+              margin-top: -180px !important;
             }
           }
           html body .v2-theme.pd-page #home#home .hero-ctas-outside .prefooter-btn-primary,
@@ -1116,6 +1116,14 @@ export default function ProductDesignerPage() {
             border: 1px solid rgba(18, 19, 22, 0.16) !important;
             color: #121316 !important;
           }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.prefooter-btn-primary,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.face-cta {
+            background: linear-gradient(180deg, #ffffff, #f3d9dc) !important;
+            border: 1px solid rgba(18, 19, 22, 0.16) !important;
+            color: #121316 !important;
+          }
+          html body .v2-theme.pd-page #home#home .pd-swap-a,
+          html body .v2-theme.pd-page #home#home .pd-swap-b { font-weight: 400 !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
