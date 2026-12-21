@@ -2208,11 +2208,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 1201px) {
           .v2-theme .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-lead,
           .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-lead {
-            font-weight: 350 !important;
+            font-weight: 400 !important;
           }
           .v2-theme .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-bold,
           .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-bold {
-            font-weight: 350 !important;
+            font-weight: 400 !important;
           }
         }
         @media (max-width: 900px) {
@@ -2630,7 +2630,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
           }
           .hero-freelance .hero-frame-paragraph .hero-freelance-subline {
-            font-weight: 350 !important;
+            font-weight: 400 !important;
           }
           /* The freelance headline is intentionally one touch quieter than the main hero. */
           html body #home.hero-section.hero-websites.hero-freelance .hero-statement,
@@ -2728,7 +2728,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           html body #home.hero-section.hero-websites.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
             color: rgba(255, 255, 255, 0.94) !important;
             -webkit-text-fill-color: rgba(255, 255, 255, 0.94) !important;
-            font-weight: 350 !important;
+            font-weight: 400 !important;
           }
         }
         @media (min-width: 601px) and (max-width: 900px) {
@@ -3064,7 +3064,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            "Strategy, design and build." was 450 while the sentence above
            it is 350 on desktop — same family and size, now same weight. */
         html body #home#home.hero-freelance .hero-frame-paragraph .hero-freelance-subline {
-          font-weight: 350 !important;
+          font-weight: 400 !important;
         }
         /* On mobile the stacked hero has no free band under the portrait,
            so the image wrapper reserves the room the floating signature
@@ -4589,9 +4589,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            and the tail "for AI-native teams"; "design engineer"
            takes the #8E8C8B grey at the colour rule below. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: #121316 !important; font-weight: 350 !important;
-          -webkit-text-fill-color: #121316 !important; font-weight: 350 !important;
-          -webkit-text-stroke-color: #121316 !important; font-weight: 350 !important;
+          color: #121316 !important; font-weight: 400 !important;
+          -webkit-text-fill-color: #121316 !important; font-weight: 400 !important;
+          -webkit-text-stroke-color: #121316 !important; font-weight: 400 !important;
         }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
