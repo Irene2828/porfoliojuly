@@ -964,6 +964,19 @@ export default function ProductDesignerPage() {
             /* Iryna 2026-12-21: spacing over ABOUT ME chip halved. */
             html body .v2-theme.pd-page .fq-section { padding-top: calc(var(--pd-section) / 2) !important; }
           }
+          /* Iryna 2026-12-21: left column ends mid-hero, no bottom
+             fade on desktop, headline truly black. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
+              max-width: 50% !important;
+            }
+          }
+          html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
