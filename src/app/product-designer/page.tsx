@@ -1102,6 +1102,19 @@ export default function ProductDesignerPage() {
           .pd-swap-a { animation: pd-swap-a 9s ease-in-out infinite; }
           @keyframes pd-swap-a { 0%,55% {opacity:1} 65%,85% {opacity:0} 95%,100% {opacity:1} }
           @keyframes pd-swap-b { 0%,55% {opacity:0} 65%,85% {opacity:1} 95%,100% {opacity:0} }
+          /* Iryna 2026-12-21: mobile illustration closer to
+             buttons; hero primary = contact primary. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page #home#home .pd-hero-media {
+              margin-top: -72px !important;
+            }
+          }
+          html body .v2-theme.pd-page #home#home .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page #home#home .hero-ctas-outside .face-cta {
+            background: linear-gradient(180deg, #ffffff, #f3d9dc) !important;
+            border: 1px solid rgba(18, 19, 22, 0.16) !important;
+            color: #121316 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
