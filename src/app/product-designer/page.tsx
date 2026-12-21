@@ -993,6 +993,15 @@ export default function ProductDesignerPage() {
           }
           /* Iryna 2026-12-21: contact stays; copyright bar goes. */
           html body .v2-theme.pd-page footer#contact .cf-bottom { display: none !important; }
+          /* Iryna 2026-12-21: whole headline black, no grey. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line span {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
