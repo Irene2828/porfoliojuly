@@ -987,6 +987,10 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
             padding-top: calc(var(--pd-section) - 13px) !important;
           }
+          @media (min-width: 901px) {
+            /* Iryna 2026-12-21: asked ends first quote row. */
+            html body .v2-theme.pd-page .tm-quote .tm-br { display: block !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
