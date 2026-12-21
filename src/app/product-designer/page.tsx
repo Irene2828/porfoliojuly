@@ -931,6 +931,29 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page #home#home .pd-hero-media { background: #ffffff !important; }
             html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
           }
+          /* Iryna 2026-12-21: testimonial ground = About Me (FAQ)
+             ground; highlighted quote black; hero headline black,
+             hero body in the old headline silver. */
+          html body .v2-theme.pd-page .tm-section {
+            background: linear-gradient(180deg, #ffffff 0%, #faeeef 100%) !important;
+          }
+          html body .v2-theme.pd-page .tm-quote,
+          html body .v2-theme.pd-page .tm-quote * {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement * {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-desktop,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-desktop *,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-mobile,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-mobile * {
+            color: #717478 !important;
+            -webkit-text-fill-color: #717478 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
