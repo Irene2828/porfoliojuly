@@ -1024,6 +1024,13 @@ export default function ProductDesignerPage() {
               opacity: 0.94 !important;
             }
           }
+          /* Headline black, peach-grey span included. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+            -webkit-text-stroke-color: #121316 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
