@@ -1006,6 +1006,14 @@ export default function ProductDesignerPage() {
             /* Iryna 2026-12-21: spacing over PROCESS chip halved. */
             html body .v2-theme.pd-page .hw-section { padding-top: calc(var(--pd-section) / 2) !important; }
           }
+          @media (max-width: 900px) {
+            /* Iryna 2026-12-21: Contact me left aligned mobile. */
+            html body .v2-theme.pd-page #home#home .hero-ctas-outside {
+              justify-content: flex-start !important;
+              text-align: left !important;
+              margin-left: 0 !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
