@@ -1014,6 +1014,9 @@ export default function ProductDesignerPage() {
               margin-left: 0 !important;
             }
           }
+          /* Iryna 2026-12-21: spacing over Copy email tripled
+             (22px -> 66px). */
+          html body .v2-theme.pd-page footer#contact .cf-alt { margin-top: 66px !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
