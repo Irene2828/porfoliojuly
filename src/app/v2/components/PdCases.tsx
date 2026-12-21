@@ -271,7 +271,22 @@ export default function PdCases() {
           line-height: 1.3; color: #8E8C8B; text-decoration: none;
         }
         .pd-case-link:focus-visible { outline: 2px solid #8E8C8B; outline-offset: 3px; }
+        @media (min-width: 761px) {
+          .pd-rows { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); }
+          .pd-track {
+            display: flex; gap: 64px; width: max-content;
+            padding: 0 32px;
+            animation: pd-loop 55s linear infinite;
+          }
+          .pd-track:hover { animation-play-state: paused; }
+          .pd-track-item { flex: none; }
+          @keyframes pd-loop {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+          }
+        }
         @media (max-width: 760px) {
+          .pd-track { display: flex; flex-direction: column; }
           .ac-eyebrow-row { padding-top: 104px; }
           .pd-rows { display: flex; flex-direction: column; }
           .pd-row-one, .pd-row-two { display: contents; }
@@ -293,10 +308,14 @@ export default function PdCases() {
       `}</style>
       <div className="ac-eyebrow-row"><span className="ac-eyebrow">Case studies</span></div>
       <div className="pd-rows">
-        {/* Flipped (Iryna 2026-12-20): featured case centred in
-            row 1, larger; hovering a row-2 case brings it here. */}
-        <div className="pd-row-two">{renderCase(featured, true)}</div>
-        <div className="pd-row-one">{rowOne.map((i) => renderCase(i, false))}</div>
+        {/* Iryna 2026-12-21 desktop: one row, featured size,
+            infinite edge-to-edge loop, pauses on hover.
+            Mobile keeps the stacked column. */}
+        <div className="pd-track">
+          {[0,1,2,3,0,1,2,3].map((i, k) => (
+            <div key={k} className="pd-track-item">{renderCase(i, true)}</div>
+          ))}
+        </div>
       </div>
     </section>
   );
