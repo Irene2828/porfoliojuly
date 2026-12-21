@@ -967,8 +967,14 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21: left column ends mid-hero, no bottom
              fade on desktop, headline truly black. */
           @media (min-width: 901px) {
+            /* Iryna 2026-12-21 correction: text width unchanged;
+               white left ground ends mid-hero, illustration frame
+               wider so nothing is cut on the right. */
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
-              max-width: 50% !important;
+              max-width: none !important;
+            }
+            html body .v2-theme.pd-page #home#home .pd-hero-media {
+              width: 47% !important;
             }
           }
           html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
