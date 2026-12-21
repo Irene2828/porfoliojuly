@@ -977,6 +977,10 @@ export default function ProductDesignerPage() {
             color: #121316 !important;
             -webkit-text-fill-color: #121316 !important;
           }
+          /* Iryna 2026-12-21: hero -> cases spacing halved. */
+          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
+            padding-top: calc(var(--pd-section) - 13px) !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
