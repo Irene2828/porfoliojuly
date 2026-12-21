@@ -1057,6 +1057,16 @@ export default function ProductDesignerPage() {
             /* Iryna 2026-12-21: quote wider so asked ends row 1. */
             html body .v2-theme.pd-page .tm-quote { max-width: 1180px !important; }
           }
+          /* Iryna 2026-12-21: tagline same font as Lets talk,
+             20% smaller, tail in same pink. */
+          html body .v2-theme.pd-page .pd-stories-tagline {
+            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+            font-size: clamp(26px, 2.7vw, 37px) !important;
+          }
+          html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
+            color: #e8c4c9 !important;
+            -webkit-text-fill-color: #e8c4c9 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
