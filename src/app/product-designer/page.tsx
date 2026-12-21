@@ -905,6 +905,16 @@ export default function ProductDesignerPage() {
             -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
             mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 6%, rgba(0,0,0,0.88) 12%, #000 18%) !important;
           }
+          @media (max-width: 900px) {
+            /* Iryna 2026-12-21: NO left fade on mobile, bottom
+               only — placed after the desktop fade rules so it
+               actually wins. */
+            html body .v2-theme.pd-page #home#home .pd-hero-fade-left { display: none !important; }
+            html body .v2-theme.pd-page #home#home .pd-hero-media img {
+              -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+              mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
