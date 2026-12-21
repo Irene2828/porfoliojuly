@@ -4589,9 +4589,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            and the tail "for AI-native teams"; "design engineer"
            takes the #8E8C8B grey at the colour rule below. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: rgba(22, 22, 23, 0.8) !important;
-          -webkit-text-fill-color: rgba(22, 22, 23, 0.8) !important;
-          -webkit-text-stroke-color: rgba(22, 22, 23, 0.8) !important;
+          color: #121316 !important; font-weight: 350 !important;
+          -webkit-text-fill-color: #121316 !important; font-weight: 350 !important;
+          -webkit-text-stroke-color: #121316 !important; font-weight: 350 !important;
         }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
@@ -4655,10 +4655,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: #121316 !important;
+          -webkit-text-fill-color: #121316 !important;
           -webkit-text-stroke-width: 0px !important;
-          -webkit-text-stroke-color: #8E8C8B !important;
+          -webkit-text-stroke-color: #121316 !important;
           paint-order: stroke fill;
         }
         /* Subline: the testimonial BODY's treatment, mirrored
