@@ -928,6 +928,7 @@ export default function ProductDesignerPage() {
               mask-image: none !important;
             }
             html body .v2-theme.pd-page #home#home .pd-hero-media { background: #ffffff !important; }
+            html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
