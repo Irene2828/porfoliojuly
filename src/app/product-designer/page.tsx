@@ -1027,7 +1027,7 @@ export default function ProductDesignerPage() {
 
           {/* The FAQ closing link is cut on this page only
               (fix #16, Iryna 2026-12-09 18:50). */}
-          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>Briefly, who I am:</>} />
+          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>Why work with me?</>} />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips
