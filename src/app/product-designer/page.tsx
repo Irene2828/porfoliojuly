@@ -1092,7 +1092,8 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21 mobile: hero image from left edge. */
           @media (max-width: 900px) {
             html body .v2-theme.pd-page #home#home .pd-hero-media video {
-              object-position: left center !important;
+              object-fit: contain !important;
+              object-position: left bottom !important;
             }
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
