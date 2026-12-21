@@ -275,7 +275,7 @@ export default function PdCases() {
           .pd-rows { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); }
           .pd-track {
             display: flex; gap: 64px; width: max-content;
-            padding: 0 32px;
+            padding: 0 0 0 32px;
             animation: pd-loop 55s linear infinite;
           }
           .pd-track:hover { animation-play-state: paused; }
