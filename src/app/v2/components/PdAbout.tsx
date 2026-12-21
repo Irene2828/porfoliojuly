@@ -338,7 +338,7 @@ export default function PdAbout() {
       <div className="am-wrap pd-about-grid">
         <div ref={containerRef}>
           <p className="pd-stories-tagline">
-            Tap any chip below to read more short stories that made me - me.
+            Tap any chip below to read more <span className="pd-tagline-pink">short stories that made me - me.</span>
           </p>
           <div className="pd-chips" ref={chipsWrapRef}>
             {stories.map((story, i) => chipless(story.chipLabel) ? null : (
