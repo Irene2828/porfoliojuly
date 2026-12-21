@@ -1083,6 +1083,12 @@ export default function ProductDesignerPage() {
               background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.18) 68%, rgba(255,255,255,0.10) 100%) !important;
             }
           }
+          /* Iryna 2026-12-21: section spacing proportional to
+             larger one-row cases. */
+          @media (min-width: 761px) {
+            html body .v2-theme.pd-page .ac-section { padding-bottom: clamp(110px, 9vw, 170px) !important; }
+            html body .v2-theme.pd-page .ac-eyebrow-row { padding-top: clamp(110px, 9vw, 170px) !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
