@@ -991,6 +991,8 @@ export default function ProductDesignerPage() {
             /* Iryna 2026-12-21: asked ends first quote row. */
             html body .v2-theme.pd-page .tm-quote .tm-br { display: block !important; }
           }
+          /* Iryna 2026-12-21: contact stays; copyright bar goes. */
+          html body .v2-theme.pd-page footer#contact .cf-bottom { display: none !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
@@ -1068,6 +1070,7 @@ export default function ProductDesignerPage() {
           <Testimonial eyebrow="In client’s words" />
         </main>
 
+        <ClosingFooter pdVariant />
       </div>
     </ClientWrapper>
   );
