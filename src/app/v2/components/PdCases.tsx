@@ -79,6 +79,7 @@ export default function PdCases() {
   const [featured, setFeatured] = useState(3);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const firstRects = useRef<Map<number, DOMRect> | null>(null);
+  const prevFeatured = useRef(3);
   /* Hover intent + animation lock (Iryna, 2026-12-16: the swap
      felt too fast and glitchy). A card must be hovered for a
      beat before it promotes, and no new promotion starts while
@@ -109,6 +110,7 @@ export default function PdCases() {
       if (card) rects.set(idx, card.getBoundingClientRect());
     });
     firstRects.current = rects;
+    prevFeatured.current = featured;
     setFeatured(i);
   };
 
@@ -137,9 +139,14 @@ export default function PdCases() {
       const b = card.getBoundingClientRect();
       /* Text never scales (Iryna 2026-12-20): captions crossfade
          while only the card image travels and grows. */
-      el.querySelectorAll<HTMLElement>('.ac-cap, .pd-result-card').forEach((t) => {
-        t.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 1600, easing: 'ease' });
-      });
+      /* Only the two swapping cards crossfade captions; the
+         other row-2 cards stay still (Iryna 2026-12-21:
+         all three flickered). */
+      if (idx === featured || idx === prevFeatured.current) {
+        el.querySelectorAll<HTMLElement>('.ac-cap, .pd-result-card').forEach((t) => {
+          t.animate([{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], { duration: 1600, easing: 'ease' });
+        });
+      }
       /* Centre-based FLIP (Iryna, 2026-12-18: premium, not
          jumpy): cards travel centre to centre and grow around
          their own centre, slow in and slow out over 1250ms —
