@@ -387,8 +387,8 @@ export default function PdAbout() {
         </div>
         <div className="pd-about-video">
           <video autoPlay muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
-            <source src="/assets/about-story-first.webm" type="video/webm" />
-            <source src="/assets/about-story-first.mp4" type="video/mp4" />
+            <source src="/assets/about-story-hq.webm" type="video/webm" />
+            <source src="/assets/about-story-hq.mp4" type="video/mp4" />
           </video>
         </div>
       </div>
