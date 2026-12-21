@@ -1097,11 +1097,12 @@ export default function ProductDesignerPage() {
             }
           }
           /* Iryna via Lola 1 2026-12-21: designer/builder swap. */
-          .pd-swap { position: relative; display: inline-block; }
-          .pd-swap-b { position: absolute; left: 0; top: 0; opacity: 0; animation: pd-swap-b 9s ease-in-out infinite; }
+          .pd-swap { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; font-weight: inherit !important; }
+          .pd-swap-a, .pd-swap-b { display: inline-block; font-weight: inherit !important; }
+          .pd-swap-b { position: absolute; left: 0; top: 0; transform: translateY(110%); animation: pd-swap-b 9s ease-in-out infinite; }
           .pd-swap-a { animation: pd-swap-a 9s ease-in-out infinite; }
-          @keyframes pd-swap-a { 0%,55% {opacity:1} 65%,85% {opacity:0} 95%,100% {opacity:1} }
-          @keyframes pd-swap-b { 0%,55% {opacity:0} 65%,85% {opacity:1} 95%,100% {opacity:0} }
+          @keyframes pd-swap-a { 0%,55% {transform:translateY(0)} 65%,85% {transform:translateY(-110%)} 95%,100% {transform:translateY(0)} }
+          @keyframes pd-swap-b { 0%,55% {transform:translateY(110%)} 65%,85% {transform:translateY(0)} 95%,100% {transform:translateY(110%)} }
           /* Iryna 2026-12-21: mobile illustration closer to
              buttons; hero primary = contact primary. */
           @media (max-width: 900px) {
