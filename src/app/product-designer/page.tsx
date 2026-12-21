@@ -1041,7 +1041,6 @@ export default function ProductDesignerPage() {
           <Testimonial eyebrow="In client’s words" />
         </main>
 
-        <ClosingFooter pdVariant />
       </div>
     </ClientWrapper>
   );
