@@ -922,7 +922,12 @@ export default function ProductDesignerPage() {
             }
             html body .v2-theme.pd-page #home#home .pd-hero-media img {
               object-position: center center !important;
+              /* Iryna 2026-12-21: no bottom fade on mobile either —
+                 image sits on clean white hero ground. */
+              -webkit-mask-image: none !important;
+              mask-image: none !important;
             }
+            html body .v2-theme.pd-page #home#home .pd-hero-media { background: #ffffff !important; }
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
