@@ -1053,6 +1053,10 @@ export default function ProductDesignerPage() {
             white-space: normal !important;
             max-width: 520px !important;
           }
+          @media (min-width: 901px) {
+            /* Iryna 2026-12-21: quote wider so asked ends row 1. */
+            html body .v2-theme.pd-page .tm-quote { max-width: 1180px !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
