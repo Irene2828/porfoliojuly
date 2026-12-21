@@ -1017,6 +1017,13 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21: spacing over Copy email tripled
              (22px -> 66px). */
           html body .v2-theme.pd-page footer#contact .cf-alt { margin-top: 66px !important; }
+          @media (min-width: 901px) {
+            /* Iryna 2026-12-21: hero image lighter on desktop. */
+            html body .v2-theme.pd-page #home#home .pd-hero-media img {
+              filter: brightness(1.06) saturate(0.92) !important;
+              opacity: 0.94 !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
