@@ -1089,6 +1089,12 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .ac-section { padding-bottom: clamp(110px, 9vw, 170px) !important; }
             html body .v2-theme.pd-page .ac-eyebrow-row { padding-top: clamp(110px, 9vw, 170px) !important; }
           }
+          /* Iryna 2026-12-21 mobile: hero image from left edge. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page #home#home .pd-hero-media video {
+              object-position: left center !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
