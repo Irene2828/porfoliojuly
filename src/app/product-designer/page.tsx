@@ -798,9 +798,9 @@ export default function ProductDesignerPage() {
             background: none !important;
             -webkit-background-clip: border-box !important;
             background-clip: border-box !important;
-            color: #717478 !important;
-            -webkit-text-fill-color: #717478 !important;
-            -webkit-text-stroke-color: #717478 !important;
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+            -webkit-text-stroke-color: #121316 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
