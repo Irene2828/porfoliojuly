@@ -1067,6 +1067,22 @@ export default function ProductDesignerPage() {
             color: #e8c4c9 !important;
             -webkit-text-fill-color: #e8c4c9 !important;
           }
+          /* Iryna 2026-12-21: illustration is hero background,
+             figure right, no cut in middle. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home .pd-hero-media {
+              position: absolute !important; inset: 0 !important;
+              width: 100% !important; height: 100% !important;
+              right: auto !important; top: 0 !important;
+            }
+            html body .v2-theme.pd-page #home#home .pd-hero-media video {
+              width: 100% !important; height: 100% !important;
+              object-fit: cover !important; object-position: 78% center !important;
+            }
+            html body .v2-theme.pd-page #home#home .pd-hero-white-overlay {
+              background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.18) 68%, rgba(255,255,255,0.10) 100%) !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
