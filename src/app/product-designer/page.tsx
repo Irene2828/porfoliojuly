@@ -1096,6 +1096,12 @@ export default function ProductDesignerPage() {
               object-position: left bottom !important;
             }
           }
+          /* Iryna via Lola 1 2026-12-21: designer/builder swap. */
+          .pd-swap { position: relative; display: inline-block; }
+          .pd-swap-b { position: absolute; left: 0; top: 0; opacity: 0; animation: pd-swap-b 9s ease-in-out infinite; }
+          .pd-swap-a { animation: pd-swap-a 9s ease-in-out infinite; }
+          @keyframes pd-swap-a { 0%,55% {opacity:1} 65%,85% {opacity:0} 95%,100% {opacity:1} }
+          @keyframes pd-swap-b { 0%,55% {opacity:0} 65%,85% {opacity:1} 95%,100% {opacity:0} }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
