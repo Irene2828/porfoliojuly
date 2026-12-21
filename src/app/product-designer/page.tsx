@@ -960,6 +960,10 @@ export default function ProductDesignerPage() {
             -webkit-mask-image: none !important;
             mask-image: none !important;
           }
+          @media (max-width: 900px) {
+            /* Iryna 2026-12-21: spacing over ABOUT ME chip halved. */
+            html body .v2-theme.pd-page .fq-section { padding-top: calc(var(--pd-section) / 2) !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
