@@ -1457,6 +1457,29 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .hw-step:nth-child(2)::after { content: '</>' !important; font-size: 15px !important; font-weight: 600 !important; }
           html body .v2-theme.pd-page .hw-step:nth-child(3)::after { content: '↺' !important; }
           html body .v2-theme.pd-page .hw-step:nth-child(4)::after { content: '↗' !important; }
+          /* Iryna 2026-12-22 batch live. */
+          html body .v2-theme.pd-page .pd-tagline-pink { display: inline !important; }
+          html body .v2-theme.pd-page .tm-section p { max-width: 1113px !important; }
+          html body .v2-theme.pd-page .hw-steps::before,
+          html body .v2-theme.pd-page .hw-step::before { background: #f3d9dc !important; }
+          html body .v2-theme.pd-page .hw-step { border-top-color: #f3d9dc !important; }
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page .hw-steps { gap: 56px !important; }
+            html body .v2-theme.pd-page .pd-stories-tagline {
+              font-size: 28.8px !important;
+              white-space: nowrap !important;
+              line-height: 1.18 !important;
+            }
+            html body .v2-theme.pd-page footer#contact .cf-eyebrow {
+              display: flex !important; margin-left: auto !important; margin-right: auto !important;
+              width: max-content !important;
+            }
+            html body .v2-theme.pd-page footer#contact .cf-h {
+              text-align: center !important; margin-left: auto !important; margin-right: auto !important;
+            }
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd { border-bottom: none !important; }
+          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: 24px !important; margin-top: -40px !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
