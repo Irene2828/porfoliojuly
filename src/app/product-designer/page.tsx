@@ -1107,7 +1107,7 @@ export default function ProductDesignerPage() {
              buttons; hero primary = contact primary. */
           @media (max-width: 900px) {
             html body .v2-theme.pd-page #home#home .pd-hero-media {
-              margin-top: -480px !important; transform: scale(1.25); transform-origin: bottom left;
+              margin-top: -720px !important; margin-left: -18% !important; transform: scale(1.625); transform-origin: bottom left;
             }
           }
           html body .v2-theme.pd-page #home#home .hero-ctas-outside .prefooter-btn-primary,
