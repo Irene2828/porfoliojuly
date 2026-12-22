@@ -1552,6 +1552,21 @@ export default function ProductDesignerPage() {
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-about-grid { align-items: start !important; }
           }
+          /* Iryna 2026-12-22 QA CTA: one baseline, one size. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+            display: flex !important; align-items: center !important; gap: 20px !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
+            font-size: 17px !important; line-height: 1.2 !important; font-weight: 500 !important;
+          }
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+              flex-direction: column !important; align-items: stretch !important; gap: 14px !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
+              width: 100% !important; text-align: center !important; justify-content: center !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
