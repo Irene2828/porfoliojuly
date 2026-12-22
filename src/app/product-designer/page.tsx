@@ -1591,6 +1591,11 @@ export default function ProductDesignerPage() {
             color: #b76e79 !important;
             -webkit-text-fill-color: #b76e79 !important;
           }
+          /* Iryna 2026-12-22: header city remote +2 desktop. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page header .brand-loc,
+            html body .v2-theme.pd-page .site-header .brand-loc { font-size: calc(1em + 2px) !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
