@@ -1596,6 +1596,8 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page header .brand-loc,
             html body .v2-theme.pd-page .site-header .brand-loc { font-size: calc(1em + 2px) !important; }
           }
+          /* Iryna 2026-12-22: double space visual to name. */
+          html body .v2-theme.pd-page .ac-cap { margin-top: 16px !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
