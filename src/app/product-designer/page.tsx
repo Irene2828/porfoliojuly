@@ -1480,6 +1480,20 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd { border-bottom: none !important; }
           html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: 24px !important; margin-top: -40px !important; }
+          /* Iryna 2026-12-22: no hero stroke, chip below it,
+             no overlap. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page .pd-cases {
+            border-bottom: none !important;
+            border-top: none !important;
+            box-shadow: none !important;
+          }
+          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
+            margin-top: 0 !important;
+            padding-top: 32px !important;
+            position: relative !important;
+            z-index: 1 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
