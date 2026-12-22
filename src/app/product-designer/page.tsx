@@ -1685,6 +1685,36 @@ export default function ProductDesignerPage() {
               padding-right: initial !important;
             }
           }
+          /* Iryna 2026-12-22 verified final fix. */
+/* Verified in mirror render of live bytes fetched 2026-12-22 ~23:32 WET (md5 23608fd51a7638d0b056c75ae333edf2, unchanged on re-fetch ~23:33).
+   Prefer editing source component rules; if appended to page.tsx style block, these selectors are the ones that won in render.
+   Results mobile 390: header name x -12 -> 24; Contact text x 56, See text x 37 -> 56, both 16px;
+   How I work / Why work with me computed font -> Newsreader; contact heading 39px/4 rows -> 34px, first sentence 3 rows, Let's talk same size.
+   Desktop 1440 unchanged except headings Newsreader (header name x 88). */
+html body .v2-theme.pd-page section.hw-section h2.hw-h,
+html body .v2-theme.pd-page section.fq-section h2.fq-h {
+  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+  font-weight: 400 !important;
+}
+@media (max-width: 900px) {
+  html body header.premium-header .mobile-header-left {
+    left: 0 !important; right: auto !important;
+    padding-left: 16px !important; box-sizing: border-box !important;
+  }
+  html body header.premium-header .mobile-brand-link { margin-left: 16px !important; }
+  html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+    align-items: flex-start !important;
+  }
+  html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
+    padding-left: 32px !important; margin-left: 19px !important;
+    transform: translateX(19px) !important;
+    align-self: flex-start !important; text-align: left !important; font-size: 16px !important;
+  }
+  html body .v2-theme.pd-page footer#contact#contact .cf-left .cf-h.cf-h {
+    font-size: 34px !important;
+  }
+}
+
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
