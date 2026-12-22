@@ -1605,6 +1605,20 @@ export default function ProductDesignerPage() {
             text-decoration: none !important;
             border-bottom: none !important;
           }
+          /* Iryna 2026-12-22: step body black, reveal in view. */
+          html body .v2-theme.pd-page .hw-step p,
+          html body .v2-theme.pd-page .hw-step .hw-body {
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          @supports (animation-timeline: view()) {
+            html body .v2-theme.pd-page .hw-step {
+              animation: hw-reveal .6s ease both !important;
+              animation-timeline: view() !important;
+              animation-range: entry 5% entry 40% !important;
+            }
+            @keyframes hw-reveal { from { opacity: .15; } to { opacity: 1; } }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
