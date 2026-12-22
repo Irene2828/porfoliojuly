@@ -1548,6 +1548,10 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .hw-step:nth-child(4) { animation-range: entry 55% entry 80% !important; }
             @keyframes hw-step-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
           }
+          /* Iryna 2026-12-22: video top = heading top desktop. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .pd-about-grid { align-items: start !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
