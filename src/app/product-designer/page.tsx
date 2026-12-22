@@ -1408,6 +1408,27 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .tm-quote {
             max-width: 1493px !important;
           }
+          /* Iryna 2026-12-22: card 115 width + scale ate the
+             gap. Neutralize; halve caption spacing; icons +10. */
+          @media (min-width: 761px) {
+            html body .v2-theme.pd-page .pd-cases .ac-card {
+              width: 100% !important;
+              margin-left: 0 !important;
+              transform: none !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .pd-track {
+              gap: 64px !important;
+            }
+          }
+          html body .v2-theme.pd-page .pd-cases .ac-cap {
+            margin-top: 8px !important;
+          }
+          html body .v2-theme.pd-page .pd-cases .ac-cap-result {
+            margin-top: 5px !important;
+          }
+          html body .v2-theme.pd-page .pd-cases .pd-case-link svg {
+            transform: scale(1.1) !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
