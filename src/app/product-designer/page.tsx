@@ -1656,6 +1656,10 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .hw-step::before { display: none !important; }
             html body .v2-theme.pd-page .hw-step { border-top: none !important; }
           }
+          /* Iryna 2026-12-22: contact heading fits 3 rows mobile. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page footer#contact .cf-h { font-size: clamp(34px, 10vw, 44px) !important; line-height: 1.12 !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
