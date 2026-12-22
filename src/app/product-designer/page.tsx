@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '../portfolio-home.css';
 import Header from '../components/Header';
 import HeroV2 from '../v2/components/HeroV2';
@@ -18,6 +18,21 @@ import ClientWrapper from '../components/ClientWrapper';
    cases are the three full case studies with Read-case-study links,
    and How I work runs her real product process. All other copy is
    the homepage's, unchanged; she revises copy herself later. */
+
+/* Iryna 2026-12-22: iOS Safari paints the area below the document
+   (bottom toolbar zone + rubber-band overscroll) from the page
+   background / theme-color, not from the footer's box-shadow.
+   viewport-fit=cover lets the black footer run under the toolbar;
+   theme-color starts white for the hero and a small observer below
+   flips it to the footer black while the contact section is on
+   screen, so Safari's bottom bar matches what she is looking at. */
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: '#ffffff',
+};
 
 export const metadata: Metadata = {
   title: 'Iryna Sheremeta — Product Designer & Builder',
@@ -1082,10 +1097,26 @@ export default function ProductDesignerPage() {
             }
           }
           /* Iryna 2026-12-22: no white strip below black contact
-             footer at page bottom / mobile overscroll. */
+             footer at page bottom / mobile overscroll. The earlier
+             box-shadow extension did not work on iPhone: iOS Safari
+             clips painting to the document and fills the toolbar /
+             rubber-band area from the html/body background (white
+             --color-bg), never from a shadow outside the document.
+             Fix: the canvas itself is split white-top/black-bottom
+             with a fixed gradient, so top overscroll stays white and
+             bottom overscroll is footer-black; the page wrapper is
+             opaque white so the gradient never shows through the
+             document itself. */
           html:has(body .v2-theme.pd-page),
           body:has(.v2-theme.pd-page) {
             overscroll-behavior-y: none !important;
+            background-color: #121316 !important;
+            background-image: linear-gradient(to bottom, #ffffff 0%, #ffffff 50%, #121316 50%, #121316 100%) !important;
+            background-attachment: fixed !important;
+            background-repeat: no-repeat !important;
+          }
+          html body .v2-theme.pd-page {
+            background: #ffffff !important;
           }
           html body .v2-theme.pd-page footer#contact.cf-footer {
             margin-bottom: 0 !important;
@@ -1346,6 +1377,14 @@ export default function ProductDesignerPage() {
         </main>
 
         <ClosingFooter pdVariant />
+        {/* Flip Safari's toolbar tint to footer-black while the
+            contact section fills the bottom of the screen. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}var f=document.getElementById('contact');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){m.setAttribute('content',e[0].isIntersecting?'#121316':'#ffffff');},{rootMargin:'-55% 0px 0px 0px'}).observe(f);})();",
+          }}
+        />
       </div>
     </ClientWrapper>
   );
