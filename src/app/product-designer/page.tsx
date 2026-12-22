@@ -1527,6 +1527,12 @@ export default function ProductDesignerPage() {
               transform: translateY(20%) !important;
             }
           }
+          /* Iryna 2026-12-22: headline readable dusty pink. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
