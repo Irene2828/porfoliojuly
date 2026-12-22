@@ -1336,6 +1336,34 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .tm-quote {
             max-width: 1298px !important;
           }
+          /* Iryna 2026-12-22 batch: tagline exactly 3 rows,
+             left aligned desktop; cases air; headline 90%;
+             Apple button text 17px primary + link. */
+          html body .v2-theme.pd-page .pd-stories-tagline {
+            text-align: left !important;
+            margin-left: 0 !important;
+            max-width: none !important;
+            white-space: nowrap !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            color: rgba(18, 19, 22, 0.9) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.9) !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a {
+            font-size: 17px !important;
+            line-height: 1.176 !important;
+            letter-spacing: -0.022em !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .pd-cases .ac-track {
+              gap: 56px !important;
+              column-gap: 56px !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .ac-card {
+              margin-right: 56px !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
