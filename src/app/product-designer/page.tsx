@@ -1332,6 +1332,10 @@ export default function ProductDesignerPage() {
               padding-bottom: 0 !important;
             }
           }
+          /* Iryna 2026-12-22: testimonial line 10% wider. */
+          html body .v2-theme.pd-page .tm-quote {
+            max-width: 1298px !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
