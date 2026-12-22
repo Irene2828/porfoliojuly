@@ -1429,6 +1429,34 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .pd-cases .pd-case-link svg {
             transform: scale(1.1) !important;
           }
+          /* Iryna 2026-12-22: How I work visual layer. */
+          html body .v2-theme.pd-page .hw-section { background: #ffffff !important; }
+          html body .v2-theme.pd-page .hw-steps { position: relative !important; }
+          html body .v2-theme.pd-page .hw-steps::before {
+            content: '' !important; position: absolute !important;
+            top: -1px !important; left: 0 !important; height: 2px !important;
+            width: 100% !important; background: #f2908f !important;
+            transform-origin: left center !important;
+            animation: hw-line-draw linear both !important;
+            animation-timeline: view() !important;
+            animation-range: entry 20% cover 45% !important;
+          }
+          @keyframes hw-line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+          html body .v2-theme.pd-page .hw-step { position: relative !important; padding-top: 44px !important; }
+          html body .v2-theme.pd-page .hw-step::before {
+            content: '' !important; position: absolute !important;
+            top: -5px !important; left: 0 !important;
+            width: 8px !important; height: 8px !important;
+            border-radius: 50% !important; background: #f2908f !important;
+          }
+          html body .v2-theme.pd-page .hw-step::after {
+            position: absolute !important; top: 14px !important; left: 0 !important;
+            font-size: 20px !important; line-height: 1 !important; color: #121316 !important;
+          }
+          html body .v2-theme.pd-page .hw-step:nth-child(1)::after { content: '◎' !important; }
+          html body .v2-theme.pd-page .hw-step:nth-child(2)::after { content: '</>' !important; font-size: 15px !important; font-weight: 600 !important; }
+          html body .v2-theme.pd-page .hw-step:nth-child(3)::after { content: '↺' !important; }
+          html body .v2-theme.pd-page .hw-step:nth-child(4)::after { content: '↗' !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
