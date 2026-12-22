@@ -1312,6 +1312,26 @@ export default function ProductDesignerPage() {
               font-size: calc(1em + 2px) !important;
             }
           }
+          /* Iryna 2026-12-22: restore air between cases,
+             captions must not overlap; halve space under chip. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .pd-cases .ac-track {
+              gap: 56px !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .ac-card {
+              flex: 0 0 auto !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .ac-card p,
+            html body .v2-theme.pd-page .pd-cases .ac-card h3 {
+              white-space: normal !important;
+              max-width: 100% !important;
+              overflow-wrap: break-word !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
+              margin-bottom: 24px !important;
+              padding-bottom: 0 !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
