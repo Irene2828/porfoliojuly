@@ -164,12 +164,12 @@ export default function ProductDesignerPage() {
              enough to remain readable on the white hero ground. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:nth-child(2) .pd-hl {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl .pd-hl-peach {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
           }
           /* Head block left-aligned again (Iryna, 2026-12-09):
              eyebrow chip, heading and intro line back to the
