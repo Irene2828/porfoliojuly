@@ -287,6 +287,10 @@ export default function PdCases() {
         }
         @media (max-width: 760px) {
           .pd-track { display: flex; flex-direction: column; }
+          /* Iryna 2026-12-22: the track renders each case twice
+             for the desktop loop; on mobile the stack must show
+             each case once, so the loop duplicates are hidden. */
+          .pd-track-item:nth-child(n+5) { display: none; }
           .ac-eyebrow-row { padding-top: 104px; }
           .pd-rows { display: flex; flex-direction: column; }
           .pd-row-one, .pd-row-two { display: contents; }

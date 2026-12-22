@@ -1138,16 +1138,24 @@ export default function ProductDesignerPage() {
     margin: -26px -24px 0 -24px !important;
     transform: none !important;
     width: calc(100% + 48px) !important;
-    height: 340px !important;
+    height: 380px !important;
     max-height: none !important;
   }
+  /* Iryna 2026-12-22: figure was too low, too right, too small.
+     Portrait crop on the figure (frame x 55-68%): cover anchored
+     at 68%, zoomed about her centre so the white headroom of the
+     wide clip is cropped away; no white overlay on mobile, the
+     clip already carries its baked 18% whitish layer. */
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-media video {
     object-fit: cover !important;
-    object-position: right bottom !important;
+    object-position: 68% center !important;
     width: 100% !important;
     height: 100% !important;
     transform: scale(1.3);
-    transform-origin: 85% 100%;
+    transform-origin: 60% 65%;
+  }
+  html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-white-overlay {
+    background: transparent !important;
   }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
