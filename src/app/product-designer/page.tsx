@@ -1582,6 +1582,15 @@ export default function ProductDesignerPage() {
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: 64px !important; }
           }
+          /* Iryna 2026-12-22: steps visible, headline pink fix. */
+          html body .v2-theme.pd-page .hw-step { opacity: 1 !important; animation: none !important; transform: none !important; }
+          html body .v2-theme.pd-page .hero-statement,
+          html body .v2-theme.pd-page .hero-statement *,
+          html body .v2-theme.pd-page .pd-hl,
+          html body .v2-theme.pd-page .pd-hl * {
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
