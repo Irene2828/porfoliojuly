@@ -1511,6 +1511,20 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .hw-wrap,
             html body .v2-theme.pd-page .am-wrap { padding-left: 28px !important; padding-right: 28px !important; }
           }
+          /* Iryna 2026-12-22: case gap doubled, no divider,
+             hero text 20 higher, illustration 20 lower. */
+          @media (min-width: 761px) {
+            html body .v2-theme.pd-page .pd-cases .pd-track { gap: 128px !important; column-gap: 128px !important; }
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page .pd-cases { border: none !important; box-shadow: none !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
+            transform: translateY(-20%) !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-media,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd video {
+            transform: translateY(20%) !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
