@@ -1518,12 +1518,14 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
           html body .v2-theme.pd-page .pd-cases { border: none !important; box-shadow: none !important; }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
-            transform: translateY(-20%) !important;
-          }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-media,
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd video {
-            transform: translateY(20%) !important;
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
+              transform: translateY(-20%) !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-media,
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd video {
+              transform: translateY(20%) !important;
+            }
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
