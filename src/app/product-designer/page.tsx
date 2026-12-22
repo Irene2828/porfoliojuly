@@ -1126,7 +1126,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home .pd-swap-b { font-weight: 500 !important; }
           html body .v2-theme.pd-page #home#home .pd-swap-a { animation: pd-swap-a 9s ease-in-out infinite !important; }
           @keyframes pd-swap-a { 0%,55% {transform:translateY(0);opacity:1} 65%,85% {transform:translateY(-110%);opacity:0} 95%,100% {transform:translateY(0);opacity:1} }
-          html body .v2-theme.pd-page #home#home .pd-hl-peach { font-weight: 500 !important; animation: none !important; }
+          html body .v2-theme.pd-page #home#home .pd-hl-peach { font-weight: 400 !important; animation: none !important; }
 /* Mobile hero: overrides the earlier
    @media (max-width:900px) .pd-hero-media margin-top:-720px"
    rule. Strong selectors are required: the max-600px margin-top:7.5px
@@ -1160,7 +1160,7 @@ export default function ProductDesignerPage() {
   }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-    font-weight: 500 !important;
+    font-weight: 400 !important;
     animation: none !important;
   }
 }
