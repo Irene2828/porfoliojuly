@@ -1522,9 +1522,8 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
               transform: translateY(-20%) !important;
             }
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-media,
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd video {
-              transform: translateY(20%) !important;
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-media {
+              transform: translateY(8%) !important;
             }
           }
           /* Iryna 2026-12-22: headline readable dusty pink. */
