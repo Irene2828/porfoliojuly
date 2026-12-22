@@ -1600,6 +1600,11 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .ac-cap { margin-top: 16px !important; }
           /* Iryna 2026-12-22: case icons +10 more. */
           html body .v2-theme.pd-page .ac-cap-links svg { width: 1.21em !important; height: 1.21em !important; }
+          /* Iryna 2026-12-22: copy email no underline static. */
+          html body .v2-theme.pd-page footer#contact .cf-copy {
+            text-decoration: none !important;
+            border-bottom: none !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
