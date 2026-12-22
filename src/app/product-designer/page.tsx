@@ -643,8 +643,9 @@ export default function ProductDesignerPage() {
           }
           @media (max-width: 760px) {
             .pd-page .pd-cases .ac-card {
-              width: 128% !important;
-              margin-left: -14% !important;
+              /* Iryna 2026-12-22: ~5% narrower, side margin. */
+              width: 122% !important;
+              margin-left: -11% !important;
             }
           }
           .pd-page .cf-h .cf-fix { font-size: 1.18em !important; }
@@ -1089,6 +1090,34 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page footer#contact.cf-footer {
             margin-bottom: 0 !important;
             box-shadow: 0 100vh 0 0 #121316 !important;
+          }
+          /* Iryna 2026-12-22: black sections flashed white while
+             scrolling - data-reveal kept the whole section at
+             opacity 0 until 8% visible, showing the white page
+             behind. Background stays from first paint; only the
+             inner content fades/rises. */
+          html.rv-on body .v2-theme.pd-page .am-section[data-reveal],
+          html.rv-on body .v2-theme.pd-page footer#contact[data-reveal] {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+          html.rv-on body .v2-theme.pd-page .am-section[data-reveal] .am-wrap,
+          html.rv-on body .v2-theme.pd-page footer#contact[data-reveal] .cf-cols {
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+          html.rv-on body .v2-theme.pd-page .am-section[data-reveal]:not(.is-in) .am-wrap,
+          html.rv-on body .v2-theme.pd-page footer#contact[data-reveal]:not(.is-in) .cf-cols {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          @media (prefers-reduced-motion: reduce) {
+            html.rv-on body .v2-theme.pd-page .am-section[data-reveal] .am-wrap,
+            html.rv-on body .v2-theme.pd-page footer#contact[data-reveal] .cf-cols {
+              opacity: 1 !important;
+              transform: none !important;
+              transition: none !important;
+            }
           }
           /* Iryna 2026-12-21: illustration is hero background,
              figure right, no cut in middle. */
