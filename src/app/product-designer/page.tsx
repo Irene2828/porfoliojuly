@@ -1067,6 +1067,29 @@ export default function ProductDesignerPage() {
             color: #e8c4c9 !important;
             -webkit-text-fill-color: #e8c4c9 !important;
           }
+          /* Iryna 2026-12-22: white line row 1, pink row 2,
+             last "me" italic. */
+          html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
+            display: block !important;
+          }
+          html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink em {
+            font-style: italic !important;
+          }
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page .pd-stories-tagline {
+              font-size: 24px !important;
+            }
+          }
+          /* Iryna 2026-12-22: no white strip below black contact
+             footer at page bottom / mobile overscroll. */
+          html:has(body .v2-theme.pd-page),
+          body:has(.v2-theme.pd-page) {
+            overscroll-behavior-y: none !important;
+          }
+          html body .v2-theme.pd-page footer#contact.cf-footer {
+            margin-bottom: 0 !important;
+            box-shadow: 0 100vh 0 0 #121316 !important;
+          }
           /* Iryna 2026-12-21: illustration is hero background,
              figure right, no cut in middle. */
           @media (min-width: 901px) {
