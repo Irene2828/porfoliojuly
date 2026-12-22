@@ -252,7 +252,7 @@ export default function PdCases() {
           position: relative; left: 50%; transform: translateX(-50%);
           width: min(340px, 23.6vw); margin: 16px 0 0; text-align: center;
         }
-        .pd-case-large .ac-cap { width: min(508px, 86vw); }
+        .pd-case-large .ac-cap { width: min(431px, 24.5vw); }
         .ac-cap-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #6F675C; line-height: 1.35; }
         .ac-cap-result { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #6F675C; }
         .pd-result-card {
