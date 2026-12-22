@@ -411,9 +411,9 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
                 </div>
               ) : null}
               <div className="cf-alt">
-                Prefer email?{' '}
+                
                 <button className="cf-copy" type="button" onClick={copyEmail}>
-                  {copied ? 'Copied' : 'Copy email'}
+                  {copied ? 'Copied' : 'or copy my email'} ⧉
                 </button>
               </div>
             </form>
