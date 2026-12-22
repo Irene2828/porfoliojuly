@@ -1494,6 +1494,11 @@ export default function ProductDesignerPage() {
             position: relative !important;
             z-index: 1 !important;
           }
+          /* Iryna 2026-12-22: double space intro to step 1;
+             icons and digits same pink as line. */
+          html body .v2-theme.pd-page .hw-steps { margin-top: clamp(72px, 9vw, 120px) !important; }
+          html body .v2-theme.pd-page .hw-step::after,
+          html body .v2-theme.pd-page .hw-num { color: #e8a7ad !important; }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
