@@ -1672,6 +1672,19 @@ export default function ProductDesignerPage() {
               display: block !important;
             }
           }
+          /* Iryna 2026-12-22: restore mobile header. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page header,
+            html body .v2-theme.pd-page .site-header {
+              padding-left: 20px !important;
+              padding-right: 20px !important;
+            }
+            html body .v2-theme.pd-page header > *,
+            html body .v2-theme.pd-page .site-header > * {
+              padding-left: initial !important;
+              padding-right: initial !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
