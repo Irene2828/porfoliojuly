@@ -1499,6 +1499,18 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .hw-steps { margin-top: clamp(72px, 9vw, 120px) !important; }
           html body .v2-theme.pd-page .hw-step::after,
           html body .v2-theme.pd-page .hw-num { color: #e8a7ad !important; }
+          /* Iryna 2026-12-22 typography QA live. */
+          html body .v2-theme.pd-page .hw-h .hw-g,
+          html body .v2-theme.pd-page .fq-h .fq-g { color: #6F675C !important; -webkit-text-fill-color: #6F675C !important; }
+          html body .v2-theme.pd-page .tm-name,
+          html body .v2-theme.pd-page .tm-section .tm-attribution { color: #6F675C !important; }
+          html body .v2-theme.pd-page .ac-cap-name { color: #121316 !important; }
+          html body .v2-theme.pd-page .hw-wrap,
+          html body .v2-theme.pd-page .am-wrap { padding-left: clamp(20px, 6.1vw, 107px) !important; padding-right: clamp(20px, 6.1vw, 107px) !important; }
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page .hw-wrap,
+            html body .v2-theme.pd-page .am-wrap { padding-left: 28px !important; padding-right: 28px !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
