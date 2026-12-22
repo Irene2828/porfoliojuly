@@ -1567,6 +1567,17 @@ export default function ProductDesignerPage() {
               width: 100% !important; text-align: center !important; justify-content: center !important;
             }
           }
+          /* Iryna 2026-12-22: no loop flicker, manual scroll. */
+          @media (min-width: 761px) {
+            html body .v2-theme.pd-page .pd-cases .pd-track {
+              animation: none !important;
+              overflow-x: auto !important;
+              scroll-behavior: smooth !important;
+              -webkit-overflow-scrolling: touch !important;
+              scrollbar-width: none !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .pd-track::-webkit-scrollbar { display: none !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
