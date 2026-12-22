@@ -1168,9 +1168,13 @@ export default function ProductDesignerPage() {
 @media (max-width: 900px) {
   /* Iryna 2026-12-22 mobile: CONTACT ME chip left, aligned with
      the contact headline edge (measured 32px at 390). */
+  html body .v2-theme.pd-page footer#contact .cf-left {
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
   html body .v2-theme.pd-page footer#contact .cf-eyebrow {
     align-self: flex-start !important;
-    margin-left: 32px !important;
+    margin-left: 0 !important;
     margin-right: auto !important;
     text-align: left !important;
   }
