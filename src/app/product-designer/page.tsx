@@ -803,7 +803,7 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-11: only "designer" grey in hero headline;
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
-          .pd-page .pd-hl .pd-hl-peach { color: #8E8C8B !important; -webkit-text-fill-color: #8E8C8B !important; }
+          .pd-page .pd-hl .pd-hl-peach { color: #b76e79 !important; -webkit-text-fill-color: #b76e79 !important; }
           /* Outline (Iryna, 2026-12-18): primary buttons and all
              section chips white fill, thin black border,
              black text. Contact button white fill, black text. Headline stays readable silver
@@ -814,8 +814,8 @@ export default function ProductDesignerPage() {
             background: none !important;
             -webkit-background-clip: border-box !important;
             background-clip: border-box !important;
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
             -webkit-text-stroke-color: #121316 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
@@ -996,8 +996,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
           }
           /* Iryna 2026-12-21: hero -> cases spacing halved. */
           html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
@@ -1015,8 +1015,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line span {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
           }
           @media (max-width: 900px) {
             /* Iryna 2026-12-21: spacing over PROCESS chip halved. */
@@ -1043,8 +1043,8 @@ export default function ProductDesignerPage() {
           /* Headline black, peach-grey span included. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
             -webkit-text-stroke-color: #121316 !important;
           }
           /* Iryna 2026-12-21: typing loop as subtle hero bg,
@@ -1303,8 +1303,8 @@ export default function ProductDesignerPage() {
              screens; desktop primary text +2px. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            color: rgba(18, 19, 22, 0.9) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.9) !important;
+            color: #b76e79 !important;
+            -webkit-text-fill-color: #b76e79 !important;
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.prefooter-btn-primary,
