@@ -1660,6 +1660,18 @@ export default function ProductDesignerPage() {
           @media (max-width: 900px) {
             html body .v2-theme.pd-page footer#contact .cf-h { font-size: clamp(34px, 10vw, 44px) !important; line-height: 1.12 !important; }
           }
+          /* Iryna 2026-12-22: tagline fits mobile, video center. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page .pd-stories-tagline {
+              font-size: clamp(22px, 6.4vw, 28.8px) !important;
+              white-space: normal !important;
+            }
+            html body .v2-theme.pd-page .pd-about-video,
+            html body .v2-theme.pd-page .pd-about-grid video {
+              margin-left: auto !important; margin-right: auto !important;
+              display: block !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
