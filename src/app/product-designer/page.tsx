@@ -1393,6 +1393,21 @@ export default function ProductDesignerPage() {
               overflow-wrap: break-word !important;
             }
           }
+          /* Iryna 2026-12-22: tagline one row each, tight;
+             testimonial another 15 wider. */
+          html body .v2-theme.pd-page .pd-stories-tagline {
+            width: max-content !important;
+            max-width: 92vw !important;
+            white-space: nowrap !important;
+            line-height: 1.18 !important;
+            text-align: left !important;
+          }
+          html body .v2-theme.pd-page .pd-stories-tagline br {
+            line-height: 1.18 !important;
+          }
+          html body .v2-theme.pd-page .tm-quote {
+            max-width: 1493px !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
