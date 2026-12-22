@@ -164,12 +164,12 @@ export default function ProductDesignerPage() {
              enough to remain readable on the white hero ground. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:nth-child(2) .pd-hl {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line:first-child .pd-hl .pd-hl-peach {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           /* Head block left-aligned again (Iryna, 2026-12-09):
              eyebrow chip, heading and intro line back to the
@@ -803,7 +803,7 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-11: only "designer" grey in hero headline;
              contact headline exactly hero size/spacing; footer
              space under the copyright line halved. */
-          .pd-page .pd-hl .pd-hl-peach { color: #b76e79 !important; -webkit-text-fill-color: #b76e79 !important; }
+          .pd-page .pd-hl .pd-hl-peach { color: #c98a94 !important; -webkit-text-fill-color: #c98a94 !important; }
           /* Outline (Iryna, 2026-12-18): primary buttons and all
              section chips white fill, thin black border,
              black text. Contact button white fill, black text. Headline stays readable silver
@@ -814,8 +814,8 @@ export default function ProductDesignerPage() {
             background: none !important;
             -webkit-background-clip: border-box !important;
             background-clip: border-box !important;
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
             -webkit-text-stroke-color: #121316 !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
@@ -996,8 +996,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home .pd-hero-fade-bottom { display: none !important; }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           /* Iryna 2026-12-21: hero -> cases spacing halved. */
           html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
@@ -1015,8 +1015,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl .pd-hl-peach,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line span {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           @media (max-width: 900px) {
             /* Iryna 2026-12-21: spacing over PROCESS chip halved. */
@@ -1043,8 +1043,8 @@ export default function ProductDesignerPage() {
           /* Headline black, peach-grey span included. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
             -webkit-text-stroke-color: #121316 !important;
           }
           /* Iryna 2026-12-21: typing loop as subtle hero bg,
@@ -1303,8 +1303,8 @@ export default function ProductDesignerPage() {
              screens; desktop primary text +2px. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.prefooter-btn-primary,
@@ -1529,8 +1529,8 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-22: headline readable dusty pink. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           /* Iryna 2026-12-22: steps arrive one by one desktop,
              line draws with each step. */
@@ -1587,8 +1587,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .hero-statement *,
           html body .v2-theme.pd-page .pd-hl,
           html body .v2-theme.pd-page .pd-hl * {
-            color: #b76e79 !important;
-            -webkit-text-fill-color: #b76e79 !important;
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
           }
           /* Iryna 2026-12-22: header city remote +2 desktop. */
           @media (min-width: 901px) {
@@ -1640,6 +1640,15 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .fq-h {
             font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
             font-weight: 400 !important;
+          }
+          /* Iryna 2026-12-22: mobile CTA text left aligned Apple. */
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+              flex-direction: column !important; align-items: flex-start !important; gap: 14px !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
+              width: auto !important; text-align: left !important; justify-content: flex-start !important;
+            }
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
