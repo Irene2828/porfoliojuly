@@ -1533,6 +1533,21 @@ export default function ProductDesignerPage() {
             color: #b76e79 !important;
             -webkit-text-fill-color: #b76e79 !important;
           }
+          /* Iryna 2026-12-22: steps arrive one by one desktop,
+             line draws with each step. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .hw-steps::before { display: none !important; }
+            html body .v2-theme.pd-page .hw-step {
+              opacity: 0 !important;
+              animation: hw-step-in .7s ease both !important;
+              animation-timeline: view() !important;
+            }
+            html body .v2-theme.pd-page .hw-step:nth-child(1) { animation-range: entry 10% entry 35% !important; }
+            html body .v2-theme.pd-page .hw-step:nth-child(2) { animation-range: entry 25% entry 50% !important; }
+            html body .v2-theme.pd-page .hw-step:nth-child(3) { animation-range: entry 40% entry 65% !important; }
+            html body .v2-theme.pd-page .hw-step:nth-child(4) { animation-range: entry 55% entry 80% !important; }
+            @keyframes hw-step-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
