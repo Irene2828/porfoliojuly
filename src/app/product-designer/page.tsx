@@ -1299,6 +1299,19 @@ export default function ProductDesignerPage() {
   }
 }
 
+          /* Iryna 2026-12-22: headline 10% less black all
+             screens; desktop primary text +2px. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            color: rgba(18, 19, 22, 0.9) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.9) !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.prefooter-btn-primary,
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside a.face-cta {
+              font-size: calc(1em + 2px) !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
