@@ -1635,6 +1635,12 @@ export default function ProductDesignerPage() {
             max-width: none !important;
             width: 100% !important;
           }
+          /* Iryna 2026-12-22: section headings Newsreader. */
+          html body .v2-theme.pd-page .hw-h,
+          html body .v2-theme.pd-page .fq-h {
+            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+            font-weight: 400 !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
