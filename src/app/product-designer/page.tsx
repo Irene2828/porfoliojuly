@@ -1086,7 +1086,7 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-22: white line row 1, pink row 2,
              last "me" italic. */
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
-            display: block !important;
+            display: inline !important;
           }
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink em {
             font-style: italic !important;
