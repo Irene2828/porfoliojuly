@@ -1208,7 +1208,7 @@ export default function ProductDesignerPage() {
   html body .v2-theme.pd-page .pd-cases {
     padding-bottom: 28px !important;
   }
-  html body .v2-theme.pd-page .pd-track-item:nth-child(4) {
+  html body .v2-theme.pd-page .pd-track-item:nth-child(4) .pd-case {
     margin-bottom: 0 !important;
   }
   html body .v2-theme.pd-page #how-it-works.hw-section {
