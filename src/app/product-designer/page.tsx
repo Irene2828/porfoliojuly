@@ -1619,6 +1619,15 @@ export default function ProductDesignerPage() {
             }
             @keyframes hw-reveal { from { opacity: .15; } to { opacity: 1; } }
           }
+          /* Iryna 2026-12-22: header margins = section margins. */
+          html body .v2-theme.pd-page header,
+          html body .v2-theme.pd-page .site-header {
+            padding-left: clamp(20px, 6.1vw, 107px) !important;
+            padding-right: clamp(20px, 6.1vw, 107px) !important;
+            max-width: none !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
