@@ -1196,6 +1196,21 @@ export default function ProductDesignerPage() {
     padding-left: 0 !important;
     padding-right: 0 !important;
   }
+  /* Iryna 2026-12-22 mobile: FAQ text itself (not just the box)
+     aligns with How I work edges; inner 20px padding removed. */
+  html body .v2-theme.pd-page .fq-q,
+  html body .v2-theme.pd-page .fq-a {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* Iryna 2026-12-22 mobile: cases -> PROCESS gap was 223px
+     (56 cases bottom + 83 legacy hw top). Now 28 + 56. */
+  html body .v2-theme.pd-page .pd-cases {
+    padding-bottom: 28px !important;
+  }
+  html body .v2-theme.pd-page #how-it-works.hw-section {
+    padding-top: var(--pd-section) !important;
+  }
 }
 
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
