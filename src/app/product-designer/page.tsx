@@ -1650,6 +1650,12 @@ export default function ProductDesignerPage() {
               width: auto !important; text-align: left !important; justify-content: flex-start !important;
             }
           }
+          /* Iryna 2026-12-22: no pink lines mobile steps. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page .hw-steps::before,
+            html body .v2-theme.pd-page .hw-step::before { display: none !important; }
+            html body .v2-theme.pd-page .hw-step { border-top: none !important; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
