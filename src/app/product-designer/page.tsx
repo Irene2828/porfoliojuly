@@ -1627,6 +1627,14 @@ export default function ProductDesignerPage() {
             width: 100% !important;
             box-sizing: border-box !important;
           }
+          /* Iryna 2026-12-22: header inner padding zero. */
+          html body .v2-theme.pd-page header > *,
+          html body .v2-theme.pd-page .site-header > * {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            max-width: none !important;
+            width: 100% !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
