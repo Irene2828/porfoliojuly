@@ -1364,6 +1364,35 @@ export default function ProductDesignerPage() {
               margin-right: 56px !important;
             }
           }
+          /* Iryna 2026-12-22: real track selectors; caption
+             width = card width; headline less bold. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
+            font-weight: 400 !important;
+            color: rgba(18, 19, 22, 0.9) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.9) !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page .pd-cases .pd-track {
+              gap: 64px !important;
+              column-gap: 64px !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .pd-track-item {
+              flex: none !important;
+              margin-right: 0 !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .pd-case-large .ac-cap,
+            html body .v2-theme.pd-page .pd-cases .ac-cap {
+              width: min(431px, 24.5vw) !important;
+              max-width: min(431px, 24.5vw) !important;
+              white-space: normal !important;
+            }
+            html body .v2-theme.pd-page .pd-cases .ac-cap-name,
+            html body .v2-theme.pd-page .pd-cases .ac-cap-result {
+              white-space: normal !important;
+              overflow-wrap: break-word !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
