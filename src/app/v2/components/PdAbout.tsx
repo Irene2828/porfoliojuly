@@ -170,7 +170,7 @@ export default function PdAbout() {
         .pd-about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px, 5vw, 80px); align-items: center; }
         .pd-about-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block; }
         @media (max-width: 900px) { .pd-about-grid { grid-template-columns: 1fr; } }
-        .pd-stories-tagline { margin: 0; text-align: left; font-size: clamp(22px, 2vw, 30px); line-height: 1.3; color: #ffffff; max-width: 520px; }
+        .pd-stories-tagline { margin: 0; text-align: left; font-size: clamp(22px, 2vw, 30px); line-height: 1.18; color: #ffffff; max-width: none; width: max-content; white-space: nowrap; }
         .pd-chips {
           position: relative;
           width: min(100%, 560px);
