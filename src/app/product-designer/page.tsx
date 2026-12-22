@@ -1149,11 +1149,11 @@ export default function ProductDesignerPage() {
      clip already carries its baked 18% whitish layer. */
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-media video {
     object-fit: cover !important;
-    object-position: 68% center !important;
+    object-position: 60% center !important;
     width: 100% !important;
     height: 100% !important;
-    transform: scale(1.3);
-    transform-origin: 60% 65%;
+    transform: scale(1.35);
+    transform-origin: 55% 65%;
   }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-white-overlay {
     background: transparent !important;
@@ -1162,6 +1162,35 @@ export default function ProductDesignerPage() {
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
     font-weight: 500 !important;
     animation: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Iryna 2026-12-22 mobile: CONTACT ME chip left, aligned with
+     the contact headline edge (measured 32px at 390). */
+  html body .v2-theme.pd-page footer#contact .cf-eyebrow {
+    align-self: flex-start !important;
+    margin-left: 32px !important;
+    margin-right: auto !important;
+    text-align: left !important;
+  }
+  /* Iryna 2026-12-22 mobile: twice the space above ABOUT ME
+     chip (28px -> full section spacing). */
+  html body .v2-theme.pd-page .fq-section {
+    padding-top: var(--pd-section) !important;
+  }
+  /* Iryna 2026-12-22 mobile: FAQ questions/answers span the
+     same left/right edges as How I work (28..362 at 390). */
+  html body .v2-theme.pd-page .fq-head,
+  html body .v2-theme.pd-page .fq-box,
+  html body .v2-theme.pd-page .fq-list,
+  html body .v2-theme.pd-page .fq-item {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
   }
 }
 
