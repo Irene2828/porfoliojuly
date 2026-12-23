@@ -1965,11 +1965,20 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
-              font-size: calc(var(--pd-text-btn) / 0.88) !important;
+              font-size: calc(var(--pd-text-body) / 0.88) !important;
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked {
               align-self: center !important;
               margin-top: 0 !important;
+            }
+          }
+          /* Body copy itself steps 16px (mobile) -> 17px
+             (desktop), so buttons follow it per breakpoint:
+             same size as body, weight 500 vs body 400. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > *,
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > * * {
+              font-size: var(--pd-text-body) !important;
             }
           }
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd,
