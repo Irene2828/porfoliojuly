@@ -1937,16 +1937,16 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             to { opacity: 1; transform: none; }
           }
           /* Design system final: one CTA rule, no divider.
-             Weight 400 (Iryna, 2026-12-23: one touch less bold;
-             Plus Jakarta Sans ships discrete 400/500 faces here,
-             so 450 would round back up to the 500 face).
+             Iryna 2026-12-23 evening: button text = body size,
+             one touch bolder than body. Hero body copy renders
+             16px/400, so buttons are --pd-text-btn (16px)/500.
              line-height 1 on both labels: the primary label was
              1.0 and the secondary 1.176, so their baselines sat
              ~2.7px apart on desktop even at equal font-size. */
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > *,
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > * * {
-            font-size: var(--pd-text-body) !important;
-            font-weight: 400 !important;
+            font-size: var(--pd-text-btn) !important;
+            font-weight: 500 !important;
             line-height: 1 !important;
             letter-spacing: 0 !important;
           }
@@ -1965,7 +1965,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
-              font-size: calc(var(--pd-text-body) / 0.88) !important;
+              font-size: calc(var(--pd-text-btn) / 0.88) !important;
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked {
               align-self: center !important;
@@ -2037,6 +2037,15 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              — premium and legible over any frame. */
           .pd-page .pd-hero-scroll-copy { color: var(--pd-ink) !important; text-shadow: none !important; font-weight: 500; padding: 8px 16px; border-radius: var(--pd-radius-pill); background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.65); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 24px rgba(18,19,22,0.10); }
           .pd-page .pd-scroll-arrow { color: var(--pd-ink) !important; }
+          /* Iryna 2026-12-23: the grey divider above CASE
+             STUDIES is this hairline div inside the hero
+             (1px, rgba(235,235,237,.65)), not a section
+             border — section borders were already none and
+             the line stayed. Remove the element itself on
+             this page only; other pages keep their hero. */
+          html body .v2-theme.pd-page #home .hero-bottom-hairline-line {
+            display: none !important;
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
