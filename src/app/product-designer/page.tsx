@@ -1900,6 +1900,18 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             from { opacity: 0.15; transform: translateY(16px); }
             to { opacity: 1; transform: none; }
           }
+          /* Design system final: one CTA rule, no divider. */
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > *,
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > * * {
+            font-size: 17px !important;
+            font-weight: 500 !important;
+            letter-spacing: 0 !important;
+          }
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page.pd-page .pd-cases.pd-cases {
+            border: none !important;
+            box-shadow: none !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
