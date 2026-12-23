@@ -2165,6 +2165,24 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
     margin-top: -43px !important;
   }
 }
+          /* Iryna 2026-12-23: whole page/hero ground is pure
+             white 255, matching the illustration — no warm
+             or greyish ground anywhere around it. Desktop
+             clip ground rendered 251-254; same brightness
+             lift as mobile brings it to 255. */
+          html:has(body .v2-theme.pd-page), html body .v2-theme.pd-page,
+          html body .v2-theme.pd-page main,
+          html body .v2-theme.pd-page header,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page #home#home .pd-hero-media {
+            background-color: var(--pd-bg) !important;
+            background-image: none !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home .pd-hero-media video {
+              filter: brightness(1.025) contrast(1.01) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
