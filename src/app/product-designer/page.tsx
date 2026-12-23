@@ -103,7 +103,12 @@ export default function ProductDesignerPage() {
              text uses --pd-muted (5.57:1). Band headline sizes
              keep their approved hero-matching values, now named.
              Media-query breakpoints cannot use var() in CSS, so
-             600/760/820/900/1200 stay literal by necessity. */
+             600/760/820/900/1200 stay literal by necessity.
+             !important: base components carry ~1466 of their own,
+             so this override layer cannot drop it wholesale.
+             Stripped only where the base has none and this
+             selector outranks it (stories tagline, 2026-12-23);
+             other sections follow the same proof, one at a time. */
           html:has(body .v2-theme.pd-page), .pd-page {
             --pd-ink: #121316;
             --pd-ink-95: rgba(18, 19, 22, 0.95);
@@ -258,15 +263,15 @@ export default function ProductDesignerPage() {
             -webkit-text-fill-color: var(--pd-faint) !important;
           }
           html body .v2-theme.pd-page .pd-stories-tagline {
-            font-size: calc(clamp(14px, 1.05vw, 15px) + 2px) !important;
+            font-size: calc(clamp(14px, 1.05vw, 15px) + 2px);
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-stories-tagline {
-              white-space: nowrap !important;
-              width: max-content !important;
-              max-width: none !important;
-              margin-left: auto !important;
-              margin-right: auto !important;
+              white-space: nowrap;
+              width: max-content;
+              max-width: none;
+              margin-left: auto;
+              margin-right: auto;
             }
           }
           /* Section eyebrow marker: a short primary-pink divider sits
@@ -691,10 +696,10 @@ export default function ProductDesignerPage() {
           .pd-page .fq-h,
           .pd-page .tm-quote,
           .pd-page .pd-stories-tagline {
-            font-family: var(--font-newsreader), 'Newsreader', 'Source Serif 4', Georgia, serif !important;
-            font-weight: 400 !important;
-            line-height: 1 !important;
-            letter-spacing: -0.005em !important;
+            font-family: var(--font-newsreader), 'Newsreader', 'Source Serif 4', Georgia, serif;
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.005em;
           }
           @media (max-width: 760px) {
             .pd-page .pd-cases .ac-card {
@@ -830,11 +835,11 @@ export default function ProductDesignerPage() {
             }
           }
           .pd-page .pd-stories-tagline {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-            font-size: var(--pd-text-body) !important;
-            font-weight: 500 !important;
-            line-height: 1.45 !important;
-            letter-spacing: -0.01em !important;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: var(--pd-text-body);
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: -0.01em;
           }
                   @media (min-width: 901px) {
             .pd-page .cf-wrap { max-width: none !important; } .pd-page .cf-cols { width: min(920px, calc(100% - 64px)) !important; max-width: 920px !important; }
@@ -1102,12 +1107,12 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21: About heading as in mockup —
              large white serif. */
           html body .v2-theme.pd-page .pd-stories-tagline {
-            font-size: clamp(32px, 3.4vw, 46px) !important;
-            line-height: 1.15 !important;
-            color: var(--pd-bg) !important;
-            -webkit-text-fill-color: var(--pd-bg) !important;
-            white-space: normal !important;
-            max-width: 520px !important;
+            font-size: clamp(32px, 3.4vw, 46px);
+            line-height: 1.15;
+            color: var(--pd-bg);
+            -webkit-text-fill-color: var(--pd-bg);
+            white-space: normal;
+            max-width: 520px;
           }
           @media (min-width: 901px) {
             /* Iryna 2026-12-21: quote wider so asked ends row 1. */
@@ -1116,24 +1121,24 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21: tagline same font as Lets talk,
              20% smaller, tail in same pink. */
           html body .v2-theme.pd-page .pd-stories-tagline {
-            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
-            font-size: clamp(26px, 2.7vw, 37px) !important;
+            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
+            font-size: clamp(26px, 2.7vw, 37px);
           }
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
-            color: var(--pd-accent-line) !important;
-            -webkit-text-fill-color: var(--pd-accent-line) !important;
+            color: var(--pd-accent-line);
+            -webkit-text-fill-color: var(--pd-accent-line);
           }
           /* Iryna 2026-12-22: white line row 1, pink row 2,
              last "me" italic. */
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
-            display: inline !important;
+            display: inline;
           }
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink em {
-            font-style: italic !important;
+            font-style: italic;
           }
           @media (max-width: 900px) {
             html body .v2-theme.pd-page .pd-stories-tagline {
-              font-size: 24px !important;
+              font-size: 24px;
             }
           }
           /* Iryna 2026-12-22: no white strip below black contact
@@ -1371,10 +1376,10 @@ export default function ProductDesignerPage() {
              left aligned desktop; cases air; headline 90%;
              Apple button text 17px primary + link. */
           html body .v2-theme.pd-page .pd-stories-tagline {
-            text-align: left !important;
-            margin-left: 0 !important;
-            max-width: none !important;
-            white-space: nowrap !important;
+            text-align: left;
+            margin-left: 0;
+            max-width: none;
+            white-space: nowrap;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
@@ -1427,14 +1432,14 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-22: tagline one row each, tight;
              testimonial another 15 wider. */
           html body .v2-theme.pd-page .pd-stories-tagline {
-            width: max-content !important;
-            max-width: 92vw !important;
-            white-space: nowrap !important;
-            line-height: 1.18 !important;
-            text-align: left !important;
+            width: max-content;
+            max-width: 92vw;
+            white-space: nowrap;
+            line-height: 1.18;
+            text-align: left;
           }
           html body .v2-theme.pd-page .pd-stories-tagline br {
-            line-height: 1.18 !important;
+            line-height: 1.18;
           }
           html body .v2-theme.pd-page .tm-quote {
             max-width: 1493px !important;
@@ -1497,9 +1502,9 @@ export default function ProductDesignerPage() {
           @media (max-width: 900px) {
             html body .v2-theme.pd-page .hw-steps { gap: 56px !important; }
             html body .v2-theme.pd-page .pd-stories-tagline {
-              font-size: 28.8px !important;
-              white-space: nowrap !important;
-              line-height: 1.18 !important;
+              font-size: 28.8px;
+              white-space: nowrap;
+              line-height: 1.18;
             }
             html body .v2-theme.pd-page footer#contact .cf-eyebrow {
               display: flex !important; margin-left: auto !important; margin-right: auto !important;
@@ -1694,8 +1699,8 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-22: tagline fits mobile, video center. */
           @media (max-width: 900px) {
             html body .v2-theme.pd-page .pd-stories-tagline {
-              font-size: clamp(22px, 6.4vw, 28.8px) !important;
-              white-space: normal !important;
+              font-size: clamp(22px, 6.4vw, 28.8px);
+              white-space: normal;
             }
             html body .v2-theme.pd-page .pd-about-video,
             html body .v2-theme.pd-page .pd-about-grid video {
