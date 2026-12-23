@@ -1769,6 +1769,16 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
   }
 }
 
+          /* Iryna 2026-12-23: CTA texts one left line mobile. */
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
+              padding-left: 32px !important;
+              margin-left: 0 !important;
+              transform: none !important;
+              align-self: flex-start !important;
+              text-align: left !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
