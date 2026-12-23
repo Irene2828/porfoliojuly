@@ -1976,6 +1976,14 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
           }
+          /* Iryna 2026-12-23: mail icon sized to the label,
+             same colour as the label text. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+            width: 16px !important;
+            height: 16px !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            stroke: rgba(18, 19, 22, 0.95) !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
