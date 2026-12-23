@@ -1794,6 +1794,28 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               line-height: 1.15 !important;
             }
           }
+          /* Iryna 2026-12-23: CTA line, headline up,
+             icon and digit side by side. */
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
+              padding-left: 32px !important;
+              margin-left: 0 !important;
+              transform: translateX(-19px) !important;
+              align-self: flex-start !important;
+              text-align: left !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-content,
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
+              transform: translateY(-20%) !important;
+            }
+          }
+          html body .v2-theme.pd-page .hw-step-head,
+          html body .v2-theme.pd-page .hw-top {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            gap: 10px !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
