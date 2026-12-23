@@ -131,6 +131,7 @@ export default function ProductDesignerPage() {
             --pd-gutter-pct: 6.1%;
             --pd-text-xs: 11px;
             --pd-text-btn: 16px;
+            --pd-tracking-btn: 0.02em;
             --pd-text-body: 17px;
             --pd-text-lead: 20px;
             --pd-h1: 50.4px;
@@ -1948,7 +1949,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             font-size: var(--pd-text-btn) !important;
             font-weight: 500 !important;
             line-height: 1 !important;
-            letter-spacing: 0 !important;
+            letter-spacing: var(--pd-tracking-btn) !important;
           }
           /* Desktop baseline (Iryna, 2026-12-23): at >=1201px the
              hero container is scaled 0.88 and only the primary
@@ -1999,11 +2000,11 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
-             0.01em; button icons always take the label colour
+             tracking token; button icons always take the label colour
              (Iryna, 2026-12-16). */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
-            letter-spacing: 0.01em !important;
+            letter-spacing: var(--pd-tracking-btn) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-arrow,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-arrow path {
@@ -2035,7 +2036,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             letter-spacing: -0.02em !important;
           }
           .pd-page footer#contact .cf-bottom { padding-bottom: calc(var(--pd-section) / 2) !important; }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label { font-size: var(--pd-text-btn) !important; letter-spacing: 0.01em !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label { font-size: var(--pd-text-btn) !important; letter-spacing: var(--pd-tracking-btn) !important; }
           .pd-page footer#contact .cf-btn { font-size: var(--pd-text-btn) !important; }
           .pd-page .hw-eyebrow, .pd-page .fq-eyebrow, .pd-page .tm-eyebrow, .pd-page .am-eyebrow, .pd-page .ac-eyebrow, .pd-page .av-eyebrow, .pd-page .pk-eyebrow, .pd-page .cf-eyebrow { font-size: var(--pd-text-xs) !important; }
           .pd-page footer#contact .cf-bottom { position: relative; border-top-color: transparent !important; }
