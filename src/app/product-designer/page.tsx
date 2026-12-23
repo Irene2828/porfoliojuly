@@ -1972,6 +1972,10 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              — premium and legible over any frame. */
           .pd-page .pd-hero-scroll-copy { color: #1d1d1f !important; text-shadow: none !important; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.65); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 24px rgba(18,19,22,0.10); }
           .pd-page .pd-scroll-arrow { color: #1d1d1f !important; }
+          /* Iryna 2026-12-23: reduced motion — steps still. */
+          @media (prefers-reduced-motion: reduce) {
+            html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
+          }
 `}</style>
         <Header />
         <main id="main-content">
