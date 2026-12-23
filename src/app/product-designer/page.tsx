@@ -2092,6 +2092,79 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               padding-top: 69px !important;
             }
           }
+          /* Iryna 2026-12-23: mobile hero, buttons centred
+             under the visual; headline unchanged (no italic,
+             no separate "for" row). The wrapper chain goes
+             display:contents so text / media / CTAs become
+             flex items of the hero and order does the move —
+             no absolute positioning, spacing stays in flow.
+             Hero height is content-driven on mobile so the
+             CASE STUDIES chip keeps 47px over / 48px under
+             at any viewport height. The clip's baked whitish
+             layer rendered its ground 251-253 grey against
+             the white page (visible seam); brightness lifts
+             it to a clean 255,255,255, verified by pixel
+             scan. Figure lifted closer: media 380 -> 300px,
+             video scale 1.35 -> 1.38 shifted up 20px, head
+             whole, desk clear of the buttons. */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd {
+    padding-top: 61px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    align-items: stretch !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-container,
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content,
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-copy-motion,
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-name-group {
+    display: contents !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text {
+    order: 1 !important;
+    align-self: stretch !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media {
+    order: 2 !important;
+    align-self: stretch !important;
+    margin: 0 -24px 0 -24px !important;
+    width: calc(100% + 48px) !important;
+    flex: 0 0 auto !important;
+    background: var(--pd-bg) !important;
+    height: 300px !important;
+    left: 0 !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
+    filter: brightness(1.025) contrast(1.01) !important;
+    transform: scale(1.38) translateY(-20px) !important;
+    transform-origin: 55% 65% !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside {
+    order: 3 !important;
+    align-self: center !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    width: 100% !important;
+    margin: 12px 0 0 0 !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
+    align-self: center !important;
+    margin-left: 0 !important;
+    padding-left: 8px !important;
+    transform: none !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases {
+    margin-top: -43px !important;
+  }
+}
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
