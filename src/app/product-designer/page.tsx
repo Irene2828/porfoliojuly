@@ -1023,7 +1023,7 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .hw-section { padding-top: calc(var(--pd-section) / 2) !important; }
           }
           @media (max-width: 900px) {
-            /* Iryna 2026-12-21: Contact me left aligned mobile. */
+            /* Iryna 2026-12-21: Send me a message left aligned mobile. */
             html body .v2-theme.pd-page #home#home .hero-ctas-outside {
               justify-content: flex-start !important;
               text-align: left !important;
@@ -1911,6 +1911,17 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page .pd-cases.pd-cases {
             border: none !important;
             box-shadow: none !important;
+          }
+          /* Final package: divider, CTA, motion. */
+          html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases,
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-pd.hero-pd {
+            border-top: none !important;
+            border-bottom: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page .hw-step.hw-step {
+            animation: hw-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 70%;
           }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
