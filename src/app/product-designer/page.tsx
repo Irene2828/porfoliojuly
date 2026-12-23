@@ -1816,6 +1816,37 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             align-items: center !important;
             gap: 10px !important;
           }
+/* Iryna 2026-12-23 verified fix (replace 07:40 values in page.tsx):
+   - headline lift in px on .hero-content ONLY; .hero-text transform
+     none (both at -20% compounded to -110px and cut line 1)
+   - CTA2 label on CTA1 label line (56px)
+   - How I work icon (::after) beside digit, mobile
+   - contact size on .cf-fix/.cf-tail spans, not .cf-h */
+@media (max-width: 600px) {
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked.btn-secondary-stacked {
+    transform: translateX(-13px) !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content.hero-content {
+    transform: translateY(-20px) !important;
+  }
+  html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text.hero-text {
+    transform: none !important;
+  }
+  html body .v2-theme.pd-page.pd-page .hw-step.hw-step::after {
+    top: 43px !important;
+  }
+  html body .v2-theme.pd-page.pd-page .hw-num.hw-num {
+    margin-left: 30px !important;
+  }
+}
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-fix.cf-fix,
+  html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-tail.cf-tail {
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+  }
+}
+
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
