@@ -1715,6 +1715,29 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
   }
 }
 
+          /* Iryna 2026-12-23: mobile header hamburger left,
+             name and city right. */
+          @media (max-width: 900px) {
+            html body header.premium-header {
+              display: flex !important;
+              flex-direction: row-reverse !important;
+              justify-content: space-between !important;
+              align-items: center !important;
+              padding-left: 20px !important;
+              padding-right: 20px !important;
+              box-sizing: border-box !important;
+            }
+            html body header.premium-header .mobile-header-left {
+              position: static !important;
+              left: auto !important; right: auto !important;
+              padding-left: 0 !important;
+              text-align: right !important;
+            }
+            html body header.premium-header .mobile-brand-link {
+              margin-left: 0 !important;
+              text-align: right !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
