@@ -1779,6 +1779,14 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               text-align: left !important;
             }
           }
+          /* Iryna 2026-12-23: no grey stroke over cases chip. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page .pd-cases,
+          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
+            border: none !important;
+            box-shadow: none !important;
+            background-image: none !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
