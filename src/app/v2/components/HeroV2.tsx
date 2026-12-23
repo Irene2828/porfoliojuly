@@ -5499,9 +5499,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     >
                       <span className="hero-cta-label">{isProductDesigner ? 'Send me a message' : 'Tell me what you need built'}</span>
                       {isProductDesigner ? (
-                        <svg className="hero-cta-arrow hero-cta-mail" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'inherit', flexShrink: 0 }}>
-                          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                          <polyline points="3 7 12 13 21 7"></polyline>
+                        <svg className="hero-cta-arrow hero-cta-send" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'inherit', flexShrink: 0 }}>
+                          <path d="M21.5 2.5 11 13"></path>
+                          <path d="M21.5 2.5 14.8 21.5 11 13 2.5 9.2Z"></path>
                         </svg>
                       ) : (
                         <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>

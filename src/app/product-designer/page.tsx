@@ -2055,23 +2055,22 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page #home .hero-bottom-hairline-line {
             display: none !important;
           }
-          /* Iryna 2026-12-23: mail icon = button text size,
+          /* Iryna 2026-12-23: send icon = button text size,
              measured on the rendered glyph, not the svg box.
-             The envelope rect spans 18 of the 24 viewBox units,
-             so a 16px box draws an 8.25px glyph at the 11px
-             mobile box the base rule imposed. Box = text size
-             x 24/18 makes the glyph itself 16px mobile /
+             The paper-plane paths span 19 of the 24 viewBox
+             units (2.5..21.5 on both axes), so box = text
+             size x 24/19 makes the glyph itself 16px mobile /
              17px desktop (desktop net scale is 1: container
              0.88 x primary counter-scale 1.13636). */
-          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
-            width: calc(var(--pd-text-btn) * 24 / 18) !important;
-            height: calc(var(--pd-text-btn) * 24 / 18) !important;
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
+            width: calc(var(--pd-text-btn) * 24 / 19) !important;
+            height: calc(var(--pd-text-btn) * 24 / 19) !important;
             flex-shrink: 0 !important;
           }
           @media (min-width: 901px) {
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
-              width: calc(var(--pd-text-body) * 24 / 18) !important;
-              height: calc(var(--pd-text-body) * 24 / 18) !important;
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
+              width: calc(var(--pd-text-body) * 24 / 19) !important;
+              height: calc(var(--pd-text-body) * 24 / 19) !important;
             }
           }
           /* Iryna 2026-12-23: space over the CASE STUDIES chip
