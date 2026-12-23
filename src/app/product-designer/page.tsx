@@ -1847,6 +1847,26 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
   }
 }
 
+          /* Iryna 2026-12-23: How I work type = FAQ type,
+             one pink divider subline to step one. */
+          html body .v2-theme.pd-page .hw-intro,
+          html body .v2-theme.pd-page .hw-sub {
+            font-size: 20px !important;
+            font-weight: 600 !important;
+            color: #121316 !important;
+            line-height: 1.4 !important;
+          }
+          html body .v2-theme.pd-page .hw-step p,
+          html body .v2-theme.pd-page .hw-body {
+            font-size: 17px !important;
+            color: #4a4d52 !important;
+            line-height: 1.6 !important;
+          }
+          html body .v2-theme.pd-page .hw-steps {
+            border-top: 1px solid #f2908f !important;
+            padding-top: 40px !important;
+            margin-top: 40px !important;
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
