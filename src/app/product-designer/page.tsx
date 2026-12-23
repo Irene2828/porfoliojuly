@@ -1885,6 +1885,21 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               font-weight: 500 !important;
             }
           }
+          /* Iryna 2026-12-23: step spacing half, reveal. */
+          html body .v2-theme.pd-page .hw-steps {
+            padding-top: 20px !important;
+            gap: 28px !important;
+          }
+          html body .v2-theme.pd-page .hw-step {
+            margin-bottom: 28px !important;
+            animation: hw-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 60%;
+          }
+          @keyframes hw-reveal {
+            from { opacity: 0.15; transform: translateY(16px); }
+            to { opacity: 1; transform: none; }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
