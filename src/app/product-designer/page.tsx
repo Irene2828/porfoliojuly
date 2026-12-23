@@ -1738,6 +1738,37 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               text-align: right !important;
             }
           }
+          /* Iryna 2026-12-23 verified mobile header. */
+@media (max-width: 900px) {
+  html body header.premium-header {
+    position: relative !important;
+    display: block !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  html body header.premium-header .mobile-header-right {
+    position: absolute !important;
+    left: 20px !important; right: auto !important; top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: auto !important; height: auto !important; margin: 0 !important;
+  }
+  html body header.premium-header .mobile-header-left {
+    position: absolute !important;
+    right: 20px !important; left: auto !important; top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: auto !important; height: auto !important;
+    padding-left: 0 !important;
+    text-align: right !important;
+  }
+  html body header.premium-header .mobile-brand-link {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    margin-left: 0 !important;
+    text-align: right !important;
+  }
+}
+
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
