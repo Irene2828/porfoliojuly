@@ -2055,6 +2055,43 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page #home .hero-bottom-hairline-line {
             display: none !important;
           }
+          /* Iryna 2026-12-23: mail icon = button text size,
+             measured on the rendered glyph, not the svg box.
+             The envelope rect spans 18 of the 24 viewBox units,
+             so a 16px box draws an 8.25px glyph at the 11px
+             mobile box the base rule imposed. Box = text size
+             x 24/18 makes the glyph itself 16px mobile /
+             17px desktop (desktop net scale is 1: container
+             0.88 x primary counter-scale 1.13636). */
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+            width: calc(var(--pd-text-btn) * 24 / 18) !important;
+            height: calc(var(--pd-text-btn) * 24 / 18) !important;
+            flex-shrink: 0 !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+              width: calc(var(--pd-text-body) * 24 / 18) !important;
+              height: calc(var(--pd-text-body) * 24 / 18) !important;
+            }
+          }
+          /* Iryna 2026-12-23: space over the CASE STUDIES chip
+             = space under it, measured visually. Mobile: hero
+             media bottom -> chip was 108px vs chip -> first
+             card 48px, so pull the cases section up 60px into
+             the hero's empty white foot. Desktop was 67 vs 72,
+             so 5px more top padding. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases {
+              margin-top: -60px !important;
+              position: relative !important;
+              z-index: 2 !important;
+            }
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page .pd-cases.pd-cases .ac-eyebrow-row {
+              padding-top: 69px !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
