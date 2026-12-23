@@ -1867,6 +1867,24 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             padding-top: 40px !important;
             margin-top: 40px !important;
           }
+          /* Iryna 2026-12-23: no grey line, CTA pair tight. */
+          html body .v2-theme.pd-page *::before,
+          html body .v2-theme.pd-page *::after {
+            border-top-color: transparent !important;
+          }
+          html body .v2-theme.pd-page .pd-cases,
+          html body .v2-theme.pd-page section:has(.ac-eyebrow-row) {
+            border-top: none !important;
+          }
+          @media (max-width: 600px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
+              gap: 8px !important;
+            }
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
+              font-size: 17px !important;
+              font-weight: 500 !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
