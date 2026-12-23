@@ -2084,7 +2084,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases {
               margin-top: -60px !important;
               position: relative !important;
-              z-index: 2 !important;
+              z-index: 11 !important;
             }
           }
           @media (min-width: 901px) {
