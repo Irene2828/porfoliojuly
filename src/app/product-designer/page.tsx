@@ -1918,7 +1918,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
               font-size: var(--pd-text-body) !important;
-              font-weight: 500 !important;
+              font-weight: 400 !important;
             }
           }
           /* Iryna 2026-12-23: step spacing half, reveal. */
@@ -1936,12 +1936,41 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             from { opacity: 0.15; transform: translateY(16px); }
             to { opacity: 1; transform: none; }
           }
-          /* Design system final: one CTA rule, no divider. */
+          /* Design system final: one CTA rule, no divider.
+             Weight 400 (Iryna, 2026-12-23: one touch less bold;
+             Plus Jakarta Sans ships discrete 400/500 faces here,
+             so 450 would round back up to the 500 face).
+             line-height 1 on both labels: the primary label was
+             1.0 and the secondary 1.176, so their baselines sat
+             ~2.7px apart on desktop even at equal font-size. */
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > *,
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > * * {
             font-size: var(--pd-text-body) !important;
-            font-weight: 500 !important;
+            font-weight: 400 !important;
+            line-height: 1 !important;
             letter-spacing: 0 !important;
+          }
+          /* Desktop baseline (Iryna, 2026-12-23): at >=1201px the
+             hero container is scaled 0.88 and only the primary
+             carries the 1.13636 counter-scale, so declaring 17px
+             on both rendered the secondary at 14.96px — smaller
+             glyphs, higher baseline. Gross the secondary up by
+             the same 1/0.88 chain factor the base component used
+             before the rule above flattened it, and centre it in
+             the row (it was align-self:flex-start + margin-top,
+             so the row centred boxes, not baselines). */
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              align-items: center !important;
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
+              font-size: calc(var(--pd-text-body) / 0.88) !important;
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked {
+              align-self: center !important;
+              margin-top: 0 !important;
+            }
           }
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd,
           html body .v2-theme.pd-page.pd-page .pd-cases.pd-cases {
