@@ -1842,7 +1842,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-fix.cf-fix,
   html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-tail.cf-tail {
-    font-size: 30px !important;
+    font-size: 34px !important;
     line-height: 1.15 !important;
   }
 }
