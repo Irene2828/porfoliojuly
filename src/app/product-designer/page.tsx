@@ -1787,6 +1787,13 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             box-shadow: none !important;
             background-image: none !important;
           }
+          /* Iryna 2026-12-23: contact heading 3 rows mobile. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page footer#contact#contact .cf-h.cf-h.cf-h {
+              font-size: 32px !important;
+              line-height: 1.15 !important;
+            }
+          }
           html body .v2-theme.pd-page .pd-case { transform-origin: center center !important; }
           /* Secondary button tracking matches the primary's
              0.01em; button icons always take the label colour
