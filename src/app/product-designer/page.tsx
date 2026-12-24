@@ -2245,8 +2245,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
               margin-top: 4px !important;
             }
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .prefooter-btn-primary,
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .prefooter-btn-primary * {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary * {
               font-size: calc(var(--pd-text-body) * 0.88) !important;
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
