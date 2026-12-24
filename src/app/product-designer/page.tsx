@@ -2330,6 +2330,29 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               top: 17px !important;
             }
           }
+          /* Iryna 2026-12-24 late: desktop only, headline +
+             body + buttons lifted 20% higher as one copy
+             block; illustration stays 20% lower. Lift is
+             translateY(-20%) of the copy block's own height
+             (measured rendered: -51px at 1440px, -61px at
+             1024px, -56px at 1920px), so the headline keeps
+             clear air under the header at short desktop
+             heights where -20% of hero height would collide
+             with it. At >=1201px the base component already
+             carries translateY(19.2px) on .hero-content;
+             keeping it in the calc makes the net lift
+             exactly -20%, not -20% minus that offset.
+             Mobile (<=900px) untouched. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content.hero-content {
+              transform: translateY(-20%) !important;
+            }
+          }
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content.hero-content {
+              transform: translateY(calc(-20% + 19.2px)) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
