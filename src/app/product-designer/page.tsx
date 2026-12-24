@@ -2056,22 +2056,45 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page #home .hero-bottom-hairline-line {
             display: none !important;
           }
-          /* Iryna 2026-12-23: send icon = button text size,
-             measured on the rendered glyph, not the svg box.
-             The paper-plane paths span 19 of the 24 viewBox
-             units (2.5..21.5 on both axes), so box = text
-             size x 24/19 makes the glyph itself 16px mobile /
-             17px desktop (desktop net scale is 1: container
-             0.88 x primary counter-scale 1.13636). */
-          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
-            width: calc(var(--pd-text-btn) * 24 / 19) !important;
-            height: calc(var(--pd-text-btn) * 24 / 19) !important;
+          /* Iryna 2026-12-24: CTA icons Apple-style — same
+             style as the button text, not full font size.
+             A glyph as tall as the font size (the old send
+             plane at 16/17px against ~12px cap height) reads
+             oversized; SF Symbols sit at cap height. Target
+             glyph height = 0.72 x rendered button text,
+             stroke rendered ~1.4px = the 500-weight stem,
+             colour = label colour, centred on cap height
+             (translateY -0.04em). Envelope bbox is 18x13 of
+             24 viewBox units, so box = text x 0.72 x 24/13;
+             down-arrow bbox is 12x16, box = text x 0.72 x
+             24/16. Bands mirror the button text sizing:
+             mobile --pd-text-btn, desktop --pd-text-body,
+             >=1201px primary counter-scale chain (below). */
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+            width: calc(var(--pd-text-btn) * 0.72 * 24 / 13) !important;
+            height: calc(var(--pd-text-btn) * 0.72 * 24 / 13) !important;
             flex-shrink: 0 !important;
+            transform: translateY(calc(var(--pd-text-btn) * -0.04));
+          }
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked svg.hero-cta-down {
+            width: calc(var(--pd-text-btn) * 0.72 * 24 / 16) !important;
+            height: calc(var(--pd-text-btn) * 0.72 * 24 / 16) !important;
+            flex-shrink: 0 !important;
+            align-self: center !important;
+            color: inherit !important;
+            stroke: currentColor !important;
+            transform: translateY(calc(var(--pd-text-btn) * -0.04));
           }
           @media (min-width: 901px) {
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
-              width: calc(var(--pd-text-body) * 24 / 19) !important;
-              height: calc(var(--pd-text-body) * 24 / 19) !important;
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+              width: calc(var(--pd-text-body) * 0.72 * 24 / 13) !important;
+              height: calc(var(--pd-text-body) * 0.72 * 24 / 13) !important;
+              transform: translateY(calc(var(--pd-text-body) * -0.04));
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked svg.hero-cta-down {
+              width: calc(var(--pd-text-body) * 0.72 * 24 / 16) !important;
+              height: calc(var(--pd-text-body) * 0.72 * 24 / 16) !important;
+              transform: translateY(calc(var(--pd-text-body) * -0.04));
             }
           }
           /* Iryna 2026-12-23: space over the CASE STUDIES chip
@@ -2205,7 +2228,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              Primary declared size drops by the 0.88 chain
              factor (net scale 1), secondary returns to plain
              --pd-text-body declared (rendered 0.88x), and the
-             send glyph follows the same rendered size.
+             mail glyph follows the same rendered size.
              Gap body -> CTAs was ~91px rendered at 1440px
              (margin-top 56.16px is only part of it); margin
              4px lifts the row ~46px rendered, halving the
@@ -2230,21 +2253,9 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
               font-size: var(--pd-text-body) !important;
             }
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
-              width: calc(var(--pd-text-body) * 0.88 * 24 / 19) !important;
-              height: calc(var(--pd-text-body) * 0.88 * 24 / 19) !important;
-            }
-          }
-          /* Iryna 2026-12-24: desktop only, hero
-             illustration 20% lower. The clip fills the
-             hero (object-fit cover, height exact), so
-             object-position cannot move it vertically;
-             translateY(20%) shifts the drawn figure down
-             by 20% of the hero height at any desktop
-             viewport. Mobile (<=900px) untouched. */
-          @media (min-width: 901px) {
-            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
-              transform: translateY(20%) !important;
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail {
+              width: calc(var(--pd-text-body) * 0.88 * 0.72 * 24 / 13) !important;
+              height: calc(var(--pd-text-body) * 0.88 * 0.72 * 24 / 13) !important;
             }
           }
           /* Iryna 2026-12-23: reduced motion — steps still. */

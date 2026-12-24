@@ -5499,9 +5499,9 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     >
                       <span className="hero-cta-label">{isProductDesigner ? 'Send me a message' : 'Tell me what you need built'}</span>
                       {isProductDesigner ? (
-                        <svg className="hero-cta-arrow hero-cta-send" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'inherit', flexShrink: 0 }}>
-                          <path d="M21.5 2.5 11 13"></path>
-                          <path d="M21.5 2.5 14.8 21.5 11 13 2.5 9.2Z"></path>
+                        <svg className="hero-cta-arrow hero-cta-mail" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'inherit', flexShrink: 0 }}>
+                          <rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect>
+                          <path d="M3.8 7.2 12 13.2 20.2 7.2"></path>
                         </svg>
                       ) : (
                         <svg className="hero-cta-arrow" aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateY(-0.5px)' }}>
@@ -5526,7 +5526,14 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   </a>
                 )}
                 <a href={isTools ? '#two-tools-one-app' : (isFreelance || isProductDesigner) ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : (isFreelance || isProductDesigner) ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}<span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                  <span className="hero-cta-label">{isWebsites ? 'SEE RECENT PROJECTS' : (isFreelance || isProductDesigner) ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}{isProductDesigner ? (
+                    <svg className="arrow hero-cta-arrow hero-cta-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                      <path d="M12 4v16"></path>
+                      <path d="M6 14l6 6 6-6"></path>
+                    </svg>
+                  ) : (
+                    <span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                  )}
                 </a>
               </div>
             </div>
