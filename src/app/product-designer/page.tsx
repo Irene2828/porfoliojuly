@@ -2258,6 +2258,18 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               height: calc(var(--pd-text-body) * 0.88 * 0.72 * 24 / 13) !important;
             }
           }
+          /* Iryna 2026-12-24: desktop only, hero
+             illustration 20% lower. The clip fills the
+             hero (object-fit cover, height exact), so
+             object-position cannot move it vertically;
+             translateY(20%) shifts the drawn figure down
+             by 20% of the hero height at any desktop
+             viewport. Mobile (<=900px) untouched. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
+              transform: translateY(20%) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
