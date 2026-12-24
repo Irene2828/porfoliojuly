@@ -2270,6 +2270,28 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               transform: translateY(20%) !important;
             }
           }
+          /* Iryna 2026-12-24 late: CTA icons sit opposite
+             the centre of their button text. Both glyph
+             bboxes are centred in the 24 viewBox (mail
+             y 5.5 h 13, down y 4 h 16), so no translateY
+             lift: flex centring puts glyph centre exactly
+             on label centre. The earlier -0.04em lift put
+             both icons ~0.6px above the text centre.
+             CTA1 size restated last with the stack-safe
+             selector (primary is wrapped, not a direct
+             child): declared body x 0.88 at >=1201px
+             renders equal to the scaled body copy. */
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail,
+          html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked svg.hero-cta-down {
+            align-self: center !important;
+            transform: none !important;
+          }
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+            html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary .hero-cta-label {
+              font-size: calc(var(--pd-text-body) * 0.88) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
