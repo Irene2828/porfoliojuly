@@ -2374,6 +2374,29 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
           }
+          /* Iryna 2026-12-24 late: site background pure white.
+             Light sections already computed rgb(255,255,255),
+             but body underneath was rgb(18,19,22) — that dark
+             ground tints iPhone overscroll and Safari chrome
+             grey/cream around the page. Ground every layer
+             under the light sections in --pd-bg; black About
+             and contact sections keep their own ground. */
+          html:has(body .v2-theme.pd-page),
+          html body:has(.v2-theme.pd-page) {
+            background: var(--pd-bg) !important;
+            background-image: none !important;
+            color-scheme: light !important;
+          }
+          html body .v2-theme.pd-page.pd-page,
+          html body .v2-theme.pd-page header.premium-header,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page .pd-cases,
+          html body .v2-theme.pd-page .hw-section,
+          html body .v2-theme.pd-page .fq-section,
+          html body .v2-theme.pd-page .tm-section {
+            background: var(--pd-bg) !important;
+            background-image: none !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
