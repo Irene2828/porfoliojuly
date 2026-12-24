@@ -2353,6 +2353,23 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               transform: translateY(calc(-20% + 19.2px)) !important;
             }
           }
+          /* Iryna 2026-12-24 late: mobile hero illustration
+             centred and less faded, per approved mockup
+             (mockup-390-less-faded-centered). Figure shifts
+             left 22px in the scaled clip (about 30px
+             rendered at 390px) so she sits centred with the
+             laptop whole and the books cropped at the right
+             edge. The clip carries a baked 18% whitish
+             layer; this filter takes it to the mockup's
+             roughly 8% depth (hair and pink measured
+             against the mockup) while the ground stays
+             pure 255,255,255. Desktop untouched. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
+              filter: brightness(0.96) contrast(1.38) saturate(1.65) !important;
+              transform: scale(1.38) translate(-22px, -20px) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
