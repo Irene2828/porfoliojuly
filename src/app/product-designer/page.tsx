@@ -2199,6 +2199,30 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
           }
+          /* Iryna 2026-12-24: per-component arrive-in across the
+             whole page (ScrollReveal tags components on .pd-page).
+             The steps' old view() animation was dead under the
+             !important opacity/transform rule above, so the page
+             read static; the arrive state must outrank it. Grounds
+             never fade — only components rise/fade, no layout
+             shift (transform/opacity only). */
+          html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive] {
+            animation: none !important;
+          }
+          html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive]:not(.is-in) {
+            opacity: 0 !important;
+            transform: translateY(20px) !important;
+          }
+          html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive].is-in {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive]:not(.is-in) {
+              opacity: 1 !important;
+              transform: none !important;
+            }
+          }
 `}</style>
         <Header />
         <main id="main-content">
