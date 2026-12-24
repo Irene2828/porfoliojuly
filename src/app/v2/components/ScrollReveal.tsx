@@ -161,7 +161,10 @@ export default function ScrollReveal() {
           }
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+      /* pd-page: no bottom rootMargin — the footer's small
+         bottom row sits in the last 8% at max scroll and
+         would never reach the threshold, staying invisible. */
+      { threshold: 0.08, rootMargin: pd ? '0px' : '0px 0px -8% 0px' }
     );
     els.forEach((el) => io.observe(el));
     /* Jump safety: a teleport scroll (End key, anchor jump, fast fling)
