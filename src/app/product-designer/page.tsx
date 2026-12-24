@@ -2192,7 +2192,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page #home#home .pd-hero-media video {
-              filter: brightness(1.13) contrast(1.01) !important;
+              filter: brightness(1.045) contrast(1.01) !important;
             }
           }
           /* Iryna 2026-12-23: reduced motion — steps still. */
