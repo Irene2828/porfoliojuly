@@ -2299,6 +2299,37 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               font-size: calc(var(--pd-text-body) * 0.88) !important;
             }
           }
+
+          /* Iryna 2026-12-24: How I work — solid pink line
+             above the steps removed on all screens (it was
+             .hw-steps border-top; the pale per-step segment
+             lines and dots stay). Numbers 01-04 move next
+             to their icons, same row, centres aligned:
+             desktop step padding drops from 44px (icon row
+             + number row) to the icon row alone, number
+             sits 32px in beside the glyph. Mobile already
+             had icon and number side by side. */
+          html body .v2-theme.pd-page.pd-page .hw-steps.hw-steps {
+            border-top: none !important;
+          }
+          @media (min-width: 601px) {
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step {
+              padding-top: 14px !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num {
+              display: flex !important;
+              align-items: center !important;
+              height: 20px !important;
+              margin-left: 32px !important;
+              line-height: 1 !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step:nth-child(2) .hw-num.hw-num {
+              margin-left: 38px !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step:nth-child(2)::after {
+              top: 17px !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
