@@ -2188,6 +2188,13 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
     justify-content: flex-start !important;
     justify-items: start !important;
     text-align: left !important;
+    /* SVG arrow (2026-12-24) is wider than the old text
+       arrow; the grid centred label+icon and pushed the
+       label off the primary label's left line. Flex from
+       the padding edge keeps both labels on one line. */
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: calc(var(--pd-text-btn) * 0.45) !important;
   }
   html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases {
     margin-top: -43px !important;
