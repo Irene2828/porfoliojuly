@@ -2175,11 +2175,18 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              or greyish ground anywhere around it. Desktop
              clip ground rendered 251-254; same brightness
              lift as mobile brings it to 255. */
+          /* Iryna 2026-12-24: every light section ground is
+             the illustration white 255,255,255 — FAQ and
+             testimonial pink gradients (to #faeeef) removed. */
           html:has(body .v2-theme.pd-page), html body .v2-theme.pd-page,
           html body .v2-theme.pd-page main,
           html body .v2-theme.pd-page header,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
-          html body .v2-theme.pd-page #home#home .pd-hero-media {
+          html body .v2-theme.pd-page #home#home .pd-hero-media,
+          html body .v2-theme.pd-page .pd-cases,
+          html body .v2-theme.pd-page .hw-section,
+          html body .v2-theme.pd-page .fq-section,
+          html body .v2-theme.pd-page .tm-section {
             background-color: var(--pd-bg) !important;
             background-image: none !important;
           }
