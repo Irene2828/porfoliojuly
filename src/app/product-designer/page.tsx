@@ -2195,6 +2195,46 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               filter: brightness(1.045) contrast(1.01) !important;
             }
           }
+          /* Iryna 2026-12-24: desktop buttons = desktop body,
+             measured rendered, and 50% closer to the body.
+             At >=1201px the hero container scales 0.88, so the
+             body copy (declared --pd-text-body) renders at
+             0.88x while the primary counter-scale and the
+             grossed-up secondary rendered buttons at full
+             --pd-text-body — visibly larger than the body.
+             Primary declared size drops by the 0.88 chain
+             factor (net scale 1), secondary returns to plain
+             --pd-text-body declared (rendered 0.88x), and the
+             send glyph follows the same rendered size.
+             Gap body -> CTAs was ~91px rendered at 1440px
+             (margin-top 56.16px is only part of it); margin
+             4px lifts the row ~46px rendered, halving the
+             visual gap. At 901-1200px there is no scale and
+             sizes already matched; margin 36px -> -8px lifts
+             ~44px, halving the ~89px gap there. Mobile
+             (<=900px) untouched. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              margin-top: -8px !important;
+            }
+          }
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              margin-top: 4px !important;
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .prefooter-btn-primary,
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .prefooter-btn-primary * {
+              font-size: calc(var(--pd-text-body) * 0.88) !important;
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
+              font-size: var(--pd-text-body) !important;
+            }
+            html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-send {
+              width: calc(var(--pd-text-body) * 0.88 * 24 / 19) !important;
+              height: calc(var(--pd-text-body) * 0.88 * 24 / 19) !important;
+            }
+          }
           /* Iryna 2026-12-23: reduced motion — steps still. */
           @media (prefers-reduced-motion: reduce) {
             html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; opacity: 1 !important; transform: none !important; }
