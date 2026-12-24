@@ -51,7 +51,6 @@ export default function ScrollReveal() {
        as one complementing arrival, not three separate fades. */
     const syncGroups: string[][] = pd
       ? [
-          ['.pd-page header.premium-header'],
           [
             '.pd-page #home .hero-statement',
             '.pd-page #home .hero-frame-paragraph',
@@ -74,7 +73,6 @@ export default function ScrollReveal() {
           ],
           ['.pd-page footer#contact .cf-left'],
           ['.pd-page footer#contact .cf-intro'],
-          ['.pd-page footer#contact .cf-bottom'],
         ]
       : [];
     /* Item components: each triggers on its own entry; delay cycles
@@ -93,7 +91,6 @@ export default function ScrollReveal() {
         ]
       : [];
     const fadeSelectors = new Set([
-      '.pd-page header.premium-header',
       '.pd-page #home .pd-hero-media',
     ]);
 
@@ -223,7 +220,7 @@ export default function ScrollReveal() {
       }
       /* Per-component arrive-in (/product-designer, 2026-12-24):
          transform/opacity only, so no layout shift; 20px rise,
-         expo-out, once. The fade variant (header, hero media)
+         expo-out, once. The fade variant (hero media)
          never transforms, so sticky/absolute grounds stay put. */
       html.rv-on [data-arrive] {
         opacity: 0;
