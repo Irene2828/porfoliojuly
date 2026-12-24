@@ -2397,6 +2397,32 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             background: var(--pd-bg) !important;
             background-image: none !important;
           }
+          /* Iryna 2026-12-24 late: mobile Process type =
+             FAQ type. Subline takes the FAQ question size
+             (--pd-text-body, 17px at 390px, same token the
+             mobile .fq-q rule uses); step body takes the
+             FAQ answer size (16px, line-height 1.65,
+             tracking -0.011em, measured on .fq-a). Step
+             spacing halves: gap 28 + margin 28 = 56px
+             between step boxes becomes 14 + 14 = 28px.
+             Desktop untouched. pd-process-mobile */
+          @media (max-width: 760px) {
+            html body .v2-theme.pd-page.pd-page .hw-intro-sub.hw-intro-sub {
+              font-size: var(--pd-text-body) !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
+              font-size: 16px !important;
+              line-height: 1.65 !important;
+              letter-spacing: -0.011em !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-steps.hw-steps {
+              gap: 14px !important;
+            }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step {
+              margin-bottom: 14px !important;
+            }
+          }
 `}</style>
         <Header />
         <main id="main-content">
