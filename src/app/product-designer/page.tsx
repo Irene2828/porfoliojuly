@@ -56,7 +56,7 @@ export const metadata: Metadata = {
 /* How I work copy (chart row 47, 2026-12-09): the intro and the
    four steps are the row's text verbatim — design-engineer /
    vibes-designer framing, no company names. */
-const PD_INTRO = 'I learn what users need by building, not speculating.';
+const PD_INTRO = '';
 const PD_STEPS = [
   { num: '01', text: 'Start from the problem — competitors, pain points, real users. No perfect spec? I write the spec by building the first version.' },
   { num: '02', text: 'Prototype in code, fast. My delivery is a live link, not a deck — Figma is for strategy and assets, the product is the source of truth.' },
@@ -2489,6 +2489,42 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           }
           body::before { top: 0 !important; height: env(safe-area-inset-top, 0px) !important; }
           body::after { bottom: 0 !important; height: env(safe-area-inset-bottom, 0px) !important; }
+
+          /* Iryna 2026-12-25 evening, Process: subline sentence
+             cut; heading-to-first-step gap = FAQ heading-to-
+             first-question gap (measured live: 30px at 390,
+             52px at 1440; steps carry 20px top padding, so
+             margin is gap minus 20); step body +10%
+             (16->17.6 mobile, 17->18.7 desktop). Testimonial
+             quote, How it works and Why work with me take
+             the hero headline pink #c98a94. pd-process-pink */
+          html body .v2-theme.pd-page .hw-intro,
+          html body .v2-theme.pd-page .hw-intro-sub { display: none !important; }
+          html body .v2-theme.pd-page .hw-steps { margin-top: 32px !important; }
+          @media (max-width: 760px) {
+            html body .v2-theme.pd-page .hw-steps { margin-top: 10px !important; }
+          }
+          html body .v2-theme.pd-page .hw-step .hw-text,
+          html body .v2-theme.pd-page .hw-step .hw-text * {
+            font-size: 18.7px !important;
+            line-height: 1.6 !important;
+          }
+          @media (max-width: 760px) {
+            html body .v2-theme.pd-page .hw-step .hw-text,
+            html body .v2-theme.pd-page .hw-step .hw-text * {
+              font-size: 17.6px !important;
+              line-height: 1.65 !important;
+            }
+          }
+          html body .v2-theme.pd-page .tm-quote,
+          html body .v2-theme.pd-page .tm-quote *,
+          html body .v2-theme.pd-page section.hw-section h2.hw-h,
+          html body .v2-theme.pd-page section.hw-section h2.hw-h *,
+          html body .v2-theme.pd-page section.fq-section h2.fq-h,
+          html body .v2-theme.pd-page section.fq-section h2.fq-h * {
+            color: #c98a94 !important;
+            -webkit-text-fill-color: #c98a94 !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
