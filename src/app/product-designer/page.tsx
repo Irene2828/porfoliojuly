@@ -19,19 +19,18 @@ import ClientWrapper from '../components/ClientWrapper';
    and How I work runs her real product process. All other copy is
    the homepage's, unchanged; she revises copy herself later. */
 
-/* Iryna 2026-12-22: iOS Safari paints the area below the document
-   (bottom toolbar zone + rubber-band overscroll) from the page
-   background / theme-color, not from the footer's box-shadow.
-   viewport-fit=cover lets the black footer run under the toolbar;
-   theme-color starts white for the hero and a small observer below
-   flips it to the footer black while the contact section is on
-   screen, so Safari's bottom bar matches what she is looking at. */
+/* Iryna 2026-12-25: Safari chrome tint stays white on this page.
+   theme-color is literal white and color-scheme is light, with no
+   observer flipping it to footer black — that flip (plus the old
+   white/black split canvas gradient below) greyed Safari's bars
+   around an otherwise pure-white page on her iPhone. */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
   themeColor: '#ffffff',
+  colorScheme: 'light',
 };
 
 export const metadata: Metadata = {
@@ -95,6 +94,24 @@ export default function ProductDesignerPage() {
             scoped to .pd-page; the shared components and the
             homepage keep their defaults. */}
         <style>{`
+          /* Iryna 2026-12-25 Safari tint: literal white canvas,
+             first rule in this sheet, no var() — Safari samples
+             html/body background for its bars and overscroll, and
+             a token defined lower (or a split gradient) left her
+             iPhone grey around a white page. Header solid white
+             in both states, no backdrop blur tint. pd-safari-tint */
+          html, body {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color-scheme: light !important;
+          }
+          html body .v2-theme.pd-page header.premium-header,
+          html body .v2-theme.pd-page header.premium-header.header-scrolled {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+          }
           /* Design tokens (2026-12-23 code QA): single source for
              this page's palette, gutter and type sizes. Values are
              the exact values already live — tokenising must not
@@ -1142,24 +1159,15 @@ export default function ProductDesignerPage() {
               font-size: 24px;
             }
           }
-          /* Iryna 2026-12-22: no white strip below black contact
-             footer at page bottom / mobile overscroll. The earlier
-             box-shadow extension did not work on iPhone: iOS Safari
-             clips painting to the document and fills the toolbar /
-             rubber-band area from the html/body background (white
-             --color-bg), never from a shadow outside the document.
-             Fix: the canvas itself is split white-top/black-bottom
-             with a fixed gradient, so top overscroll stays white and
-             bottom overscroll is footer-black; the page wrapper is
-             opaque white so the gradient never shows through the
-             document itself. */
+          /* Iryna 2026-12-25: the 2026-12-22 white-top/black-bottom
+             split canvas gradient is removed — Safari sampled its
+             dark half and greyed the bars around the white page.
+             Canvas is literal white (first rule above); overscroll
+             stays contained and the footer shadow below still
+             covers the document bottom. */
           html:has(body .v2-theme.pd-page),
           body:has(.v2-theme.pd-page) {
             overscroll-behavior-y: none !important;
-            background-color: var(--pd-ink) !important;
-            background-image: linear-gradient(to bottom, var(--pd-bg) 0%, var(--pd-bg) 50%, var(--pd-ink) 50%, var(--pd-ink) 100%) !important;
-            background-attachment: fixed !important;
-            background-repeat: no-repeat !important;
           }
           html body .v2-theme.pd-page {
             background: var(--pd-bg) !important;
@@ -2383,7 +2391,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              and contact sections keep their own ground. */
           html:has(body .v2-theme.pd-page),
           html body:has(.v2-theme.pd-page) {
-            background: var(--pd-bg) !important;
+            background-color: #ffffff !important;
             background-image: none !important;
             color-scheme: light !important;
           }
@@ -2452,14 +2460,6 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
         </main>
 
         <ClosingFooter pdVariant />
-        {/* Flip Safari's toolbar tint to footer-black while the
-            contact section fills the bottom of the screen. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){var m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}var f=document.getElementById('contact');if(!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){m.setAttribute('content',e[0].isIntersecting?'#121316':'#ffffff');},{rootMargin:'-55% 0px 0px 0px'}).observe(f);})();",
-          }}
-        />
       </div>
     </ClientWrapper>
   );
