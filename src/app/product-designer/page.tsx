@@ -2658,11 +2658,28 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-content,
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-text,
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media,
-          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media video,
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media img {
             opacity: 1 !important;
             filter: none !important;
             -webkit-filter: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            mix-blend-mode: normal !important;
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
+          }
+          /* The clip asset itself is baked at 252,252,252, not
+             255 — with the overlay gone and no correction the
+             whole hero ground reads grey under the headline
+             (measured live). This is a white-point correction
+             of the asset only, no gradient, no overlay: it
+             clips the asset ground to 255,255,255 and keeps
+             the figure solid, same treatment she approved
+             on mobile. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
+            opacity: 1 !important;
+            filter: brightness(0.97) contrast(1.3) saturate(1.5) !important;
+            -webkit-filter: brightness(0.97) contrast(1.3) saturate(1.5) !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
             mix-blend-mode: normal !important;
