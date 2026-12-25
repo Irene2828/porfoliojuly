@@ -2500,18 +2500,18 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              the hero headline pink #c98a94. pd-process-pink */
           html body .v2-theme.pd-page .hw-intro,
           html body .v2-theme.pd-page .hw-intro-sub { display: none !important; }
-          html body .v2-theme.pd-page .hw-steps { margin-top: 32px !important; }
+          html body .v2-theme.pd-page .hw-steps { margin-top: 52px !important; }
           @media (max-width: 760px) {
-            html body .v2-theme.pd-page .hw-steps { margin-top: 10px !important; }
+            html body .v2-theme.pd-page .hw-steps { margin-top: 30px !important; }
           }
-          html body .v2-theme.pd-page .hw-step .hw-text,
-          html body .v2-theme.pd-page .hw-step .hw-text * {
+          html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
+          html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
             font-size: 18.7px !important;
             line-height: 1.6 !important;
           }
           @media (max-width: 760px) {
-            html body .v2-theme.pd-page .hw-step .hw-text,
-            html body .v2-theme.pd-page .hw-step .hw-text * {
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
               font-size: 17.6px !important;
               line-height: 1.65 !important;
             }
