@@ -38,7 +38,6 @@ export const viewport: Viewport = {
   maximumScale: 5,
   themeColor: '#ffffff',
   colorScheme: 'light',
-  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -2524,6 +2523,41 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page section.fq-section h2.fq-h * {
             color: #c98a94 !important;
             -webkit-text-fill-color: #c98a94 !important;
+          }
+
+          /* Iryna 2026-12-25 night, Codex fix: How I work
+             spacing heading->first paragraph halved (mobile
+             108->54px, desktop 99->50px measured live);
+             each step paragraph arrives like FAQ items.
+             Root cause of dead motion on Safari: steps used
+             animation-timeline:view() (unsupported) plus an
+             opacity:1 !important rule that killed the IO
+             data-arrive hidden state FAQ items use. Kill the
+             view() animation, restore IO reveal: opacity +
+             translateY(16px), 700ms expo-out, stagger via
+             --rv-delay, IO threshold in ScrollReveal.
+             pd-codex-how-reveal */
+          html body .v2-theme.pd-page .hw-steps { margin-top: 13px !important; padding-top: 10px !important; }
+          @media (max-width: 760px) {
+            html body .v2-theme.pd-page .hw-steps { margin-top: 0 !important; padding-top: 0 !important; }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step { padding-top: 40px !important; }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step::after { top: 39px !important; }
+          }
+          html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; }
+          html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive] {
+            opacity: 0 !important;
+            transform: translateY(16px) !important;
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            transition-delay: var(--rv-delay, 0ms) !important;
+          }
+          html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive].is-in {
+            opacity: 1 !important;
+            transform: none !important;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive] {
+              opacity: 1 !important; transform: none !important; transition: none !important;
+            }
           }
 `}</style>
         <Header />
