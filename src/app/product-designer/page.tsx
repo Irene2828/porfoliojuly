@@ -31,13 +31,16 @@ import ClientWrapper from '../components/ClientWrapper';
    fixes could not change that. Without 'cover' Safari reserves
    its bars and paints them from the white body/theme-color;
    no CSS on this page uses safe-area insets, so nothing shifts.
-   pd-grey-root */
+   pd-grey-root. Codex fix 2026-12-25: cover restored
+   with white safe-area padding below, so the page itself
+   paints white under both Safari bars. pd-codex-safearea */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
   themeColor: '#ffffff',
   colorScheme: 'light',
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -2558,6 +2561,26 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive] {
               opacity: 1 !important; transform: none !important; transition: none !important;
             }
+          }
+
+          /* Codex fix 2026-12-25, only this: viewport-fit=cover
+             (in the viewport export above) + white safe-area
+             padding, so Safari bars extend the page's own
+             white instead of shading grey. Single theme-color
+             #ffffff and color-scheme light in the export; root
+             grounds literal white, no var(), no gradient.
+             pd-codex-safearea */
+          html, body {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            color-scheme: light !important;
+          }
+          body {
+            padding-top: env(safe-area-inset-top, 0px) !important;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+            padding-left: env(safe-area-inset-left, 0px) !important;
+            padding-right: env(safe-area-inset-right, 0px) !important;
+            box-sizing: border-box !important;
           }
 `}</style>
         <Header />
