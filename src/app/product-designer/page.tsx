@@ -38,6 +38,7 @@ export const viewport: Viewport = {
   maximumScale: 5,
   themeColor: '#ffffff',
   colorScheme: 'light',
+  viewportFit: 'cover',
 };
 
 export const metadata: Metadata = {
@@ -89,7 +90,7 @@ const PD_FAQS = [
 export default function ProductDesignerPage() {
   return (
     <ClientWrapper>
-      <div className="v2-theme portfolio-home pd-page">
+      <div className="v2-theme portfolio-home pd-page" style={{ backgroundColor: '#ffffff' }}>
         <ScrollReveal />
         {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
@@ -2438,6 +2439,56 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               margin-bottom: 14px !important;
             }
           }
+
+          /* Iryna 2026-12-25 evening: illustration white, rest
+             grey on her iPhone Safari. Every light ground on
+             this page was painted through var(--pd-bg), and
+             the token itself was defined in a selector list
+             grouped with html:has(...) — if Safari drops that
+             list, the token is undefined, every var(--pd-bg)
+             ground becomes invalid/transparent, the base
+             theme grey shows through, and only the video
+             (its own white pixels) stays white. Fix is
+             literal, no var(), no :has grouping: token
+             redefined on .pd-page alone, every light layer
+             painted #ffffff directly, and opaque fixed
+             white strips in both safe areas so Safari's
+             bars extend solid white instead of shading
+             grey. pd-safari-literal-white */
+          .pd-page { --pd-bg: #ffffff !important; }
+          html, body {
+            background-color: #ffffff !important;
+            background-image: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page,
+          html body .v2-theme.pd-page main,
+          html body .v2-theme.pd-page header.premium-header,
+          html body .v2-theme.pd-page header.premium-header.header-scrolled,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page #home#home .hero-container,
+          html body .v2-theme.pd-page #home#home .hero-content,
+          html body .v2-theme.pd-page #home#home .pd-hero-media,
+          html body .v2-theme.pd-page .pd-cases,
+          html body .v2-theme.pd-page .hw-section,
+          html body .v2-theme.pd-page .fq-section,
+          html body .v2-theme.pd-page .tm-section {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            opacity: 1 !important;
+            filter: none !important;
+            -webkit-filter: none !important;
+          }
+          body::before, body::after {
+            content: "" !important;
+            position: fixed !important;
+            left: 0 !important;
+            right: 0 !important;
+            background-color: #ffffff !important;
+            z-index: 3000 !important;
+            pointer-events: none !important;
+          }
+          body::before { top: 0 !important; height: env(safe-area-inset-top, 0px) !important; }
+          body::after { bottom: 0 !important; height: env(safe-area-inset-bottom, 0px) !important; }
 `}</style>
         <Header />
         <main id="main-content">
