@@ -2582,6 +2582,110 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             padding-right: env(safe-area-inset-right, 0px) !important;
             box-sizing: border-box !important;
           }
+          /* Codex exact 2026-12-25 night, pd-codex-no-gradient:
+             her screen reads a white-to-grey gradient under the
+             headline while the illustration sits on white. Remove
+             every source that can paint that: hero/page gradient
+             layers, white/fade/dot overlays, watermark words,
+             hero pseudo-elements, opacity/filter/backdrop/blend/
+             mask/shadow on hero media and wrappers. Every light
+             section and every wrapper inside it is literal
+             #ffffff, background-image none — no off-white, no
+             var(), no gradient anywhere on a light ground.
+             Black About/contact grounds stay black; only their
+             white button loses its pink gradient. */
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-white-overlay,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-fade-left,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-fade-bottom,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-dot-overlay,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-bg-split,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-watermark-words,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-hover-surface,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-bottom-hairline-line {
+            display: none !important;
+            background: none !important;
+            background-image: none !important;
+            opacity: 0 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home::after,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-container::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-container::after,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-content::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-content::after,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-text::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-text::after,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-statement::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-statement::after,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media::before,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media::after {
+            content: none !important;
+            display: none !important;
+            background: none !important;
+            background-image: none !important;
+          }
+          html, body,
+          html body .v2-theme.pd-page.pd-page.pd-page,
+          html body .v2-theme.pd-page.pd-page.pd-page main,
+          html body .v2-theme.pd-page.pd-page.pd-page header.premium-header,
+          html body .v2-theme.pd-page.pd-page.pd-page header.premium-header.header-scrolled,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-container,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-content,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-copy-motion,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-name-group,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-text,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media,
+          html body .v2-theme.pd-page.pd-page.pd-page .pd-cases,
+          html body .v2-theme.pd-page.pd-page.pd-page .hw-section,
+          html body .v2-theme.pd-page.pd-page.pd-page .fq-section,
+          html body .v2-theme.pd-page.pd-page.pd-page .tm-section,
+          html body .v2-theme.pd-page.pd-page.pd-page .pd-cases *,
+          html body .v2-theme.pd-page.pd-page.pd-page .hw-section *,
+          html body .v2-theme.pd-page.pd-page.pd-page .fq-section *,
+          html body .v2-theme.pd-page.pd-page.pd-page .tm-section * {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            mix-blend-mode: normal !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-container,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-content,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-text,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media video,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .pd-hero-media img {
+            opacity: 1 !important;
+            filter: none !important;
+            -webkit-filter: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            mix-blend-mode: normal !important;
+            -webkit-mask-image: none !important;
+            mask-image: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
+          html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-btn {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            box-shadow: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page .header-drawer-overlay {
+            background-color: #ffffff !important;
+            background-image: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+          }
+          body::before, body::after {
+            background-color: #ffffff !important;
+            background-image: none !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
