@@ -19,16 +19,23 @@ import ClientWrapper from '../components/ClientWrapper';
    and How I work runs her real product process. All other copy is
    the homepage's, unchanged; she revises copy herself later. */
 
-/* Iryna 2026-12-25: Safari chrome tint stays white on this page.
-   theme-color is literal white and color-scheme is light, with no
-   observer flipping it to footer black — that flip (plus the old
-   white/black split canvas gradient below) greyed Safari's bars
-   around an otherwise pure-white page on her iPhone. */
+/* Iryna 2026-12-25, senior debug: the page itself was already
+   pure white (her screenshot's dominant pixel is 255,255,255);
+   the grey was Safari's own chrome — the scroll-edge gradient
+   under the status bar and the Liquid Glass toolbar. Root cause:
+   viewportFit 'cover' laid the page under both bars, and on
+   mobile nothing opaque is fixed at either edge (the header is
+   position:relative <=900px; the only fixed layer is the
+   transparent cursor-trail canvas), so iOS had no solid white
+   to extend into its bars and shaded them grey. Body/theme
+   fixes could not change that. Without 'cover' Safari reserves
+   its bars and paints them from the white body/theme-color;
+   no CSS on this page uses safe-area insets, so nothing shifts.
+   pd-grey-root */
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  viewportFit: 'cover',
   themeColor: '#ffffff',
   colorScheme: 'light',
 };
