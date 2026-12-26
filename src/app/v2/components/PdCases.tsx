@@ -45,16 +45,22 @@ const CASES = [
   },
 ];
 
-function TrioVideo({ src, poster }: { src: string; poster: string }) {
+function TrioVideo({ src, poster, active }: { src: string; poster: string; active: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     v.muted = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    v.play().catch(() => {});
-  }, []);
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-hidden="true" />;
+    const desktopHover = window.matchMedia('(min-width: 901px) and (hover: hover)').matches;
+    if (!desktopHover || active) {
+      v.play().catch(() => {});
+    } else {
+      v.pause();
+      v.load(); /* back to poster */
+    }
+  }, [active]);
+  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />;
 }
 
 function ReadIcon() {
@@ -77,6 +83,7 @@ function ArrowIcon() {
 
 export default function PdCases() {
   const [featured, setFeatured] = useState(3);
+  const [activeInstance, setActiveInstance] = useState<number | null>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const firstRects = useRef<Map<number, DOMRect> | null>(null);
   const prevFeatured = useRef(3);
@@ -169,7 +176,7 @@ export default function PdCases() {
 
   const rowOne = CASES.map((_, i) => i).filter((i) => i !== featured);
 
-  const renderCase = (i: number, large: boolean) => {
+  const renderCase = (i: number, large: boolean, instance = i) => {
     const c = CASES[i];
     return (
       <div
@@ -183,8 +190,8 @@ export default function PdCases() {
         ) : (
           <div className="pd-result-card pd-result-empty" aria-hidden="true"><div className="pd-result-phrase" /></div>
         )}
-        <div className="ac-card" onMouseEnter={() => onHover(i)} onMouseLeave={() => onLeave(i)}>
-          <TrioVideo src={c.src} poster={c.poster} />
+        <div className="ac-card" onMouseEnter={() => { setActiveInstance(instance); onHover(i); }} onMouseLeave={() => { setActiveInstance((cur) => (cur === instance ? null : cur)); onLeave(i); }}>
+          <TrioVideo src={c.src} poster={c.poster} active={activeInstance === instance} />
         </div>
         <div className="ac-cap">
           <div className="ac-cap-name">{c.name}</div>
@@ -317,7 +324,7 @@ export default function PdCases() {
             Mobile keeps the stacked column. */}
         <div className="pd-track">
           {[0,1,2,3,0,1,2,3].map((i, k) => (
-            <div key={k} className="pd-track-item">{renderCase(i, true)}</div>
+            <div key={k} className="pd-track-item">{renderCase(i, true, k)}</div>
           ))}
         </div>
       </div>
