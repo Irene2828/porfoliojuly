@@ -2678,8 +2678,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              on mobile. */
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video {
             opacity: 1 !important;
-            filter: brightness(0.97) contrast(1.3) saturate(1.5) !important;
-            -webkit-filter: brightness(0.97) contrast(1.3) saturate(1.5) !important;
+            filter: none !important;
+            -webkit-filter: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
             mix-blend-mode: normal !important;
