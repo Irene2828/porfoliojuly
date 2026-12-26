@@ -2703,6 +2703,43 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             background-color: #ffffff !important;
             background-image: none !important;
           }
+
+          /* Iryna 2026-12-26: restore pink-white gradient
+             primary buttons (removed 2026-12-25 in the
+             no-gradient sweep); black ground under the
+             contact section / bottom overscroll, white
+             stays at the top. pd-pink-cta-black-bottom */
+          html, body {
+            background-color: #ffffff !important;
+            background-image: linear-gradient(to bottom, #ffffff 0%, #ffffff 50%, #121316 50%, #121316 100%) !important;
+          }
+          body::after {
+            background-color: #121316 !important;
+            background-image: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta {
+            background: linear-gradient(180deg, #ffffff 0%, #F3D9DC 100%) !important;
+            border: 1px solid rgba(18, 19, 22, 0.16) !important;
+            color: #121316 !important;
+            -webkit-text-fill-color: #121316 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #F3D9DC 100%) !important;
+            border: 1px solid #ffffff !important;
+            color: rgba(18, 19, 22, 0.95) !important;
+            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary:hover,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta:hover,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:hover {
+            background: #ffffff !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact {
+            background-color: #121316 !important;
+            background-image: none !important;
+            padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
