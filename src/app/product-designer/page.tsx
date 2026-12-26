@@ -2763,6 +2763,20 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             stroke-width: 1.5 !important;
             transform: translateY(0.04em) !important;
           }
+
+/* Iryna 2026-12-26 desktop: whole hero illustration (no translate crop, no white container overlay), content to header edges, cases horizontal scroll reachable, double space above case titles. pd-desktop-wide */
+@media(min-width:901px){
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media video{transform:none!important;object-fit:contain!important;object-position:right center!important;width:100%!important;height:100%!important}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-content,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-copy-motion,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-text{background:transparent!important;background-color:transparent!important}
+html body .v2-theme.pd-page .hw-wrap,html body .v2-theme.pd-page .fq-wrap,html body .v2-theme.pd-page .am-wrap,html body .v2-theme.pd-page .tm-wrap,html body .v2-theme.pd-page .cf-wrap,html body .v2-theme.pd-page .ac-eyebrow-row{width:100%!important;max-width:none!important;padding-left:6.1%!important;padding-right:6.1%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
+html body .v2-theme.pd-page .hw-h,html body .v2-theme.pd-page .hw-steps,html body .v2-theme.pd-page .fq-head{width:100%!important;max-width:none!important}
+html body .v2-theme.pd-page .pd-cases .pd-rows{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scrollbar-width:none!important;padding-left:6.1%!important;padding-right:6.1%!important;box-sizing:border-box!important}
+html body .v2-theme.pd-page .pd-cases .pd-rows::-webkit-scrollbar{display:none!important}
+html body .v2-theme.pd-page .pd-cases .pd-track{width:max-content!important;max-width:none!important;overflow:visible!important}
+html body .v2-theme.pd-page .pd-cases .ac-cap{margin-top:32px!important}
+}
+@media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}
+
 `}</style>
         <Header />
         <main id="main-content">
