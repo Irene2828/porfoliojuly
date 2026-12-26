@@ -2741,6 +2741,28 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             background-image: none !important;
             padding-bottom: env(safe-area-inset-bottom, 0px) !important;
           }
+
+          /* Iryna 2026-12-26: premium button icons, Apple /
+             Airbnb / top-portfolio pattern. Primary buttons are
+             text-only (no envelope, no paper plane: three icon
+             languages read tacky); the one remaining glyph is
+             the secondary scroll arrow, thinner and smaller.
+             pd-premium-icons */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary svg.hero-cta-mail,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg {
+            display: none !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn-in {
+            gap: 0 !important;
+            justify-content: center !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked svg.hero-cta-down {
+            width: 0.78em !important;
+            height: 0.78em !important;
+            stroke-width: 1.5 !important;
+            transform: translateY(0.04em) !important;
+          }
 `}</style>
         <Header />
         <main id="main-content">
