@@ -2800,6 +2800,30 @@ html body .v2-theme.pd-page footer#contact .cf-h,html body .v2-theme.pd-page foo
 }
 @media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}
 
+/* Iryna 2026-12-26 late: cases centre case mathematically
+   under the CASE STUDIES chip (fade mask was symmetric
+   6.1% both sides, but the row started at the header
+   gutter so only the right card entered its fade zone;
+   centring puts both outer cards into their fades),
+   pink 3:1 headings, hero copy on the header left edge,
+   premium How icons. pd-cases-center-pink-icons */
+html body .v2-theme.pd-page .pd-cases{container-type:inline-size!important}
+@media(min-width:901px){
+html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-rows{margin-left:0!important;width:100%!important;max-width:100%!important;padding-left:max(0px,calc(50cqw - 128px - min(646.5px,36.75vw)))!important}
+html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-track{padding-left:0!important;margin-left:min(0px,calc(50cqw - 128px - min(646.5px,36.75vw)))!important}
+html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-container{justify-content:flex-start!important}
+html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-content{margin-left:calc(45.4% - 628px)!important}
+html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-ctas-outside{margin-left:44px!important}
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl *,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h *{color:#CD7F8A!important;-webkit-text-fill-color:#CD7F8A!important}
+html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{content:''!important;width:32px!important;height:32px!important;top:12px!important;left:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(1)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C26D7A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.4' y1='15.4' x2='20' y2='20'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.6' fill='%23C26D7A' stroke='none'/%3E%3C/svg%3E")!important}
+html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C26D7A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2.5'/%3E%3Cline x1='3.5' y1='9.5' x2='20.5' y2='9.5'/%3E%3Cpolyline points='9.2 12.4 7.2 14.4 9.2 16.4'/%3E%3Cpolyline points='14.8 12.4 16.8 14.4 14.8 16.4'/%3E%3C/svg%3E")!important}
+html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(3)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C26D7A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 16.5H9.5L4 20.5V6A1.5 1.5 0 0 1 5 4.5Z'/%3E%3Cline x1='8' y1='9' x2='16' y2='9'/%3E%3Cline x1='8' y1='12.5' x2='13' y2='12.5'/%3E%3C/svg%3E")!important}
+html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(4)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C26D7A' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2.8 1.9 4.3 5.2 4.3 8.7L12 16 7.7 11.7C7.7 8.2 9.2 4.9 12 3Z'/%3E%3Ccircle cx='12' cy='9' r='1.8'/%3E%3Cpath d='M7.7 11.7 5 15l3.2.4M16.3 11.7 19 15l-3.2.4M10.6 17.6c.4 1.3.9 2.3 1.4 3.2.5-.9 1-1.9 1.4-3.2'/%3E%3C/svg%3E")!important}
+@media(min-width:601px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;height:32px!important;color:#CD7F8A!important}}
+@media(max-width:600px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{top:38px!important}html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;color:#CD7F8A!important}}
+
 `}</style>
         <Header />
         <main id="main-content">
