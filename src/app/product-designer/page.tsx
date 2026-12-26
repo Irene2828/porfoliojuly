@@ -2796,6 +2796,7 @@ html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,html body 
 html body .v2-theme.pd-page .hw-step .hw-text .hw-grey{font-weight:500!important}
 html body .v2-theme.pd-page.pd-page .tm-section .tm-quote.tm-quote{max-width:1194px!important}
 html body .v2-theme.pd-page.pd-page .tm-section p.tm-body.tm-body{max-width:890px!important}
+html body .v2-theme.pd-page footer#contact .cf-h,html body .v2-theme.pd-page footer#contact .cf-h .cf-fix,html body .v2-theme.pd-page footer#contact .cf-h .cf-mid,html body .v2-theme.pd-page footer#contact .cf-h .cf-tail{font-size:clamp(36.8px,3.12vw,44.8px)!important}
 }
 @media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}
 
