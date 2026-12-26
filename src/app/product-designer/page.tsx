@@ -2781,6 +2781,14 @@ html body .v2-theme.pd-page .hw-steps{margin-top:26px!important;padding-top:20px
 html body .v2-theme.pd-page .hw-step .hw-text{margin-top:24px!important}
 html body .v2-theme.pd-page .pd-cases .pd-case-link svg:first-child{width:16.5px!important;height:16.5px!important}
 html body .v2-theme.pd-page .pd-cases .pd-case-link svg:last-child{width:11px!important;height:11px!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(1){order:4!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(2){order:1!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(3){order:2!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(4){order:3!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(5){order:5!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(6){order:6!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(7){order:7!important}
+html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(8){order:8!important}
 }
 @media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}
 
