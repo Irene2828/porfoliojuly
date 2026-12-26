@@ -2709,11 +2709,12 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              no-gradient sweep); black ground under the
              contact section / bottom overscroll, white
              stays at the top. pd-pink-cta-black-bottom */
-          html, body {
+          html:has(body .v2-theme.pd-page),
+          html body:has(.v2-theme.pd-page) {
             background-color: #ffffff !important;
             background-image: linear-gradient(to bottom, #ffffff 0%, #ffffff 50%, #121316 50%, #121316 100%) !important;
           }
-          body::after {
+          html body:has(.v2-theme.pd-page)::after {
             background-color: #121316 !important;
             background-image: none !important;
           }
