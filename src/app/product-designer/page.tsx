@@ -2777,6 +2777,10 @@ html body .v2-theme.pd-page .pd-cases .pd-rows{width:100%!important;max-width:10
 html body .v2-theme.pd-page .pd-cases .pd-rows::-webkit-scrollbar{display:none!important}
 html body .v2-theme.pd-page .pd-cases .pd-track{width:max-content!important;max-width:none!important;overflow:visible!important}
 html body .v2-theme.pd-page .pd-cases .ac-cap{margin-top:32px!important}
+html body .v2-theme.pd-page .hw-steps{margin-top:26px!important;padding-top:20px!important}
+html body .v2-theme.pd-page .hw-step .hw-text{margin-top:24px!important}
+html body .v2-theme.pd-page .pd-cases .pd-case-link svg:first-child{width:16.5px!important;height:16.5px!important}
+html body .v2-theme.pd-page .pd-cases .pd-case-link svg:last-child{width:11px!important;height:11px!important}
 }
 @media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}
 
