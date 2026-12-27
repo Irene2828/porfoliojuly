@@ -3445,6 +3445,25 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     margin: calc(-144px - env(safe-area-inset-top, 0px)) 0 calc(126px + env(safe-area-inset-top, 0px)) 0 !important;
   }
 }
+
+/* Iryna 2026-12-27 late mobile spacing: double the space
+   over How I work (last case caption -> PROCESS chip
+   43 -> 87px) and over Why work with me (last step ->
+   ABOUT ME chip 69 -> 138px); halve the space over the
+   CASE STUDIES eyebrow chip (hint glyphs -> chip
+   176 -> 88px, row margin 58 -> -30). Desktop untouched.
+   pd-mobile-spacing-1227 */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row {
+    margin-top: -30px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section {
+    margin-top: 0 !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
+    margin-top: 5px !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
