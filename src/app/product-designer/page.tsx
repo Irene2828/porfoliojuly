@@ -3321,6 +3321,22 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   font-weight: 300 !important;
 }
 
+
+/* Iryna 2026-12-27: desktop ABOUT ME chip left-aligned
+   to the 6.1% gutter (was centred); floating story-chip
+   text +5% on desktop (13.5 -> 14.175px). Mobile
+   unchanged. pd-about-left-chip */
+@media (min-width: 901px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories::before {
+    left: 6.1% !important;
+    transform: translateY(-50%) !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
+    font-size: 14.175px !important;
+  }
+}
+
 `}</style>
         <Header />
         <main id="main-content">
