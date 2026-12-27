@@ -170,11 +170,29 @@ export default function PdAbout() {
         .pd-about-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px, 5vw, 80px); align-items: center; }
         .pd-about-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 18px; display: block; }
         @media (max-width: 900px) { .pd-about-grid { grid-template-columns: 1fr; } }
-        .pd-stories-tagline { margin: 0; text-align: left; font-size: clamp(22px, 2vw, 30px); line-height: 1.18; color: #ffffff; max-width: none; width: max-content; white-space: nowrap; }
+        /* Iryna 2026-12-27: the tap-a-chip line is no longer a
+           heading over the chips; it is a centred caption under
+           the story video. New class name so the old heading
+           overrides in page.tsx cannot restyle it. */
+        .pd-stories-caption {
+          margin: 16px auto 0;
+          text-align: center;
+          font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(14px, 1.05vw, 15px);
+          line-height: 1.6;
+          letter-spacing: calc(-0.176px + 0.01em);
+          color: #C9C7C2;
+          max-width: 560px;
+        }
+        .pd-stories-caption .pd-tagline-pink {
+          color: var(--pd-accent-line, #E8C4C9);
+          -webkit-text-fill-color: var(--pd-accent-line, #E8C4C9);
+        }
+        .pd-stories-caption .pd-tagline-pink em { font-style: italic; }
         .pd-chips {
           position: relative;
           width: min(100%, 560px);
-          margin: 60px 0 0; /* doubled under tagline, Iryna 2026-12-20 */
+          margin: 0;
           height: 300px;
         }
         .pd-story-item {
@@ -337,9 +355,6 @@ export default function PdAbout() {
       `}</style>
       <div className="am-wrap pd-about-grid">
         <div ref={containerRef}>
-          <p className="pd-stories-tagline">
-            Tap any chip below to read<br /><span className="pd-tagline-pink">short stories that made me - <em>me</em></span>
-          </p>
           <div className="pd-chips" ref={chipsWrapRef}>
             {stories.map((story, i) => chipless(story.chipLabel) ? null : (
               <div
@@ -390,6 +405,9 @@ export default function PdAbout() {
             <source src="/assets/about-story-hq.webm" type="video/webm" />
             <source src="/assets/about-story-hq.mp4" type="video/mp4" />
           </video>
+          <p className="pd-stories-caption">
+            Tap any chip to read <span className="pd-tagline-pink">short stories that made me - <em>me</em></span>
+          </p>
         </div>
       </div>
     </section>
