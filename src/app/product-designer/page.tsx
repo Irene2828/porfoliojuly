@@ -3074,27 +3074,29 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#h
   text-decoration-skip-ink: none !important;
 }
 
-/* Iryna 2026-12-27 mobile: How I work icons +10%
-   (32 -> 35.2px, centre kept opposite the digit) and
-   spacing icons -> description -50% (margin 12 -> 6px).
-   pd-how-mobile-icons */
+/* Iryna 2026-12-27 mobile: case read/arrow icons +10%
+   (18.15/12.1 -> 19.965/13.31px) and spacing between the
+   case description and the icons -50% as the eye sees it:
+   description box bottom -> icon glyph top was 18px
+   (14px link margin + 4px link padding), now 9px
+   (5px margin + 4px padding). This replaces the mistaken
+   pd-how-mobile-icons block, which applied the same
+   +10%/-50% to How I work icons instead of the case icons;
+   How icons revert to 32px and their prior spacing.
+   pd-case-icons-mobile */
 @media (max-width: 900px) {
-  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
-    width: 35.2px !important;
-    height: 35.2px !important;
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .pd-case-link {
+    margin-top: 5px !important;
   }
-  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text {
-    margin-top: 6px !important;
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:first-child {
+    width: 19.965px !important;
+    height: 19.965px !important;
+    transform: none !important;
   }
-}
-@media (max-width: 600px) {
-  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
-    top: 36.4px !important;
-  }
-}
-@media (min-width: 601px) and (max-width: 900px) {
-  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
-    top: 10.4px !important;
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:last-child {
+    width: 13.31px !important;
+    height: 13.31px !important;
+    transform: none !important;
   }
 }
 `}</style>
