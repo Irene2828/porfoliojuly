@@ -3061,6 +3061,18 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-c
     font-size: 19px !important;
   }
 }
+
+/* Iryna 2026-12-27: CTA2 "Work examples", no icon, premium
+   brand-pink underline under the label only.
+   pd-cta2-work-examples */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: #CD7F8A !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 7px !important;
+  text-decoration-skip-ink: none !important;
+}
 `}</style>
         <Header />
         <main id="main-content">

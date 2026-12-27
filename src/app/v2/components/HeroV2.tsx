@@ -5526,13 +5526,11 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   </a>
                 )}
                 <a href={isProductDesigner ? '#cases' : isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isProductDesigner ? 'See work cases' : isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{' '}{isProductDesigner ? (
-                    <svg className="arrow hero-cta-arrow hero-cta-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <path d="M12 4v16"></path>
-                      <path d="M6 14l6 6 6-6"></path>
-                    </svg>
-                  ) : (
-                    <span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                  <span className="hero-cta-label">{isProductDesigner ? 'Work examples' : isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{isProductDesigner ? null : (
+                    <>
+                      {' '}
+                      <span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>
+                    </>
                   )}
                 </a>
               </div>
