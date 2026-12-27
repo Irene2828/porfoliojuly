@@ -85,6 +85,13 @@ export default function PdAbout() {
     };
     remeasureRef.current = measure;
     measure();
+    /* Iryna 2026-12-27: do not start swapping on page load.
+       The cycle used to run while the section was far below
+       the fold, so by the time she scrolled to it the chips
+       were mid-glide, stacked and overlapping instead of in
+       their zigzag homes. Start only when the chips field
+       first scrolls into view. pd-chips-inview */
+    const startSwapping = () => {
     startTimer = window.setTimeout(() => {
       if (!swapPausedRef.current) {
         cycle = 1;
@@ -96,12 +103,21 @@ export default function PdAbout() {
         measure();
       }, 6500);
     }, 2500);
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        startSwapping();
+      }
+    }, { threshold: 0.2 });
+    io.observe(wrap);
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(measure, 200);
     };
     window.addEventListener('resize', onResize);
     return () => {
+      io.disconnect();
       window.clearTimeout(startTimer);
       window.clearTimeout(resizeTimer);
       if (swapInterval) window.clearInterval(swapInterval);
