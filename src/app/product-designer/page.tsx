@@ -2857,7 +2857,9 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
     height: 18px !important;
-    margin: -92px 0 74px 0 !important;
+    /* pd-hint-safari: real iPhone safe-area pushes hero ~55px
+       below emulator; subtract it so hint clears Safari bar. */
+    margin: calc(-104px - env(safe-area-inset-top, 0px)) 0 calc(86px + env(safe-area-inset-top, 0px)) 0 !important;
     font-size: 11.5px !important;
     letter-spacing: 0.26em !important;
     padding-left: 0.26em !important;
