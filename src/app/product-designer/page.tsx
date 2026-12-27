@@ -2753,7 +2753,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg {
             display: none !important;
           }
-          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn-in {
             gap: 0 !important;
             justify-content: center !important;
@@ -2985,6 +2986,15 @@ html.pd-at-contact body::after {
 }
 html.pd-at-contact body:has(.v2-theme.pd-page) {
   background-color: #121316 !important;
+}
+
+/* Iryna 2026-12-27 mobile black section order: caption
+   centred over the video, video over the chips.
+   pd-mobile-video-chips */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-about-grid { display: flex !important; flex-direction: column !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-about-video { order: -1 !important; display: flex !important; flex-direction: column !important; width: 100% !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-stories-caption { order: -1 !important; text-align: center !important; margin: 0 0 16px 0 !important; align-self: center !important; }
 }
 `}</style>
         <Header />
