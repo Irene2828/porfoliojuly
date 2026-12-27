@@ -3176,8 +3176,8 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#conta
       \ name / (was / name \).
    3) Hero primary gets an up-right arrow (HeroV2 svg,
       product-designer only); copy-email line set to
-      CTA2 size (19px). Scroll hint element removed
-      above (its net height was 0, no layout shift). */
+      CTA2 size (19px). Scroll hint restored without
+      the trailing dots (net height 0, no layout shift). */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text .hw-grey {
   font-weight: 400 !important;
 }
@@ -3209,6 +3209,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page foot
         <main id="main-content">
           <HeroV2 variant="productDesigner" />
 
+          <p className="pd-scroll-hint" aria-hidden="true">keep scrolling while I keep building</p>
 
           <PdCases />
 
