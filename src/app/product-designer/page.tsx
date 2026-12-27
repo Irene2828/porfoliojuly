@@ -3171,7 +3171,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#conta
       in the data URIs above: rendered 2.27px -> 1.47px,
       same visual weight as the 13px/600 digit stems.
    2) Testimonial quote mark 50% further from the eyebrow
-      (gap 24 -> 36px) and 50% closer to the quote
+      (gap 24 -> 36px: eyebrow margin 24 + mark 12) and 50% closer to the quote
       (gap 7 -> 3.5px); signature slashes turned to
       \ name / (was / name \).
    3) Hero primary gets an up-right arrow (HeroV2 svg,
@@ -3182,7 +3182,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-
   font-weight: 400 !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-mark {
-  margin-top: 36px !important;
+  margin-top: 12px !important;
   margin-bottom: 3.5px !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::before {
