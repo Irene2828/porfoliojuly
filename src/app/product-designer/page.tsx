@@ -3073,6 +3073,30 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#h
   text-underline-offset: 7px !important;
   text-decoration-skip-ink: none !important;
 }
+
+/* Iryna 2026-12-27 mobile: How I work icons +10%
+   (32 -> 35.2px, centre kept opposite the digit) and
+   spacing icons -> description -50% (margin 12 -> 6px).
+   pd-how-mobile-icons */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
+    width: 35.2px !important;
+    height: 35.2px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text {
+    margin-top: 6px !important;
+  }
+}
+@media (max-width: 600px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
+    top: 36.4px !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step.hw-step::after {
+    top: 10.4px !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
