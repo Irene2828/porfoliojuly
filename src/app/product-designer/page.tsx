@@ -2824,10 +2824,50 @@ html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(4)::after{backgro
 @media(min-width:601px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;height:32px!important;color:#CD7F8A!important}}
 @media(max-width:600px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{top:38px!important}html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;color:#CD7F8A!important}}
 
+/* Iryna 2026-12-27: flat slight-grey header, no gradient,
+   no shadow, no divider; subtle centred scroll hint under
+   the hero. Scoped to .pd-page only. pd-grey-header-hint */
+html body .v2-theme.pd-page.pd-page.pd-page header.premium-header,
+html body .v2-theme.pd-page.pd-page.pd-page header.premium-header.header-scrolled {
+  background: #EDEEF0 !important;
+  background-color: #EDEEF0 !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body::before { background-color: #EDEEF0 !important; }
+html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
+  position: relative !important;
+  z-index: 12 !important;
+  height: 20px !important;
+  margin: 14px 0 -34px 0 !important;
+  padding-left: 0.32em !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.32em !important;
+  color: var(--pd-faint) !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
+    height: 18px !important;
+    margin: 8px 0 -26px 0 !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.26em !important;
+    padding-left: 0.26em !important;
+  }
+}
+
 `}</style>
         <Header />
         <main id="main-content">
           <HeroV2 variant="productDesigner" />
+
+          <p className="pd-scroll-hint" aria-hidden="true">keep scrolling while I keep building...</p>
 
           <PdCases />
 
