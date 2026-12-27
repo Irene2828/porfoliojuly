@@ -2875,6 +2875,27 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
   overflow: clip !important;
 }
 
+/* Iryna 2026-12-27: desktop hero headline +18%, as in the
+   approved larger-headline mockup (normal case, pink kept).
+   Base pins in HeroV2: >=1201px 69.3px, 901-1200px 5.269vw;
+   x1.18 = 81.774px / 6.217vw. Line-height 0.888 reproduces
+   the mockup's 72.6px at 1440. Mobile bands untouched.
+   pd-headline-larger */
+@media (min-width: 901px) and (max-width: 1200px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+    font-size: 6.217vw !important;
+    line-height: 0.888 !important;
+  }
+}
+@media (min-width: 1201px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+    font-size: 81.774px !important;
+    line-height: 0.888 !important;
+  }
+}
+
 `}</style>
         <Header />
         <main id="main-content">
