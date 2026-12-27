@@ -3279,6 +3279,48 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   text-decoration-skip-ink: none !important;
 }
 
+/* Iryna 2026-12-27: ABOUT ME chip centred in the empty
+   top of the black section, absolute so the section
+   height does not grow; black bottom spacing half
+   (192 -> 96 desktop, 112 -> 56 mobile); testimonial
+   top/bottom spacing half (same values); copy-email
+   one touch bolder (200 -> 300). pd-about-chip-spacing */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories {
+  position: relative !important;
+  padding-bottom: var(--pd-section) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories::before {
+  content: "About Me" !important;
+  position: absolute !important;
+  top: var(--pd-section) !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border: 1px solid var(--pd-ink-16) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: var(--pd-ink-95) !important;
+  -webkit-text-fill-color: var(--pd-ink-95) !important;
+  font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
+  font-size: var(--pd-text-xs) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-wrap {
+  padding-top: var(--pd-section) !important;
+  padding-bottom: var(--pd-section) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
+  font-weight: 300 !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
