@@ -94,7 +94,7 @@ export default function ProductDesignerPage() {
     <ClientWrapper>
       <div className="v2-theme portfolio-home pd-page" style={{ backgroundColor: '#ffffff' }}>
         <ScrollReveal />
-        <script dangerouslySetInnerHTML={{ __html: "(function(){var f=document.querySelector('footer#contact');if(!f||!('IntersectionObserver' in window))return;var m=document.querySelector('meta[name=theme-color]');var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting;document.documentElement.classList.toggle('pd-at-contact',on);if(m)m.setAttribute('content',on?'#121316':'#ffffff');});},{rootMargin:'0px 0px -55% 0px'});io.observe(f);})();" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){function init(){var f=document.querySelector('footer#contact');if(!f||!('IntersectionObserver' in window))return;var m=document.querySelector('meta[name=theme-color]');var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting;document.documentElement.classList.toggle('pd-at-contact',on);if(m)m.setAttribute('content',on?'#121316':'#ffffff');});},{rootMargin:'0px 0px -55% 0px'});io.observe(f);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();" }} />
         {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
         {/* Fix #8 (Iryna, 2026-12-09 13:52): this page's section
@@ -2995,6 +2995,12 @@ html.pd-at-contact body:has(.v2-theme.pd-page) {
   html body .v2-theme.pd-page.pd-page.pd-page .pd-about-grid { display: flex !important; flex-direction: column !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .pd-about-video { order: -1 !important; display: flex !important; flex-direction: column !important; width: 100% !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .pd-stories-caption { order: -1 !important; text-align: center !important; margin: 0 0 16px 0 !important; align-self: center !important; }
+}
+
+/* pd-batch-1227b: mobile signature rule hidden like desktop
+   (44px rule + 16px gap pushed name 60px right of quote). */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page .tm-rule { display: none !important; }
 }
 `}</style>
         <Header />
