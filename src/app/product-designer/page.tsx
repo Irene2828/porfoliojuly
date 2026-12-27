@@ -3427,6 +3427,24 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     transform: translateY(4px) !important;
   }
 }
+
+/* Iryna 2026-12-27 late: hero headline readable silver
+   grey #6E747D live (was off-black; How/Why stay pink);
+   mobile scroll hint still behind the Safari bar on her
+   iPhone (glyphs at the bar top in her screenshot, ~46px
+   below the emulator position - safe-area env does not
+   compensate as assumed), raise it 40px more, net height
+   0 so layout below does not move. pd-hint-silver-live */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+  color: #6E747D !important;
+  -webkit-text-fill-color: #6E747D !important;
+}
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-scroll-hint {
+    margin: calc(-144px - env(safe-area-inset-top, 0px)) 0 calc(126px + env(safe-area-inset-top, 0px)) 0 !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
