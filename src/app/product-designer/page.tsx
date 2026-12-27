@@ -3397,6 +3397,35 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   }
 }
 
+
+/* Iryna 2026-12-27: "See my work" baseline aligned with
+   the primary on desktop. Measured live at 1440: the
+   primary label renders 19px (counter-scale cancels the
+   0.88 hero container) and sits 2px lower for its optical
+   centre, while the secondary declared 19px rendered
+   16.72px inside the scaled container, so its baseline
+   sat 3.14px higher and its glyphs were smaller. Gross
+   the secondary up by 1/0.88 so it renders 19px like the
+   primary, and shift its label down by the primary's 2px
+   optical-centre drop (declared 2/0.88 inside the scaled
+   container). At 901-1200px there is no container scale
+   and sizes already match; only the 2px drop was missing
+   (baseline measured 2px higher). Mobile stacked layout
+   untouched. pd-see-my-work-baseline */
+@media (min-width: 901px) and (max-width: 1200px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+    transform: translateY(2px) !important;
+  }
+}
+@media (min-width: 1201px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
+    font-size: calc(19px / 0.88) !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+    transform: translateY(calc(2px / 0.88)) !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
