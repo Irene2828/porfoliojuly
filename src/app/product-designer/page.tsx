@@ -2857,7 +2857,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
     height: 18px !important;
-    margin: -36px 0 18px 0 !important;
+    margin: -92px 0 74px 0 !important;
     font-size: 11.5px !important;
     letter-spacing: 0.26em !important;
     padding-left: 0.26em !important;
