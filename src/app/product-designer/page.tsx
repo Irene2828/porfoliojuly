@@ -2842,7 +2842,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
   position: relative !important;
   z-index: 12 !important;
   height: 20px !important;
-  margin: 14px 0 -34px 0 !important;
+  margin: -44px 0 24px 0 !important;
   padding-left: 0.32em !important;
   text-align: center !important;
   font-size: 13px !important;
