@@ -3255,6 +3255,30 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   padding-bottom: calc(var(--pd-section) * 2) !important;
 }
 
+/* Iryna 2026-12-27: hero headline off-black, not pink.
+   Only the hero headline; How/Why headings stay pink.
+   pd-headline-offblack */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+  color: var(--pd-ink) !important;
+  -webkit-text-fill-color: var(--pd-ink) !important;
+}
+
+/* Iryna 2026-12-27: CTA2 hover - underline does not
+   change; the label colour changes instead.
+   pd-cta2-hover */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked:hover .hero-cta-label,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked:focus-visible .hero-cta-label {
+  color: #CD7F8A !important;
+  -webkit-text-fill-color: #CD7F8A !important;
+  text-decoration-line: underline !important;
+  text-decoration-style: solid !important;
+  text-decoration-color: #CD7F8A !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 7px !important;
+  text-decoration-skip-ink: none !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
