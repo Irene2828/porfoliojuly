@@ -3002,6 +3002,31 @@ html.pd-at-contact body:has(.v2-theme.pd-page) {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page .tm-rule { display: none !important; }
 }
+
+/* Iryna 2026-12-27: button text one touch less bold,
+   both button styles, all page. Weight only (-100 from
+   live: primary/secondary/contact 500 -> 400, case read
+   links 600 -> 500, story chips 500 -> 400, copy-email
+   400 -> 300); colours, sizes and layout untouched.
+   pd-buttons-lighter */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
+  font-weight: 400 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link * {
+  font-weight: 500 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
+  font-weight: 300 !important;
+}
 `}</style>
         <Header />
         <main id="main-content">
