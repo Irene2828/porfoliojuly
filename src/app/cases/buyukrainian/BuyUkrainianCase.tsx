@@ -67,8 +67,10 @@ export default function BuyUkrainianCase() {
             <em>what could change it: nothing changes until it is approved.</em>
           </h1>
           <p className="ic-intro">
-            Ukrainian-made products are sold in stores all across Canada, but
-            there was no one place to find them.
+            My role: I scoped it, designed the flows, built it — and I still
+            run it. Ukrainian-made products are sold in stores all across
+            Canada, but there was no one place to find them. Live today: the
+            community feeds it, one person operates it.
           </p>
 
           <div className="ic-rows">

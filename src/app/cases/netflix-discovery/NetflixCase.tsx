@@ -44,9 +44,10 @@ export default function NetflixCase() {
             <em>without taking away control.</em>
           </h1>
           <p className="ic-intro">
-            Rows reflect my past, not my evening. I prototyped discovery that
-            starts from tonight’s intent — a confident shortlist instead of
-            endless scrolling.
+            My role: independent concept — I designed and prototyped it. Rows
+            reflect my past, not my evening, and choosing can take longer than
+            watching. No shipped numbers to claim: I would measure time-to-play
+            and abandonment, not clicks.
           </p>
 
           <div className="ic-rows">

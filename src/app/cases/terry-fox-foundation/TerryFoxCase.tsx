@@ -62,8 +62,11 @@ export default function TerryFoxCase() {
             <em>who gets to make it.</em>
           </h1>
           <p className="ic-intro">
-            I noticed the designer was the bottleneck. I locked the design into a
-            system volunteers could safely use themselves.
+            My role: I designed and built the internal poster tool. Volunteers
+            across the country waited days for one poster while every version
+            sat with a busy team designer. Now volunteers make on-brand posters
+            themselves — hours of repetitive work became custom posters in
+            seconds.
           </p>
 
           <div className="ic-rows">

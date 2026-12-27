@@ -54,8 +54,11 @@ export default function IsabelleCase() {
             <em>what had to carry over.</em>
           </h1>
           <p className="ic-intro">
-            I noticed trust had to carry over. The legacy domain kept its weight
-            while the flow was rebuilt to convert.
+            My role: I designed and built the rebuild end to end. A practice
+            she had led with her father was now hers alone, on a dated
+            WordPress site — trust and the legacy domain had to carry over.
+            Within weeks of launch, calls from potential clients every day —
+            sometimes as many as three a day.
           </p>
 
           <div className="ic-rows">
