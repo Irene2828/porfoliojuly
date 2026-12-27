@@ -3204,6 +3204,47 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page foot
   font-size: 19px !important;
 }
 
+/* Iryna 2026-12-27 batch pd-cta-contact-process-caption:
+   contact primary = hero primary (height 48.2px desktop /
+   52px mobile, padding-x 28.84/31.08, gap 7, up-right
+   arrow 15/11, same ink); mobile Process body = mobile
+   FAQ question size (17px, was 17.6); chip caption +2px
+   (15 -> 17 desktop, 14 -> 16 mobile). */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
+  height: 48.2px !important;
+  padding: 0 28.84px !important;
+  color: rgb(18, 19, 22) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn-in {
+  gap: 7px !important;
+  justify-content: center !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg.cf-arrow {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories-caption {
+  font-size: 17px !important;
+}
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
+    height: 52px !important;
+    padding: 0 31.08px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg.cf-arrow {
+    width: 11px !important;
+    height: 11px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text {
+    font-size: 17px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories-caption {
+    font-size: 16px !important;
+  }
+}
+
 `}</style>
         <Header />
         <main id="main-content">

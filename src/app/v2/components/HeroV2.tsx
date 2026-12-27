@@ -5526,7 +5526,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                   </a>
                 )}
                 <a href={isProductDesigner ? '#cases' : isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
-                  <span className="hero-cta-label">{isProductDesigner ? 'Work examples' : isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{isProductDesigner ? null : (
+                  <span className="hero-cta-label">{isProductDesigner ? 'See my work' : isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{isProductDesigner ? null : (
                     <>
                       {' '}
                       <span className="arrow hero-cta-arrow" aria-hidden="true" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>↓</span>

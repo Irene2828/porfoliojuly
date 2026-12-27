@@ -394,10 +394,17 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
               <button className="cf-btn" type="submit" disabled={status.kind === 'sending'}>
                 <span className="cf-btn-in">
                   Send message
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: 'translateY(-0.5px)' }}>
-                    <path d="M22 2 L2.5 9.8 L10.5 13.5 L14.8 22 Z" />
-                    <path d="M10.5 13.5 L22 2" />
-                  </svg>
+                  {pdVariant ? (
+                    <svg className="cf-arrow" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'inherit', flexShrink: 0 }}>
+                      <line x1="6" y1="18" x2="18" y2="6"></line>
+                      <polyline points="8 6 18 6 18 16"></polyline>
+                    </svg>
+                  ) : (
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: 'translateY(-0.5px)' }}>
+                      <path d="M22 2 L2.5 9.8 L10.5 13.5 L14.8 22 Z" />
+                      <path d="M10.5 13.5 L22 2" />
+                    </svg>
+                  )}
                 </span>
               </button>
               {status.kind === 'success' || status.kind === 'error' ? (
