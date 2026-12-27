@@ -2862,6 +2862,19 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
   }
 }
 
+/* Iryna 2026-12-27: white strip under the black contact.
+   Root cause measured live: .cf-alt (last element, data-arrive)
+   sits at translateY(20px)/opacity 0 before its reveal, and
+   that transformed overflow extended the document 20px past
+   the footer bottom (1440: scrollH 4922 vs footer bottom
+   4902; 390: 6500 vs 6480), exposing the white page canvas
+   under the black section. Clip the footer's own overflow so
+   the reveal rise stays inside the black ground; the footer's
+   own 100vh ink shadow below is unaffected. pd-bottom-white */
+html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
+  overflow: clip !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
