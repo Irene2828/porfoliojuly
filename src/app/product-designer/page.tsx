@@ -3245,6 +3245,14 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   }
 }
 
+/* Iryna 2026-12-27: black video/chips section spacing
+   top/bottom same as testimonial (192px desktop /
+   112px mobile = --pd-section x2). pd-black-spacing */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories {
+  padding-top: calc(var(--pd-section) * 2) !important;
+  padding-bottom: calc(var(--pd-section) * 2) !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
