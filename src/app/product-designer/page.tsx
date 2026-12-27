@@ -3027,6 +3027,40 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-c
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
   font-weight: 300 !important;
 }
+
+/* Iryna 2026-12-27: button text still too bold, one more
+   step lighter, all page (primary/secondary/contact/story
+   chips 400 -> 300, case read links 500 -> 400, copy-email
+   300 -> 200; Newsreader variable runs 200..600 so each
+   step really renders lighter). Desktop hero primary label
+   was 14.96px vs secondary 19px (>=1201px body*0.88 rule
+   out-specified the 19px Newsreader block); pin it to 19px
+   so both hero buttons match, as on mobile.
+   pd-buttons-lightest */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
+  font-weight: 300 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link * {
+  font-weight: 400 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
+  font-weight: 200 !important;
+}
+@media (min-width: 1201px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary * {
+    font-size: 19px !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
