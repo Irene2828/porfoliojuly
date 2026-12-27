@@ -3464,6 +3464,21 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     margin-top: 5px !important;
   }
 }
+
+/* Iryna 2026-12-27 late: contact top = About top. Black
+   section top -> chip was 114.5px mobile / 119px desktop
+   for CONTACT ME vs 44.4 / 84.4 for ABOUT ME (chip centred
+   on --pd-section). Pull contact content up to match;
+   desktop chip is inline so its column carries the pull.
+   pd-contact-top-about */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-eyebrow {
+  margin-top: -31.6px !important;
+}
+@media (min-width: 901px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-left {
+    margin-top: -34.6px !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
