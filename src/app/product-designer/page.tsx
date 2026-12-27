@@ -3099,6 +3099,30 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#h
     transform: none !important;
   }
 }
+/* Iryna 2026-12-27: testimonial double spacing top/bottom
+   (tm-wrap padding was --pd-section = 96px desktop /
+   56px mobile, now x2), quote mark in brand pink
+   #CD7F8A (was peach #e8b4a0), signature wrapped in
+   pink / ... \ . pd-testimonial-spacing-pink */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-wrap {
+  padding-top: calc(var(--pd-section) * 2) !important;
+  padding-bottom: calc(var(--pd-section) * 2) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-mark {
+  color: #CD7F8A !important;
+  -webkit-text-fill-color: #CD7F8A !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::before {
+  content: "/ " !important;
+  color: #CD7F8A !important;
+  -webkit-text-fill-color: #CD7F8A !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::after {
+  content: " \\\\" !important;
+  color: #CD7F8A !important;
+  -webkit-text-fill-color: #CD7F8A !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
