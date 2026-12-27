@@ -94,6 +94,7 @@ export default function ProductDesignerPage() {
     <ClientWrapper>
       <div className="v2-theme portfolio-home pd-page" style={{ backgroundColor: '#ffffff' }}>
         <ScrollReveal />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var f=document.querySelector('footer#contact');if(!f||!('IntersectionObserver' in window))return;var m=document.querySelector('meta[name=theme-color]');var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting;document.documentElement.classList.toggle('pd-at-contact',on);if(m)m.setAttribute('content',on?'#121316':'#ffffff');});},{rootMargin:'0px 0px -55% 0px'});io.observe(f);})();" }} />
         {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
         {/* Fix #8 (Iryna, 2026-12-09 13:52): this page's section
@@ -2902,8 +2903,7 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
    contact primary matches hero; case read links, story chips
    and copy-email take Newsreader at their existing sizes.
    pd-buttons-newsreader */
-html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
-html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
@@ -2922,6 +2922,70 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy * {
   font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
 }
 
+
+/* Iryna 2026-12-27 batch pd-batch-1227:
+   1) CASE STUDIES eyebrow: space over = space under, measured
+      hint bottom -> chip vs chip -> first card. Mobile was
+      10 vs 68, so chip row +58. Desktop was 116 vs 72, so
+      chip row -44 (hint stays in first viewport).
+   2) Mobile case names: space over name x2 (ac-cap margin
+      8 -> 16); read/arrow icons +10% rendered
+      (16.5/11 -> 18.15/12.1, scale removed so size is exact).
+   3) Mobile testimonial signature on the quote left line:
+      name was 83.8 vs quote 23.8 (desktop rule only applied
+      >=901px in effect); force left, no offset.
+   4) How I work digits centred opposite icon centres:
+      mobile digit centre 50.7 vs icon 54 (+3.3), desktop
+      31 vs 28 (-3).
+   5) FAQ / story chips / contact fields tap flash: these
+      carry data-arrive; React re-render on tap rewrites
+      className and wipes is-in/rv-done added by ScrollReveal,
+      returning them to opacity 0 with the observer already
+      unobserved — question/chip text disappears. The same
+      arrive transform/transition also fought the chips'
+      1.8s floating swap transform. Interactive items are
+      exempt from the arrive hidden state; chips keep only
+      their swap transition. */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row { margin-top: 58px !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-cap { margin-top: 16px !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:first-child { width: 18.15px !important; height: 18.15px !important; transform: none !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:last-child { width: 12.1px !important; height: 12.1px !important; transform: none !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .tm-who,
+  html body .v2-theme.pd-page.pd-page.pd-page .tm-name { margin-left: 0 !important; padding-left: 0 !important; text-align: left !important; transform: none !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .hw-step .hw-num { transform: translateY(3.3px) !important; }
+}
+@media (min-width: 901px) {
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row { margin-top: -44px !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .hw-step .hw-num { transform: translateY(-3px) !important; }
+}
+html.rv-on body .v2-theme.pd-page.pd-page.pd-page .fq-item[data-arrive],
+html.rv-on body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-field[data-arrive],
+html.rv-on body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-btn[data-arrive],
+html.rv-on body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-alt[data-arrive] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+html.rv-on body .v2-theme.pd-page.pd-page.pd-page .pd-story-item[data-arrive] {
+  opacity: 1 !important;
+  transition: transform 1.8s ease-in-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.rv-on body .v2-theme.pd-page.pd-page.pd-page .pd-story-item[data-arrive] { transition: none !important; }
+}
+/* White after contact on iPhone: the fixed bottom safe-area
+   layer and Safari bars are painted from theme-color/body,
+   which stay white; when the black contact is in view the
+   script below flips theme-color and this class paints the
+   bottom safe-area + overscroll ink. pd-contact-ink */
+html.pd-at-contact body::after {
+  background-color: #121316 !important;
+  background-image: none !important;
+}
+html.pd-at-contact body:has(.v2-theme.pd-page) {
+  background-color: #121316 !important;
+}
 `}</style>
         <Header />
         <main id="main-content">
