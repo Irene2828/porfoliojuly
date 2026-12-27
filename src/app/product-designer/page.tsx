@@ -3362,6 +3362,41 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   content: " /" !important;
 }
 
+/* Iryna 2026-12-27: desktop scroll hint 50% too close to
+   the hero visual (closest desk edge ~7px from the hint
+   glyphs) -> hint 8px lower, still in first viewport;
+   CASE STUDIES chip top spacing = bottom spacing as the
+   eye sees it settled (hint bottom -> chip was 52px,
+   chip -> first card 72px; with hint +8 the chip row
+   moves +28 so both gaps are 72px).
+   Cases -> Process and Process -> Why spacing halved
+   as the eye sees it (last case content -> Process chip
+   215.8 -> ~108 desktop, 87 -> ~43 mobile; last step ->
+   About Me chip 223 -> ~111 desktop, 129 -> ~65 mobile)
+   via negative section margins. pd-silver-hint-cases */
+@media (min-width: 901px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-scroll-hint {
+    margin: -36px 0 16px 0 !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row {
+    margin-top: -16px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section {
+    margin-top: -108px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
+    margin-top: -112px !important;
+  }
+}
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section {
+    margin-top: -44px !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
+    margin-top: -64px !important;
+  }
+}
+
 `}</style>
         <Header />
         <main id="main-content">
