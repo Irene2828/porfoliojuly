@@ -2902,7 +2902,8 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
    contact primary matches hero; case read links, story chips
    and copy-email take Newsreader at their existing sizes.
    pd-buttons-newsreader */
-html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
