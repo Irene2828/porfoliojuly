@@ -2896,6 +2896,31 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
   }
 }
 
+
+/* Iryna 2026-12-27: all page buttons in the headline font.
+   Hero buttons as approved mockup (Newsreader 19px/500);
+   contact primary matches hero; case read links, story chips
+   and copy-email take Newsreader at their existing sizes.
+   pd-buttons-newsreader */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn * {
+  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+  font-size: 19px !important;
+  font-weight: 500 !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link,
+html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link *,
+html body .v2-theme.pd-page.pd-page.pd-page .pd-story-chip,
+html body .v2-theme.pd-page.pd-page.pd-page .pd-story-chip *,
+html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy,
+html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy * {
+  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+}
+
 `}</style>
         <Header />
         <main id="main-content">
