@@ -71,8 +71,10 @@ nav, FAQ questions.
   scroll (2026-12-28, marker `pd-faq-mobile-size-1228`; FAQ answer was
   16px/25.6). Desktop FAQ stays question 18.5px / answer 18px.
   Hero body tracking is
-  `--pd-tracking-hero-body` −0.006em (the "tiny tiny bit more spacious"
-  of 2026-12-28) — hero only, not a global body tracking.
+  `--pd-tracking-hero-body` −0.003em (Iryna 2026-12-28: a tiny bit
+  more spacious again, from −0.006em, marker
+  `pd-hero-body-tracking2-1228`) — hero only, not a global body
+  tracking.
 - Weights: `--pd-weight-light/regular/medium/semibold` = 300/400/500/600.
   Nothing bolder than 600 anywhere on the page.
 - Tracking tokens: `--pd-tracking-tight` −0.015em (contact headline),
@@ -417,3 +419,7 @@ below contact, Contact/About, chip centring).
   500 → 400 (`--pd-weight-regular`), marker
   `pd-secondary-400-1228`; size/ink/tracking/baseline/underline
   unchanged, primary/contact stay 500.
+- 2026-12-28 — hero body letter-spacing a tiny bit more spacious
+  (Iryna): `--pd-tracking-hero-body` −0.006em → −0.003em
+  (mobile −0.096→−0.048px, desktop −0.102→−0.051px), hero only,
+  marker `pd-hero-body-tracking2-1228`.

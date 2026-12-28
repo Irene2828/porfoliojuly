@@ -223,7 +223,10 @@ export default function ProductDesignerPage() {
             --pd-chip-pad-bottom: 8px;
             --pd-chip-height: 36px;
             /* Tracking + leading */
-            --pd-tracking-hero-body: -0.006em;
+            /* Hero body a tiny bit more spacious again 2026-12-28
+               (-0.006em -> -0.003em, marker pd-hero-body-tracking2-1228):
+               hero only, not a global body tracking. */
+            --pd-tracking-hero-body: -0.003em;
             --pd-tracking-tight: -0.015em;
             --pd-tracking-tight-2: -0.012em;
             --pd-tracking-body: -0.01em;
