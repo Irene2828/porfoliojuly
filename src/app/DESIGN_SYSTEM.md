@@ -131,6 +131,10 @@ their black CTA section — no ticker footer either (removed
 - 2026-12-28 — secondary CTA weight 500 → 400 (Iryna), marker
   `pd-secondary-400-1228`.
 
+- 2026-12-28 — sea arch desktop only on `/product-designer`
+  (Iryna): mobile arch removed, clean mobile hero, marker
+  `pd-sea-arch-mobile-off-1228`.
+
 - 2026-12-28 — sea arch window on `/product-designer` (Iryna):
   arched sea view behind the hero desk, curtain + waves only
   move, marker `pd-sea-arch-1228`.

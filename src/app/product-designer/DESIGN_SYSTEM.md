@@ -210,7 +210,9 @@ once hid a 20px error; measure settled, always).
   centred, above the Safari bar on mobile.
 - Sea arch window (Iryna 2026-12-28, marker `pd-sea-arch-1228`):
   quiet arched sea view behind the desk scene, opacity
-  `--pd-sea-arch-opacity` 0.46 desktop / 0.5 mobile, ivory outline
+  `--pd-sea-arch-opacity` 0.46, desktop only (mobile arch
+  removed 2026-12-28, marker `pd-sea-arch-mobile-off-1228` —
+  it floated beside the copy; clean mobile hero), ivory outline
   `--pd-sea-arch-line`, bottom dissolved into the page. Only the
   curtain layer (`--pd-motion-sea-curtain` 9s) and a whisper of
   waves (`--pd-motion-sea-waves` 6s) move; arch, sea base, copy,
@@ -270,7 +272,7 @@ Still open, honestly:
    that is why this layer keeps `!important` and repeated-class
    selectors. Cleaning the shared layer is a homepage project with its
    own computed-diff proof, not a pd fix. Until then the honest claim
-   is **130 locked tokens**, not "no random values" site-wide.
+   is **129 locked tokens**, not "no random values" site-wide.
 2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
    `#121316` — invisible side by side, lives in shared components.
 3. **Grey family still has single-role steps** (`--pd-grey-88`,
@@ -285,7 +287,7 @@ Still open, honestly:
 Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
 `AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
 full enterprise DS: no grid/columns, icon library or voice system yet.
-Claim softened: **130 locked tokens** (v1.2 + desktop chip token), not "no random values"
+Claim softened: **129 locked tokens** (v1.2 + desktop chip token), not "no random values"
 site-wide, until the shared-component layer is cleaned.
 
 ### Principles (page leads with these, process stays here)
@@ -423,3 +425,8 @@ below contact, Contact/About, chip centring).
   (Iryna): `--pd-tracking-hero-body` −0.006em → −0.003em
   (mobile −0.096→−0.048px, desktop −0.102→−0.051px), hero only,
   marker `pd-hero-body-tracking2-1228`.
+- 2026-12-28 — sea arch desktop only (Iryna): mobile arch
+  removed, it floated beside the copy from nowhere; clean
+  mobile hero, desktop unchanged, marker
+  `pd-sea-arch-mobile-off-1228`; mobile opacity token removed
+  (129 locked).

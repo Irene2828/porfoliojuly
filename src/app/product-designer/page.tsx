@@ -297,7 +297,6 @@ export default function ProductDesignerPage() {
                value; the ivory line is the mockup arch outline,
                not a palette colour. Only curtain + waves move. */
             --pd-sea-arch-opacity: 0.46;
-            --pd-sea-arch-opacity-mobile: 0.5;
             --pd-sea-arch-line: rgba(226, 218, 205, 0.55);
             --pd-motion-sea-curtain: 9s;
             --pd-motion-sea-waves: 6s;
@@ -2497,9 +2496,10 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
              sea waves whisper; her hair is already wind-blown
              in the typing video. Desktop geometry is the mockup
              box (x1064 y76 w336 h486 at 1440x900) expressed in
-             vw so it tracks the illustration; mobile is the
-             mockup box (x285 y285 w105 h152 at 390x844) with a
-             tighter crop so the sea fills the arch. The arch
+             vw so it tracks the illustration. Desktop only
+             (Iryna 2026-12-28, marker pd-sea-arch-mobile-off-1228):
+             on mobile the arch floated beside the copy from
+             nowhere, so the mobile hero stays clean. The arch
              sits over the video's white ground, under copy and
              CTAs, pointer-events none, bottom dissolved into
              the page. Layers: static base (curtain area softened
@@ -2551,28 +2551,11 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             to { transform: translate3d(2%, -0.2%, 0) scale(1.03); }
           }
           @media (max-width: 900px) {
+            /* Mobile: no arch (Iryna 2026-12-28, marker
+               pd-sea-arch-mobile-off-1228) — it read as floating
+               beside the copy; clean hero, desktop keeps it. */
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch {
-              top: 221px !important;
-              right: 0 !important;
-              width: min(27vw, 118px) !important;
-              opacity: var(--pd-sea-arch-opacity-mobile) !important;
-            }
-            /* Tighter crop: the sea fills the small arch and the
-               curtain stays a top-left whisper, as in the mockup. */
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img {
-              width: 128% !important;
-              height: 128% !important;
-              left: -16% !important;
-              top: -10% !important;
-            }
-            /* The CTA row's white ground (load-bearing for the
-               one-white fix) would paint a white block over the
-               arch behind the pill; transparent here only, the
-               page ground under it is the same white. */
-            html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
-              background: transparent !important;
-              background-color: transparent !important;
-              background-image: none !important;
+              display: none !important;
             }
           }
           @media (prefers-reduced-motion: reduce) {
