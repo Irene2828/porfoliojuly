@@ -3479,6 +3479,24 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     margin-top: -34.6px !important;
   }
 }
+
+/* Iryna 2026-12-28 mobile: CONTACT ME top spacing still
+   read smaller than ABOUT ME on her iPhone (pixel scan of
+   her screenshots: black top -> chip 24.7px vs 44.3px,
+   while the emulator measures both 44.4), so add the
+   device-measured 19.6px difference to the contact top
+   padding; story-chip text under the video +5% on mobile
+   too (13.5 -> 14.175px, same as desktop). Desktop
+   unchanged. pd-contact-about-chips-1228 */
+@media (max-width: 900px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
+    padding-top: calc(var(--pd-section) + 19.6px) !important;
+  }
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
+    font-size: 14.175px !important;
+  }
+}
 `}</style>
         <Header />
         <main id="main-content">
