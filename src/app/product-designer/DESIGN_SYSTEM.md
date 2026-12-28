@@ -137,6 +137,13 @@ once hid a 20px error; measure settled, always).
 - `--pd-measure-testimonial-body` 979px: testimonial body line
   width, desktop only (890px widened 10%, Iryna 2026-12-28, marker
   `pd-testimonial-measure-1228`). Mobile keeps the full column.
+- Black stories section, desktop: the caption ("Tap any chip…")
+  top aligns with the ABOUT ME chip top — both at
+  `--pd-section + 3px` from the section top (99px at 1440). The
+  video column lifts by `calc(var(--pd-section) + 11.59px)` to get
+  there (marker `pd-caption-chip-align-1228`); the story-chips
+  column does not move. Mobile stacks caption over video under the
+  centred chip and is not aligned this way.
 - Scale steps `--pd-space-2 … --pd-space-128` (2,4,5,7,8,10,12,14,16,20,
   24,28,32,36,40,44,48,52,56,64,72,88,96,128) are the padding/margin/gap
   values already live. New spacing picks a step; a new step needs a reason.
@@ -323,3 +330,6 @@ below contact, Contact/About, chip centring).
   (`--pd-weight-medium`, same as primary/contact) + shared ink,
   marker `pd-cta-pair-weight-1228`; rendered size was already 19px
   both, hierarchy is pill vs pink underline only.
+- 2026-12-28 — desktop caption top aligned with ABOUT ME chip top
+  (both `--pd-section + 3px`); video column lifts with the caption,
+  marker `pd-caption-chip-align-1228`. Mobile untouched.

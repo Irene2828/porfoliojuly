@@ -2341,6 +2341,22 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             color: var(--pd-ink) !important;
             -webkit-text-fill-color: var(--pd-ink) !important;
           }
+          /* Caption top = ABOUT ME chip top, desktop 2026-12-28 —
+             marker pd-caption-chip-align-1228. Measured live
+             before: chip top sits at --pd-section + 3px from the
+             black section top (99px at 1440), the caption at
+             2 * --pd-section + 14.59px (206.59px) — 107.58px
+             lower. Lifting the whole video column by
+             --pd-section + 11.59px aligns the two tops and the
+             video rises with the caption, as Iryna asked; the
+             story-chips column keeps its place. Mobile is
+             untouched: there the caption stacks over the video
+             under the centred chip. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page .pd-about-video {
+              margin-top: calc((var(--pd-section) + 11.59px) * -1) !important;
+            }
+          }
 `}</style>
         <Header />
         <main id="main-content">
