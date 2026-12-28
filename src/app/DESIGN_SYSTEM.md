@@ -67,8 +67,9 @@ swapping stacks can move fallback metrics.
 Primary is white at rest with a hairline border; the pink→white
 gradient (`--ds-pink-mid` → `--ds-surface`, left to right) appears
 only on hover / press / focus-visible. Secondary is text with a pink
-underline. Primary, secondary and contact share size, tracking and
-line-height, baseline-aligned, optical centre measured on glyphs.
+underline. Primary, secondary and contact share size, tracking
+(`--pd-tracking-btn` 0.015em since 2026-12-28) and line-height,
+baseline-aligned, optical centre measured on glyphs.
 
 ## Rules for future work
 

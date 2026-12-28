@@ -76,7 +76,8 @@ one system: Newsreader, baseline-aligned, optical centre measured on
 glyphs (DESIGN_QA 4a), never box centres.
 
 - Size `--pd-cta-size` 19px for primary + secondary + contact. Primary
-  weight 500, secondary 300, same tracking `--pd-tracking-btn` 0.02em
+  weight 500, secondary 300, same tracking `--pd-tracking-btn` 0.015em (tightened a touch from
+  0.02em on 2026-12-28, marker `pd-btn-tracking-1228`)
   and line-height 1 — hero, secondary and contact identical (v1.2;
   contact was 0.15px tracking / 31.35px line-height).
   Desktop pair aligned by baseline (secondary counter-scaled 1/0.88

@@ -200,7 +200,10 @@ export default function ProductDesignerPage() {
             --pd-cta-optical: 2px;
             --pd-cta-underline: 1.5px;
             --pd-cta-underline-offset: 7px;
-            --pd-tracking-btn: 0.02em;
+            /* Button tracking tightened a touch 2026-12-28 (0.02em ->
+               0.015em, marker pd-btn-tracking-1228): primary, secondary,
+               face-cta and contact all read this one token. */
+            --pd-tracking-btn: 0.015em;
             /* Eyebrow chip — one chip everywhere */
             --pd-eyebrow-weight: 600;
             --pd-eyebrow-tracking: 0.14em;
