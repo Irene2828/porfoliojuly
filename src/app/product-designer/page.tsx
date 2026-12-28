@@ -3513,6 +3513,16 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   padding-top: 12px !important;
   padding-bottom: 8px !important;
 }
+
+/* Iryna 2026-12-28: primary button gradient white in the
+   centre, pink at the sides (was white top -> pink
+   bottom). Hero + contact primary, same pink #F3D9DC.
+   pd-gradient-center-1228 */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
+  background: linear-gradient(90deg, #F3D9DC 0%, #ffffff 50%, #F3D9DC 100%) !important;
+}
 `}</style>
         <Header />
         <main id="main-content">
