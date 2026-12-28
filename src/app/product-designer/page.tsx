@@ -2125,16 +2125,17 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row {
     margin-top: calc(var(--pd-space-16) * -1) !important;
   }
-  /* Desktop section rhythm doubled (Iryna 2026-12-28, marker
-     pd-desktop-spacing-1228): the -108/-112px pulls that halved
-     Cases->How and How->Why are removed, so the eye-visible gaps
-     at 1440px go 107.8 -> 215.8px and 111 -> 223px (caption to
-     Process chip, last step to Questions chip). Mobile untouched. */
+  /* Desktop spacing over How / Why cut 25% (Iryna 2026-12-28,
+     marker pd-spacing-minus25-1228; supersedes the doubled rhythm
+     of pd-desktop-spacing-1228): quarter pulls bring the
+     eye-visible gaps at 1440px from 215.8 -> ~161.8px (cases
+     caption to Process chip) and 223 -> ~167px (last How step to
+     Questions chip). Mobile untouched. */
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #how-it-works#how-it-works.hw-section {
-    margin-top: 0 !important;
+    margin-top: -54px !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
-    margin-top: 0 !important;
+    margin-top: -56px !important;
   }
   /* Space under "Why work with me?" halved on desktop (same
      marker): fq-head margin clamp(30px,4vw,52px) -> half of it,

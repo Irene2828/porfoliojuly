@@ -147,9 +147,11 @@ once hid a 20px error; measure settled, always).
 - `--pd-gutter` clamp(20px, 6.1vw, 107px) / `--pd-gutter-pct` 6.1%:
   hero text and buttons align to the header's left edge.
 - `--pd-case-gap` 64px between case cards.
-- Desktop section gaps Cases→How and How→Why are the full
-  rhythm (no negative pull): eye-visible 215.8px / 223px at
-  1440px, doubled 2026-12-28 (marker `pd-desktop-spacing-1228`).
+- Desktop section gaps Cases→How and How→Why: eye-visible
+  ~161.8px / ~167px at 1440px — the doubled rhythm
+  (215.8px / 223px, marker `pd-desktop-spacing-1228`) cut 25%
+  later the same day via -54px / -56px pulls, Iryna 2026-12-28
+  (marker `pd-spacing-minus25-1228`). Mobile unchanged.
   Space under the Why heading is half the FAQ head clamp on
   desktop, `clamp(15px, 2vw, 26px)`; mobile unchanged.
 - `--pd-measure-testimonial-body` 930px: testimonial body line
@@ -363,6 +365,10 @@ below contact, Contact/About, chip centring).
   `--pd-text-chip-desktop` = `--pd-text-chip` x 1.1 = 15.5925px
   at >=901px, marker `pd-chip-desktop-text-1228`; mobile keeps
   14.175px. Padding/optical centring unchanged.
+- 2026-12-28 — desktop spacing over How and Why cut 25%
+  (Iryna): eye-visible gaps 215.8→~161.8px and 223→~167px at
+  1440px via -54px / -56px pulls, marker
+  `pd-spacing-minus25-1228`. Mobile unchanged.
 - 2026-12-28 — hero CTA left edge aligned to headline + equal
   rendered text at all desktop widths (primary label was 16.72px
   vs secondary 19px at 1201–1439px, pill off the headline line),
