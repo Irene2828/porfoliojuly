@@ -2514,12 +2514,13 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             aspect-ratio: 336 / 486 !important;
             z-index: 1 !important;
             pointer-events: none !important;
-            overflow: hidden !important;
+            /* Curtain escapes the arch (pd-sea-curtain-outside-1228):
+               container no longer clips; base/waves clip themselves
+               to the arch shape below, curtain layer is free. */
+            overflow: visible !important;
             border: 1px solid var(--pd-sea-arch-line) !important;
             border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
             opacity: var(--pd-sea-arch-opacity) !important;
-            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
-            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
             background: transparent !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img {
@@ -2533,23 +2534,35 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             background: transparent !important;
             pointer-events: none !important;
           }
+          /* Sea still, curtain outside 2026-12-28 — marker
+             pd-sea-curtain-outside-1228. Iryna likes the current
+             curtain motion, but it never crossed the arch edge
+             and the moving sea can make users sick. Now: base and
+             waves layers are clipped to the arch and completely
+             still (waves animation removed); only the curtain
+             moves, same breath as before, travelling further left
+             so its free edge escapes past the arch's left edge
+             into the room, toward her head, then settles back. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-base,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
+            border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
+            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
+            animation: none !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-curtain {
+            /* top corners keep the arch curve as it escapes left */
+            border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
             transform-origin: 12% 0 !important;
             will-change: transform;
+            -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
             animation: pdSeaCurtain var(--pd-motion-sea-curtain) ease-in-out infinite !important;
-          }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
-            will-change: transform;
-            animation: pdSeaWaves var(--pd-motion-sea-waves) ease-in-out infinite alternate !important;
           }
           @keyframes pdSeaCurtain {
             0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg); }
-            35% { transform: translate3d(-4.8%, 1.2%, 0) rotate(-1.6deg) skewX(-3deg); }
-            70% { transform: translate3d(1.8%, -0.4%, 0) rotate(0.6deg) skewX(1deg); }
-          }
-          @keyframes pdSeaWaves {
-            from { transform: translate3d(-2%, 0.2%, 0) scale(1.03); }
-            to { transform: translate3d(2%, -0.2%, 0) scale(1.03); }
+            35% { transform: translate3d(-17%, 1.6%, 0) rotate(-2.6deg) skewX(-4deg); }
+            70% { transform: translate3d(-6%, 0.4%, 0) rotate(-0.8deg) skewX(-1.2deg); }
           }
           @media (max-width: 900px) {
             /* Mobile: no arch (Iryna 2026-12-28, marker

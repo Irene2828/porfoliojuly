@@ -215,10 +215,15 @@ once hid a 20px error; measure settled, always).
   removed 2026-12-28, marker `pd-sea-arch-mobile-off-1228` —
   it floated beside the copy; clean mobile hero), ivory outline
   `--pd-sea-arch-line`, bottom dissolved into the page. Only the
-  curtain layer (`--pd-motion-sea-curtain` 9s) and a whisper of
-  waves (`--pd-motion-sea-waves` 6s) move; arch, sea base, copy,
-  CTAs and the typing illustration stay still. Reduced motion
-  rests both layers. Assets are three layered files in
+  curtain layer moves (`--pd-motion-sea-curtain` 9s, marker
+  `pd-sea-curtain-outside-1228`, 2026-12-28): same breath as
+  before, travelling further left so its free edge escapes past
+  the arch's left edge into the room, toward her head, then
+  settles back — the container no longer clips, base/waves clip
+  themselves to the arch shape. The sea is completely still
+  (waves animation removed — moving water can make users sick);
+  arch, copy, CTAs and the typing illustration stay still.
+  Reduced motion rests the curtain. Assets are three layered files in
   `public/assets/pd-sea-arch-*-1228.svg` (SVG wrappers carrying
   WebP layers, because the GitHub connector pushes UTF-8 only;
   swap for plain WebP when a binary upload route is used).
