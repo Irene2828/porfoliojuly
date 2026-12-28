@@ -78,11 +78,13 @@ undone 2026-12-28 — grey was better, marker
 `pd-primary-border-grey-1228`, pink underline stays on the
 secondary). Hover / press / focus-visible keep the same
 gradient; focus-visible adds the pink ring. Secondary is text
-with a pink underline. Primary, secondary and contact share size, weight
-(`--pd-weight-medium` 500; secondary unified 2026-12-28, marker
-`pd-cta-pair-weight-1228`), ink, tracking (`--pd-tracking-btn`
+with a pink underline. Primary, secondary and contact share size,
+ink, tracking (`--pd-tracking-btn`
 0.015em since 2026-12-28) and line-height, baseline-aligned,
-optical centre measured on glyphs.
+optical centre measured on glyphs. Primary/contact weight 500;
+secondary one touch lighter at 400 (Iryna 2026-12-28, marker
+`pd-secondary-400-1228`) so it does not compete with the
+gradient primary.
 
 ## Page ending — no footer
 
@@ -125,6 +127,9 @@ their black CTA section — no ticker footer either (removed
   equality, chip centring) remain Iryna's device check.
 
 ## Changelog
+
+- 2026-12-28 — secondary CTA weight 500 → 400 (Iryna), marker
+  `pd-secondary-400-1228`.
 
 - 2026-12-28 — sea arch window on `/product-designer` (Iryna):
   arched sea view behind the hero desk, curtain + waves only

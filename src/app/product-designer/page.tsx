@@ -195,8 +195,10 @@ export default function ProductDesignerPage() {
             --pd-contact-h-fluid-mobile: 8.208vw;
             --pd-contact-h-mobile: 34px;
             /*  Buttons — one CTA system. Primary, secondary and contact
-               share size, weight, tracking and line-height, aligned by
-               baseline. --pd-text-btn is the legacy 16px base the
+               share size, tracking and line-height, aligned by
+               baseline; primary/contact weight 500, secondary one
+               touch lighter at 400 (marker pd-secondary-400-1228).
+               --pd-text-btn is the legacy 16px base the
                icon math derives from; rendered CTA size is
                --pd-cta-size. Do not "fix" one into the other.  */
             --pd-text-btn: 16px;
@@ -2377,6 +2379,17 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             line-height: var(--pd-leading-none) !important;
             color: var(--pd-ink) !important;
             -webkit-text-fill-color: var(--pd-ink) !important;
+          }
+          /* Secondary one touch lighter 2026-12-28 — marker
+             pd-secondary-400-1228. With the primary now carrying
+             the pink->white gradient at rest, secondary at the
+             same weight 500 competed with it (Iryna). Secondary
+             steps down to --pd-weight-regular 400; size, ink,
+             tracking, leading, baseline and pink underline are
+             unchanged, primary/contact stay 500. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked * {
+            font-weight: var(--pd-weight-regular) !important;
           }
           /* Caption top = ABOUT ME chip top, desktop 2026-12-28 —
              marker pd-caption-chip-align-1228. Measured live

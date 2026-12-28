@@ -85,10 +85,12 @@ Primary, secondary, contact, case links, story chips and copy-email are
 one system: Newsreader, baseline-aligned, optical centre measured on
 glyphs (DESIGN_QA 4a), never box centres.
 
-- Size `--pd-cta-size` 19px for primary + secondary + contact. All
-  three share weight `--pd-weight-medium` 500 (secondary was 300 until
-  2026-12-28, marker `pd-cta-pair-weight-1228` — same rendered 19px,
-  but the pair read as different sizes/styles), same ink, same tracking
+- Size `--pd-cta-size` 19px for primary + secondary + contact.
+  Primary/contact weight `--pd-weight-medium` 500; secondary one
+  touch lighter, `--pd-weight-regular` 400 (Iryna 2026-12-28,
+  marker `pd-secondary-400-1228` — at 500 it competed with the
+  gradient primary; it was 300 until `pd-cta-pair-weight-1228`
+  unified it, which read as a different size). Same ink, same tracking
   `--pd-tracking-btn` 0.015em (tightened a touch from
   0.02em on 2026-12-28, marker `pd-btn-tracking-1228`)
   and line-height 1 — hero, secondary and contact identical (v1.2;
@@ -115,7 +117,7 @@ glyphs (DESIGN_QA 4a), never box centres.
 - Padding-x `--pd-cta-pad-x` 28.84px desktop / `--pd-cta-pad-x-mobile`
   31.08px mobile; label-to-arrow gap `--pd-cta-gap` 7px; label optical
   drop `--pd-cta-optical` 2px. Rendered height 48.2px desktop / 52px mobile.
-- Secondary "See my work": no icon, pink underline under the label only —
+- Secondary "See my work": weight 400, no icon, pink underline under the label only —
   `--pd-cta-underline` 1.5px, `--pd-cta-underline-offset` 7px,
   `--pd-pink`. Hover: text turns pink, underline unchanged.
 - `--pd-text-btn` 16px is the legacy base the icon-size math derives
@@ -411,3 +413,7 @@ below contact, Contact/About, chip centring).
 - 2026-12-28 — sea arch window (Iryna): arched sea view behind
   the hero desk, curtain + waves only move, marker
   `pd-sea-arch-1228`; five tokens added (130 locked).
+- 2026-12-28 — secondary one touch lighter (Iryna): weight
+  500 → 400 (`--pd-weight-regular`), marker
+  `pd-secondary-400-1228`; size/ink/tracking/baseline/underline
+  unchanged, primary/contact stay 500.
