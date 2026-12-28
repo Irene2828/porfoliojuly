@@ -3,7 +3,9 @@
 import React, { useEffect, useRef } from 'react';
 
 // A lightweight, minimalist particle trail cursor effect using Canvas.
-// It creates a subtle "stardust" effect by spawning microscopic dots (1-2px)
+// It creates a subtle "stardust" effect by spawning microscopic dots (1.6-1.9px)
+// in the brand pink (--ds-pink #cd7f8a): deep enough to read on the white
+// ground, still dust, never glitter (pd-cursor-trail-1228).
 // that slowly fade out and drift slightly.
 
 export default function CursorTrail() {
@@ -51,7 +53,7 @@ export default function CursorTrail() {
       const isInteractive = targetElement?.closest('a, button, [role="button"], input[type="submit"], input[type="button"], .btn, .nav-link, .hero-ring-badge');
       // Keep the live cursor behavior unchanged; the intro uses the same specks at a
       // slightly denser cadence so the existing dust trail visibly travels the headline.
-      const numParticles = isIntro ? 3 : isInteractive ? (Math.random() > 0.4 ? 2 : 1) : (Math.random() > 0.55 ? 1 : 0);
+      const numParticles = isIntro ? 3 : isInteractive ? (Math.random() > 0.3 ? 2 : 1) : (Math.random() > 0.4 ? 1 : 0);
       const introHorizontalSpread = isIntro ? 3.2 : 4;
       const introHorizontalDrift = isIntro ? 0.72 : 0.9;
       for (let i = 0; i < numParticles; i++) {
@@ -61,8 +63,8 @@ export default function CursorTrail() {
           vx: (Math.random() - 0.5) * introHorizontalDrift,
           vy: (Math.random() - 0.5) * 0.9 - 0.15, // Subtle gentle drift
           life: 1,
-          maxLife: isIntro ? Math.random() * 42 + 60 : Math.random() * 25 + 18, // Let the intro dust remain visible across the full headline pass
-          size: Math.random() > 0.5 ? 1.5 : 1.2, // Delicate 1.2px - 1.5px fine dust
+          maxLife: isIntro ? Math.random() * 42 + 60 : Math.random() * 30 + 24, // Let the intro dust remain visible across the full headline pass
+          size: Math.random() > 0.5 ? 1.9 : 1.6, // Delicate 1.6px - 1.9px fine dust, readable on white
         });
       }
     };
@@ -147,8 +149,8 @@ export default function CursorTrail() {
       // Clear canvas on each frame
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Brand peach color (#f2908f)
-      const baseColor = '242, 144, 143'; 
+      // Brand pink (--ds-pink #cd7f8a) — the peach read as invisible on white
+      const baseColor = '205, 127, 138';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -161,8 +163,8 @@ export default function CursorTrail() {
         p.life -= 1 / p.maxLife;
 
         if (p.life > 0) {
-          // Delicate, airy peach dust dot
-          const alpha = Math.min(0.72, Math.max(0, p.life * 0.72));
+          // Delicate, airy pink dust dot
+          const alpha = Math.min(0.85, Math.max(0, p.life * 0.85));
           ctx.fillStyle = `rgba(${baseColor}, ${alpha})`;
           
           ctx.beginPath();
@@ -204,6 +206,7 @@ export default function CursorTrail() {
           zIndex: 9999,
         }}
         aria-hidden="true"
+        data-cursor-trail="pd-cursor-trail-1228"
       />
     </>
   );

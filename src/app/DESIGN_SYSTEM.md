@@ -62,6 +62,10 @@ swapping stacks can move fallback metrics.
   `--ds-motion-reveal` 0.85s editorial, `--ds-motion-ambient` 1.8s.
   Reveal once, expo-out, `prefers-reduced-motion` respected.
 - Loader: one quiet pink dot in the button. No spinner.
+- Cursor trail: brand-pink dust (`--ds-pink #cd7f8a`, 1.6–1.9px,
+  alpha ≤0.85, ~0.4–0.9s life) — readable on white, never glitter;
+  peach was invisible on the white ground (marker
+  `pd-cursor-trail-1228`). Reduced-motion / touch: off.
 
 ## Buttons — one CTA system
 
@@ -118,6 +122,10 @@ their black CTA section — no ticker footer either (removed
   equality, chip centring) remain Iryna's device check.
 
 ## Changelog
+
+- 2026-12-28 — cursor trail visibility (Iryna): peach dust →
+  brand-pink dust, slightly larger/longer-lived, still premium;
+  marker `pd-cursor-trail-1228`.
 
 - 2026-12-28 — no-footer ending (Iryna): bottom bar removed from the
   shared closing component; LinkedIn + back-to-top row under the
