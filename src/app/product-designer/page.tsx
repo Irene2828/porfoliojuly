@@ -189,7 +189,7 @@ export default function ProductDesignerPage() {
             --pd-contact-h-fluid-mobile: 8.208vw;
             --pd-contact-h-mobile: 34px;
             /*  Buttons — one CTA system. Primary, secondary and contact
-               share size, tracking and line-height, aligned by
+               share size, weight, tracking and line-height, aligned by
                baseline. --pd-text-btn is the legacy 16px base the
                icon math derives from; rendered CTA size is
                --pd-cta-size. Do not "fix" one into the other.  */
@@ -2318,6 +2318,28 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             font-weight: var(--pd-weight-medium) !important;
             line-height: var(--pd-leading-none) !important;
             letter-spacing: -0.02em !important;
+          }
+          /* Hero CTA pair one style 2026-12-28 — marker
+             pd-cta-pair-weight-1228. Measured live before: both
+             labels rendered 19px (secondary is counter-scaled
+             21.5909px inside the 0.88 hero), same Newsreader,
+             tracking and leading, but primary was weight 500 and
+             secondary weight 300, so the pair read as different
+             sizes/styles. Primary, secondary and contact now share
+             --pd-weight-medium and --pd-ink as well; only the pill
+             vs pink underline carries the hierarchy. */
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary *,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked,
+          html body .v2-theme.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked *,
+          html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-btn,
+          html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-btn * {
+            font-family: var(--pd-font-serif) !important;
+            font-weight: var(--pd-weight-medium) !important;
+            letter-spacing: var(--pd-tracking-btn) !important;
+            line-height: var(--pd-leading-none) !important;
+            color: var(--pd-ink) !important;
+            -webkit-text-fill-color: var(--pd-ink) !important;
           }
 `}</style>
         <Header />
