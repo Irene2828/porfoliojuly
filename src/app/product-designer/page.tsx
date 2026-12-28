@@ -2523,7 +2523,8 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             opacity: var(--pd-sea-arch-opacity) !important;
             background: transparent !important;
           }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img {
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch video {
             position: absolute !important;
             inset: 0 !important;
             width: 100% !important;
@@ -2534,35 +2535,24 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             background: transparent !important;
             pointer-events: none !important;
           }
-          /* Sea still, curtain outside 2026-12-28 — marker
-             pd-sea-curtain-outside-1228. Iryna likes the current
-             curtain motion, but it never crossed the arch edge
-             and the moving sea can make users sick. Now: base and
-             waves layers are clipped to the arch and completely
-             still (waves animation removed); only the curtain
-             moves, same breath as before, travelling further left
-             so its free edge escapes past the arch's left edge
-             into the room, toward her head, then settles back. */
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-base,
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
+          /* Generated curtain video 2026-12-28 — marker
+             pd-sea-arch-video-1228. Iryna: no faked image motion;
+             the arch was regenerated from scratch in the same
+             pale style and animated as real cloth — only the
+             sheer curtain blows naturally, out past the arch's
+             left edge toward her head; sea/sky/flowers are
+             pixel-still in the footage. The video box extends
+             12% left of the arch box so the curtain can cross
+             the arch edge into the room; top corners keep the
+             arch curve, bottom dissolves into the page. Plays
+             only when visible, never under reduced motion
+             (poster rests) — gate in HeroV2. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
+            left: -12% !important;
+            width: 112% !important;
             border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
-            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
-            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
-            animation: none !important;
-          }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-curtain {
-            /* top corners keep the arch curve as it escapes left */
-            border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
-            transform-origin: 12% 0 !important;
-            will-change: transform;
             -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
             mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
-            animation: pdSeaCurtain var(--pd-motion-sea-curtain) ease-in-out infinite !important;
-          }
-          @keyframes pdSeaCurtain {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg); }
-            35% { transform: translate3d(-17%, 1.6%, 0) rotate(-2.6deg) skewX(-4deg); }
-            70% { transform: translate3d(-6%, 0.4%, 0) rotate(-0.8deg) skewX(-1.2deg); }
           }
           @media (max-width: 900px) {
             /* Mobile: no arch (Iryna 2026-12-28, marker
@@ -2573,8 +2563,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             }
           }
           @media (prefers-reduced-motion: reduce) {
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-curtain,
-            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-video {
               animation: none !important;
             }
           }

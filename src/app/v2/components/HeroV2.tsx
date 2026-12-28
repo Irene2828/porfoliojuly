@@ -25,8 +25,21 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
      prefers-reduced-motion: no swap, words stay at their home anchors. */
   const wmRef = useRef<HTMLDivElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const archVideoRef = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
     const v = heroVideoRef.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.1 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  /* Sea arch curtain video (pd-sea-arch-video-1228): same gate as
+     the hero video — plays only when visible, never under
+     prefers-reduced-motion (poster frame rests instead). */
+  useEffect(() => {
+    const v = archVideoRef.current;
     if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
@@ -5593,16 +5606,19 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             <div className="pd-hero-fade-left" aria-hidden="true"></div>
             <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
           </div>
-          {/* Sea arch window (Iryna 2026-12-28, marker
-              pd-sea-arch-1228): quiet arched sea view behind the
-              desk scene. Only the curtain layer and a whisper of
-              waves move; the arch, sea base, headline, buttons
-              and the typing illustration stay still. Styling and
-              tokens live in the product-designer page layer. */}
+          {/* Sea arch window (Iryna 2026-12-28, markers
+              pd-sea-arch-1228, pd-sea-arch-video-1228): quiet
+              arched sea view behind the desk scene. Generated
+              video, regenerated from scratch in the same pale
+              style: only the sheer curtain blows naturally, out
+              past the arch's left edge toward her head; the sea
+              is pixel-still (moving water can make users sick).
+              Styling and tokens live in the product-designer
+              page layer. */}
           <div className="pd-sea-arch" aria-hidden="true">
-            <img className="pd-sea-arch-base" src="/assets/pd-sea-arch-base-1228.svg" alt="" decoding="async" />
-            <img className="pd-sea-arch-waves" src="/assets/pd-sea-arch-waves-1228.svg" alt="" decoding="async" />
-            <img className="pd-sea-arch-curtain" src="/assets/pd-sea-arch-curtain-1228.svg" alt="" decoding="async" />
+            <video ref={archVideoRef} className="pd-sea-arch-video" muted loop playsInline preload="metadata" poster="/assets/pd-sea-arch-curtain-natural-1228-poster.jpg">
+              <source src="/assets/pd-sea-arch-curtain-natural-1228.mp4" type="video/mp4" />
+            </video>
           </div>
         </>
       ) : null}

@@ -209,25 +209,23 @@ once hid a 20px error; measure settled, always).
   overscroll ink via theme-color flip at contact. No white strip below.
 - Scroll hint "keep scrolling while I keep building", no ellipsis,
   centred, above the Safari bar on mobile.
-- Sea arch window (Iryna 2026-12-28, marker `pd-sea-arch-1228`):
-  quiet arched sea view behind the desk scene, opacity
-  `--pd-sea-arch-opacity` 0.46, desktop only (mobile arch
-  removed 2026-12-28, marker `pd-sea-arch-mobile-off-1228` —
-  it floated beside the copy; clean mobile hero), ivory outline
-  `--pd-sea-arch-line`, bottom dissolved into the page. Only the
-  curtain layer moves (`--pd-motion-sea-curtain` 9s, marker
-  `pd-sea-curtain-outside-1228`, 2026-12-28): same breath as
-  before, travelling further left so its free edge escapes past
-  the arch's left edge into the room, toward her head, then
-  settles back — the container no longer clips, base/waves clip
-  themselves to the arch shape. The sea is completely still
-  (waves animation removed — moving water can make users sick);
-  arch, copy, CTAs and the typing illustration stay still.
-  Reduced motion rests the curtain. Assets are three layered files in
-  `public/assets/pd-sea-arch-*-1228.svg` (SVG wrappers carrying
-  WebP layers, because the GitHub connector pushes UTF-8 only;
-  swap for plain WebP when a binary upload route is used).
-  Photo supplied by Iryna; licensing is hers to confirm.
+- Sea arch window (Iryna 2026-12-28, markers `pd-sea-arch-1228`,
+  `pd-sea-arch-video-1228`): quiet arched sea view behind the desk
+  scene, opacity `--pd-sea-arch-opacity` 0.46, desktop only
+  (mobile arch removed 2026-12-28, marker
+  `pd-sea-arch-mobile-off-1228` — it floated beside the copy;
+  clean mobile hero), ivory outline `--pd-sea-arch-line`, bottom
+  dissolved into the page. Generated video, regenerated from
+  scratch in the same pale style (no faked CSS image motion):
+  only the sheer curtain blows naturally, out past the arch's
+  left edge into the room toward her head; sea, sky and flowers
+  are pixel-still in the footage (moving water can make users
+  sick). The video box extends 12% left of the arch box so the
+  curtain crosses the arch edge. Plays only when visible, never
+  under reduced motion (poster rests). Asset
+  `public/assets/pd-sea-arch-curtain-natural-1228.mp4` (672x972,
+  8s loop) + poster JPG; the earlier layered SVG assets remain in
+  `public/assets/` unused.
 
 ## Rules for future product-designer work
 
