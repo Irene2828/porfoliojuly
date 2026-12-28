@@ -60,7 +60,12 @@ nav, FAQ questions.
   rendered 46.4px at 1440 / 28.8px mobile (`--pd-text-h2-mobile`),
   weight 500, `--pd-pink`, tracking −0.02em (component value).
 - Body: `--pd-text-body` 17px desktop / `--pd-text-body-mobile` 16px
-  mobile, `--pd-leading-loose` 1.6. Hero body tracking is
+  mobile, `--pd-leading-loose` 1.6. Mobile Process body and mobile FAQ
+  question + answer all read at `--pd-text-body` 17px with
+  `--pd-leading-looser` 1.65 (28.05px) — one reading size down the
+  scroll (2026-12-28, marker `pd-faq-mobile-size-1228`; FAQ answer was
+  16px/25.6). Desktop FAQ stays question 18.5px / answer 18px.
+  Hero body tracking is
   `--pd-tracking-hero-body` −0.006em (the "tiny tiny bit more spacious"
   of 2026-12-28) — hero only, not a global body tracking.
 - Weights: `--pd-weight-light/regular/medium/semibold` = 300/400/500/600.
@@ -101,8 +106,7 @@ glyphs (DESIGN_QA 4a), never box centres.
 
 ## Eyebrow chip — one chip everywhere
 
-CASE STUDIES / PROCESS / QUESTIONS / ABOUT ME / IN CLIENT'S WORDS /
-CONTACT ME are
+CASE STUDIES / PROCESS / ABOUT ME / IN CLIENT'S WORDS / CONTACT ME are
 the same chip: `--pd-text-xs` 11px, weight 600, tracking 0.14em,
 padding `--pd-eyebrow-pad-y` 4px / `--pd-eyebrow-pad-x` 10px, white pill,
 hairline border, rendered height ~23.2px. Gap under chip
@@ -298,5 +302,6 @@ below contact, Contact/About, chip centring).
 - 2026-12-28 — no footer (Iryna): page ends on the form — button,
   copy email, LinkedIn + back-to-top row only; bottom bar and
   copyright line removed site-wide in the shared component.
-- 2026-12-28 — FAQ eyebrow ABOUT ME → QUESTIONS (Iryna);
-  ABOUT ME remains the black stories section chip only.
+- 2026-12-28 — mobile FAQ question + answer = Process body size
+  (`--pd-text-body` 17px, `--pd-leading-looser`), marker
+  `pd-faq-mobile-size-1228`; answer was 16px/25.6 at 390px.

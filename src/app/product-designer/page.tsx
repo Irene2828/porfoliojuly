@@ -2284,7 +2284,20 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               transform: translateX(calc((1440px - 100vw) * 0.43)) !important;
             }
           }
-
+          /* Mobile FAQ reads at Process body size 2026-12-28 — marker
+             pd-faq-mobile-size-1228. Measured live 390px before: Process
+             17px/28.05, FAQ question 17px/28.05, FAQ answer 16px/25.6.
+             Question + answer now share --pd-text-body and the Process
+             leading, so the scroll rhythm does not change size between
+             sections. Weights and colours keep the hierarchy; desktop
+             (18 / 18.5 / 18) untouched. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page.pd-page.pd-page .fq-q,
+            html body .v2-theme.pd-page.pd-page.pd-page .fq-a p {
+              font-size: var(--pd-text-body) !important;
+              line-height: var(--pd-leading-looser) !important;
+            }
+          }
 `}</style>
         <Header />
         <main id="main-content">
@@ -2300,11 +2313,8 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           <HowIWork steps={PD_STEPS} intro={PD_INTRO} splitGrey />
 
           {/* The FAQ closing link is cut on this page only
-              (fix #16, Iryna 2026-12-09 18:50). Eyebrow reads
-              QUESTIONS (Iryna 2026-12-28, marker
-              pd-faq-eyebrow-1228); ABOUT ME stays on the black
-              stories section below. */}
-          <Faq faqs={PD_FAQS} hideFootLink eyebrow="Questions" heading={<>Why work with me?</>} />
+              (fix #16, Iryna 2026-12-09 18:50). */}
+          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>Why work with me?</>} />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips
