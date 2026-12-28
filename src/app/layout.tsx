@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import './design-tokens.css';
 import './index.css';
 import CursorTrail from './v2/components/CursorTrail';
 import { Newsreader } from 'next/font/google';

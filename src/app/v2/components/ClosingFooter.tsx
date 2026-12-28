@@ -62,8 +62,8 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
     <footer className="cf-footer" id="contact">
       <style>{`
         .cf-footer {
-          background: #121316;
-          color: #f4f1ec;
+          background: var(--ds-ink);
+          color: var(--ds-warm-surface-strong);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
         }
@@ -100,7 +100,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           line-height: 1.08;
           /* Base tone is white (2026-12-08); the spans below carry
              both tones explicitly. */
-          color: #ffffff;
+          color: var(--ds-surface);
         }
         /* Desktop 15% smaller (Iryna, 2026-12-08): the whole size
            clamp scaled by 0.85 at >=821px — 46.4px renders 39.44px.
@@ -111,21 +111,21 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
         }
         /* Tone split follows the OLD emphasis spans, not sentences
            (Iryna, 2026-12-08, second correction): the two spans that
-           were peach #f2908f before today's changes — "Stop
+           were peach var(--ds-peach) before today's changes — "Stop
            envisioning" and "Let me build it for you," — are now pure
-           white #ffffff; everything else is the quiet grey this
+           white var(--ds-surface); everything else is the quiet grey this
            headline carried in its loved earlier version (verified
            2026-12-08 from her screenshot + git history at 1369e98 /
-           baf3f6f): rgba(244, 241, 236, 0.55) — #f4f1ec at alpha
-           0.55 over the dark ground, resolving to about #8e8c8b.
-           The solid #C9CED6 shipped earlier the same day was a
+           baf3f6f): rgba(244, 241, 236, 0.55) — var(--ds-warm-surface-strong) at alpha
+           0.55 over the dark ground, resolving to about var(--ds-warm-faint).
+           The solid var(--ds-header-title) shipped earlier the same day was a
            different, lighter and cooler grey — replaced. No peach
            in the headline anymore. (Class names are historical:
            .cf-peach carries white, .cf-q the grey, .cf-fix white
            with its nested .cf-sub in grey.) */
-        .cf-h .cf-peach { color: #ffffff; }
+        .cf-h .cf-peach { color: var(--ds-surface); }
         .cf-h .cf-q { color: rgba(244, 241, 236, 0.55); }
-        .cf-h .cf-fix-word { color: #f4f1ec; }
+        .cf-h .cf-fix-word { color: var(--ds-warm-surface-strong); }
         /* No text stroke on this headline (Iryna, 2026-12-08): the
            0.8px per-span stroke from earlier today is removed — the
            About Me treatment it now mirrors has none, and the global
@@ -145,12 +145,12 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           font-family: inherit;
           font-weight: inherit;
           font-style: normal;
-          /* White #ffffff (Iryna, 2026-12-08): this block carries
+          /* White var(--ds-surface) (Iryna, 2026-12-08): this block carries
              "Let me build it for you," — one of the two old peach
              emphasis spans, now white; its nested .cf-sub tail
              ("end-to-end.") carries the quiet grey
              rgba(244, 241, 236, 0.55). */
-          color: #ffffff;
+          color: var(--ds-surface);
           /* Underline removed (Iryna, 2026-12-02). */
           border-bottom: none;
           padding-bottom: 2px;
@@ -160,9 +160,9 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           margin-bottom: 20px;
           font-size: 13px; letter-spacing: 0.26em; font-weight: 600;
           /* Back to brand peach (Iryna, 2026-12-08): text and arrow in
-             #f2908f, in harmony with the gradient button; size and
+             var(--ds-peach), in harmony with the gradient button; size and
              letter-spacing unchanged from the grey era. */
-          color: #f2908f;
+          color: var(--ds-peach);
         }
         /* Eyebrow chip over the form column (Iryna, 2026-12-06): the
            shared section-chip system, dark-ground variant. */
@@ -172,19 +172,19 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #C9CED6;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-header-title);
         }
         .cf-cta-label .cf-arr { margin-left: 8px; }
-        .cf-cta-label .cf-arr { color: #f2908f; -webkit-text-fill-color: #f2908f; }
+        .cf-cta-label .cf-arr { color: var(--ds-peach); -webkit-text-fill-color: var(--ds-peach); }
         /* Letter-spacing: body's inherited -0.011em plus a very slight
            +0.01em opening (Iryna, 2026-12-07) = -0.001em. */
-        .cf-intro { font-size: 17.5px; line-height: 1.6; letter-spacing: -0.001em; color: #c9c7c2; max-width: 460px; margin: 0; }
-        .cf-intro b { color: #fff; font-weight: 600; }
+        .cf-intro { font-size: 17.5px; line-height: 1.6; letter-spacing: -0.001em; color: var(--ds-warm-on-dark); max-width: 460px; margin: 0; }
+        .cf-intro b { color: var(--ds-surface); font-weight: 600; }
         .cf-form { margin-top: 38px; scroll-margin-top: 96px; }
         .cf-field { margin-bottom: 26px; }
         .cf-field label {
           display: block;
-          font-size: 11px; letter-spacing: 0.22em; font-weight: 600; color: #9d9b96;
+          font-size: 11px; letter-spacing: 0.22em; font-weight: 600; color: var(--ds-closing-grey);
           margin-bottom: 9px;
         }
         .cf-field input, .cf-field textarea {
@@ -196,7 +196,7 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           padding: 0 0 10px;
           font: inherit;
           font-size: 16px;
-          color: #f4f1ec;
+          color: var(--ds-warm-surface-strong);
           outline: none;
           resize: none;
         }
@@ -212,8 +212,8 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
              gradient again, not frosted white). Text size and letter
              spacing match the price-card buttons (Iryna, 2026-12-06):
              14.5px / 0.0079em, up from 12.5px / 0.2em. */
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
-          color: #121316;
+          background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%);
+          color: var(--ds-ink);
           font: inherit;
           font-size: 14.5px; font-weight: 600; letter-spacing: 0.0079em;
           padding: 16px 34px;
@@ -221,17 +221,17 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           border-radius: 999px;
           cursor: pointer;
         }
-        .cf-btn:hover { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
+        .cf-btn:hover { background: linear-gradient(315deg, var(--ds-gold-light) 0%, var(--ds-cta-peach-1) 100%); }
         .cf-btn[disabled] { opacity: 0.65; cursor: default; }
         /* Send icon inside the submit (Iryna, 2026-12-06): the label and
            the drawn paper plane sit in one inline-flex row, the same
            0.45rem gap pattern as the site's ↗ buttons. */
         .cf-btn-in { display: inline-flex; align-items: center; gap: 0.45rem; }
         .cf-status { margin-top: 18px; font-size: 14.5px; line-height: 1.5; }
-        .cf-status-success { color: #a8d5a2; }
-        .cf-status-error { color: #f0a3a3; }
+        .cf-status-success { color: var(--ds-success-soft); }
+        .cf-status-error { color: var(--ds-error-soft); }
         /* Centred under the SEND MESSAGE button above it (Iryna, 2026-12-01). */
-        .cf-alt { margin-top: 22px; font-size: 14px; letter-spacing: 0.04em; color: #9d9b96; text-align: center; }
+        .cf-alt { margin-top: 22px; font-size: 14px; letter-spacing: 0.04em; color: var(--ds-closing-grey); text-align: center; }
         .cf-copy {
           background: none; border: none; cursor: pointer;
           /* Touch target (WCAG 2.2 AA 2.5.8, chart row 38): padding grows
@@ -241,9 +241,9 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           font: inherit; font-size: 14px;
           /* Subtle, not clean white (Iryna, 2026-12-01): same muted tone
              as the "Prefer email?" text around it. */
-          color: #9d9b96; text-decoration: underline; text-underline-offset: 3px;
+          color: var(--ds-closing-grey); text-decoration: underline; text-underline-offset: 3px;
         }
-        .cf-copy:hover { color: #c9c7c2; }
+        .cf-copy:hover { color: var(--ds-warm-on-dark); }
         .cf-bottom {
           max-width: none;
           margin-left: calc(8vw - 32px);
@@ -253,19 +253,19 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           padding: 26px 0 30px;
           /* Only the LinkedIn icon + © line, right side (Iryna, 2026-12-01). */
           display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
-          font-size: 11.5px; letter-spacing: 0.22em; color: #8a8883; font-weight: 500;
+          font-size: 11.5px; letter-spacing: 0.22em; color: var(--ds-closing-grey-2); font-weight: 500;
         }
         /* 4px padding takes the 17px icon link to a 25px touch target
            (WCAG 2.2 AA 2.5.8, chart row 38); the glyph doesn't move. */
-        .cf-li { color: #8a8883; display: inline-flex; padding: 4px; }
-        .cf-li:hover { color: #c9c7c2; }
+        .cf-li { color: var(--ds-closing-grey-2); display: inline-flex; padding: 4px; }
+        .cf-li:hover { color: var(--ds-warm-on-dark); }
         .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
         /* Product Designer page link (Iryna, 2026-12-09): homepage
            footer only, passed in as a prop — the same quiet bottom-row
            treatment as the © line (0.08em, sentence case), 4px padding
            for the touch target like .cf-li. */
-        .cf-pd-link { color: #8a8883; text-decoration: none; letter-spacing: 0.08em; text-transform: none; padding: 4px; }
-        .cf-pd-link:hover { color: #c9c7c2; }
+        .cf-pd-link { color: var(--ds-closing-grey-2); text-decoration: none; letter-spacing: 0.08em; text-transform: none; padding: 4px; }
+        .cf-pd-link:hover { color: var(--ds-warm-on-dark); }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
            widens with the hero and header — the wrap spans the full layout
            width and the columns take the same wide box, so the left edge

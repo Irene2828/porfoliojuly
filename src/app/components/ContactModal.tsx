@@ -132,8 +132,8 @@ export default function ContactModal() {
           padding: 1.25rem;
         }
         .contact-modal-panel {
-          background: #121316; color: #ffffff;
-          border: 1px solid #2a2c31; border-radius: 20px;
+          background: var(--ds-ink); color: var(--ds-surface);
+          border: 1px solid var(--ds-dark-5); border-radius: 20px;
           width: 100%; max-width: 520px; max-height: calc(100vh - 2.5rem);
           overflow-y: auto; padding: 2.25rem 2rem 2rem;
           position: relative;
@@ -142,23 +142,23 @@ export default function ContactModal() {
         .contact-modal-close {
           position: absolute; top: 0.9rem; right: 0.9rem;
           width: 36px; height: 36px; border-radius: 50%;
-          background: transparent; border: 1px solid #2a2c31; color: rgba(255,255,255,0.75);
+          background: transparent; border: 1px solid var(--ds-dark-5); color: rgba(255,255,255,0.75);
           font-size: 17px; line-height: 1; cursor: pointer;
           display: flex; align-items: center; justify-content: center;
         }
-        .contact-modal-close:hover { border-color: #f2908f; color: #f2908f; }
+        .contact-modal-close:hover { border-color: var(--ds-peach); color: var(--ds-peach); }
         .contact-modal-title {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-weight: 400; font-size: 34px; line-height: 1.05; letter-spacing: -0.018em;
           margin: 0 0 0.5rem;
         }
-        .contact-modal-title em { color: #f2908f; }
+        .contact-modal-title em { color: var(--ds-peach); }
         .contact-modal-sub {
           margin: 0 0 1.6rem; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,0.62);
         }
         .contact-modal-subject {
           display: inline-block; margin: 0 0 1.2rem; padding: 0.3rem 0.7rem;
-          border: 1px solid #2a2c31; border-radius: 999px;
+          border: 1px solid var(--ds-dark-5); border-radius: 999px;
           font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
           color: rgba(255,255,255,0.7);
         }
@@ -170,21 +170,21 @@ export default function ContactModal() {
         }
         .contact-modal-input {
           width: 100%; box-sizing: border-box;
-          background: #181a1f; border: 1px solid #2a2c31; border-radius: 12px;
-          padding: 0.8rem 1rem; color: #ffffff; font-size: 15px; font-family: inherit;
+          background: var(--ds-dark-4); border: 1px solid var(--ds-dark-5); border-radius: 12px;
+          padding: 0.8rem 1rem; color: var(--ds-surface); font-size: 15px; font-family: inherit;
           outline: none;
         }
-        .contact-modal-input:focus { border-color: #f2908f; }
+        .contact-modal-input:focus { border-color: var(--ds-peach); }
         textarea.contact-modal-input { min-height: 120px; resize: vertical; }
         .contact-modal-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-        .contact-modal-error { margin: 0.9rem 0 0; font-size: 13.5px; line-height: 1.5; color: #f2908f; }
+        .contact-modal-error { margin: 0.9rem 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ds-peach); }
         .contact-modal-submit {
           display: flex; align-items: center; justify-content: center;
           width: fit-content; min-width: 272px; max-width: 100%;
           margin: 1.35rem auto 0; height: 3.01rem; padding: 0 1.74rem;
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%);
-          color: #000000; -webkit-text-fill-color: #000000;
-          border: 1px solid #ffffff; border-radius: 40px;
+          background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%);
+          color: var(--ds-black); -webkit-text-fill-color: var(--ds-black);
+          border: 1px solid var(--ds-surface); border-radius: 40px;
           font-family: var(--font-label), 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
           box-sizing: border-box; cursor: pointer; box-shadow: none; text-shadow: none;
           transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, border-color 0.22s ease, box-shadow 0.2s ease, color 0.22s ease;
@@ -192,10 +192,10 @@ export default function ContactModal() {
         .contact-modal-submit span {
           font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
           white-space: nowrap; display: inline-block; line-height: 1;
-          color: #000000; -webkit-text-fill-color: #000000;
+          color: var(--ds-black); -webkit-text-fill-color: var(--ds-black);
         }
         .contact-modal-submit:hover:not(:disabled) {
-          background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%);
+          background: linear-gradient(315deg, var(--ds-gold-mid) 0%, var(--ds-cta-peach-2) 100%);
           transform: translateY(-2px);
           box-shadow: 0 8px 24px rgba(242, 144, 143, 0.28);
         }
@@ -209,17 +209,17 @@ export default function ContactModal() {
         .contact-modal-copy {
           display: inline-flex; align-items: center; gap: 0.4rem;
           margin-left: 0.6rem; padding: 0.3rem 0.75rem;
-          background: transparent; border: 1px solid #2a2c31; border-radius: 999px;
+          background: transparent; border: 1px solid var(--ds-dark-5); border-radius: 999px;
           color: rgba(255,255,255,0.8); font-family: inherit; font-size: 12px; font-weight: 600;
           letter-spacing: 0.04em; cursor: pointer; vertical-align: middle;
         }
-        .contact-modal-copy:hover { border-color: #f2908f; color: #f2908f; }
+        .contact-modal-copy:hover { border-color: var(--ds-peach); color: var(--ds-peach); }
         .contact-modal-sent { text-align: center; padding: 1.5rem 0 0.5rem; }
         .contact-modal-sent-title {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-size: 30px; font-weight: 400; margin: 0 0 0.6rem;
         }
-        .contact-modal-sent-title em { color: #f2908f; }
+        .contact-modal-sent-title em { color: var(--ds-peach); }
         .contact-modal-sent p { margin: 0 0 1.6rem; font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.65); }
       `}</style>
 

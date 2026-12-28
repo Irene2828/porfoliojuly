@@ -38,7 +38,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#ffffff',
+  themeColor: 'var(--ds-surface)',
   colorScheme: 'light',
   viewportFit: 'cover',
 };
@@ -92,9 +92,9 @@ const PD_FAQS = [
 export default function ProductDesignerPage() {
   return (
     <ClientWrapper>
-      <div className="v2-theme portfolio-home pd-page" style={{ backgroundColor: '#ffffff' }}>
+      <div className="v2-theme portfolio-home pd-page" style={{ backgroundColor: 'var(--ds-surface)' }}>
         <ScrollReveal />
-        <script dangerouslySetInnerHTML={{ __html: "(function(){function init(){var f=document.querySelector('footer#contact');if(!f||!('IntersectionObserver' in window))return;var m=document.querySelector('meta[name=theme-color]');var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting;document.documentElement.classList.toggle('pd-at-contact',on);if(m)m.setAttribute('content',on?'#121316':'#ffffff');});},{rootMargin:'0px 0px -55% 0px'});io.observe(f);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();" }} />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){function init(){var f=document.querySelector('footer#contact');if(!f||!('IntersectionObserver' in window))return;var m=document.querySelector('meta[name=theme-color]');var io=new IntersectionObserver(function(es){es.forEach(function(e){var on=e.isIntersecting;document.documentElement.classList.toggle('pd-at-contact',on);if(m)m.setAttribute('content',on?'#121316':'var(--ds-surface)');});},{rootMargin:'0px 0px -55% 0px'});io.observe(f);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();" }} />
         {/* Skip link (WCAG 2.2 AA, chart row 38): styles in index.css. */}
         <a className="skip-link" href="#main-content">Skip to main content</a>
         {/* Fix #8 (Iryna, 2026-12-09 13:52): this page's section
@@ -105,12 +105,14 @@ export default function ProductDesignerPage() {
             scoped to .pd-page; the shared components and the
             homepage keep their defaults. */}
         <style>{`/*  =====================================================
-             PRODUCT DESIGNER DESIGN SYSTEM — LOCKED v1.2, 2026-12-28
+             PRODUCT DESIGNER DESIGN SYSTEM — LOCKED v1.2, SITE-WIDE v2.0, 2026-12-28
              White first. Pink earns it. Serif acts, sans reads.
              Measure glyphs, never boxes. One chip everywhere.
-             This scoped .pd-page layer is the system for the
-             page; shared homepage components keep their own
-             styles and are never edited for a pd-only change.
+             Values live site-wide in design-tokens.css
+             (--ds-*); this scoped .pd-page layer aliases them
+             and carries page sizes/spacing/optical values.
+             Shared components read the same tokens and are
+             never edited for a pd-only change.
              New work uses these tokens, never a new literal.
              A value that is not here becomes a named token
              first (with Iryna's word) or it does not ship.
@@ -118,17 +120,17 @@ export default function ProductDesignerPage() {
              selectors matching nothing on this page, dated
              history comments); five visual decisions applied —
              small text muted for AA, contact tracking = hero,
-             cool grey family, one pink #CD7F8A, harmonised
+             cool grey family, one pink var(--ds-pink), harmonised
              success/error for the black contact ground.
              Full spec: src/app/product-designer/DESIGN_SYSTEM.md
              Breakpoints stay literal (media queries cannot read
-             var()). Safari canvas white stays literal. Mask #000
+             var()). Safari canvas white stays literal. Mask var(--ds-black)
              is alpha. Data-URI icon strokes cannot read var().
-             pd-design-system-v12-1228
+             pd-design-system-v12-1228 ds-design-system-v2-1228
              =====================================================  */
           html:has(body .v2-theme.pd-page), .pd-page {
             /* Colour — ink, grounds, greys */
-            --pd-ink: #121316;
+            --pd-ink: var(--ds-ink);
             --pd-ink-95: rgba(18, 19, 22, 0.95);
             --pd-ink-90: rgba(18, 19, 22, 0.9);
             --pd-ink-80: rgba(18, 19, 22, 0.8);
@@ -137,32 +139,32 @@ export default function ProductDesignerPage() {
             --pd-ink-28: rgba(18, 19, 22, 0.28);
             --pd-ink-16: rgba(18, 19, 22, 0.16);
             --pd-ink-14: rgba(18, 19, 22, 0.14);
-            --pd-bg: #ffffff;
-            --pd-on-dark-strong: #EEF0F2;
-            --pd-header: #EDEEF0;
-            --pd-line: #E3E5E7;
-            --pd-on-dark: #C7CCD2;
-            --pd-silver: #6E747D;
-            --pd-muted: #5F6872;
-            --pd-faint: #878D94;
-            --pd-grey-88: #868C93;
+            --pd-bg: var(--ds-surface);
+            --pd-on-dark-strong: var(--ds-on-dark-strong);
+            --pd-header: var(--ds-header);
+            --pd-line: var(--ds-line);
+            --pd-on-dark: var(--ds-on-dark);
+            --pd-silver: var(--ds-silver);
+            --pd-muted: var(--ds-muted);
+            --pd-faint: var(--ds-faint);
+            --pd-grey-88: var(--ds-grey-88);
             --pd-grey-71: var(--pd-silver);
-            --pd-grey-4a: #4a4d52;
+            --pd-grey-4a: var(--ds-grey-4a);
             /*  Colour — one pink. --pd-pink / --pd-accent are the same
-               #CD7F8A (3.00:1, large text and graphics only);
+               var(--ds-pink) (3.00:1, large text and graphics only);
                tints below are its washes, not second pinks.  */
-            --pd-pink: #CD7F8A;
-            --pd-accent: #CD7F8A;
-            --pd-accent-soft: #F9DFDD;
-            --pd-accent-mid: #F3D9DC;
-            --pd-accent-line: #E8C4C9;
-            --pd-accent-pale: #F5E0DE;
-            --pd-accent-icon: #CD7F8A;
-            --pd-accent-wash-soft: #FDF1EF;
-            --pd-faq-line: #EFCFCD;
-            --pd-faq-bg: #FAF0F1;
-            --pd-success: #8FC1A9;
-            --pd-error: #E79AA5;
+            --pd-pink: var(--ds-pink);
+            --pd-accent: var(--ds-pink);
+            --pd-accent-soft: var(--ds-pink-soft);
+            --pd-accent-mid: var(--ds-pink-mid);
+            --pd-accent-line: var(--ds-pink-line);
+            --pd-accent-pale: var(--ds-pink-pale);
+            --pd-accent-icon: var(--ds-pink);
+            --pd-accent-wash-soft: var(--ds-pink-wash);
+            --pd-faq-line: var(--ds-faq-line);
+            --pd-faq-bg: var(--ds-faq-bg);
+            --pd-success: var(--ds-success);
+            --pd-error: var(--ds-error);
             /* Type — two families only. Serif carries headlines
                and every button; sans carries body, nav, FAQ. */
             --pd-font-serif: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
@@ -520,13 +522,13 @@ export default function ProductDesignerPage() {
             .pd-page .fq-box { width: 100%; }
           }
           .pd-page .cf-btn {
-            background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
+            background: linear-gradient(315deg, var(--ds-cta-peach-4) 0%, var(--ds-cta-cream) 100%) !important;
             border: none !important;
             border-width: 0 !important;
             padding: 17px 34px !important;
           }
           .pd-page .cf-btn:hover {
-            background: linear-gradient(315deg, #fdaa8d 0%, var(--pd-bg) 100%) !important;
+            background: linear-gradient(315deg, var(--ds-cta-peach-3) 0%, var(--pd-bg) 100%) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta,
@@ -706,7 +708,7 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page .cf-btn:hover {
-            background: #f4f4f5 !important;
+            background: var(--ds-surface-cool) !important;
             border: 1px solid var(--pd-ink-95) !important;
           }
           html body .v2-theme.pd-page .hw-eyebrow,
@@ -1561,7 +1563,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               margin-bottom: var(--pd-space-14) !important;
             }
           }
-          .pd-page { --pd-bg: #ffffff !important; }
+          .pd-page { --pd-bg: var(--ds-surface) !important; }
           html body .v2-theme.pd-page.pd-page,
           html body .v2-theme.pd-page main,
           html body .v2-theme.pd-page header.premium-header,
@@ -1781,7 +1783,7 @@ html body .v2-theme.pd-page .tm-name{margin-left:0!important;padding-left:0!impo
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-content,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-copy-motion,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-text{background:transparent!important;background-color:transparent!important}
 html body .v2-theme.pd-page .hw-wrap,html body .v2-theme.pd-page .fq-wrap,html body .v2-theme.pd-page .am-wrap,html body .v2-theme.pd-page .tm-wrap,html body .v2-theme.pd-page .cf-wrap,html body .v2-theme.pd-page .ac-eyebrow-row{width:100%!important;max-width:none!important;padding-left:6.1%!important;padding-right:6.1%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important}
 html body .v2-theme.pd-page .hw-h,html body .v2-theme.pd-page .hw-steps,html body .v2-theme.pd-page .fq-head{width:100%!important;max-width:none!important}
-html body .v2-theme.pd-page .pd-cases .pd-rows{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scrollbar-width:none!important;padding-right:6.1%!important;box-sizing:border-box!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6.1%,#000 93.9%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 6.1%,#000 93.9%,transparent 100%)!important}
+html body .v2-theme.pd-page .pd-cases .pd-rows{overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scrollbar-width:none!important;padding-right:6.1%!important;box-sizing:border-box!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,var(--ds-black) 6.1%,var(--ds-black) 93.9%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,var(--ds-black) 6.1%,var(--ds-black) 93.9%,transparent 100%)!important}
 html body .v2-theme.pd-page .pd-cases .pd-rows::-webkit-scrollbar{display:none!important}
 html body .v2-theme.pd-page .pd-cases .pd-track{width:max-content!important;max-width:none!important;overflow:visible!important}
 html body .v2-theme.pd-page .pd-cases .ac-cap{margin-top:var(--pd-space-32)!important}
@@ -1821,8 +1823,8 @@ html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(1)::after{backgro
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CD7F8A' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2.5'/%3E%3Cline x1='3.5' y1='9.5' x2='20.5' y2='9.5'/%3E%3Cpolyline points='9.2 12.4 7.2 14.4 9.2 16.4'/%3E%3Cpolyline points='14.8 12.4 16.8 14.4 14.8 16.4'/%3E%3C/svg%3E")!important}
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(3)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CD7F8A' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 16.5H9.5L4 20.5V6A1.5 1.5 0 0 1 5 4.5Z'/%3E%3Cline x1='8' y1='9' x2='16' y2='9'/%3E%3Cline x1='8' y1='12.5' x2='13' y2='12.5'/%3E%3C/svg%3E")!important}
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(4)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CD7F8A' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c2.8 1.9 4.3 5.2 4.3 8.7L12 16 7.7 11.7C7.7 8.2 9.2 4.9 12 3Z'/%3E%3Ccircle cx='12' cy='9' r='1.8'/%3E%3Cpath d='M7.7 11.7 5 15l3.2.4M16.3 11.7 19 15l-3.2.4M10.6 17.6c.4 1.3.9 2.3 1.4 3.2.5-.9 1-1.9 1.4-3.2'/%3E%3C/svg%3E")!important}
-@media(min-width:601px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;height:32px!important;color:#CD7F8A!important}}
-@media(max-width:600px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{top:38px!important}html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;color:#CD7F8A!important}}
+@media(min-width:601px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;height:32px!important;color:var(--ds-pink)!important}}
+@media(max-width:600px){html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{top:38px!important}html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num{margin-left:44px!important;color:var(--ds-pink)!important}}
 html body .v2-theme.pd-page.pd-page.pd-page header.premium-header,
 html body .v2-theme.pd-page.pd-page.pd-page header.premium-header.header-scrolled {
   background: var(--pd-header) !important;
@@ -2245,7 +2247,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           /* Safari canvas: literal white, last word — iOS samples
              html/body for its bars and overscroll. */
           html, body {
-            background-color: #ffffff !important;
+            background-color: var(--ds-surface) !important;
             background-image: none !important;
           }
 `}</style>

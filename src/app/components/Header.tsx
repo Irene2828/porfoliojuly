@@ -59,8 +59,8 @@ export default function Header() {
       <style>{`
         .premium-header,
         .v2-theme .premium-header {
-          background: #121316 !important;
-          background-color: #121316 !important;
+          background: var(--ds-ink) !important;
+          background-color: var(--ds-ink) !important;
           border-bottom: 1px solid rgba(209, 213, 219, 0.2) !important;
           box-shadow: none !important;
           backdrop-filter: none !important;
@@ -81,8 +81,8 @@ export default function Header() {
           -webkit-text-fill-color: rgba(201, 206, 214, 0.77) !important;
         }
         .v2-theme .header-spacer-desktop a span:first-child {
-          color: #e2e4e9 !important;
-          -webkit-text-fill-color: #e2e4e9 !important;
+          color: var(--ds-header-line) !important;
+          -webkit-text-fill-color: var(--ds-header-line) !important;
         }
         .v2-theme .header-spacer-desktop a span:last-child {
           color: rgba(201, 206, 214, 0.77) !important;

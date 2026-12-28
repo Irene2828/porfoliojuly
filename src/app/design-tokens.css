@@ -1,0 +1,176 @@
+/* ============================================================
+   SITE DESIGN SYSTEM — TOKENS v2.0, 2026-12-28
+   White first. Pink earns it. Serif acts, sans reads.
+   Measure glyphs, never boxes. One chip everywhere.
+
+   This file is the single source of values for the whole
+   site. It is imported first in layout.tsx, before
+   index.css, so every page and shared component reads the
+   same tokens. Page layers (--pd-* on /product-designer)
+   alias these values; they never redefine a colour.
+
+   Two grounds are intentional and named, not drift:
+   - cool family (silver / muted / faint / line / on-dark)
+     carries /product-designer;
+   - warm family (warm-surface / warm-muted / warm-faint)
+     carries the homepage's beige sections.
+   Homepage peach and product-designer pink are likewise
+   two named accents for two pages, not one accent that
+   wandered. A new value becomes a named token here first
+   (with Iryna's word) or it does not ship. Optical
+   one-offs stay literal with a comment naming the
+   measured reason. Breakpoints stay literal (media
+   queries cannot read var()). Safari canvas white stays
+   literal. Data-URI icon strokes cannot read var().
+   Full spec: src/app/DESIGN_SYSTEM.md
+   ds-design-system-v2-1228
+   ============================================================ */
+
+:root {
+  /* Grounds + ink */
+  --ds-surface: #ffffff;
+  --ds-surface-near: #fbfcfd;
+  --ds-surface-grey: #f3f4f6;
+  --ds-surface-grey-2: #f5f7f9;
+  --ds-surface-cool: #f4f4f5;
+  --ds-ink: #121316;
+  --ds-ink-warm: #12110f;
+  --ds-ink-raised: #161617;
+  --ds-ink-soft: #121212;
+  --ds-black: #000000;
+  --ds-text: #0a0a0a;
+  --ds-text-soft: #1a1a1a;
+  --ds-dark-1: #2b3038;
+  --ds-dark-2: #31343c;
+  --ds-dark-3: #1c1e23;
+  --ds-dark-4: #181a1f;
+  --ds-dark-5: #2a2c31;
+  --ds-dark-6: #262930;
+  --ds-dark-7: #1e2026;
+
+  /* Cool family — product-designer */
+  --ds-header: #edeef0;
+  --ds-header-line: #e2e4e9;
+  --ds-header-title: #c9ced6;
+  --ds-line: #e3e5e7;
+  --ds-line-soft: #e5e5e7;
+  --ds-line-grey: #d1d5db;
+  --ds-chip-line: #d8d8db;
+  --ds-mist: #dfe6ee;
+  --ds-mist-2: #dce1e6;
+  --ds-mist-3: #d9dfe5;
+  --ds-silver: #6e747d;
+  --ds-silver-home: #4a5461;
+  --ds-muted: #5f6872;
+  --ds-faint: #878d94;
+  --ds-grey-88: #868c93;
+  --ds-grey-4a: #4a4d52;
+  --ds-grey-cool: #969da6;
+  --ds-body-grey: #4a4a4f;
+  --ds-slate: #55606a;
+  --ds-slate-2: #5c6574;
+  --ds-slate-3: #64748b;
+  --ds-on-dark: #c7ccd2;
+  --ds-on-dark-strong: #eef0f2;
+  --ds-closing-grey: #9d9b96;
+  --ds-closing-grey-2: #8a8883;
+
+  /* Neutral greys (legacy steps, named so they stop multiplying) */
+  --ds-grey-11: #111111;
+  --ds-grey-22: #222222;
+  --ds-grey-33: #333333;
+  --ds-grey-36: #363636;
+  --ds-grey-55: #555555;
+  --ds-grey-aa: #aaaaaa;
+  --ds-grey-cc: #cccccc;
+
+  /* Warm family — homepage beige ground */
+  --ds-warm-surface: #efe9e2;
+  --ds-warm-surface-2: #ede7dd;
+  --ds-warm-surface-3: #f3efe9;
+  --ds-warm-surface-4: #f6f3ef;
+  --ds-warm-surface-5: #faf8f5;
+  --ds-warm-surface-6: #fcfbf9;
+  --ds-warm-surface-7: #f7f3ed;
+  --ds-warm-surface-8: #f4f4ef;
+  --ds-warm-surface-strong: #f4f1ec;
+  --ds-warm-line: #e7e2da;
+  --ds-warm-line-2: #dcd2c2;
+  --ds-warm-line-3: #e3dbcf;
+  --ds-warm-muted: #6f675c;
+  --ds-warm-faint: #8e8c8b;
+  --ds-warm-body: #55504a;
+  --ds-warm-caption: #a79e92;
+  --ds-warm-caption-strong: #8d8172;
+  --ds-warm-on-dark: #c9c7c2;
+
+  /* Accents — peach is homepage, pink is product-designer */
+  --ds-peach: #f2908f;
+  --ds-peach-strong: #f795a9;
+  --ds-pink: #cd7f8a;
+  --ds-pink-soft: #f9dfdd;
+  --ds-pink-mid: #f3d9dc;
+  --ds-pink-pale: #f5e0de;
+  --ds-pink-line: #e8c4c9;
+  --ds-pink-wash: #fdf1ef;
+  --ds-faq-line: #efcfcd;
+  --ds-faq-bg: #faf0f1;
+  --ds-teal: #3ba3b8;
+  --ds-teal-dark: #2a7e90;
+  --ds-teal-deeper: #256678;
+  --ds-teal-deep: #1d4e5b;
+  --ds-teal-darkest: #004d54;
+  --ds-teal-light: #7fc5d5;
+  --ds-blue: #5a9ad4;
+  --ds-blue-light: #9ec7f2;
+  --ds-blue-pale: #b8d9f7;
+  --ds-gold: #d6b792;
+  --ds-gold-mid: #ddc19e;
+  --ds-gold-light: #e0c19d;
+  --ds-scan: #00ffa3;
+  --ds-art-skin: #e8b4a0;
+
+  /* Homepage CTA gradient stops (named, not five accidents) */
+  --ds-cta-peach-1: #f59d9c;
+  --ds-cta-peach-2: #f49c9b;
+  --ds-cta-peach-3: #fdaa8d;
+  --ds-cta-peach-4: #fc8f6d;
+  --ds-cta-cream: #fff6ec;
+  --ds-cta-cream-2: #fed5b8;
+  --ds-cta-cream-3: #f6c3ab;
+
+  /* Status — harmonised, never stock Material */
+  --ds-success: #8fc1a9;
+  --ds-error: #e79aa5;
+  --ds-success-soft: #a8d5a2;
+  --ds-error-soft: #f0a3a3;
+
+  /* Type — two families. Serif acts, sans reads. */
+  --ds-font-serif: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
+  --ds-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ds-weight-light: 300;
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+
+  /* Spacing — 4pt core; optical exceptions live in page layers */
+  --ds-space-4: 4px;
+  --ds-space-8: 8px;
+  --ds-space-16: 16px;
+  --ds-space-24: 24px;
+  --ds-space-32: 32px;
+  --ds-space-48: 48px;
+  --ds-space-64: 64px;
+  --ds-space-96: 96px;
+  --ds-gutter-pct: 6.1%;
+
+  /* Radius — pill or square, as on the site */
+  --ds-radius-pill: 999px;
+  --ds-radius-square: 0;
+
+  /* Motion — named by job */
+  --ds-motion-ui: 0.35s;
+  --ds-motion-reveal: 0.85s;
+  --ds-motion-ambient: 1.8s;
+  --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

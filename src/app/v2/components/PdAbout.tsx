@@ -142,11 +142,11 @@ export default function PdAbout() {
            .pd-page overrides in page.tsx (matte black, doubled top
            padding, eyebrow treatment) outrank these. */
         .pd-stories {
-          --am-ink: #C9C7C2;
-          --am-muted: #C9C7C2;
-          --am-gray: #8E8C8B;
-          background: #121316;
-          color: #C9C7C2;
+          --am-ink: var(--ds-warm-on-dark);
+          --am-muted: var(--ds-warm-on-dark);
+          --am-gray: var(--ds-warm-faint);
+          background: var(--ds-ink);
+          color: var(--ds-warm-on-dark);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
           padding: clamp(20px, 3vw, 44px) 0 clamp(36px, 4vw, 55px);
@@ -166,16 +166,16 @@ export default function PdAbout() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         /* Tagline: the /about note's own treatment (page.css
-           .about-hero-cta-note) — quiet #C9C7C2 on the black. */
+           .about-hero-cta-note) — quiet var(--ds-warm-on-dark) on the black. */
         .pd-stories-tagline {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           font-size: clamp(14px, 1.05vw, 15px);
           line-height: 1.6;
           letter-spacing: calc(-0.176px + 0.01em);
-          color: #C9C7C2;
+          color: var(--ds-warm-on-dark);
           max-width: 460px;
           margin: 0 auto;
           text-align: center;
@@ -197,12 +197,12 @@ export default function PdAbout() {
           font-size: clamp(14px, 1.05vw, 15px);
           line-height: 1.6;
           letter-spacing: calc(-0.176px + 0.01em);
-          color: #C9C7C2;
+          color: var(--ds-warm-on-dark);
           max-width: 560px;
         }
         .pd-stories-caption .pd-tagline-pink {
-          color: var(--pd-accent-line, #E8C4C9);
-          -webkit-text-fill-color: var(--pd-accent-line, #E8C4C9);
+          color: var(--pd-accent-line, var(--ds-pink-line));
+          -webkit-text-fill-color: var(--pd-accent-line, var(--ds-pink-line));
         }
         .pd-stories-caption .pd-tagline-pink em { font-style: italic; }
         .pd-chips {
@@ -229,7 +229,7 @@ export default function PdAbout() {
           border: 1px solid rgba(255, 255, 255, 0.22);
           border-radius: 40px;
           padding: 10px 22px;
-          color: #ffffff;
+          color: var(--ds-surface);
           font-family: var(--font-label), 'Plus Jakarta Sans', sans-serif;
           font-size: 13.5px;
           font-weight: 500;
@@ -248,9 +248,9 @@ export default function PdAbout() {
           box-shadow: none;
         }
         .pd-story-chip.active {
-          background: #ffffff;
-          color: #121316;
-          border-color: #ffffff;
+          background: var(--ds-surface);
+          color: var(--ds-ink);
+          border-color: var(--ds-surface);
           font-weight: 600;
           box-shadow: none;
           transform: none !important;
@@ -295,7 +295,7 @@ export default function PdAbout() {
           z-index: 2;
         }
         .pd-popover-close:hover {
-          color: #ffffff;
+          color: var(--ds-surface);
           background: rgba(255, 255, 255, 0.12);
         }
         .pd-popover-body {
@@ -315,7 +315,7 @@ export default function PdAbout() {
           margin: 0;
         }
         .pd-popover-body p + p { margin-top: 0.85em; }
-        .pd-popover-body strong { color: #ffffff; font-weight: 600; }
+        .pd-popover-body strong { color: var(--ds-surface); font-weight: 600; }
         /* Mobile (the /about max-767px treatment): chips in flow,
            staggered; the card opens under its chip, centred, at
            most two thirds of the screen wide. */

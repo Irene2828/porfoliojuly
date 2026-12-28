@@ -163,15 +163,15 @@ export default function Pricing() {
     <section className="pk-section" aria-label="Pricing" data-reveal>
       <style>{`
         .pk-section {
-          --pk-bg: #EFE9E2;
-          --pk-card: #FFFFFF;
-          --pk-ink: #12110F;
-          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B (2026-12-08, Iryna): keyword grey unified with the
+          --pk-bg: var(--ds-warm-surface);
+          --pk-card: var(--ds-surface);
+          --pk-ink: var(--ds-ink-warm);
+          /* var(--ds-warm-caption) -> var(--ds-warm-caption-strong) (WCAG 2.2 AA, chart row 38) -> var(--ds-warm-faint) (2026-12-08, Iryna): keyword grey unified with the
              contact heading's grey — the footer alpha white resolved
              solid for light grounds. */
-          --pk-gray: #8E8C8B;
-          --pk-muted: #6F675C;
-          --pk-line-soft: #EDE7DD;
+          --pk-gray: var(--ds-warm-faint);
+          --pk-muted: var(--ds-warm-muted);
+          --pk-line-soft: var(--ds-warm-surface-2);
           /* Beige ground fades into white from left to right (Iryna,
              2026-12-05): solid beige up to the first price card's left
              edge, then a gradient to white at the section's right edge.
@@ -179,7 +179,7 @@ export default function Pricing() {
              the grid geometry and checked against measured card
              positions at 1000–2560px. */
           --fade-x: calc(54% - 135px);
-          background: linear-gradient(90deg, var(--pk-bg) 0, var(--pk-bg) var(--fade-x), #FFFFFF 100%);
+          background: linear-gradient(90deg, var(--pk-bg) 0, var(--pk-bg) var(--fade-x), var(--ds-surface) 100%);
           color: var(--pk-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -225,7 +225,7 @@ export default function Pricing() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .pk-intro { padding-top: clamp(6px, 2vw, 26px); }
         .pk-h {
@@ -243,15 +243,15 @@ export default function Pricing() {
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.pk-section h2.pk-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          color: #12110F !important;
-          -webkit-text-fill-color: #12110F !important;
+          color: var(--ds-ink-warm) !important;
+          -webkit-text-fill-color: var(--ds-ink-warm) !important;
         }
         .v2-theme section.pk-section h2.pk-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.pk-section h2.pk-h .pk-g {
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: var(--ds-warm-faint) !important;
+          -webkit-text-fill-color: var(--ds-warm-faint) !important;
         }
         /* Quiet label under the heading (Iryna, 2026-12-08): replaces
            the intro paragraph, the white pill button and the scroll
@@ -359,7 +359,7 @@ export default function Pricing() {
              the band needs its calm depth back. */
           height: 320px;
           overflow: hidden;
-          background: #121316;
+          background: var(--ds-ink);
         }
         /* The whole dark strip is the click target (chart row 32): the
            anchor covers the strip and carries the bar + pill stack. */
@@ -391,7 +391,7 @@ export default function Pricing() {
           border: 1px solid rgba(255, 255, 255, 0.28);
           border-radius: 12px;
           padding: 13px 20px;
-          font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: #FFFFFF;
+          font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: var(--ds-surface);
           text-align: center;
         }
         .pk-strip-text { flex: 1 1 auto; text-align: center; }
@@ -417,7 +417,7 @@ export default function Pricing() {
              identically: font 13.5397x1.0362 = 14.03px, padding
              27.84x1.0362 = 28.85px, height 48.16x1.0362 = 49.90px,
              arrow 10x1.0362 = 10.36px. */
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%); color: #121316;
+          background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%); color: var(--ds-ink);
           border: 1px solid rgba(0, 0, 0, 0.06);
           border-radius: 999px;
           height: 52px;
@@ -436,7 +436,7 @@ export default function Pricing() {
           .pk-audit-pill { font-size: 14.03px; height: 49.90px; padding: 0 28.85px; }
           .pk-audit-pill svg { width: 10.36px; height: 10.36px; }
         }
-        .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%); }
+        .pk-strip-hit:hover .pk-audit-pill { background: linear-gradient(315deg, var(--ds-gold-light) 0%, var(--ds-cta-peach-1) 100%); }
         /* Mobile button text +2px (Iryna, 2026-12-08): the audit pill
            takes the same +2px bump as the hero primary CTA
            (14.47 → 16.47px there), so the primary buttons share one

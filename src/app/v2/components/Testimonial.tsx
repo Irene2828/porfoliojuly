@@ -3,8 +3,8 @@ export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: str
     <section className="tm-section" aria-label="Client testimonial" data-reveal="fade">
       <style>{`
         .tm-section {
-          background: #ffffff;
-          color: #161617;
+          background: var(--ds-surface);
+          color: var(--ds-ink-raised);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
         }
         .tm-wrap {
@@ -28,13 +28,13 @@ export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: str
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .tm-mark {
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif;
           font-size: 64px;
           line-height: 0.6;
-          color: #e8b4a0;
+          color: var(--ds-art-skin);
           /* The mark's glyph ink sits in the top of its line box.
              Margin history (Iryna, 2026-12-06): a positive margin once
              left the ink floating ~70px above the headline; -25px then
@@ -56,7 +56,7 @@ export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: str
           margin: 36px 0 0;
           font-size: 17px;
           line-height: 1.65;
-          color: #4a4a4f;
+          color: var(--ds-body-grey);
           max-width: 880px;
         }
         .tm-who {
@@ -65,7 +65,7 @@ export default function Testimonial({ eyebrow = "Testimonial" }: { eyebrow?: str
           align-items: center;
           gap: 16px;
         }
-        .tm-rule { width: 44px; height: 1px; background: #161617; flex: none; }
+        .tm-rule { width: 44px; height: 1px; background: var(--ds-ink-raised); flex: none; }
         .tm-name { font-size: 12.5px; letter-spacing: 0.22em; font-weight: 600; }
         @media (max-width: 640px) {
           /* Same centred-mark geometry as desktop, scaled to the 52px

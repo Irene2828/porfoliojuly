@@ -11,9 +11,9 @@ export default function AutomationDemo() {
     <section className="av-section" aria-label="Business automation demo">
       <style>{`
         .av-section {
-          --av-ink: #12110F;
-          --av-muted: #4A4A4F;
-          background: #FFFFFF;
+          --av-ink: var(--ds-ink-warm);
+          --av-muted: var(--ds-body-grey);
+          background: var(--ds-surface);
           color: var(--av-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -30,7 +30,7 @@ export default function AutomationDemo() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .av-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -47,23 +47,23 @@ export default function AutomationDemo() {
              block reads as one centred unit with the intro under it. */
           text-align: center;
         }
-        /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B
+        /* var(--ds-warm-caption) -> var(--ds-warm-caption-strong) (WCAG 2.2 AA, chart row 38) -> var(--ds-warm-faint)
            (2026-12-08, Iryna): keyword grey unified with the contact
            heading's grey — the footer alpha white resolved solid for
            light grounds. */
-        .av-h .av-g { color: #8E8C8B; }
+        .av-h .av-g { color: var(--ds-warm-faint); }
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.av-section h2.av-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          color: #12110F !important;
-          -webkit-text-fill-color: #12110F !important;
+          color: var(--ds-ink-warm) !important;
+          -webkit-text-fill-color: var(--ds-ink-warm) !important;
         }
         .v2-theme section.av-section h2.av-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.av-section h2.av-h .av-g {
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: var(--ds-warm-faint) !important;
+          -webkit-text-fill-color: var(--ds-warm-faint) !important;
         }
         /* Intro line above the video (Step F, Iryna 2026-12-05): the
            audit sentence moved up so the context lands before watching.
@@ -82,7 +82,7 @@ export default function AutomationDemo() {
           aspect-ratio: 16 / 9;
           /* The recording's own ground, sampled from the file, so the
              frame and the picture read as one surface. */
-          background: #F4F4EF;
+          background: var(--ds-warm-surface-8);
           border: 1px solid rgba(18, 17, 15, 0.10);
           border-radius: 18px;
           overflow: hidden;

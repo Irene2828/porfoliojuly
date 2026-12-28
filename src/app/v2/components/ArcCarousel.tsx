@@ -98,7 +98,7 @@ export default function ArcCarousel() {
     <section className="ac-section" id="selected-work" aria-label="Selected work">
       <style>{`
         .ac-section {
-          background: #ffffff;
+          background: var(--ds-surface);
           overflow: hidden;
           padding-bottom: 0;
           scroll-margin-top: 70px;
@@ -126,7 +126,7 @@ export default function ArcCarousel() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .ac-stage {
           position: relative;
@@ -147,7 +147,7 @@ export default function ArcCarousel() {
           width: 100%;
           aspect-ratio: 16 / 10.5;
           border-radius: 12px;
-          background: #d8d8db;
+          background: var(--ds-chip-line);
           overflow: hidden;
         }
         .ac-card video {
@@ -171,7 +171,7 @@ export default function ArcCarousel() {
           cursor: pointer;
         }
         button.ac-card:focus-visible {
-          outline: 2px solid #f2908f;
+          outline: 2px solid var(--ds-peach);
           outline-offset: 3px;
         }
         .ac-card-chip {
@@ -179,8 +179,8 @@ export default function ArcCarousel() {
           left: 50%;
           bottom: 10px;
           transform: translateX(-50%) translateY(4px);
-          background: #121316;
-          color: #f4f1ec;
+          background: var(--ds-ink);
+          color: var(--ds-warm-surface-strong);
           font-size: 12px;
           font-weight: 500;
           /* +0.02em looser (Iryna, 2026-12-06): every button on the page
@@ -214,14 +214,14 @@ export default function ArcCarousel() {
           font-size: 17px;
           font-weight: 500;
           letter-spacing: -0.01em;
-          color: #12110F;
+          color: var(--ds-ink-warm);
           line-height: 1.35;
         }
         .ac-cap-outcome {
           margin-top: 5px;
           font-size: 15px;
           line-height: 1.45;
-          color: #12110F;
+          color: var(--ds-ink-warm);
         }
         .ac-cap-result {
           /* Air above the result line (Iryna): 3px -> 6px on
@@ -231,7 +231,7 @@ export default function ArcCarousel() {
           margin-top: 12px;
           font-size: 15px;
           line-height: 1.45;
-          color: #6F675C;
+          color: var(--ds-warm-muted);
         }
         @keyframes acDrift {
           from { transform: translateX(0); }

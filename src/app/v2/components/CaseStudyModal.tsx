@@ -80,8 +80,8 @@ export default function CaseStudyModal({
           animation: csmFade 0.24s ease both;
         }
         .csm-panel {
-          background: #121316; color: #f4f1ec;
-          border: 1px solid #2a2c31; border-radius: 20px;
+          background: var(--ds-ink); color: var(--ds-warm-surface-strong);
+          border: 1px solid var(--ds-dark-5); border-radius: 20px;
           width: 100%; max-width: 680px;
           max-height: calc(100dvh - 2.5rem);
           overflow-y: auto; overscroll-behavior: contain;
@@ -100,7 +100,7 @@ export default function CaseStudyModal({
         }
         .csm-head {
           position: sticky; top: 0; z-index: 2;
-          background: #121316;
+          background: var(--ds-ink);
           display: flex; align-items: flex-start; justify-content: space-between;
           gap: 1rem;
           padding: 1.7rem 2.5rem 1.1rem;
@@ -119,20 +119,20 @@ export default function CaseStudyModal({
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
           font-weight: 500 !important;
           letter-spacing: -0.015em !important;
-          color: #f4f1ec !important;
-          -webkit-text-fill-color: #f4f1ec !important;
+          color: var(--ds-warm-surface-strong) !important;
+          -webkit-text-fill-color: var(--ds-warm-surface-strong) !important;
         }
         .csm-close {
           flex: none;
           width: 36px; height: 36px; border-radius: 50%;
-          background: transparent; border: 1px solid #2a2c31;
+          background: transparent; border: 1px solid var(--ds-dark-5);
           color: rgba(244, 241, 236, 0.75);
           font-size: 15px; line-height: 1; cursor: pointer;
           display: flex; align-items: center; justify-content: center;
           font-family: inherit;
         }
-        .csm-close:hover { border-color: #f2908f; color: #f2908f; }
-        .csm-close:focus-visible { outline: 2px solid #f2908f; outline-offset: 2px; }
+        .csm-close:hover { border-color: var(--ds-peach); color: var(--ds-peach); }
+        .csm-close:focus-visible { outline: 2px solid var(--ds-peach); outline-offset: 2px; }
         .csm-body { padding: 0.4rem 2.5rem 2.6rem; }
         .csm-p {
           margin: 0 0 1.15rem;
@@ -140,9 +140,9 @@ export default function CaseStudyModal({
         }
         /* The body-text colour lives on one grouped rule, so the lead
            paragraph and the bullets always share it. */
-        .csm-p, .csm-li { color: #c9c7c2; }
+        .csm-p, .csm-li { color: var(--ds-warm-on-dark); }
         .csm-p:last-child { margin-bottom: 0; }
-        .csm-lead { font-size: 17.5px; color: #c9c7c2; }
+        .csm-lead { font-size: 17.5px; color: var(--ds-warm-on-dark); }
         .csm-builtwith {
           font-size: 13.5px; line-height: 1.6;
           color: rgba(244, 241, 236, 0.55);
@@ -168,7 +168,7 @@ export default function CaseStudyModal({
         .csm-li:last-child { margin-bottom: 0; }
         .csm-li::before {
           content: "•"; position: absolute; left: 3px; top: 0;
-          color: #f2908f; font-weight: 700;
+          color: var(--ds-peach); font-weight: 700;
         }
         @media (max-width: 760px) {
           .csm-overlay { padding: 0.75rem; }

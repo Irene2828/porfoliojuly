@@ -14,8 +14,8 @@ export default function ProofStrip({ proofs = PROOFS }: { proofs?: typeof PROOFS
     <section className="pf-section" aria-label="Results" data-reveal>
       <style>{`
         .pf-section {
-          background: #ffffff;
-          color: #12110F;
+          background: var(--ds-surface);
+          color: var(--ds-ink-warm);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
         }
@@ -42,20 +42,20 @@ export default function ProofStrip({ proofs = PROOFS }: { proofs?: typeof PROOFS
            The old per-item translateX offsets dated from when the
            strip sat below the cards, matching their arc centres. */
         .pf-item + .pf-item {
-          border-left: 1px solid #e7e2da;
+          border-left: 1px solid var(--ds-warm-line);
         }
         .pf-phrase {
           font-size: 22px;
           font-weight: 500;
           letter-spacing: -0.015em;
           line-height: 1.25;
-          color: #12110F;
+          color: var(--ds-ink-warm);
         }
         .pf-label {
           margin-top: 7px;
           font-size: 13.5px;
           line-height: 1.5;
-          color: #6F675C;
+          color: var(--ds-warm-muted);
         }
         @media (max-width: 760px) {
           .pf-grid { grid-template-columns: 1fr; }
@@ -63,7 +63,7 @@ export default function ProofStrip({ proofs = PROOFS }: { proofs?: typeof PROOFS
           .pf-item { padding: 18px 12px; }
           .pf-item + .pf-item {
             border-left: none;
-            border-top: 1px solid #e7e2da;
+            border-top: 1px solid var(--ds-warm-line);
           }
         }
       `}</style>

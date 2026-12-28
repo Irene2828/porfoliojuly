@@ -4,15 +4,15 @@ export default function AboutMe() {
       <style>{`
         .am-section {
           /* Top continues the FAQ ground above it (that section's
-             gradient ends in full #EFE9E2); from there this section
+             gradient ends in full var(--ds-warm-surface)); from there this section
              fades vertically into white, so it ends with white against
              the dark footer (Iryna, 2026-12-05). Ramp updated at her
              word (2026-12-07, later the same evening): start sooner
              and smoother. The blend starts immediately at 0% — no
              flat beige plateau — and travels as a long ease-out:
              most movement early, a gentle tail, pure white reached
-             by 38% of the height and held to the end (0% #EFE9E2,
-             6% #F3EFE9, 12% #F6F3EF, 20% #FAF8F5, 28% #FCFBF9,
+             by 38% of the height and held to the end (0% var(--ds-warm-surface),
+             6% var(--ds-warm-surface-3), 12% var(--ds-warm-surface-4), 20% var(--ds-warm-surface-5), 28% var(--ds-warm-surface-6),
              38% white). This supersedes the same-day 15% profile
              (which read as an abrupt band on tall screens), the 30%
              profile before it and the earlier 55% linear mirror of
@@ -20,11 +20,11 @@ export default function AboutMe() {
              bottom padding zone, is full white. Bottom padding is doubled
              against the original clamp(72px, 8vw, 110px) at her word
              (2026-12-05). Same tokens as Faq. */
-          --am-bg: #EFE9E2;
-          --am-ink: #12110F;
-          --am-muted: #6F675C;
-          --am-gray: #A79E92;
-          background: linear-gradient(180deg, #EFE9E2 0%, #F3EFE9 6%, #F6F3EF 12%, #FAF8F5 20%, #FCFBF9 28%, #FFFFFF 38%, #FFFFFF 100%);
+          --am-bg: var(--ds-warm-surface);
+          --am-ink: var(--ds-ink-warm);
+          --am-muted: var(--ds-warm-muted);
+          --am-gray: var(--ds-warm-caption);
+          background: linear-gradient(180deg, var(--ds-warm-surface) 0%, var(--ds-warm-surface-3) 6%, var(--ds-warm-surface-4) 12%, var(--ds-warm-surface-5) 20%, var(--ds-warm-surface-6) 28%, var(--ds-surface) 38%, var(--ds-surface) 100%);
           color: var(--am-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -44,7 +44,7 @@ export default function AboutMe() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         /* Large expressive headline beside smaller human copy (chart
            row 28): headline left, copy right, one focal point made of
@@ -75,20 +75,20 @@ export default function AboutMe() {
           line-height: 1.08; font-weight: 500;
           color: var(--am-ink);
         }
-        .am-h .am-h-q { color: #8E8C8B; } /* keyword grey unified with the contact heading's grey (2026-12-08) */
+        .am-h .am-h-q { color: var(--ds-warm-faint); } /* keyword grey unified with the contact heading's grey (2026-12-08) */
         /* Win over the global serif/peach section-heading rules in
            index.css, the same way Faq and CaseStudyModal do. */
         .v2-theme section.am-section h2.am-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          color: #12110F !important;
-          -webkit-text-fill-color: #12110F !important;
+          color: var(--ds-ink-warm) !important;
+          -webkit-text-fill-color: var(--ds-ink-warm) !important;
         }
         .v2-theme section.am-section h2.am-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.am-section h2.am-h .am-h-q {
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: var(--ds-warm-faint) !important;
+          -webkit-text-fill-color: var(--ds-warm-faint) !important;
         }
         /* Weight 500, restated at the higher specificity of
            index.css's blanket ".v2-theme section:not(#home) h2"

@@ -41,20 +41,20 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
     <section className="fq-section" aria-label="Frequently asked questions" data-reveal>
       <style>{`
         .fq-section {
-          --fq-bg: #EFE9E2;
-          --fq-panel: #FFFFFF;
-          --fq-ink: #12110F;
-          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B (2026-12-08, Iryna): keyword grey unified with the
+          --fq-bg: var(--ds-warm-surface);
+          --fq-panel: var(--ds-surface);
+          --fq-ink: var(--ds-ink-warm);
+          /* var(--ds-warm-caption) -> var(--ds-warm-caption-strong) (WCAG 2.2 AA, chart row 38) -> var(--ds-warm-faint) (2026-12-08, Iryna): keyword grey unified with the
              contact heading's grey — the footer alpha white resolved
              solid for light grounds. */
-          --fq-gray: #8E8C8B;
-          --fq-muted: #6F675C;
-          --fq-line: #E3DBCF;
-          --fq-line-soft: #EDE7DD;
+          --fq-gray: var(--ds-warm-faint);
+          --fq-muted: var(--ds-warm-muted);
+          --fq-line: var(--ds-warm-line-3);
+          --fq-line-soft: var(--ds-warm-surface-2);
           /* The white from How I work above reaches into this section and
              only becomes full beige in its second half (Iryna, 2026-12-01:
              white goes much lower, till the second half of FAQ). */
-          background: linear-gradient(to bottom, #FFFFFF 0%, var(--fq-bg) 55%);
+          background: linear-gradient(to bottom, var(--ds-surface) 0%, var(--fq-bg) 55%);
           color: var(--fq-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -70,7 +70,7 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .fq-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -90,15 +90,15 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.fq-section h2.fq-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          color: #12110F !important;
-          -webkit-text-fill-color: #12110F !important;
+          color: var(--ds-ink-warm) !important;
+          -webkit-text-fill-color: var(--ds-ink-warm) !important;
         }
         .v2-theme section.fq-section h2.fq-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.fq-section h2.fq-h .fq-g {
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: var(--ds-warm-faint) !important;
+          -webkit-text-fill-color: var(--ds-warm-faint) !important;
         }
         .fq-side {
           flex: none; padding-bottom: 8px;
@@ -115,7 +115,7 @@ export default function Faq({ faqs = FAQS, hideFootLink = false, eyebrow = 'FAQ'
           background: repeating-linear-gradient(-45deg, transparent 0 9px, rgba(18,17,15,0.055) 9px 10px);
         }
         .fq-list { border-top: 1px solid var(--fq-line); border-bottom: 1px solid var(--fq-line); }
-        .fq-item { border-bottom: 1px solid var(--fq-line-soft); background: #FFFFFF; }
+        .fq-item { border-bottom: 1px solid var(--fq-line-soft); background: var(--ds-surface); }
         .fq-item:last-child { border-bottom: none; }
         .fq-q {
           width: 100%;

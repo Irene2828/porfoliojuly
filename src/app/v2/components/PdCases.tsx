@@ -209,7 +209,7 @@ export default function PdCases() {
     <section className="ac-section pd-cases" id="selected-work" aria-label="Case studies">
       <style>{`
         .ac-section {
-          background: #ffffff;
+          background: var(--ds-surface);
           overflow: hidden;
           scroll-margin-top: 70px;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
@@ -222,7 +222,7 @@ export default function PdCases() {
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .pd-row-one {
           display: grid;
@@ -248,7 +248,7 @@ export default function PdCases() {
           width: 100%;
           aspect-ratio: 16 / 10.5;
           border-radius: 12px;
-          background: #d8d8db;
+          background: var(--ds-chip-line);
           overflow: hidden;
           cursor: pointer;
         }
@@ -260,8 +260,8 @@ export default function PdCases() {
           width: min(340px, 23.6vw); margin: 16px 0 0; text-align: center;
         }
         .pd-case-large .ac-cap { width: min(431px, 24.5vw); }
-        .ac-cap-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: #6F675C; line-height: 1.35; }
-        .ac-cap-result { margin-top: 10px; font-size: 15px; line-height: 1.45; color: #6F675C; }
+        .ac-cap-name { font-size: 17px; font-weight: 500; letter-spacing: -0.01em; color: var(--ds-warm-muted); line-height: 1.35; }
+        .ac-cap-result { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--ds-warm-muted); }
         .pd-result-card {
           position: relative; left: 50%; transform: translateX(-50%);
           width: min(340px, 23.6vw); margin: 0 0 18px; text-align: center;
@@ -269,15 +269,15 @@ export default function PdCases() {
         .pd-case-large .pd-result-card { width: min(508px, 86vw); }
         .pd-result-phrase {
           min-height: 2.5em; font-size: 20px; font-weight: 500;
-          letter-spacing: -0.015em; line-height: 1.25; color: #12110F;
+          letter-spacing: -0.015em; line-height: 1.25; color: var(--ds-ink-warm);
         }
         .pd-case-link {
           display: inline-flex; align-items: center; gap: 8px;
           margin-top: 14px; padding: 4px 2px; min-height: 24px;
           font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em;
-          line-height: 1.3; color: #8E8C8B; text-decoration: none;
+          line-height: 1.3; color: var(--ds-warm-faint); text-decoration: none;
         }
-        .pd-case-link:focus-visible { outline: 2px solid #8E8C8B; outline-offset: 3px; }
+        .pd-case-link:focus-visible { outline: 2px solid var(--ds-warm-faint); outline-offset: 3px; }
         @media (min-width: 761px) {
           .pd-rows { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); }
           .pd-track {

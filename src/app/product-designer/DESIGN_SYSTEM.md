@@ -1,4 +1,4 @@
-# Product Designer — Design System (locked v1.2, 2026-12-28)
+# Product Designer — Design System (locked v1.2; site-wide v2.0, 2026-12-28)
 
 Iryna locked this page as the design system for the site: "visually I like
 our homepage a lot now". v1 locked the live values with no pixel change;
@@ -11,11 +11,12 @@ diff: only the five decisions moved. Future product-designer work happens
   block at the top of the `<style>` in `src/app/product-designer/page.tsx`
   (marker `pd-design-system-v12-1228`). This file is the spec; the code
   block is the source of truth for values.
-- Scope: `/product-designer` only. The page is built from shared homepage
-  components (`HeroV2`, `HowIWork`, `Faq`, `Testimonial`, `ClosingFooter`,
-  `Header`, …) plus this scoped `.pd-page` override layer. **Never edit a
-  shared component for a product-designer-only change** — it moves the
-  homepage. Pd divergence goes in the scoped layer, using tokens.
+- Scope: this page's layer. Since v2.0 the values live site-wide in
+  `src/app/design-tokens.css` (spec: `src/app/DESIGN_SYSTEM.md`); every
+  `--pd-*` colour below aliases a `--ds-*` token, and shared homepage
+  components read the same tokens. **Never edit a shared component for a
+  product-designer-only change** — it moves the homepage. Pd divergence
+  goes in the scoped layer, using tokens.
 - A value that is not a token either becomes a named token first (with
   Iryna's word) or it does not ship. Optical one-offs (baseline shifts,
   counter-scales, reveal compensation) stay literal **with a comment

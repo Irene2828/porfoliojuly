@@ -16,14 +16,14 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
     <section className="hw-section" id="how-it-works" aria-label="How I work" data-reveal>
       <style>{`
         .hw-section {
-          --hw-ink: #12110F;
-          /* #A79E92 -> #8D8172 (WCAG 2.2 AA, chart row 38) -> #8E8C8B (2026-12-08, Iryna): keyword grey unified with the
+          --hw-ink: var(--ds-ink-warm);
+          /* var(--ds-warm-caption) -> var(--ds-warm-caption-strong) (WCAG 2.2 AA, chart row 38) -> var(--ds-warm-faint) (2026-12-08, Iryna): keyword grey unified with the
              contact heading's grey — the footer alpha white resolved
              solid for light grounds. */
-          --hw-gray: #8E8C8B;
+          --hw-gray: var(--ds-warm-faint);
           /* Solid white; the blend into beige happens inside the FAQ
              section below (white reaches into its second half). */
-          background: #FFFFFF;
+          background: var(--ds-surface);
           color: var(--hw-ink);
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif;
           -webkit-font-smoothing: antialiased;
@@ -46,7 +46,7 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
           border: 1px solid rgba(18, 17, 15, 0.20); border-radius: 999px;
           background: transparent;
           font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
-          text-transform: uppercase; line-height: 1.2; color: #55504A;
+          text-transform: uppercase; line-height: 1.2; color: var(--ds-warm-body);
         }
         .hw-wrap { max-width: 1584px; margin: 0 auto; padding: 0 clamp(20px, 3.5vw, 52px); }
         @media (max-width: 1699px) {
@@ -64,15 +64,15 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
         /* Win over the global peach section-heading rules in index.css */
         .v2-theme section.hw-section h2.hw-h {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
-          color: #12110F !important;
-          -webkit-text-fill-color: #12110F !important;
+          color: var(--ds-ink-warm) !important;
+          -webkit-text-fill-color: var(--ds-ink-warm) !important;
         }
         .v2-theme section.hw-section h2.hw-h * {
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
         }
         .v2-theme section.hw-section h2.hw-h .hw-g {
-          color: #8E8C8B !important;
-          -webkit-text-fill-color: #8E8C8B !important;
+          color: var(--ds-warm-faint) !important;
+          -webkit-text-fill-color: var(--ds-warm-faint) !important;
         }
         .hw-intro { margin-top: clamp(26px, 3vw, 38px); max-width: 780px; }
         .hw-intro-lead {
@@ -87,7 +87,7 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
           margin-top: 18px;
           font-size: 17px;
           line-height: 1.6;
-          color: #6F675C;
+          color: var(--ds-warm-muted);
           max-width: 700px;
         }
         .hw-steps {
@@ -96,17 +96,17 @@ export default function HowIWork({ steps = STEPS, intro = 'You bring the problem
           grid-template-columns: repeat(4, 1fr);
           gap: clamp(24px, 3vw, 44px);
         }
-        .hw-step { border-top: 1px solid #DCD2C2; padding-top: 20px; }
+        .hw-step { border-top: 1px solid var(--ds-warm-line-2); padding-top: 20px; }
         .hw-num {
           font-size: 13px;
           font-weight: 600;
           letter-spacing: 0.18em;
           /* Step numbers are small text: they take the section's passing
-             muted tone (#6F675C, 5.57:1) instead of the heading gray
+             muted tone (var(--ds-warm-muted), 5.57:1) instead of the heading gray
              (WCAG 2.2 AA, chart row 38). */
-          color: #6F675C;
+          color: var(--ds-warm-muted);
         }
-        .hw-text .hw-grey { color: #6F675C; }
+        .hw-text .hw-grey { color: var(--ds-warm-muted); }
         .hw-text {
           margin-top: 12px;
           font-size: 17.5px;

@@ -2,11 +2,11 @@
 html body .v2-theme.portfolio-home #expertise .services-heading-title,
 html body .v2-theme.portfolio-home #cases .cases-header-block h2,
 html body .v2-theme.portfolio-home #cases .cases-header-block h2 span {
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
+  color: var(--ds-black) !important;
+  -webkit-text-fill-color: var(--ds-black) !important;
 }
 html body .v2-theme.portfolio-home #expertise .services-col-left a[href="#packages"],
 html body .v2-theme.portfolio-home #expertise .services-col-left a[href="#packages"] span {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+  color: var(--ds-surface) !important;
+  -webkit-text-fill-color: var(--ds-surface) !important;
 }

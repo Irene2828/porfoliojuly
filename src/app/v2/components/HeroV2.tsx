@@ -73,13 +73,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
   const heroVisualAlt = isTools ? 'Terry Fox Foundation poster generator' : 'Iryna Sheremeta';
     
   return (
-    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isProductDesigner ? 'section hero-section hero-websites hero-freelance hero-pd' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={isProductDesigner ? { backgroundColor: '#ffffff', background: '#ffffff' } : { backgroundColor: '#121316', background: '#121316' }}>
+    <section className={isHire ? 'section hero-section hero-hire' : isWebsites ? 'section hero-section hero-websites' : isTools ? 'section hero-section hero-tools' : isProductDesigner ? 'section hero-section hero-websites hero-freelance hero-pd' : isFreelance ? 'section hero-section hero-websites hero-freelance' : 'section hero-section'} id="home" style={isProductDesigner ? { backgroundColor: 'var(--ds-surface)', background: 'var(--ds-surface)' } : { backgroundColor: 'var(--ds-ink)', background: 'var(--ds-ink)' }}>
       {/* Off-black matte theme rules */}
       <style>{`
         .hero-section,
         .v2-theme .hero-section {
-          background: #121316 !important;
-          background-color: #121316 !important;
+          background: var(--ds-ink) !important;
+          background-color: var(--ds-ink) !important;
         }
         .hero-bg-split {
           display: none !important;
@@ -93,13 +93,13 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         .hero-websites .hero-text .hero-statement .headline-desktop-accent,
         .hero-websites .hero-text .hero-statement .headline-mobile-accent {
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
         }
         .hero-websites .hero-text .hero-statement .headline-desktop-serif,
         .hero-websites .hero-text .hero-statement .headline-mobile-serif {
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           font-style: normal !important;
         }
         .hero-websites .hero-text .hero-statement .headline-websites-yours {
@@ -110,8 +110,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-style: italic !important;
         }
         .hero-websites .hero-text .hero-statement .headline-websites-pink {
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
         }
         .hero-websites .hero-statement .headline-supporting {
           font-size: 100% !important;
@@ -174,8 +174,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         .hero-websites .hero-text .hero-statement .headline-line:first-child .headline-desktop-serif-normal,
         .hero-websites .hero-text .hero-statement .headline-line:first-child .headline-mobile-serif-normal {
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           font-style: normal !important;
         }
         .hero-websites .hero-statement .headline-line:first-child .headline-desktop-serif-normal,
@@ -188,7 +188,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           border-radius: 10px !important;
           object-fit: contain !important;
           object-position: center !important;
-          background: #ffffff !important;
+          background: var(--ds-surface) !important;
         }
         .hero-tools .hero-image-container {
           background: transparent !important;
@@ -298,8 +298,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         .headline-mobile-light {
           font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
           font-weight: 400 !important;
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           letter-spacing: -0.018em !important;
         }
         .headline-desktop-accent,
@@ -309,8 +309,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           background: none !important;
           -webkit-background-clip: border-box !important;
           background-clip: border-box !important;
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
           display: inline-block !important;
           letter-spacing: 0.015em !important;
         }
@@ -319,8 +319,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: italic !important;
           font-weight: 500 !important;
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           letter-spacing: -0.01em !important;
         }
         .headline-desktop-serif-accent,
@@ -328,8 +328,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: italic !important;
           font-weight: 400 !important;
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
           letter-spacing: -0.01em !important;
         }
         .headline-desktop-serif-normal,
@@ -337,8 +337,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           letter-spacing: -0.01em !important;
         }
         .v2-theme .hero-statement,
@@ -350,8 +350,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         .headline-mockup-bold {
           font-weight: 500 !important;
           letter-spacing: 0.025em !important;
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
         }
         .v2-theme .headline-mockup-light,
         .headline-mockup-light {
@@ -411,7 +411,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           transition: text-decoration-color 0.22s ease;
         }
         .hero-offer-item:hover {
-          text-decoration-color: #fed5b8 !important;
+          text-decoration-color: var(--ds-cta-cream-2) !important;
         }
         .hero-body-desktop {
           display: block;
@@ -608,7 +608,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary-outline.btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary,
           .v2-theme .hero-ctas-outside .btn-primary-outline {
-            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
+            background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%) !important;
             height: 3.25rem !important; /* -10% from 3.612rem */
             width: auto !important;
             padding: 0 1.88rem !important; /* -10% from 2.088rem */
@@ -616,7 +616,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             justify-content: center !important;
             white-space: nowrap !important;
             border-radius: 44px !important;
-            border: 1px solid #ffffff !important;
+            border: 1px solid var(--ds-surface) !important;
             box-shadow: none !important;
             transform: none;
             box-sizing: border-box !important;
@@ -690,10 +690,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: 0.08em !important;
             height: 3.01rem !important;
             padding: 0 1.74rem !important;
-            background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
-            border: 1px solid #ffffff !important;
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+            background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%) !important;
+            border: 1px solid var(--ds-surface) !important;
+            color: var(--ds-black) !important;
+            -webkit-text-fill-color: var(--ds-black) !important;
             border-radius: 40px !important;
             box-shadow: none !important;
             transform: none !important;
@@ -712,10 +712,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .btn-primary:hover,
           .v2-theme .hero-ctas-outside .btn-primary-outline:hover,
           .hero-ctas-outside .btn-primary-outline:hover {
-            background: linear-gradient(315deg, #ddc19e 0%, #f49c9b 100%) !important;
-            border-color: #ffffff !important;
-            color: #000000 !important;
-            -webkit-text-fill-color: #000000 !important;
+            background: linear-gradient(315deg, var(--ds-gold-mid) 0%, var(--ds-cta-peach-2) 100%) !important;
+            border-color: var(--ds-surface) !important;
+            color: var(--ds-black) !important;
+            -webkit-text-fill-color: var(--ds-black) !important;
             border-radius: 40px !important;
             transform: translateY(-2px) !important;
             box-shadow: 0 8px 24px rgba(242, 144, 143, 0.28) !important;
@@ -724,7 +724,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .v2-theme .hero-ctas-outside .face-cta:hover svg,
           .v2-theme .hero-ctas-outside .btn-primary-outline.btn-primary:hover svg,
           .v2-theme .hero-ctas-outside .btn-primary-outline:hover svg {
-            stroke: #000000 !important;
+            stroke: var(--ds-black) !important;
           }
         }
         /* CTA row alignment: at min-width 1200px the primary button is counter-scaled (1.13636) about its right edge, so its visual left edge sits about 40px left of the row and the headline. Shift the row right by the same amount so the button's left edge lines up with the headline. */ @media (min-width: 1200px) { .v2-theme .hero-ctas-outside, .hero-ctas-outside { margin-left: 45px !important; } } /* Desktop size matching: .hero-container has transform: scale(0.88) at min-width: 1200px.
@@ -935,7 +935,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (min-width: 901px) {
           .v2-theme .hero-image-container,
           .hero-image-container {
-            box-shadow: -8px -8px 0px 0px #1e2026 !important;
+            box-shadow: -8px -8px 0px 0px var(--ds-dark-7) !important;
           }
           .v2-theme .hero-image-wrapper,
           .hero-image-wrapper {
@@ -1280,8 +1280,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             background: none !important;
             -webkit-background-clip: border-box !important;
             background-clip: border-box !important;
-            color: #f2908f !important;
-            -webkit-text-fill-color: #f2908f !important;
+            color: var(--ds-peach) !important;
+            -webkit-text-fill-color: var(--ds-peach) !important;
           }
 
           /* Apply Two-Beat Body Copy Glide */
@@ -1395,12 +1395,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-websites-pink {
             font-weight: 400 !important;
             letter-spacing: 0.010em !important; /* +0.005em letter-spacing trial 22.11.2026 (was 0.005em) */
-            color: #ffffff !important; /* swap 22.11.2026: designed/built white on mobile */
-            -webkit-text-fill-color: #ffffff !important;
+            color: var(--ds-surface) !important; /* swap 22.11.2026: designed/built white on mobile */
+            -webkit-text-fill-color: var(--ds-surface) !important;
           }
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-line > .headline-mobile-white.headline-websites-yours {
-            color: #f2908f !important; /* swap 22.11.2026: yours peach italic on mobile */
-            -webkit-text-fill-color: #f2908f !important;
+            color: var(--ds-peach) !important; /* swap 22.11.2026: yours peach italic on mobile */
+            -webkit-text-fill-color: var(--ds-peach) !important;
             font-style: italic !important;
           }
           .hero-websites .hero-text .hero-statement .headline-mobile .headline-line > .headline-mobile-white {
@@ -1410,8 +1410,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
             letter-spacing: -0.015em !important; /* +0.005em letter-spacing trial 22.11.2026 (was -0.020em) */
             font-style: normal !important;
             font-synthesis: none !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: var(--ds-surface) !important;
+            -webkit-text-fill-color: var(--ds-surface) !important;
             text-shadow: none !important;
           }
         }
@@ -1571,7 +1571,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           padding: 0.8rem 0.95rem;
           border: 1px solid rgba(255, 255, 255, 0.24);
           border-radius: 12px;
-          background: #121316;
+          background: var(--ds-ink);
           box-sizing: border-box;
           color: rgba(255, 255, 255, 0.9);
           text-align: left;
@@ -1596,7 +1596,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           bottom: -0.45rem;
           width: 0.8rem;
           height: 0.8rem;
-          background: #121316;
+          background: var(--ds-ink);
           border-right: 1px solid rgba(255, 255, 255, 0.24);
           border-bottom: 1px solid rgba(255, 255, 255, 0.24);
           transform: rotate(45deg);
@@ -2155,8 +2155,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
           .v2-theme .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-bold,
           .hero-websites .hero-frame-paragraph .hero-body-desktop .hero-body-bold {
-            color: #dfe6ee !important;
-            -webkit-text-fill-color: #dfe6ee !important;
+            color: var(--ds-mist) !important;
+            -webkit-text-fill-color: var(--ds-mist) !important;
           }
           .v2-theme .hero-websites .headline-desktop .headline-line,
           .hero-websites .headline-desktop .headline-line {
@@ -2252,8 +2252,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (max-width: 900px) {
           .v2-theme .hero-websites .headline-mobile .headline-line:nth-child(2) > *,
           .hero-websites .headline-mobile .headline-line:nth-child(2) > * {
-            color: #f2908f !important;
-            -webkit-text-fill-color: #f2908f !important;
+            color: var(--ds-peach) !important;
+            -webkit-text-fill-color: var(--ds-peach) !important;
           }
         }
         @media (max-width: 600px) {
@@ -2523,8 +2523,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         @media (max-width: 1200px) {
           /* Match the desktop white treatment on mobile and tablet. */
           html body #home.hero-section.hero-websites .headline-websites-yours {
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
+            color: var(--ds-surface) !important;
+            -webkit-text-fill-color: var(--ds-surface) !important;
           }
         }
         @media (max-width: 900px) {
@@ -2552,7 +2552,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           right: 1%;
           bottom: -0.12em;
           height: 0.08em;
-          border-top: 2px solid #f2908f;
+          border-top: 2px solid var(--ds-peach);
           border-radius: 50%;
           opacity: 0.9;
           transform: rotate(-3deg);
@@ -2599,8 +2599,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           margin-inline: 0.02em !important;
         }
         html body #home.hero-section.hero-websites.hero-freelance .headline-websites-yours {
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
           font-style: italic !important;
         }
         .hero-freelance .hero-primary-cta-stack {
@@ -2831,8 +2831,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         html body #home.hero-section.hero-websites.hero-freelance .headline-desktop .headline-websites-yours,
         html body #home.hero-section.hero-websites.hero-freelance .headline-mobile .headline-websites-yours {
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           font-style: italic !important;
         }
         html body #home.hero-section.hero-websites.hero-freelance .headline-websites-yours::after {
@@ -2842,7 +2842,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           right: 1% !important;
           bottom: -0.12em !important;
           height: 0.08em !important;
-          border-top: 2px solid #f2908f !important;
+          border-top: 2px solid var(--ds-peach) !important;
           border-radius: 50% !important;
           opacity: 0.9 !important;
           transform: rotate(-3deg) !important;
@@ -3009,8 +3009,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            (Iryna, 2026-12-01). ID-scoped to outrank the white-forcing
            headline rules on desktop and mobile. */
         html body #home#home.hero-freelance .headline-websites-pink {
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
         }
         /* Freelance headline: ONE font for every word (Iryna, 2026-12-01).
            The headline mixed Source Serif 4 and Cormorant Garamond spans;
@@ -3315,28 +3315,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            untouched so the >=1200px counter-scale keeps working. */
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #d6b792 0%, #f2908f 100%) !important;
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          background: linear-gradient(315deg, var(--ds-gold) 0%, var(--ds-peach) 100%) !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
           border: 1px solid rgba(0, 0, 0, 0.06) !important;
           border-radius: 999px !important;
           box-shadow: none !important;
         }
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary span,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta span {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
         }
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary svg,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta svg {
-          stroke: #121316 !important;
+          stroke: var(--ds-ink) !important;
         }
         html body #home#home.hero-freelance .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%) !important;
+          background: linear-gradient(315deg, var(--ds-gold-light) 0%, var(--ds-cta-peach-1) 100%) !important;
           border-color: rgba(0, 0, 0, 0.06) !important;
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
           box-shadow: none !important;
         }
         /* One hover for the whole gradient-primary family (Iryna,
@@ -3368,7 +3368,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-hire .hero-ctas-outside .face-cta:hover,
         html body #home#home.hero-tools .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-tools .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #e0c19d 0%, #f59d9c 100%) !important;
+          background: linear-gradient(315deg, var(--ds-gold-light) 0%, var(--ds-cta-peach-1) 100%) !important;
           box-shadow: none !important;
           transform: none !important;
         }
@@ -3667,22 +3667,22 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            glide measures offsetLeft/offsetTop at runtime, so it
            travels between these new anchors automatically. */
         html body #home#home.hero-freelance .hero-wm-strategy {
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
           font-size: 46.29825px !important;
           top: calc(100% - 0.46px) !important;
           left: -85.45% !important;
         }
         html body #home#home.hero-freelance .hero-wm-design {
-          color: #d6b792 !important;
-          -webkit-text-fill-color: #d6b792 !important;
+          color: var(--ds-gold) !important;
+          -webkit-text-fill-color: var(--ds-gold) !important;
           font-size: 40px !important;
           top: calc(100% + 102.6px) !important;
           left: 50.51% !important;
         }
         html body #home#home.hero-freelance .hero-wm-build {
-          color: #f2908f !important;
-          -webkit-text-fill-color: #f2908f !important;
+          color: var(--ds-peach) !important;
+          -webkit-text-fill-color: var(--ds-peach) !important;
           font-size: 30px !important;
           top: calc(100% + 188.6px) !important;
           left: -48.1% !important;
@@ -4061,12 +4061,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         .hero-freelance .hero-statement .headline-mobile-serif,
         .hero-freelance .hero-statement .headline-mobile-serif-normal {
           -webkit-text-stroke-width: 0.5px !important;
-          -webkit-text-stroke-color: #ffffff !important;
+          -webkit-text-stroke-color: var(--ds-surface) !important;
           paint-order: stroke fill;
         }
         .hero-freelance .hero-statement .headline-websites-pink {
           -webkit-text-stroke-width: 0.5px !important;
-          -webkit-text-stroke-color: #f2908f !important;
+          -webkit-text-stroke-color: var(--ds-peach) !important;
           paint-order: stroke fill;
         }
         .hero-freelance .hero-statement .headline-freelance-punctuation,
@@ -4364,8 +4364,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-style: normal !important;
           font-weight: 400 !important;
           line-height: 1 !important;
-          color: #ffffff !important;
-          -webkit-text-fill-color: #ffffff !important;
+          color: var(--ds-surface) !important;
+          -webkit-text-fill-color: var(--ds-surface) !important;
           -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
         }
@@ -4419,10 +4419,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-size: inherit !important;
           /* Fix #8 addition (Iryna, 2026-12-09 13:58): the peach
              line is gone — the whole PD headline takes one ink,
-             #161617, the same as lines 1 and 3. The class name is
-             historical (it carried #f2908f until this change). */
-          color: #161617 !important;
-          -webkit-text-fill-color: #161617 !important;
+             var(--ds-ink-raised), the same as lines 1 and 3. The class name is
+             historical (it carried var(--ds-peach) until this change). */
+          color: var(--ds-ink-raised) !important;
+          -webkit-text-fill-color: var(--ds-ink-raised) !important;
           -webkit-text-stroke-width: 0px !important;
           paint-order: stroke fill;
         }
@@ -4458,12 +4458,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       <style>{`
         html body #home#home.hero-freelance.hero-pd {
           position: relative !important;
-          /* The base hero rule paints every hero #121316 with
+          /* The base hero rule paints every hero var(--ds-ink) with
              !important, which also beats the section's inline style
              — so the white ground is declared here, at higher
              specificity, the same way. */
-          background: #ffffff !important;
-          background-color: #ffffff !important;
+          background: var(--ds-surface) !important;
+          background-color: var(--ds-surface) !important;
         }
         /* The scene: right 57% of the hero, full height, behind the
            copy. The image itself is a quiet office photo; the two
@@ -4518,7 +4518,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           /* Iryna 2026-12-20: the wide melt read as fog reaching the
              centre. Narrower and gentler: done by 32% of the media. */
           background: linear-gradient(to right,
-            #ffffff 0%,
+            var(--ds-surface) 0%,
             rgba(255, 255, 255, 0.82) 4%,
             rgba(255, 255, 255, 0.48) 9%,
             rgba(255, 255, 255, 0.20) 15%,
@@ -4541,12 +4541,12 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            she wants more sunshine in the colour and a subtler
            border. Rest is rebuilt from the SUNLIT petal band of
            the same hero frames (the bright warm range above the
-           petal median): base #fc8f6d (median of the brightest
+           petal median): base var(--ds-cta-peach-4) (median of the brightest
            quartile of petal pixels) dissolving at the same
-           315deg angle into warm near-white #fff6ec; hover
-           shifts lighter in the same relation (#fdaa8d to
-           #ffffff). The 1px border is now a soft tint of the
-           same family, LIGHTER than the base (#f6c3ab), so it
+           315deg angle into warm near-white var(--ds-cta-cream); hover
+           shifts lighter in the same relation (var(--ds-cta-peach-3) to
+           var(--ds-surface)). The 1px border is now a soft tint of the
+           same family, LIGHTER than the base (var(--ds-cta-cream-3)), so it
            reads as a gentle edge, not an outline. The shared
            beige-to-peach rules above are untouched, so every
            other page keeps the site gradient. Size, shape and
@@ -4560,7 +4560,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            block right below — and the outer size is unchanged. */
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta {
-          background: linear-gradient(315deg, #fc8f6d 0%, #fff6ec 100%) !important;
+          background: linear-gradient(315deg, var(--ds-cta-peach-4) 0%, var(--ds-cta-cream) 100%) !important;
           border: none !important;
           border-width: 0 !important;
           padding: 0 calc(1.88rem + 1px) !important;
@@ -4573,7 +4573,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         }
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary:hover,
         html body #home#home.hero-freelance.hero-pd .hero-ctas-outside .face-cta:hover {
-          background: linear-gradient(315deg, #fdaa8d 0%, #ffffff 100%) !important;
+          background: linear-gradient(315deg, var(--ds-cta-peach-3) 0%, var(--ds-surface) 100%) !important;
         }
         html body #home#home.hero-freelance.hero-pd .hero-container {
           z-index: 2 !important;
@@ -4583,28 +4583,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           display: none !important;
         }
         /* Ink on white. Fix #20 (Iryna, 2026-12-09 20:05): the
-           headline's black is the #161617 ink at 80% opacity —
+           headline's black is the var(--ds-ink-raised) ink at 80% opacity —
            rgba(22,22,23,0.8), which computes to rgb(69,69,69)
            on the white hero ground. It covers "Intent-driven"
            and the tail "for AI-native teams"; "design engineer"
-           takes the #8E8C8B grey at the colour rule below. */
+           takes the var(--ds-warm-faint) grey at the colour rule below. */
         html body #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl {
-          color: #121316 !important; font-weight: 400 !important;
-          -webkit-text-fill-color: #121316 !important; font-weight: 400 !important;
-          -webkit-text-stroke-color: #121316 !important; font-weight: 400 !important;
+          color: var(--ds-ink) !important; font-weight: 400 !important;
+          -webkit-text-fill-color: var(--ds-ink) !important; font-weight: 400 !important;
+          -webkit-text-stroke-color: var(--ds-ink) !important; font-weight: 400 !important;
         }
         /* Fix #11 addition (Iryna, 2026-12-09 15:13): colour
            accents in the PD headline, size frozen at the fix #10
            values — line 2 ("product designer") is wholly brand
-           peach #f2908f, and in line 3 only "AI builder" is peach
-           while "and" keeps the #161617 ink, as do lines 1 and 4.
+           peach var(--ds-peach), and in line 3 only "AI builder" is peach
+           while "and" keeps the var(--ds-ink-raised) ink, as do lines 1 and 4.
            Peach spans take the own-colour 0.5px stroke treatment
            the headline spans use elsewhere. The compound selector
            outranks the ink rule above; size, weight and spacing
            do not move. */
         /* Fix #12 (Iryna, 2026-12-09 15:31): "AI builder" rendered
            PALER than "product designer" although both spans probed
-           #f2908f — the nested span is not a .pd-hl, so the .pd-hl
+           var(--ds-peach) — the nested span is not a .pd-hl, so the .pd-hl
            typography pin never reached it and the generic headline
            descendant rules (.headline-desktop/.headline-mobile *)
            set it in Cormorant Garamond at weight 300/350 instead of
@@ -4627,25 +4627,25 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* Fix #15 (Iryna, 2026-12-09 17:28): the peach is gone
            from the PD headline — the key words ("product designer"
            on line 2, "AI builder" on line 3) now take the quiet
-           silver-grey #8E8C8B, the same grey the contact section
-           uses, while every other span keeps the #161617 ink.
+           silver-grey var(--ds-warm-faint), the same grey the contact section
+           uses, while every other span keeps the var(--ds-ink-raised) ink.
            Treatment is unchanged: Newsreader 400, stroke-width 0,
            the fix #14 sizes, tracking and pitch. The class name
            stays historical. */
         /* Fix #16 (Iryna, 2026-12-09 18:48): the grey moves to
            the tail of the headline — "Product design engineer"
-           is now all #161617 ink and "for AI-native teams"
-           takes this #8E8C8B grey; the markup moves the
+           is now all var(--ds-ink-raised) ink and "for AI-native teams"
+           takes this var(--ds-warm-faint) grey; the markup moves the
            .pd-hl-peach span onto the tail phrase. Treatment
            unchanged. */
         /* Fix #17 (Iryna, 2026-12-09 19:12): the wording
            changes again - "Intent-driven design engineer for
            AI-native teams"; the colour split is unchanged
-           ("Intent-driven design engineer" in the #161617 ink,
+           ("Intent-driven design engineer" in the var(--ds-ink-raised) ink,
            the tail in this grey). */
         /* Fix #20 (Iryna, 2026-12-09 20:05): the grey moves
            back onto the key words — "design engineer" takes
-           this #8E8C8B (the markup moves the .pd-hl-peach span
+           this var(--ds-warm-faint) (the markup moves the .pd-hl-peach span
            back onto it) and the tail returns to the headline
            ink, now rgba(22,22,23,0.8). The fix #19 hibiscus
            underline under "design engineer" is removed
@@ -4655,10 +4655,10 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
           font-style: normal !important;
           font-weight: 400 !important;
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
           -webkit-text-stroke-width: 0px !important;
-          -webkit-text-stroke-color: #121316 !important;
+          -webkit-text-stroke-color: var(--ds-ink) !important;
           paint-order: stroke fill;
         }
         /* Subline: the testimonial BODY's treatment, mirrored
@@ -4670,7 +4670,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            body's computed values with NO scaling and NO offset.
            Measured on this page (.tm-body, probed 2026-12-09):
            Plus Jakarta Sans via var(--font-body), weight 400,
-           ink #4a4a4f, line-height 1.65, size 17px above 640px
+           ink var(--ds-body-grey), line-height 1.65, size 17px above 640px
            and 16px at ≤640px (the ≤820 and ≤640 blocks below),
            letter-spacing -0.176px — the body's tracking is an
            inherited computed px value (index.css body -0.011em
@@ -4686,8 +4686,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-light,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-lead,
         html body #home#home.hero-section.hero-websites.hero-freelance.hero-pd .hero-frame-paragraph .hero-body-bold {
-          color: #4a4a4f !important;
-          -webkit-text-fill-color: #4a4a4f !important;
+          color: var(--ds-body-grey) !important;
+          -webkit-text-fill-color: var(--ds-body-grey) !important;
           font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
           font-weight: 400 !important;
           font-size: 17px !important;
@@ -4697,8 +4697,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         /* Secondary CTA ("See how I work") reads dark on white. */
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked,
         html body #home#home.hero-freelance.hero-pd .btn-secondary-stacked .hero-cta-arrow {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
         }
         /* Secondary CTA type (Iryna, 2026-12-09 12:36): the "See
            how I work" text takes the SAME font-size as the primary
@@ -4766,8 +4766,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
            read as one white surface. Scoped to .pd-page; the shared
            Header component is untouched. */
         .pd-page .premium-header {
-          background: #ffffff !important;
-          background-color: #ffffff !important;
+          background: var(--ds-surface) !important;
+          background-color: var(--ds-surface) !important;
           border-bottom: 1px solid rgba(18, 19, 22, 0.12) !important;
           box-shadow: none !important;
           backdrop-filter: none !important;
@@ -4782,27 +4782,27 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
         }
         .pd-page .header-spacer-desktop a span:first-child {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
         }
         .pd-page .header-spacer-desktop a span:last-child {
           color: rgba(18, 19, 22, 0.55) !important;
           -webkit-text-fill-color: rgba(18, 19, 22, 0.55) !important;
         }
         .pd-page .header-nav-desktop .nav-link {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
         }
         .pd-page .premium-header .mobile-brand-name {
-          color: #121316 !important;
-          -webkit-text-fill-color: #121316 !important;
+          color: var(--ds-ink) !important;
+          -webkit-text-fill-color: var(--ds-ink) !important;
         }
         .pd-page .premium-header .mobile-brand-title {
           color: rgba(18, 19, 22, 0.55) !important;
           -webkit-text-fill-color: rgba(18, 19, 22, 0.55) !important;
         }
         .pd-page .hamburger-bar {
-          background-color: #121316 !important;
+          background-color: var(--ds-ink) !important;
         }
         /* Mobile: copy first on white, the scene below it, melting
            in from its top edge — the mock's mobile treatment. */
@@ -4829,7 +4829,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
           }
           .pd-hero-fade-left {
             background: linear-gradient(to bottom,
-              #ffffff 0%,
+              var(--ds-surface) 0%,
               rgba(255, 255, 255, 0.72) 6%,
               rgba(255, 255, 255, 0.42) 12%,
               rgba(255, 255, 255, 0.20) 18%,
