@@ -442,3 +442,16 @@ below contact, Contact/About, chip centring).
   mobile hero, desktop unchanged, marker
   `pd-sea-arch-mobile-off-1228`; mobile opacity token removed
   (129 locked).
+
+- Hero frame (Iryna 2026-12-28, marker `pd-hero-frame-live-1228`,
+  approved from preview): headline Plus Jakarta Sans weight 200,
+  `--pd-grey-4a`, tracking -0.04em (header links are Jakarta 500
+  at 12.5px; stroke scales with size, 200 at headline size matches
+  their perceived thinness). Hero button text same Jakarta,
+  17px rendered (2px smaller than first preview), centred in the
+  pill, primary/secondary baseline-aligned, buttons 20% closer
+  to body. Headline+body+buttons one frame centred in hero
+  height on desktop, equal space above/below (measured 1440x900).
+  Jakarta preloaded via next/font (`--font-jakarta`, layout) and
+  hero entrance animations off on this page — hero paints once,
+  no 2-3 laggy loads. Contact button stays Newsreader.

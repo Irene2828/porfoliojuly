@@ -169,7 +169,7 @@ export default function ProductDesignerPage() {
             /* Type — two families only. Serif carries headlines
                and every button; sans carries body, nav, FAQ. */
             --pd-font-serif: var(--font-newsreader), Georgia, serif; /* one Newsreader source only (preloaded next/font): the literal family also loaded via the Google stylesheet swapped a second time and shook headline/buttons on load (pd-hero-font-single-source-1228) */
-            --pd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --pd-font-sans: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --pd-text-xs: 11px;
             --pd-text-hint-mobile: 11.5px;
             --pd-text-sm: 13px;
@@ -2561,6 +2561,73 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside * {
             font-family: var(--pd-font-serif) !important;
+          }
+          /* Hero frame live 2026-12-28 — marker
+             pd-hero-frame-live-1228. Iryna approved the preview:
+             headline Plus Jakarta Sans 200 grey-4a tracking
+             -0.04em; button text same font, 2px smaller than the
+             preview (17px rendered; secondary counter-scaled
+             17/0.88 on desktop), perfectly centred in the pill,
+             primary/secondary baseline-aligned; buttons 20%
+             closer to body; headline+body+buttons one frame
+             centred in hero height on desktop (measured 1440x900
+             equal space above/below). Hero entrance animations
+             off on this page and Jakarta preloaded via next/font
+             (layout) so hero paints once, not 2-3 laggy loads. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+            font-family: var(--pd-font-sans) !important;
+            font-weight: 200 !important;
+            letter-spacing: -0.04em !important;
+            color: var(--pd-grey-4a) !important;
+            -webkit-text-fill-color: var(--pd-grey-4a) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside * {
+            font-family: var(--pd-font-sans) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+            align-items: baseline !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 17px !important;
+            line-height: 1 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label {
+            transform: none !important;
+            line-height: 1 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
+            font-size: 17px !important;
+            line-height: 1 !important;
+            transform: none !important;
+          }
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked,
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
+              font-size: calc(17px / 0.88) !important;
+            }
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement-anim,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-anim,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-copy-motion,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-name-group,
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text {
+            animation: none !important;
+            transition: none !important;
+            opacity: 1 !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-name-group {
+              margin-top: 145px !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              transform: translate(-15px, -12px) !important;
+            }
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;

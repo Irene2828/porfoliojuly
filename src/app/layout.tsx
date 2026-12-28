@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './design-tokens.css';
 import './index.css';
 import CursorTrail from './v2/components/CursorTrail';
-import { Newsreader } from 'next/font/google';
+import { Newsreader, Plus_Jakarta_Sans } from 'next/font/google';
 
 /* Headline font preloaded and self-hosted (2026-12-14): the Google
    Fonts stylesheet loads six families with display=swap, so the hero
@@ -14,6 +14,19 @@ const newsreader = Newsreader({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   variable: '--font-newsreader',
+  display: 'swap',
+  preload: true,
+});
+
+/* Plus Jakarta Sans preloaded the same way (2026-12-28): the
+   /product-designer hero headline and buttons now set in Jakarta;
+   loading it only via the six-family Google stylesheet swapped
+   the hero text in late and read as the hero loading 2-3 times.
+   next/font preloads it with a metric-matched fallback. */
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  style: ['normal'],
+  variable: '--font-jakarta',
   display: 'swap',
   preload: true,
 });
@@ -89,7 +102,7 @@ export default function RootLayout({
     process.env.VERCEL_ENV === 'preview' && process.env.NODE_ENV === 'production';
 
   return (
-    <html lang="en" className={newsreader.variable}>
+    <html lang="en" className={`${newsreader.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
