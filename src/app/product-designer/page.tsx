@@ -461,12 +461,6 @@ export default function ProductDesignerPage() {
             text-align: left !important;
           }
           .pd-page .cf-status { text-align: center !important; }
-          .pd-page .cf-bottom {
-            width: min(680px, 100%) !important;
-            max-width: 680px !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-          }
           .pd-page .cf-h {
             font-family: var(--pd-font-serif) !important;
             font-style: normal !important;
@@ -582,12 +576,8 @@ export default function ProductDesignerPage() {
           .pd-page .cf-alt,
           .pd-page .cf-copy { color: var(--pd-on-dark) !important; }
           .pd-page .cf-copy:hover { color: var(--pd-on-dark-strong) !important; }
-          .pd-page .cf-bottom {
-            border-top-color: rgba(244, 241, 236, 0.14) !important;
-            color: var(--pd-grey-88) !important;
-          }
-          .pd-page .cf-li { color: var(--pd-grey-88) !important; }
-          .pd-page .cf-li:hover { color: var(--pd-on-dark) !important; }
+          .pd-page .cf-li, .pd-page .cf-top { color: var(--pd-grey-88) !important; }
+          .pd-page .cf-li:hover, .pd-page .cf-top:hover { color: var(--pd-on-dark) !important; }
           html body .v2-theme.pd-page footer#contact.cf-footer::before {
             display: none !important;
           }
@@ -634,7 +624,6 @@ export default function ProductDesignerPage() {
           .pd-page .am-section{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page .tm-wrap{padding-top:var(--pd-section)!important;padding-bottom:var(--pd-section)!important;}
           .pd-page footer#contact .cf-wrap{padding-top:var(--pd-section)!important;}
-          .pd-page footer#contact .cf-bottom{margin-top:var(--pd-section)!important;}
           @media(max-width:760px){
             .pd-page{--pd-section:56px;}
             .pd-page .cf-h{text-align:left!important;}
@@ -644,10 +633,6 @@ export default function ProductDesignerPage() {
           .pd-page .tm-wrap { max-width: none !important; padding-left: var(--pd-gutter-pct) !important; padding-right: var(--pd-gutter-pct) !important; }
           html body .v2-theme.pd-page .fq-box { border: none !important; background: transparent !important; }
           html body .v2-theme.pd-page .fq-item { background: transparent !important; }
-          .pd-page footer#contact .cf-bottom::before { border-top-color: var(--pd-ink) !important; }
-          @media (min-width: 901px) {
-            .pd-page footer#contact .cf-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; }
-          }
           @media (max-width: 760px) {
             .pd-page .hw-section { padding-top: calc(var(--pd-section) / 2) !important; }
             .pd-page .fq-head { align-items: center !important; text-align: center !important; } .pd-page .fq-h { text-align: center !important; }
@@ -793,7 +778,6 @@ export default function ProductDesignerPage() {
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .tm-quote .tm-br { display: block !important; }
           }
-          html body .v2-theme.pd-page footer#contact .cf-bottom { display: none !important; }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
@@ -1388,12 +1372,9 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-tail-ink {
             letter-spacing: -0.02em !important;
           }
-          .pd-page footer#contact .cf-bottom { padding-bottom: calc(var(--pd-section) / 2) !important; }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary .hero-cta-label { font-size: var(--pd-text-btn) !important; letter-spacing: var(--pd-tracking-btn) !important; }
           .pd-page footer#contact .cf-btn { font-size: var(--pd-text-btn) !important; }
           .pd-page .hw-eyebrow, .pd-page .fq-eyebrow, .pd-page .tm-eyebrow, .pd-page .ac-eyebrow, .pd-page .cf-eyebrow { font-size: var(--pd-text-xs) !important; }
-          .pd-page footer#contact .cf-bottom { position: relative; border-top-color: transparent !important; }
-          .pd-page footer#contact .cf-bottom::before { content: ''; position: absolute; top: -1px; left: 50%; width: 100vw; transform: translateX(-50%); border-top: 1px solid rgba(244,241,236,0.14); }
           @media (max-width: 900px) {
             html body .v2-theme.pd-page.pd-page section.pd-cases.pd-cases {
               position: relative !important;
@@ -2260,16 +2241,18 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           }
           /* Antigravity P0/P1 fix 2026-12-28 — marker antigravity-p0p1-1228.
              Tablet/small-desktop hero was calibrated only for 1440px and
-             clipped left below it; footer bottom bar was display:none;
-             small pink/brand text failed AA. Approved 1440px geometry,
-             white primary + hover gradient, silver/pink large headings
-             are untouched. */
-          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-bottom {
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            flex-wrap: wrap !important;
-            gap: var(--pd-space-16) !important;
+             clipped left below it; small pink/brand text failed AA.
+             Approved 1440px geometry, white primary + hover gradient,
+             silver/pink large headings are untouched.
+             No footer (Iryna, 2026-12-28 — marker no-footer-1228):
+             the restored bottom bar is removed again, this time by
+             her decision. The page ends on the form: button, copy
+             email, then LinkedIn + back-to-top only (.cf-end in
+             ClosingFooter). The old 66px air parked under cf-alt
+             for the bar is released so the end row sits under the
+             copy line, not a section below it. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-alt {
+            padding-bottom: 0 !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-num {
             color: var(--ds-pink-strong) !important;

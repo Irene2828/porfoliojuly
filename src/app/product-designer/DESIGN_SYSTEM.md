@@ -294,3 +294,6 @@ below contact, Contact/About, chip centring).
   doc height unchanged at 390/1440).
 - 2026-12-28 — testimonial body measure 890px → 979px desktop
   (+10%, Iryna), tokenised as `--pd-measure-testimonial-body`.
+- 2026-12-28 — no footer (Iryna): page ends on the form — button,
+  copy email, LinkedIn + back-to-top row only; bottom bar and
+  copyright line removed site-wide in the shared component.

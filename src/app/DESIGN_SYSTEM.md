@@ -71,6 +71,15 @@ underline. Primary, secondary and contact share size, tracking
 (`--pd-tracking-btn` 0.015em since 2026-12-28) and line-height,
 baseline-aligned, optical centre measured on glyphs.
 
+## Page ending — no footer
+
+Pages end on the contact form (Iryna, 2026-12-28): Send button,
+copy-email line, then one quiet row — LinkedIn icon + back-to-top
+arrow, 44px targets, centred on the form's axis. No footer bar, no
+hairline, no copyright line, no footer menu competing with the final
+CTA. The shared `ClosingFooter` component carries this ending for
+homepage, product-designer, about and lab.
+
 ## Rules for future work
 
 1. A value that is not a token becomes a named token in
@@ -101,6 +110,10 @@ baseline-aligned, optical centre measured on glyphs.
   equality, chip centring) remain Iryna's device check.
 
 ## Changelog
+
+- 2026-12-28 — no-footer ending (Iryna): bottom bar removed from the
+  shared closing component; LinkedIn + back-to-top row under the
+  copy-email line; marker `no-footer-1228`.
 
 - v2.0 (2026-12-28): site-wide token layer; 664 colour literals in
   shared components + both pages migrated to `--ds-*` at exact values;

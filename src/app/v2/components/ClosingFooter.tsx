@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 type Status = { kind: 'idle' | 'sending' | 'success' | 'error'; message: string };
 
-export default function ClosingFooter({ pdLink = false, pdVariant = false }: { pdLink?: boolean; pdVariant?: boolean }) {
+export default function ClosingFooter({ pdVariant = false }: { pdVariant?: boolean }) {
   const [status, setStatus] = useState<Status>({ kind: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
@@ -58,6 +58,11 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
     }
   }
 
+  function backToTop() {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }
+
   return (
     <footer className="cf-footer" id="contact">
       <style>{`
@@ -71,10 +76,10 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           /* Same container as the hero (max-width 1440px, 32px sides), so
              the footer's left column starts exactly where the hero's left
              content starts (Iryna, 2026-12-01). The boutique narrowing
-             lives on .cf-cols / .cf-bottom inside it. */
+             lives on .cf-cols inside it. */
           max-width: 1440px;
           margin: 0 auto;
-          padding: clamp(72px, 8vw, 104px) 32px 0;
+          padding: clamp(72px, 8vw, 104px) 32px var(--ds-space-64);
         }
         /* The hero's legacy container sits ~86-91px further right than a
            plain 1440px container at desktop widths; this offset aligns the
@@ -244,28 +249,28 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
           color: var(--ds-closing-grey); text-decoration: underline; text-underline-offset: 3px;
         }
         .cf-copy:hover { color: var(--ds-warm-on-dark); }
-        .cf-bottom {
-          max-width: none;
-          margin-left: calc(8vw - 32px);
-          margin-right: calc(8vw - 32px);
-          margin-top: clamp(64px, 7vw, 96px);
-          border-top: 1px solid rgba(244,241,236,0.14);
-          padding: 26px 0 30px;
-          /* Only the LinkedIn icon + © line, right side (Iryna, 2026-12-01). */
-          display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap;
-          font-size: 11.5px; letter-spacing: 0.22em; color: var(--ds-closing-grey-2); font-weight: 500;
+        /* No footer bar (Iryna, 2026-12-28 — marker no-footer-1228):
+           the page ends on the form. Under the copy-email line, one
+           quiet row only: LinkedIn icon + back-to-top arrow, centred
+           on the form's axis. No hairline, no copyright line, no
+           footer menu competing with the final CTA. 44px targets,
+           17/18px glyphs, closing grey at rest. */
+        .cf-end {
+          margin-top: var(--ds-space-32);
+          display: flex; justify-content: center; align-items: center;
+          gap: var(--ds-space-16);
         }
-        /* 4px padding takes the 17px icon link to a 25px touch target
-           (WCAG 2.2 AA 2.5.8, chart row 38); the glyph doesn't move. */
-        .cf-li { color: var(--ds-closing-grey-2); display: inline-flex; padding: 4px; }
-        .cf-li:hover { color: var(--ds-warm-on-dark); }
-        .cf-copy-line { letter-spacing: 0.08em; text-transform: none; }
-        /* Product Designer page link (Iryna, 2026-12-09): homepage
-           footer only, passed in as a prop — the same quiet bottom-row
-           treatment as the © line (0.08em, sentence case), 4px padding
-           for the touch target like .cf-li. */
-        .cf-pd-link { color: var(--ds-closing-grey-2); text-decoration: none; letter-spacing: 0.08em; text-transform: none; padding: 4px; }
-        .cf-pd-link:hover { color: var(--ds-warm-on-dark); }
+        .cf-li, .cf-top {
+          color: var(--ds-closing-grey-2);
+          display: inline-flex; align-items: center; justify-content: center;
+          width: 44px; height: 44px; padding: 0;
+          background: none; border: none; cursor: pointer;
+        }
+        .cf-li:hover, .cf-top:hover { color: var(--ds-warm-on-dark); }
+        .cf-li:focus-visible, .cf-top:focus-visible {
+          outline: 2px solid currentColor; outline-offset: 3px;
+          border-radius: var(--ds-radius-pill);
+        }
         /* Large screens (mockup, Iryna, 2026-12-02): the contact section
            widens with the hero and header — the wrap spans the full layout
            width and the columns take the same wide box, so the left edge
@@ -273,11 +278,9 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
            hero's right edge. Solved from measured rendered edges. */
         @media (min-width: 821px) and (max-width: 1499px) {
           .cf-cols { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
-          .cf-bottom { max-width: 1210.88px; margin-left: auto; margin-right: auto; }
         }
         @media (min-width: 1500px) and (max-width: 1699px) {
           .cf-cols { margin-left: 81px; margin-right: 81px; }
-          .cf-bottom { margin-left: 81px; margin-right: 81px; }
         }
         @media (min-width: 1700px) {
           .cf-wrap { max-width: none; padding-left: 0; padding-right: 0; }
@@ -290,13 +293,10 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
              with the wraps in that band; the 1479.68px cap keeps the
              established box at wider screens. */
           .cf-cols { width: calc(100% - 104px); max-width: 1479.68px; margin-left: auto; margin-right: auto; }
-          .cf-bottom { width: calc(100% - 104px); max-width: 1479.68px; margin-left: auto; margin-right: auto; }
         }
         @media (max-width: 900px) {
           .cf-cols { flex-direction: column; margin-left: 0; margin-right: 0; }
-          /* Mobile: the LinkedIn icon and © line sit centred, not at the
-             right edge (Iryna, 2026-12-02). Desktop keeps them right. */
-          .cf-bottom { margin-left: 0; margin-right: 0; justify-content: center; }
+          .cf-wrap { padding-bottom: var(--ds-space-48); }
           /* Mobile only (mockup, Iryna, 2026-12-02): the pink label sits too
              close to "Let's fix that." — ×3 air was 156px, she asked 20% less
              → 125px. */
@@ -418,30 +418,31 @@ export default function ClosingFooter({ pdLink = false, pdVariant = false }: { p
                 </div>
               ) : null}
               <div className="cf-alt">
-                
                 <button className="cf-copy" type="button" onClick={copyEmail}>
                   {copied ? 'Copied' : 'or copy my email'}  ⧉
                 </button>
               </div>
+              <div className="cf-end">
+                <a
+                  className="cf-li"
+                  href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z" />
+                  </svg>
+                </a>
+                <button className="cf-top" type="button" onClick={backToTop} aria-label="Back to top">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
             </form>
           </div>
-        </div>
-        <div className="cf-bottom">
-          <a
-            className="cf-li"
-            href="https://www.linkedin.com/in/iryna-sheremeta-643316414"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z" />
-            </svg>
-          </a>
-          <div className="cf-copy-line">&copy; 2026 Iryna Sheremeta</div>
-          {pdLink ? (
-            <a className="cf-pd-link" href="/product-designer">Product design engineer</a>
-          ) : null}
         </div>
       </div>
     </footer>
