@@ -2204,10 +2204,18 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   padding-top: var(--pd-chip-pad-top) !important;
   padding-bottom: var(--pd-chip-pad-bottom) !important;
 }
+/* Primary gradient at rest 2026-12-28 — marker
+   pd-primary-static-gradient-1228. Iryna: make the primary
+   button's static look the current hover look. Rest is now
+   the same pink-left to white-right gradient as hover /
+   press / focus-visible below, on hero, face and contact
+   primaries (one shared rule). Grey hairline border stays.
+   Reapplied on fresh main after a parallel header commit
+   overwrote it from a stale base. */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
-  background: var(--pd-bg) !important;
+  background: linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%) !important;
   letter-spacing: var(--pd-tracking-btn) !important;
   line-height: var(--pd-leading-none) !important;
 }
