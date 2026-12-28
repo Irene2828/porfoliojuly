@@ -241,11 +241,10 @@ export default function ProductDesignerPage() {
             --pd-section: clamp(56px, 7vw, 96px);
             --pd-case-gap: 64px;
             /* Testimonial body measure, desktop only: 890px
-               widened 10% to 979px, then cut 5% to 930px
-               (979 x 0.95, Iryna, 2026-12-28, marker
-               pd-testimonial-measure-5-1228). Mobile keeps
-               the full column; quote measure is separate. */
-            --pd-measure-testimonial-body: 930px;
+               widened 10% to 979px (Iryna, 2026-12-28, marker
+               pd-testimonial-measure-1228). Mobile keeps the
+               full column; the quote measure is separate. */
+            --pd-measure-testimonial-body: 979px;
             --pd-gutter: clamp(20px, 6.1vw, 107px);
             --pd-gutter-pct: 6.1%;
             --pd-space-2: 2px;
@@ -2119,11 +2118,22 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row {
     margin-top: calc(var(--pd-space-16) * -1) !important;
   }
+  /* Desktop section rhythm doubled (Iryna 2026-12-28, marker
+     pd-desktop-spacing-1228): the -108/-112px pulls that halved
+     Cases->How and How->Why are removed, so the eye-visible gaps
+     at 1440px go 107.8 -> 215.8px and 111 -> 223px (caption to
+     Process chip, last step to Questions chip). Mobile untouched. */
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #how-it-works#how-it-works.hw-section {
-    margin-top: -108px !important;
+    margin-top: 0 !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
-    margin-top: -112px !important;
+    margin-top: 0 !important;
+  }
+  /* Space under "Why work with me?" halved on desktop (same
+     marker): fq-head margin clamp(30px,4vw,52px) -> half of it,
+     52 -> 26px at 1440px. Mobile keeps 30px. */
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section .fq-head {
+    margin-bottom: clamp(15px, 2vw, 26px) !important;
   }
 }
 @media (min-width: 901px) and (max-width: 1200px) {
@@ -2341,6 +2351,22 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             line-height: var(--pd-leading-none) !important;
             color: var(--pd-ink) !important;
             -webkit-text-fill-color: var(--pd-ink) !important;
+          }
+          /* Caption top = ABOUT ME chip top, desktop 2026-12-28 —
+             marker pd-caption-chip-align-1228. Measured live
+             before: chip top sits at --pd-section + 3px from the
+             black section top (99px at 1440), the caption at
+             2 * --pd-section + 14.59px (206.59px) — 107.58px
+             lower. Lifting the whole video column by
+             --pd-section + 11.59px aligns the two tops and the
+             video rises with the caption, as Iryna asked; the
+             story-chips column keeps its place. Mobile is
+             untouched: there the caption stacks over the video
+             under the centred chip. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page .pd-about-video {
+              margin-top: calc((var(--pd-section) + 11.59px) * -1) !important;
+            }
           }
 `}</style>
         <Header />
