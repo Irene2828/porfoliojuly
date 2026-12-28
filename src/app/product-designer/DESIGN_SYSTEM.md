@@ -106,7 +106,8 @@ glyphs (DESIGN_QA 4a), never box centres.
 
 ## Eyebrow chip — one chip everywhere
 
-CASE STUDIES / PROCESS / ABOUT ME / IN CLIENT'S WORDS / CONTACT ME are
+CASE STUDIES / PROCESS / QUESTIONS / ABOUT ME / IN CLIENT'S WORDS /
+CONTACT ME are
 the same chip: `--pd-text-xs` 11px, weight 600, tracking 0.14em,
 padding `--pd-eyebrow-pad-y` 4px / `--pd-eyebrow-pad-x` 10px, white pill,
 hairline border, rendered height ~23.2px. Gap under chip
@@ -305,3 +306,5 @@ below contact, Contact/About, chip centring).
 - 2026-12-28 — mobile FAQ question + answer = Process body size
   (`--pd-text-body` 17px, `--pd-leading-looser`), marker
   `pd-faq-mobile-size-1228`; answer was 16px/25.6 at 390px.
+- 2026-12-28 — FAQ eyebrow ABOUT ME → QUESTIONS (Iryna);
+  ABOUT ME remains the black stories section chip only.
