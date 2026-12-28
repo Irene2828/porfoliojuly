@@ -118,55 +118,178 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page header.premium-header,
           html body .v2-theme.pd-page header.premium-header.header-scrolled {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
           }
-          /* Design tokens (2026-12-23 code QA): single source for
-             this page's palette, gutter and type sizes. Values are
-             the exact values already live — tokenising must not
-             move a pixel. Change a colour here, not in 20 rules.
-             --pd-faint is large/decorative only (3.35:1); small
-             text uses --pd-muted (5.57:1). Band headline sizes
-             keep their approved hero-matching values, now named.
-             Media-query breakpoints cannot use var() in CSS, so
-             600/760/820/900/1200 stay literal by necessity.
-             !important: base components carry ~1466 of their own,
-             so this override layer cannot drop it wholesale.
-             Stripped only where the base has none and this
-             selector outranks it (stories tagline, 2026-12-23);
-             other sections follow the same proof, one at a time. */
+          /* =====================================================
+             PRODUCT DESIGNER DESIGN SYSTEM — LOCKED v1, 2026-12-28
+             Iryna: this page is the system for the site. Buttons,
+             spacing, letter-spacing, type, colour, motion — every
+             value below is the exact value already live and liked;
+             locking must not move a pixel. Full spec, component
+             rules and known exceptions:
+             src/app/product-designer/DESIGN_SYSTEM.md
+             RULES: new product-designer work uses these tokens,
+             never a new literal. A value that is not here either
+             becomes a named token first (with Iryna's word) or it
+             does not ship. Shared homepage components keep their
+             own styles; this scoped layer is where pd diverges —
+             never edit a shared component for a pd-only change.
+             Breakpoints cannot use var() in CSS media queries, so
+             600/760/820/900/1024/1200/1700 stay literal by
+             necessity (documented in the spec). The html/body
+             white above stays literal: Safari samples it for its
+             bars. Mask #000 is alpha, not colour. Data-URI icon
+             strokes cannot read var(). pd-design-system-lock-1228
+             ===================================================== */
           html:has(body .v2-theme.pd-page), .pd-page {
+            /* Colour — ink, grounds, greys */
             --pd-ink: #121316;
             --pd-ink-95: rgba(18, 19, 22, 0.95);
             --pd-ink-90: rgba(18, 19, 22, 0.9);
             --pd-ink-80: rgba(18, 19, 22, 0.8);
+            --pd-ink-65: rgba(18, 19, 22, 0.65);
+            --pd-ink-38: rgba(18, 19, 22, 0.38);
+            --pd-ink-28: rgba(18, 19, 22, 0.28);
             --pd-ink-16: rgba(18, 19, 22, 0.16);
+            --pd-ink-14: rgba(18, 19, 22, 0.14);
+            --pd-bg: #ffffff;
+            --pd-bg-warm: #F4F1EC;
+            --pd-header: #EDEEF0;
+            --pd-line: #E4E4E1;
+            --pd-on-dark: #C9C7C2;
+            --pd-silver: #6E747D;
             --pd-muted: #6F675C;
             --pd-faint: #8E8C8B;
+            --pd-grey-88: #8A8883;
+            --pd-grey-71: #717478;
+            --pd-grey-4a: #4a4d52;
+            /* Colour — pink family. --pd-pink is the heading /
+               icon / underline pink (3.00:1, large text only).
+               --pd-accent is the softer quote pink. They are two
+               roles, not one colour with drift — do not merge
+               without Iryna's word. */
+            --pd-pink: #CD7F8A;
             --pd-accent: #c98a94;
             --pd-accent-soft: #F9DFDD;
             --pd-accent-mid: #F3D9DC;
             --pd-accent-line: #E8C4C9;
             --pd-accent-pale: #F5E0DE;
+            --pd-accent-wash: #FAEEEF;
+            --pd-accent-icon: #e8a7ad;
             --pd-peach: #F2908F;
-            --pd-line: #E4E4E1;
-            --pd-bg: #ffffff;
-            --pd-bg-warm: #F4F1EC;
-            --pd-on-dark: #C9C7C2;
-            --pd-gutter: clamp(20px, 6.1vw, 107px);
-            --pd-gutter-pct: 6.1%;
+            --pd-accent-wash-soft: #FDF1EF;
+            --pd-faq-line: #EFCFCD;
+            --pd-faq-bg: #FAF0F1;
+            --pd-success: #2E7D32;
+            --pd-error: #C62828;
+            /* Type — two families only. Serif carries headlines
+               and every button; sans carries body, nav, FAQ. */
+            --pd-font-serif: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
+            --pd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --pd-text-xs: 11px;
-            --pd-text-btn: 16px;
-            --pd-tracking-btn: 0.02em;
+            --pd-text-hint-mobile: 11.5px;
+            --pd-text-sm: 13px;
+            --pd-text-chip: 14.175px;
+            --pd-text-body-mobile: 16px;
             --pd-text-body: 17px;
+            --pd-text-body-lg: 18px;
+            --pd-text-faq: 18.5px;
             --pd-text-lead: 20px;
+            --pd-text-h2-mobile: 28.8px;
+            --pd-text-h2: clamp(46px, 3.9vw, 56px);
             --pd-h1: 50.4px;
             --pd-h1-band: 42.96px;
+            --pd-h1-desktop: 81.774px;
+            --pd-h1-fluid: 6.217vw;
+            --pd-contact-h-fluid: 3.832vw;
+            --pd-contact-h-fluid-mobile: 8.208vw;
+            --pd-contact-h-mobile: 34px;
+            /* Buttons — one CTA system. Primary and secondary
+               share size and tracking, aligned by baseline.
+               --pd-text-btn is the legacy 16px base the icon
+               math derives from; the rendered CTA size is
+               --pd-cta-size. Do not "fix" one into the other. */
+            --pd-text-btn: 16px;
+            --pd-cta-size: 19px;
+            --pd-cta-gap: 7px;
+            --pd-cta-pad-x: 28.84px;
+            --pd-cta-pad-x-mobile: 31.08px;
+            --pd-cta-optical: 2px;
+            --pd-cta-underline: 1.5px;
+            --pd-cta-underline-offset: 7px;
+            --pd-tracking-btn: 0.02em;
+            /* Eyebrow chip — one chip everywhere */
+            --pd-eyebrow-weight: 600;
+            --pd-eyebrow-tracking: 0.14em;
+            --pd-eyebrow-pad-y: 4px;
+            --pd-eyebrow-pad-x: 10px;
+            --pd-eyebrow-gap: 24px;
+            --pd-chip-pad-top: 12px;
+            --pd-chip-pad-bottom: 8px;
+            --pd-chip-height: 36px;
+            /* Tracking + leading */
+            --pd-tracking-hero-body: -0.006em;
+            --pd-tracking-tight: -0.015em;
+            --pd-tracking-tight-2: -0.012em;
+            --pd-tracking-body: -0.01em;
+            --pd-tracking-hint: 0.32em;
+            --pd-tracking-hint-mobile: 0.26em;
+            --pd-leading-none: 1;
+            --pd-leading-h1: 0.888;
+            --pd-leading-tight: 1.08;
+            --pd-leading-snug: 1.15;
+            --pd-leading-heading: 1.18;
+            --pd-leading-body: 1.45;
+            --pd-leading-loose: 1.6;
+            --pd-leading-looser: 1.65;
+            --pd-weight-light: 300;
+            --pd-weight-regular: 400;
+            --pd-weight-medium: 500;
+            --pd-weight-semibold: 600;
+            /* Spacing — section rhythm + scale. Section top to
+               eyebrow chip is --pd-section + 3px optical, equal
+               on About / Testimonial / Contact (59 mobile /
+               99 desktop settled). Scale steps are the values
+               already live; a new step needs a reason. */
+            --pd-section: clamp(56px, 7vw, 96px);
+            --pd-case-gap: 64px;
+            --pd-gutter: clamp(20px, 6.1vw, 107px);
+            --pd-gutter-pct: 6.1%;
+            --pd-space-2: 2px;
+            --pd-space-4: 4px;
+            --pd-space-5: 5px;
+            --pd-space-7: 7px;
+            --pd-space-8: 8px;
+            --pd-space-10: 10px;
+            --pd-space-12: 12px;
+            --pd-space-14: 14px;
+            --pd-space-16: 16px;
+            --pd-space-20: 20px;
+            --pd-space-24: 24px;
+            --pd-space-28: 28px;
+            --pd-space-32: 32px;
+            --pd-space-36: 36px;
+            --pd-space-40: 40px;
+            --pd-space-44: 44px;
+            --pd-space-48: 48px;
+            --pd-space-52: 52px;
+            --pd-space-56: 56px;
+            --pd-space-64: 64px;
+            --pd-space-72: 72px;
+            --pd-space-88: 88px;
+            --pd-space-96: 96px;
+            --pd-space-128: 128px;
+            /* Shape + motion */
             --pd-radius-pill: 999px;
+            --pd-hairline: 1px;
             --pd-motion: 0.35s;
             --pd-motion-slow: 0.7s;
+            --pd-motion-reveal: 0.85s;
+            --pd-motion-chip: 1.8s;
+            --pd-ease: cubic-bezier(0.16, 1, 0.3, 1);
           }
 
           /* How I Work — no beige: the section ground is already
@@ -186,7 +309,7 @@ export default function ProductDesignerPage() {
             }
           }
           /* More air above In client's words chip (Iryna): double top padding. */
-          .pd-page .tm-section { padding-top: calc((clamp(76px, 8.5vw, 120px) - 40px) * 2) !important; }
+          .pd-page .tm-section { padding-top: calc((clamp(76px, 8.5vw, 120px) - var(--pd-space-40)) * 2) !important; }
           .pd-page .hw-section { background: var(--pd-bg) !important; }
           .pd-page .hw-step { border-top-color: var(--pd-line) !important; }
           /* Align the product hero copy and actions with the desktop
@@ -261,15 +384,15 @@ export default function ProductDesignerPage() {
              the swap. */
           .pd-page .hw-intro-sub {
             font-size: var(--pd-text-body) !important;
-            font-weight: 500 !important;
-            line-height: 1.45 !important;
-            letter-spacing: -0.01em !important;
+            font-weight: var(--pd-weight-medium) !important;
+            line-height: var(--pd-leading-body) !important;
+            letter-spacing: var(--pd-tracking-body) !important;
             color: var(--pd-ink) !important;
           }
           .pd-page .hw-text {
             font-size: var(--pd-text-body) !important;
-            font-weight: 400 !important;
-            line-height: 1.6 !important;
+            font-weight: var(--pd-weight-regular) !important;
+            line-height: var(--pd-leading-loose) !important;
             letter-spacing: normal !important;
           }
           /* Quiet heading treatment (Iryna, 2026-12-09): the
@@ -339,7 +462,7 @@ export default function ProductDesignerPage() {
              (Iryna, 2026-12-16): chip-to-headline gap
              18px -> 36px on this page only. */
           .pd-page .cf-eyebrow {
-            margin-bottom: 36px !important;
+            margin-bottom: var(--pd-space-36) !important;
           }
           .pd-page .hw-step {
             border-top-color: var(--pd-accent-soft) !important;
@@ -360,7 +483,7 @@ export default function ProductDesignerPage() {
             display: block;
             width: 75%;
             height: 2px;
-            margin: 0 auto 24px;
+            margin: 0 auto var(--pd-space-24);
             background: var(--pd-accent-soft);
           }
           html body .v2-theme.pd-page .cf-h .cf-tail {
@@ -394,7 +517,7 @@ export default function ProductDesignerPage() {
              effective top padding is entry-space minus the
              eyebrow's 40px, so double that whole value. */
           .v2-theme.pd-page #how-it-works.hw-section {
-            padding-top: calc((var(--section-entry-space, 5.1rem) - 40px) * 2) !important;
+            padding-top: calc((var(--section-entry-space, 5.1rem) - var(--pd-space-40)) * 2) !important;
           }
           /* About Me — matte black: the beige-to-white gradient
              is replaced by the site's matte black, and the
@@ -443,7 +566,7 @@ export default function ProductDesignerPage() {
             align-items: center !important;
             /* +28px air under "I'm here. Let's talk." before the
                form (Iryna, 2026-12-09): 44px -> 72px column gap. */
-            gap: 72px !important;
+            gap: var(--pd-space-72) !important;
             width: min(680px, 100%) !important;
             max-width: 680px !important;
             margin-left: auto !important;
@@ -489,34 +612,34 @@ export default function ProductDesignerPage() {
                10.26vw -> 8.208vw <=600px), hero line-height
                (1 desktop, 0.90 <=820px) and tracking. The
                "Let's talk." tail inherits the same treatment. */
-            font-family: var(--font-newsreader), 'Newsreader', 'Source Serif 4', Georgia, serif !important;
+            font-family: var(--pd-font-serif) !important;
             font-style: normal !important;
-            font-weight: 400 !important;
+            font-weight: var(--pd-weight-regular) !important;
             font-size: var(--pd-h1) !important;
-            line-height: 1 !important;
-            letter-spacing: -0.012em !important;
+            line-height: var(--pd-leading-none) !important;
+            letter-spacing: var(--pd-tracking-tight-2) !important;
           }
           .pd-page .cf-h .cf-fix,
           .pd-page .cf-h .cf-mid,
           .pd-page .cf-h .cf-tail {
             font-family: inherit !important;
             font-style: normal !important;
-            font-weight: 400 !important;
+            font-weight: var(--pd-weight-regular) !important;
             font-size: inherit !important;
             line-height: inherit !important;
             letter-spacing: inherit !important;
           }
           @media (min-width: 901px) and (max-width: 1200px) {
-            .pd-page .cf-h { font-size: 3.832vw !important; letter-spacing: -0.015em !important; }
+            .pd-page .cf-h { font-size: var(--pd-contact-h-fluid) !important; letter-spacing: var(--pd-tracking-tight) !important; }
           }
           @media (min-width: 821px) and (max-width: 900px) {
-            .pd-page .cf-h { font-size: var(--pd-h1-band) !important; letter-spacing: -0.015em !important; }
+            .pd-page .cf-h { font-size: var(--pd-h1-band) !important; letter-spacing: var(--pd-tracking-tight) !important; }
           }
           @media (min-width: 601px) and (max-width: 820px) {
             .pd-page .cf-h { font-size: var(--pd-h1) !important; line-height: 0.90 !important; letter-spacing: -0.025em !important; }
           }
           @media (max-width: 600px) {
-            .pd-page .cf-h { font-size: 8.208vw !important; line-height: 0.90 !important; letter-spacing: 0 !important; }
+            .pd-page .cf-h { font-size: var(--pd-contact-h-fluid-mobile) !important; line-height: 0.90 !important; letter-spacing: 0 !important; }
           }
           .pd-page .cf-h .cf-peach,
           .pd-page .cf-h .cf-q { display: none !important; }
@@ -562,27 +685,27 @@ export default function ProductDesignerPage() {
           .pd-page .cf-field input,
           .pd-page .cf-field textarea {
             color: var(--pd-ink) !important;
-            border-bottom-color: rgba(18, 19, 22, 0.28) !important;
+            border-bottom-color: var(--pd-ink-28) !important;
           }
           .pd-page .cf-field input:focus,
           .pd-page .cf-field textarea:focus {
-            border-bottom-color: rgba(18, 19, 22, 0.65) !important;
+            border-bottom-color: var(--pd-ink-65) !important;
           }
           .pd-page .cf-field input::placeholder,
           .pd-page .cf-field textarea::placeholder {
-            color: rgba(18, 19, 22, 0.38) !important;
+            color: var(--pd-ink-38) !important;
           }
           .pd-page .cf-alt { color: var(--pd-muted) !important; }
           .pd-page .cf-copy { color: var(--pd-muted) !important; }
           .pd-page .cf-copy:hover { color: var(--pd-ink) !important; }
           .pd-page .cf-bottom {
-            border-top-color: rgba(18, 19, 22, 0.14) !important;
+            border-top-color: var(--pd-ink-14) !important;
             color: var(--pd-muted) !important;
           }
           .pd-page .cf-li { color: var(--pd-muted) !important; }
           .pd-page .cf-li:hover { color: var(--pd-ink) !important; }
-          .pd-page .cf-status-success { color: #2E7D32 !important; }
-          .pd-page .cf-status-error { color: #C62828 !important; }
+          .pd-page .cf-status-success { color: var(--pd-success) !important; }
+          .pd-page .cf-status-error { color: var(--pd-error) !important; }
           /* FAQ ground — peach-pink, not beige (chart row 46,
              2026-12-09, corrected item 7): the section's white →
              #EFE9E2 fade around the white FAQ box becomes soft
@@ -593,9 +716,9 @@ export default function ProductDesignerPage() {
              text colour are unchanged. */
           .pd-page .fq-section {
             --fq-bg: var(--pd-accent-soft);
-            --fq-line: #EFCFCD;
+            --fq-line: var(--pd-faq-line);
             --fq-line-soft: var(--pd-accent-pale);
-            background: linear-gradient(to bottom, var(--pd-bg) 0%, var(--pd-bg) 18%, #FDF1EF 48%, #FDF1EF 100%) !important;
+            background: linear-gradient(to bottom, var(--pd-bg) 0%, var(--pd-bg) 18%, var(--pd-accent-wash-soft) 48%, var(--pd-accent-wash-soft) 100%) !important;
           }
           /* About Me centred (Iryna, 2026-12-09): eyebrow chip
              and heading centred; the questions frame is a
@@ -620,7 +743,7 @@ export default function ProductDesignerPage() {
              clamp(20px, 3vw, 44px) doubled on this page only —
              43.2px → 86.4px rendered at 1440, 20px → 40px at 390. */
           .pd-page .am-section {
-            padding-top: calc(clamp(20px, 3vw, 44px) * 2) !important;
+            padding-top: calc(clamp(var(--pd-space-20), 3vw, var(--pd-space-44)) * 2) !important;
           }
           /* Footer Send = the hero primary (chart row 46,
              2026-12-09, item 9): the submit takes this page's
@@ -698,9 +821,9 @@ export default function ProductDesignerPage() {
           .pd-page .cf-copy:hover { color: var(--pd-bg-warm) !important; }
           .pd-page .cf-bottom {
             border-top-color: rgba(244, 241, 236, 0.14) !important;
-            color: #8A8883 !important;
+            color: var(--pd-grey-88) !important;
           }
-          .pd-page .cf-li { color: #8A8883 !important; }
+          .pd-page .cf-li { color: var(--pd-grey-88) !important; }
           .pd-page .cf-li:hover { color: var(--pd-on-dark) !important; }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
@@ -725,9 +848,9 @@ export default function ProductDesignerPage() {
           .pd-page .fq-h,
           .pd-page .tm-quote,
           .pd-page .pd-stories-tagline {
-            font-family: var(--font-newsreader), 'Newsreader', 'Source Serif 4', Georgia, serif;
-            font-weight: 400;
-            line-height: 1;
+            font-family: var(--pd-font-serif);
+            font-weight: var(--pd-weight-regular);
+            line-height: var(--pd-leading-none);
             letter-spacing: -0.005em;
           }
           @media (max-width: 760px) {
@@ -739,7 +862,7 @@ export default function ProductDesignerPage() {
           }
           .pd-page .cf-h .cf-fix { font-size: 1.18em !important; }
           .pd-page .cf-h .cf-tail { font-size: 0.847em !important; }
-          .pd-page .pd-stories { padding-top: clamp(40px, 6vw, 88px) !important; padding-bottom: clamp(72px, 8vw, 110px) !important; }
+          .pd-page .pd-stories { padding-top: clamp(var(--pd-space-40), 6vw, var(--pd-space-88)) !important; padding-bottom: clamp(var(--pd-space-72), 8vw, 110px) !important; }
 
 
           /* Spacing system (2026-12-10): ONE token owns every
@@ -747,7 +870,7 @@ export default function ProductDesignerPage() {
              inner wraps carry exactly --pd-section top/bottom,
              so nothing doubles. Mobile token is the same rhythm
              at phone scale; case gap sits below it. */
-          .pd-page{--pd-section:clamp(56px,7vw,96px);--pd-case-gap:64px;--pd-eyebrow-gap:24px;}
+          /* section/case/eyebrow tokens: locked block above */
           .pd-page .ac-eyebrow,.pd-page .hw-eyebrow,.pd-page .fq-eyebrow,.pd-page .tm-eyebrow{margin-bottom:var(--pd-eyebrow-gap)!important;}
           /* Double the spacing under the Case studies chip
              (Iryna, 2026-12-16): 24px -> 48px, this chip only. */
@@ -768,8 +891,8 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page .fq-section {
             /* Pink lightened 30% toward white (Iryna 2026-12-20). */
-            --fq-bg: #faf0f1 !important;
-            background: linear-gradient(180deg, var(--pd-bg) 0%, #faeeef 100%) !important;
+            --fq-bg: var(--pd-faq-bg) !important;
+            background: linear-gradient(180deg, var(--pd-bg) 0%, var(--pd-accent-wash) 100%) !important;
           }
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h,
           html body .v2-theme.pd-page footer#contact.cf-footer .cf-h .cf-fix,
@@ -809,7 +932,7 @@ export default function ProductDesignerPage() {
           .pd-page footer#contact .cf-bottom::before { border-top-color: #2a2b2e !important; }
           /* Iryna 2026-12-20: footer top border black; copyright
              to the right on desktop only. */
-          .pd-page footer#contact .cf-bottom::before { border-top-color: #000000 !important; }
+          .pd-page footer#contact .cf-bottom::before { border-top-color: var(--pd-ink) !important; }
           @media (min-width: 901px) {
             .pd-page footer#contact .cf-bottom { display: flex !important; justify-content: space-between !important; align-items: center !important; }
           }
@@ -864,15 +987,15 @@ export default function ProductDesignerPage() {
             }
           }
           .pd-page .pd-stories-tagline {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--pd-font-sans);
             font-size: var(--pd-text-body);
-            font-weight: 500;
-            line-height: 1.45;
-            letter-spacing: -0.01em;
+            font-weight: var(--pd-weight-medium);
+            line-height: var(--pd-leading-body);
+            letter-spacing: var(--pd-tracking-body);
           }
                   @media (min-width: 901px) {
             .pd-page .cf-wrap { max-width: none !important; } .pd-page .cf-cols { width: min(920px, calc(100% - 64px)) !important; max-width: 920px !important; }
-            .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 920px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 920px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 920px !important; font-size: clamp(46px, 3.9vw, 56px) !important; line-height: 1.18 !important; letter-spacing: -0.018em !important; font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page .hero-statement, .pd-page .headline-line { font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page footer#contact .cf-h .cf-tail { font-size: clamp(46px, 3.9vw, 56px) !important; line-height: 1.18 !important; font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; } .pd-page .tm-section { background: #FCEFED !important; } .pd-page .tm-eyebrow { background: var(--pd-bg) !important; } html body .v2-theme.pd-page .tm-quote { color: rgba(0,0,0,0.64) !important; -webkit-text-fill-color: rgba(0,0,0,0.64) !important; }
+            .pd-page .cf-left, .pd-page .cf-right { width: 100% !important; max-width: 920px !important; flex: none !important; } .pd-page footer#contact .cf-h { width: 100% !important; max-width: 920px !important; } .pd-page footer#contact .cf-h .cf-fix { width: 100% !important; max-width: 920px !important; font-size: var(--pd-text-h2) !important; line-height: var(--pd-leading-heading) !important; letter-spacing: -0.018em !important; font-family: var(--pd-font-serif) !important; } .pd-page .hero-statement, .pd-page .headline-line { font-family: var(--pd-font-serif) !important; } .pd-page footer#contact .cf-h .cf-tail { font-size: var(--pd-text-h2) !important; line-height: var(--pd-leading-heading) !important; font-family: var(--pd-font-serif) !important; } .pd-page .tm-section { background: #FCEFED !important; } .pd-page .tm-eyebrow { background: var(--pd-bg) !important; } html body .v2-theme.pd-page .tm-quote { color: rgba(0,0,0,0.64) !important; -webkit-text-fill-color: rgba(0,0,0,0.64) !important; }
           }
           /* Iryna 2026-12-11: only "designer" grey in hero headline;
              contact headline exactly hero size/spacing; footer
@@ -934,7 +1057,7 @@ export default function ProductDesignerPage() {
             border: 1px solid var(--pd-bg) !important;
             color: var(--pd-ink-95) !important;
             -webkit-text-fill-color: var(--pd-ink-95) !important;
-            transition: background 0.35s ease, color 0.35s ease !important;
+            transition: background var(--pd-motion) ease, color var(--pd-motion) ease !important;
           }
           html body .v2-theme.pd-page .cf-btn .cf-cta-label,
           html body .v2-theme.pd-page .cf-btn .cf-arr {
@@ -1025,7 +1148,7 @@ export default function ProductDesignerPage() {
              ground; highlighted quote black; hero headline black,
              hero body in the old headline silver. */
           html body .v2-theme.pd-page .tm-section {
-            background: linear-gradient(180deg, var(--pd-bg) 0%, #faeeef 100%) !important;
+            background: linear-gradient(180deg, var(--pd-bg) 0%, var(--pd-accent-wash) 100%) !important;
           }
           html body .v2-theme.pd-page .tm-quote,
           html body .v2-theme.pd-page .tm-quote * {
@@ -1041,8 +1164,8 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-desktop *,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-mobile,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-body-mobile * {
-            color: #717478 !important;
-            -webkit-text-fill-color: #717478 !important;
+            color: var(--pd-grey-71) !important;
+            -webkit-text-fill-color: var(--pd-grey-71) !important;
           }
           /* Iryna 2026-12-21: try desktop hero without fade. */
           html body .v2-theme.pd-page #home#home .pd-hero-fade-left { display: none !important; }
@@ -1137,7 +1260,7 @@ export default function ProductDesignerPage() {
              large white serif. */
           html body .v2-theme.pd-page .pd-stories-tagline {
             font-size: clamp(32px, 3.4vw, 46px);
-            line-height: 1.15;
+            line-height: var(--pd-leading-snug);
             color: var(--pd-bg);
             -webkit-text-fill-color: var(--pd-bg);
             white-space: normal;
@@ -1150,7 +1273,7 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-21: tagline same font as Lets talk,
              20% smaller, tail in same pink. */
           html body .v2-theme.pd-page .pd-stories-tagline {
-            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
+            font-family: var(--pd-font-serif);
             font-size: clamp(26px, 2.7vw, 37px);
           }
           html body .v2-theme.pd-page .pd-stories-tagline .pd-tagline-pink {
@@ -1199,7 +1322,7 @@ export default function ProductDesignerPage() {
           }
           html.rv-on body .v2-theme.pd-page .am-section[data-reveal] .am-wrap,
           html.rv-on body .v2-theme.pd-page footer#contact[data-reveal] .cf-cols {
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+            transition: opacity var(--pd-motion-reveal) var(--pd-ease),
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
           }
           html.rv-on body .v2-theme.pd-page .am-section[data-reveal]:not(.is-in) .am-wrap,
@@ -1265,7 +1388,7 @@ export default function ProductDesignerPage() {
             border: 1px solid var(--pd-ink-16) !important;
             color: var(--pd-ink) !important;
           }
-          html body .v2-theme.pd-page #home#home .pd-hl-peach { font-weight: 400 !important; animation: none !important; }
+          html body .v2-theme.pd-page #home#home .pd-hl-peach { font-weight: var(--pd-weight-regular) !important; animation: none !important; }
 /* Mobile hero: overrides the earlier
    @media (max-width:900px) .pd-hero-media margin-top:-720px"
    rule. Strong selectors are required: the max-600px margin-top:7.5px
@@ -1275,7 +1398,7 @@ export default function ProductDesignerPage() {
    bytes + 390 render before confirming to Iryna. */
 @media (max-width: 900px) {
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-hero-media {
-    margin: -26px -24px 0 -24px !important;
+    margin: -26px calc(var(--pd-space-24) * -1) 0 calc(var(--pd-space-24) * -1) !important;
     transform: none !important;
     width: calc(100% + 48px) !important;
     height: 380px !important;
@@ -1299,7 +1422,7 @@ export default function ProductDesignerPage() {
   }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl.pd-hl-peach,
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-    font-weight: 400 !important;
+    font-weight: var(--pd-weight-regular) !important;
     animation: none !important;
   }
 }
@@ -1345,7 +1468,7 @@ export default function ProductDesignerPage() {
   /* Iryna 2026-12-22 mobile: cases -> PROCESS gap was 223px
      (56 cases bottom + 83 legacy hw top). Now 28 + 56. */
   html body .v2-theme.pd-page .pd-cases {
-    padding-bottom: 28px !important;
+    padding-bottom: var(--pd-space-28) !important;
   }
   html body .v2-theme.pd-page .pd-track-item:nth-child(4) .pd-case {
     margin-bottom: 0 !important;
@@ -1372,7 +1495,7 @@ export default function ProductDesignerPage() {
              captions must not overlap; halve space under chip. */
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-cases .ac-track {
-              gap: 56px !important;
+              gap: var(--pd-space-56) !important;
             }
             html body .v2-theme.pd-page .pd-cases .ac-card {
               flex: 0 0 auto !important;
@@ -1384,7 +1507,7 @@ export default function ProductDesignerPage() {
               overflow-wrap: break-word !important;
             }
             html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
-              margin-bottom: 24px !important;
+              margin-bottom: var(--pd-space-24) !important;
               padding-bottom: 0 !important;
             }
           }
@@ -1413,25 +1536,25 @@ export default function ProductDesignerPage() {
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-cases .ac-track {
-              gap: 56px !important;
-              column-gap: 56px !important;
+              gap: var(--pd-space-56) !important;
+              column-gap: var(--pd-space-56) !important;
             }
             html body .v2-theme.pd-page .pd-cases .ac-card {
-              margin-right: 56px !important;
+              margin-right: var(--pd-space-56) !important;
             }
           }
           /* Iryna 2026-12-22: real track selectors; caption
              width = card width; headline less bold. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl,
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-text .hero-statement .pd-hl .pd-hl-peach {
-            font-weight: 400 !important;
+            font-weight: var(--pd-weight-regular) !important;
             color: var(--pd-ink-90) !important;
             -webkit-text-fill-color: var(--pd-ink-90) !important;
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page .pd-cases .pd-track {
-              gap: 64px !important;
-              column-gap: 64px !important;
+              gap: var(--pd-space-64) !important;
+              column-gap: var(--pd-space-64) !important;
             }
             html body .v2-theme.pd-page .pd-cases .pd-track-item {
               flex: none !important;
@@ -1455,11 +1578,11 @@ export default function ProductDesignerPage() {
             width: max-content;
             max-width: 92vw;
             white-space: nowrap;
-            line-height: 1.18;
+            line-height: var(--pd-leading-heading);
             text-align: left;
           }
           html body .v2-theme.pd-page .pd-stories-tagline br {
-            line-height: 1.18;
+            line-height: var(--pd-leading-heading);
           }
           html body .v2-theme.pd-page .tm-quote {
             max-width: 1493px !important;
@@ -1473,14 +1596,14 @@ export default function ProductDesignerPage() {
               transform: none !important;
             }
             html body .v2-theme.pd-page .pd-cases .pd-track {
-              gap: 64px !important;
+              gap: var(--pd-space-64) !important;
             }
           }
           html body .v2-theme.pd-page .pd-cases .ac-cap {
-            margin-top: 8px !important;
+            margin-top: var(--pd-space-8) !important;
           }
           html body .v2-theme.pd-page .pd-cases .ac-cap-result {
-            margin-top: 5px !important;
+            margin-top: var(--pd-space-5) !important;
           }
           html body .v2-theme.pd-page .pd-cases .pd-case-link svg {
             transform: scale(1.1) !important;
@@ -1498,7 +1621,7 @@ export default function ProductDesignerPage() {
             animation-range: entry 20% cover 45% !important;
           }
           @keyframes hw-line-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-          html body .v2-theme.pd-page .hw-step { position: relative !important; padding-top: 44px !important; }
+          html body .v2-theme.pd-page .hw-step { position: relative !important; padding-top: var(--pd-space-44) !important; }
           html body .v2-theme.pd-page .hw-step::before {
             content: '' !important; position: absolute !important;
             top: -5px !important; left: 0 !important;
@@ -1507,10 +1630,10 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page .hw-step::after {
             position: absolute !important; top: 14px !important; left: 0 !important;
-            font-size: var(--pd-text-lead) !important; line-height: 1 !important; color: var(--pd-ink) !important;
+            font-size: var(--pd-text-lead) !important; line-height: var(--pd-leading-none) !important; color: var(--pd-ink) !important;
           }
           html body .v2-theme.pd-page .hw-step:nth-child(1)::after { content: '◎' !important; }
-          html body .v2-theme.pd-page .hw-step:nth-child(2)::after { content: '</>' !important; font-size: 15px !important; font-weight: 600 !important; }
+          html body .v2-theme.pd-page .hw-step:nth-child(2)::after { content: '</>' !important; font-size: 15px !important; font-weight: var(--pd-weight-semibold) !important; }
           html body .v2-theme.pd-page .hw-step:nth-child(3)::after { content: '↺' !important; }
           html body .v2-theme.pd-page .hw-step:nth-child(4)::after { content: '↗' !important; }
           /* Iryna 2026-12-22 batch live. */
@@ -1520,11 +1643,11 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .hw-step::before { background: var(--pd-accent-mid) !important; }
           html body .v2-theme.pd-page .hw-step { border-top-color: var(--pd-accent-mid) !important; }
           @media (max-width: 900px) {
-            html body .v2-theme.pd-page .hw-steps { gap: 56px !important; }
+            html body .v2-theme.pd-page .hw-steps { gap: var(--pd-space-56) !important; }
             html body .v2-theme.pd-page .pd-stories-tagline {
-              font-size: 28.8px;
+              font-size: var(--pd-text-h2-mobile);
               white-space: nowrap;
-              line-height: 1.18;
+              line-height: var(--pd-leading-heading);
             }
             html body .v2-theme.pd-page footer#contact .cf-eyebrow {
               display: flex !important; margin-left: auto !important; margin-right: auto !important;
@@ -1535,7 +1658,7 @@ export default function ProductDesignerPage() {
             }
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd { border-bottom: none !important; }
-          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: 24px !important; margin-top: -40px !important; }
+          html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: var(--pd-space-24) !important; margin-top: calc(var(--pd-space-40) * -1) !important; }
           /* Iryna 2026-12-22: no hero stroke, chip below it,
              no overlap. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
@@ -1546,15 +1669,15 @@ export default function ProductDesignerPage() {
           }
           html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row {
             margin-top: 0 !important;
-            padding-top: 32px !important;
+            padding-top: var(--pd-space-32) !important;
             position: relative !important;
             z-index: 1 !important;
           }
           /* Iryna 2026-12-22: double space intro to step 1;
              icons and digits same pink as line. */
-          html body .v2-theme.pd-page .hw-steps { margin-top: clamp(72px, 9vw, 120px) !important; }
+          html body .v2-theme.pd-page .hw-steps { margin-top: clamp(var(--pd-space-72), 9vw, 120px) !important; }
           html body .v2-theme.pd-page .hw-step::after,
-          html body .v2-theme.pd-page .hw-num { color: #e8a7ad !important; }
+          html body .v2-theme.pd-page .hw-num { color: var(--pd-accent-icon) !important; }
           /* Iryna 2026-12-22 typography QA live. */
           html body .v2-theme.pd-page .hw-h .hw-g,
           html body .v2-theme.pd-page .fq-h .fq-g { color: var(--pd-muted) !important; -webkit-text-fill-color: var(--pd-muted) !important; }
@@ -1565,12 +1688,12 @@ export default function ProductDesignerPage() {
           html body .v2-theme.pd-page .am-wrap { padding-left: var(--pd-gutter) !important; padding-right: var(--pd-gutter) !important; }
           @media (max-width: 900px) {
             html body .v2-theme.pd-page .hw-wrap,
-            html body .v2-theme.pd-page .am-wrap { padding-left: 28px !important; padding-right: 28px !important; }
+            html body .v2-theme.pd-page .am-wrap { padding-left: var(--pd-space-28) !important; padding-right: var(--pd-space-28) !important; }
           }
           /* Iryna 2026-12-22: case gap doubled, no divider,
              hero text 20 higher, illustration 20 lower. */
           @media (min-width: 761px) {
-            html body .v2-theme.pd-page .pd-cases .pd-track { gap: 128px !important; column-gap: 128px !important; }
+            html body .v2-theme.pd-page .pd-cases .pd-track { gap: var(--pd-space-128) !important; column-gap: var(--pd-space-128) !important; }
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd,
           html body .v2-theme.pd-page .pd-cases { border: none !important; box-shadow: none !important; }
@@ -1594,7 +1717,7 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .hw-steps::before { display: none !important; }
             html body .v2-theme.pd-page .hw-step {
               opacity: 0 !important;
-              animation: hw-step-in .7s ease both !important;
+              animation: hw-step-in var(--pd-motion-slow) ease both !important;
               animation-timeline: view() !important;
             }
             html body .v2-theme.pd-page .hw-step:nth-child(1) { animation-range: entry 10% entry 35% !important; }
@@ -1609,14 +1732,14 @@ export default function ProductDesignerPage() {
           }
           /* Iryna 2026-12-22 QA CTA: one baseline, one size. */
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
-            display: flex !important; align-items: center !important; gap: 20px !important;
+            display: flex !important; align-items: center !important; gap: var(--pd-space-20) !important;
           }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
-            font-size: var(--pd-text-body) !important; line-height: 1.2 !important; font-weight: 500 !important;
+            font-size: var(--pd-text-body) !important; line-height: 1.2 !important; font-weight: var(--pd-weight-medium) !important;
           }
           @media (max-width: 600px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
-              flex-direction: column !important; align-items: stretch !important; gap: 14px !important;
+              flex-direction: column !important; align-items: stretch !important; gap: var(--pd-space-14) !important;
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
               width: 100% !important; text-align: center !important; justify-content: center !important;
@@ -1635,7 +1758,7 @@ export default function ProductDesignerPage() {
           }
           /* Iryna 2026-12-22: double space over cases chip desktop. */
           @media (min-width: 901px) {
-            html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: 64px !important; }
+            html body .v2-theme.pd-page .pd-cases .ac-eyebrow-row { padding-top: var(--pd-space-64) !important; }
           }
           /* Iryna 2026-12-22: steps visible, headline pink fix. */
           html body .v2-theme.pd-page .hw-step { opacity: 1 !important; animation: none !important; transform: none !important; }
@@ -1652,7 +1775,7 @@ export default function ProductDesignerPage() {
             html body .v2-theme.pd-page .site-header .brand-loc { font-size: calc(1em + 2px) !important; }
           }
           /* Iryna 2026-12-22: double space visual to name. */
-          html body .v2-theme.pd-page .ac-cap { margin-top: 16px !important; }
+          html body .v2-theme.pd-page .ac-cap { margin-top: var(--pd-space-16) !important; }
           /* Iryna 2026-12-22: case icons +10 more. */
           html body .v2-theme.pd-page .ac-cap-links svg { width: 1.21em !important; height: 1.21em !important; }
           /* Iryna 2026-12-22: copy email no underline static. */
@@ -1694,13 +1817,13 @@ export default function ProductDesignerPage() {
           /* Iryna 2026-12-22: section headings Newsreader. */
           html body .v2-theme.pd-page .hw-h,
           html body .v2-theme.pd-page .fq-h {
-            font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
-            font-weight: 400 !important;
+            font-family: var(--pd-font-serif) !important;
+            font-weight: var(--pd-weight-regular) !important;
           }
           /* Iryna 2026-12-22: mobile CTA text left aligned Apple. */
           @media (max-width: 600px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
-              flex-direction: column !important; align-items: flex-start !important; gap: 14px !important;
+              flex-direction: column !important; align-items: flex-start !important; gap: var(--pd-space-14) !important;
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
               width: auto !important; text-align: left !important; justify-content: flex-start !important;
@@ -1732,8 +1855,8 @@ export default function ProductDesignerPage() {
           @media (max-width: 900px) {
             html body .v2-theme.pd-page header,
             html body .v2-theme.pd-page .site-header {
-              padding-left: 20px !important;
-              padding-right: 20px !important;
+              padding-left: var(--pd-space-20) !important;
+              padding-right: var(--pd-space-20) !important;
             }
             html body .v2-theme.pd-page header > *,
             html body .v2-theme.pd-page .site-header > * {
@@ -1749,25 +1872,25 @@ export default function ProductDesignerPage() {
    Desktop 1440 unchanged except headings Newsreader (header name x 88). */
 html body .v2-theme.pd-page section.hw-section h2.hw-h,
 html body .v2-theme.pd-page section.fq-section h2.fq-h {
-  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
-  font-weight: 400 !important;
+  font-family: var(--pd-font-serif) !important;
+  font-weight: var(--pd-weight-regular) !important;
 }
 @media (max-width: 900px) {
   html body header.premium-header .mobile-header-left {
     left: 0 !important; right: auto !important;
-    padding-left: 16px !important; box-sizing: border-box !important;
+    padding-left: var(--pd-space-16) !important; box-sizing: border-box !important;
   }
-  html body header.premium-header .mobile-brand-link { margin-left: 16px !important; }
+  html body header.premium-header .mobile-brand-link { margin-left: var(--pd-space-16) !important; }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
     align-items: flex-start !important;
   }
   html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
-    padding-left: 32px !important; margin-left: 19px !important;
+    padding-left: var(--pd-space-32) !important; margin-left: 19px !important;
     transform: translateX(19px) !important;
     align-self: flex-start !important; text-align: left !important; font-size: var(--pd-text-btn) !important;
   }
   html body .v2-theme.pd-page footer#contact#contact .cf-left .cf-h.cf-h {
-    font-size: 34px !important;
+    font-size: var(--pd-contact-h-mobile) !important;
   }
 }
 
@@ -1779,8 +1902,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
               flex-direction: row-reverse !important;
               justify-content: space-between !important;
               align-items: center !important;
-              padding-left: 20px !important;
-              padding-right: 20px !important;
+              padding-left: var(--pd-space-20) !important;
+              padding-right: var(--pd-space-20) !important;
               box-sizing: border-box !important;
             }
             html body header.premium-header .mobile-header-left {
@@ -1828,7 +1951,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           /* Iryna 2026-12-23: CTA texts one left line mobile. */
           @media (max-width: 600px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
-              padding-left: 32px !important;
+              padding-left: var(--pd-space-32) !important;
               margin-left: 0 !important;
               transform: none !important;
               align-self: flex-start !important;
@@ -1847,14 +1970,14 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           @media (max-width: 900px) {
             html body .v2-theme.pd-page footer#contact#contact .cf-h.cf-h.cf-h {
               font-size: 32px !important;
-              line-height: 1.15 !important;
+              line-height: var(--pd-leading-snug) !important;
             }
           }
           /* Iryna 2026-12-23: CTA line, headline up,
              icon and digit side by side. */
           @media (max-width: 600px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > .btn-secondary-stacked {
-              padding-left: 32px !important;
+              padding-left: var(--pd-space-32) !important;
               margin-left: 0 !important;
               transform: translateX(-19px) !important;
               align-self: flex-start !important;
@@ -1870,7 +1993,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
-            gap: 10px !important;
+            gap: var(--pd-space-10) !important;
           }
 /* Iryna 2026-12-23 verified fix (replace 07:40 values in page.tsx):
    - headline lift in px on .hero-content ONLY; .hero-text transform
@@ -1898,8 +2021,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-fix.cf-fix,
   html body .v2-theme.pd-page.pd-page footer#contact#contact#contact .cf-h.cf-h .cf-tail.cf-tail {
-    font-size: 34px !important;
-    line-height: 1.15 !important;
+    font-size: var(--pd-contact-h-mobile) !important;
+    line-height: var(--pd-leading-snug) !important;
   }
 }
 
@@ -1908,20 +2031,20 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page .hw-intro,
           html body .v2-theme.pd-page .hw-sub {
             font-size: var(--pd-text-lead) !important;
-            font-weight: 600 !important;
+            font-weight: var(--pd-weight-semibold) !important;
             color: var(--pd-ink) !important;
             line-height: 1.4 !important;
           }
           html body .v2-theme.pd-page .hw-step p,
           html body .v2-theme.pd-page .hw-body {
             font-size: var(--pd-text-body) !important;
-            color: #4a4d52 !important;
-            line-height: 1.6 !important;
+            color: var(--pd-grey-4a) !important;
+            line-height: var(--pd-leading-loose) !important;
           }
           html body .v2-theme.pd-page .hw-steps {
             border-top: 1px solid var(--pd-peach) !important;
-            padding-top: 40px !important;
-            margin-top: 40px !important;
+            padding-top: var(--pd-space-40) !important;
+            margin-top: var(--pd-space-40) !important;
           }
           /* Iryna 2026-12-23: no grey line, CTA pair tight. */
           html body .v2-theme.pd-page *::before,
@@ -1934,20 +2057,20 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           }
           @media (max-width: 600px) {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside {
-              gap: 8px !important;
+              gap: var(--pd-space-8) !important;
             }
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-ctas-outside > * {
               font-size: var(--pd-text-body) !important;
-              font-weight: 400 !important;
+              font-weight: var(--pd-weight-regular) !important;
             }
           }
           /* Iryna 2026-12-23: step spacing half, reveal. */
           html body .v2-theme.pd-page .hw-steps {
-            padding-top: 20px !important;
-            gap: 28px !important;
+            padding-top: var(--pd-space-20) !important;
+            gap: var(--pd-space-28) !important;
           }
           html body .v2-theme.pd-page .hw-step {
-            margin-bottom: 28px !important;
+            margin-bottom: var(--pd-space-28) !important;
             animation: hw-reveal linear both;
             animation-timeline: view();
             animation-range: entry 0% entry 60%;
@@ -1966,8 +2089,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > *,
           html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > * * {
             font-size: var(--pd-text-btn) !important;
-            font-weight: 500 !important;
-            line-height: 1 !important;
+            font-weight: var(--pd-weight-medium) !important;
+            line-height: var(--pd-leading-none) !important;
             letter-spacing: var(--pd-tracking-btn) !important;
           }
           /* Desktop baseline (Iryna, 2026-12-23): at >=1201px the
@@ -2040,12 +2163,12 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             color: inherit !important;
             -webkit-text-fill-color: currentColor !important;
           }
-          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach { font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important; }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl, html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-statement .headline-line .pd-hl .pd-hl-peach { font-family: var(--pd-font-serif) !important; }
           @media (min-width: 901px) and (max-width: 1200px) {
-            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: 3.832vw !important; line-height: 1.08 !important; letter-spacing: -0.015em !important; }
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: var(--pd-contact-h-fluid) !important; line-height: var(--pd-leading-tight) !important; letter-spacing: var(--pd-tracking-tight) !important; }
           }
           @media (min-width: 1201px) {
-            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: var(--pd-h1) !important; line-height: 1.08 !important; letter-spacing: -0.012em !important; }
+            .pd-page footer#contact .cf-h .cf-fix, .pd-page footer#contact .cf-h .cf-tail { font-size: var(--pd-h1) !important; line-height: var(--pd-leading-tight) !important; letter-spacing: var(--pd-tracking-tight-2) !important; }
           }
           /* "Let's talk." tracking (Iryna, 2026-12-16): a
              touch tighter than the headline's own, so the
@@ -2064,7 +2187,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              text on the white bottom fade was unreadable. Tahoe-style
              liquid glass pill instead — frosted, bright edge, dark ink
              — premium and legible over any frame. */
-          .pd-page .pd-hero-scroll-copy { color: var(--pd-ink) !important; text-shadow: none !important; font-weight: 500; padding: 8px 16px; border-radius: var(--pd-radius-pill); background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.65); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 24px rgba(18,19,22,0.10); }
+          .pd-page .pd-hero-scroll-copy { color: var(--pd-ink) !important; text-shadow: none !important; font-weight: var(--pd-weight-medium); padding: var(--pd-space-8) var(--pd-space-16); border-radius: var(--pd-radius-pill); background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,0.65); box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 8px 24px rgba(18,19,22,0.10); }
           .pd-page .pd-scroll-arrow { color: var(--pd-ink) !important; }
           /* Iryna 2026-12-23: the grey divider above CASE
              STUDIES is this hairline div inside the hero
@@ -2176,7 +2299,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
   html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .pd-hero-media {
     order: 3 !important;
     align-self: stretch !important;
-    margin: 0 -24px 0 -24px !important;
+    margin: 0 calc(var(--pd-space-24) * -1) 0 calc(var(--pd-space-24) * -1) !important;
     width: calc(100% + 48px) !important;
     flex: 0 0 auto !important;
     background: var(--pd-bg) !important;
@@ -2195,7 +2318,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
     justify-content: flex-start !important;
     text-align: left !important;
     width: auto !important;
-    margin: 28px 0 0 0 !important;
+    margin: var(--pd-space-28) 0 0 0 !important;
     position: relative !important;
     z-index: 6 !important;
   }
@@ -2264,12 +2387,12 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              (<=900px) untouched. */
           @media (min-width: 901px) {
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
-              margin-top: -8px !important;
+              margin-top: calc(var(--pd-space-8) * -1) !important;
             }
           }
           @media (min-width: 1201px) {
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
-              margin-top: 4px !important;
+              margin-top: var(--pd-space-4) !important;
             }
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
             html body .v2-theme.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary * {
@@ -2333,14 +2456,14 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           }
           @media (min-width: 601px) {
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step {
-              padding-top: 14px !important;
+              padding-top: var(--pd-space-14) !important;
             }
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-num.hw-num {
               display: flex !important;
               align-items: center !important;
               height: 20px !important;
-              margin-left: 32px !important;
-              line-height: 1 !important;
+              margin-left: var(--pd-space-32) !important;
+              line-height: var(--pd-leading-none) !important;
             }
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step:nth-child(2) .hw-num.hw-num {
               margin-left: 38px !important;
@@ -2402,7 +2525,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              and contact sections keep their own ground. */
           html:has(body .v2-theme.pd-page),
           html body:has(.v2-theme.pd-page) {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             color-scheme: light !important;
           }
@@ -2431,15 +2554,15 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             }
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
-              font-size: 16px !important;
-              line-height: 1.65 !important;
+              font-size: var(--pd-text-body-mobile) !important;
+              line-height: var(--pd-leading-looser) !important;
               letter-spacing: -0.011em !important;
             }
             html body .v2-theme.pd-page.pd-page .hw-steps.hw-steps {
-              gap: 14px !important;
+              gap: var(--pd-space-14) !important;
             }
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step {
-              margin-bottom: 14px !important;
+              margin-bottom: var(--pd-space-14) !important;
             }
           }
 
@@ -2460,7 +2583,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              grey. pd-safari-literal-white */
           .pd-page { --pd-bg: #ffffff !important; }
           html, body {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
           }
           html body .v2-theme.pd-page.pd-page,
@@ -2475,7 +2598,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page .hw-section,
           html body .v2-theme.pd-page .fq-section,
           html body .v2-theme.pd-page .tm-section {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             opacity: 1 !important;
             filter: none !important;
@@ -2486,7 +2609,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
             position: fixed !important;
             left: 0 !important;
             right: 0 !important;
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             z-index: 3000 !important;
             pointer-events: none !important;
           }
@@ -2503,20 +2626,20 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              the hero headline pink #c98a94. pd-process-pink */
           html body .v2-theme.pd-page .hw-intro,
           html body .v2-theme.pd-page .hw-intro-sub { display: none !important; }
-          html body .v2-theme.pd-page .hw-steps { margin-top: 52px !important; }
+          html body .v2-theme.pd-page .hw-steps { margin-top: var(--pd-space-52) !important; }
           @media (max-width: 760px) {
             html body .v2-theme.pd-page .hw-steps { margin-top: 30px !important; }
           }
           html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
           html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
             font-size: 18.7px !important;
-            line-height: 1.6 !important;
+            line-height: var(--pd-leading-loose) !important;
           }
           @media (max-width: 760px) {
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text * {
               font-size: 17.6px !important;
-              line-height: 1.65 !important;
+              line-height: var(--pd-leading-looser) !important;
             }
           }
           html body .v2-theme.pd-page .tm-quote,
@@ -2525,8 +2648,8 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page section.hw-section h2.hw-h *,
           html body .v2-theme.pd-page section.fq-section h2.fq-h,
           html body .v2-theme.pd-page section.fq-section h2.fq-h * {
-            color: #c98a94 !important;
-            -webkit-text-fill-color: #c98a94 !important;
+            color: var(--pd-accent) !important;
+            -webkit-text-fill-color: var(--pd-accent) !important;
           }
 
           /* Iryna 2026-12-25 night, Codex fix: How I work
@@ -2541,17 +2664,17 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              translateY(16px), 700ms expo-out, stagger via
              --rv-delay, IO threshold in ScrollReveal.
              pd-codex-how-reveal */
-          html body .v2-theme.pd-page .hw-steps { margin-top: 13px !important; padding-top: 10px !important; }
+          html body .v2-theme.pd-page .hw-steps { margin-top: 13px !important; padding-top: var(--pd-space-10) !important; }
           @media (max-width: 760px) {
             html body .v2-theme.pd-page .hw-steps { margin-top: 0 !important; padding-top: 0 !important; }
-            html body .v2-theme.pd-page.pd-page .hw-step.hw-step { padding-top: 40px !important; }
+            html body .v2-theme.pd-page.pd-page .hw-step.hw-step { padding-top: var(--pd-space-40) !important; }
             html body .v2-theme.pd-page.pd-page .hw-step.hw-step::after { top: 39px !important; }
           }
           html body .v2-theme.pd-page .hw-step.hw-step { animation: none !important; }
           html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive] {
             opacity: 0 !important;
             transform: translateY(16px) !important;
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            transition: opacity var(--pd-motion-slow) var(--pd-ease), transform var(--pd-motion-slow) var(--pd-ease) !important;
             transition-delay: var(--rv-delay, 0ms) !important;
           }
           html.rv-on body .v2-theme.pd-page .hw-step.hw-step[data-arrive].is-in {
@@ -2572,7 +2695,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              grounds literal white, no var(), no gradient.
              pd-codex-safearea */
           html, body {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             color-scheme: light !important;
           }
@@ -2646,7 +2769,7 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page.pd-page .hw-section *,
           html body .v2-theme.pd-page.pd-page.pd-page .fq-section *,
           html body .v2-theme.pd-page.pd-page.pd-page .tm-section * {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
@@ -2690,18 +2813,18 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
           html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-btn {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             box-shadow: none !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page .header-drawer-overlay {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
           }
           body::before, body::after {
-            background-color: #ffffff !important;
+            background-color: var(--pd-bg) !important;
             background-image: none !important;
           }
 
@@ -2712,33 +2835,33 @@ html body .v2-theme.pd-page section.fq-section h2.fq-h {
              stays at the top. pd-pink-cta-black-bottom */
           html:has(body .v2-theme.pd-page),
           html body:has(.v2-theme.pd-page) {
-            background-color: #ffffff !important;
-            background-image: linear-gradient(to bottom, #ffffff 0%, #ffffff 50%, #121316 50%, #121316 100%) !important;
+            background-color: var(--pd-bg) !important;
+            background-image: linear-gradient(to bottom, var(--pd-bg) 0%, var(--pd-bg) 50%, var(--pd-ink) 50%, var(--pd-ink) 100%) !important;
           }
           html body:has(.v2-theme.pd-page)::after {
-            background-color: #121316 !important;
+            background-color: var(--pd-ink) !important;
             background-image: none !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta {
-            background: linear-gradient(180deg, #ffffff 0%, #F3D9DC 100%) !important;
-            border: 1px solid rgba(18, 19, 22, 0.16) !important;
-            color: #121316 !important;
-            -webkit-text-fill-color: #121316 !important;
+            background: linear-gradient(180deg, var(--pd-bg) 0%, var(--pd-accent-mid) 100%) !important;
+            border: 1px solid var(--pd-ink-16) !important;
+            color: var(--pd-ink) !important;
+            -webkit-text-fill-color: var(--pd-ink) !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
-            background: linear-gradient(180deg, #ffffff 0%, #F3D9DC 100%) !important;
-            border: 1px solid #ffffff !important;
-            color: rgba(18, 19, 22, 0.95) !important;
-            -webkit-text-fill-color: rgba(18, 19, 22, 0.95) !important;
+            background: linear-gradient(180deg, var(--pd-bg) 0%, var(--pd-accent-mid) 100%) !important;
+            border: 1px solid var(--pd-bg) !important;
+            color: var(--pd-ink-95) !important;
+            -webkit-text-fill-color: var(--pd-ink-95) !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta:hover,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:hover {
-            background: #ffffff !important;
+            background: var(--pd-bg) !important;
           }
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page footer#contact {
-            background-color: #121316 !important;
+            background-color: var(--pd-ink) !important;
             background-image: none !important;
             padding-bottom: env(safe-area-inset-bottom, 0px) !important;
           }
@@ -2778,9 +2901,9 @@ html body .v2-theme.pd-page .hw-h,html body .v2-theme.pd-page .hw-steps,html bod
 html body .v2-theme.pd-page .pd-cases .pd-rows{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;touch-action:pan-x pan-y!important;scrollbar-width:none!important;padding-left:6.1%!important;padding-right:6.1%!important;box-sizing:border-box!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6.1%,#000 93.9%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 6.1%,#000 93.9%,transparent 100%)!important}
 html body .v2-theme.pd-page .pd-cases .pd-rows::-webkit-scrollbar{display:none!important}
 html body .v2-theme.pd-page .pd-cases .pd-track{width:max-content!important;max-width:none!important;overflow:visible!important}
-html body .v2-theme.pd-page .pd-cases .ac-cap{margin-top:32px!important}
-html body .v2-theme.pd-page .hw-steps{margin-top:26px!important;padding-top:20px!important}
-html body .v2-theme.pd-page .hw-step .hw-text{margin-top:24px!important}
+html body .v2-theme.pd-page .pd-cases .ac-cap{margin-top:var(--pd-space-32)!important}
+html body .v2-theme.pd-page .hw-steps{margin-top:26px!important;padding-top:var(--pd-space-20)!important}
+html body .v2-theme.pd-page .hw-step .hw-text{margin-top:var(--pd-space-24)!important}
 html body .v2-theme.pd-page .pd-cases .pd-case-link svg:first-child{width:16.5px!important;height:16.5px!important}
 html body .v2-theme.pd-page .pd-cases .pd-case-link svg:last-child{width:11px!important;height:11px!important}
 html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(1){order:4!important}
@@ -2791,11 +2914,11 @@ html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(5){order:8!import
 html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(6){order:6!important}
 html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(7){order:5!important}
 html body .v2-theme.pd-page .pd-cases .pd-track-item:nth-child(8){order:7!important}
-html body .v2-theme.pd-page .fq-q{font-size:18.5px!important}
-html body .v2-theme.pd-page .fq-a p{font-size:18px!important}
-html body .v2-theme.pd-page .hw-step .hw-text{font-weight:600!important}
-html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text *{font-size:18px!important}
-html body .v2-theme.pd-page .hw-step .hw-text .hw-grey{font-weight:500!important}
+html body .v2-theme.pd-page .fq-q{font-size:var(--pd-text-faq)!important}
+html body .v2-theme.pd-page .fq-a p{font-size:var(--pd-text-body-lg)!important}
+html body .v2-theme.pd-page .hw-step .hw-text{font-weight:var(--pd-weight-semibold)!important}
+html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text *{font-size:var(--pd-text-body-lg)!important}
+html body .v2-theme.pd-page .hw-step .hw-text .hw-grey{font-weight:var(--pd-weight-medium)!important}
 html body .v2-theme.pd-page.pd-page .tm-section .tm-quote.tm-quote{max-width:1194px!important}
 html body .v2-theme.pd-page.pd-page .tm-section p.tm-body.tm-body{max-width:890px!important}
 html body .v2-theme.pd-page footer#contact .cf-h,html body .v2-theme.pd-page footer#contact .cf-h .cf-fix,html body .v2-theme.pd-page footer#contact .cf-h .cf-mid,html body .v2-theme.pd-page footer#contact .cf-h .cf-tail{font-size:clamp(36.8px,3.12vw,44.8px)!important}
@@ -2811,13 +2934,13 @@ html body .v2-theme.pd-page footer#contact .cf-h,html body .v2-theme.pd-page foo
    premium How icons. pd-cases-center-pink-icons */
 html body .v2-theme.pd-page .pd-cases{container-type:inline-size!important}
 @media(min-width:901px){
-html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-rows{margin-left:0!important;width:100%!important;max-width:100%!important;padding-left:max(0px,calc(50cqw - 128px - min(646.5px,36.75vw)))!important}
-html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-track{padding-left:0!important;margin-left:min(0px,calc(50cqw - 128px - min(646.5px,36.75vw)))!important}
+html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-rows{margin-left:0!important;width:100%!important;max-width:100%!important;padding-left:max(0px,calc(50cqw - var(--pd-space-128) - min(646.5px,36.75vw)))!important}
+html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-track{padding-left:0!important;margin-left:min(0px,calc(50cqw - var(--pd-space-128) - min(646.5px,36.75vw)))!important}
 html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-container{justify-content:flex-start!important}
 html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-content{margin-left:calc(45.4% - 628px)!important}
-html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-ctas-outside{margin-left:44px!important}
+html body .v2-theme.pd-page.pd-page.pd-page #home#home .hero-ctas-outside{margin-left:var(--pd-space-44)!important}
 }
-html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl *,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h *{color:#CD7F8A!important;-webkit-text-fill-color:#CD7F8A!important}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl *,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h,html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h,html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h *{color:var(--pd-pink)!important;-webkit-text-fill-color:var(--pd-pink)!important}
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step.hw-step::after{content:''!important;width:32px!important;height:32px!important;top:12px!important;left:0!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(1)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CD7F8A' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.4' y1='15.4' x2='20' y2='20'/%3E%3Ccircle cx='10.5' cy='10.5' r='1.6' fill='%23CD7F8A' stroke='none'/%3E%3C/svg%3E")!important}
 html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CD7F8A' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2.5'/%3E%3Cline x1='3.5' y1='9.5' x2='20.5' y2='9.5'/%3E%3Cpolyline points='9.2 12.4 7.2 14.4 9.2 16.4'/%3E%3Cpolyline points='14.8 12.4 16.8 14.4 14.8 16.4'/%3E%3C/svg%3E")!important}
@@ -2831,25 +2954,25 @@ html body .v2-theme.pd-page.pd-page.pd-page .hw-step:nth-child(4)::after{backgro
    the hero. Scoped to .pd-page only. pd-grey-header-hint */
 html body .v2-theme.pd-page.pd-page.pd-page header.premium-header,
 html body .v2-theme.pd-page.pd-page.pd-page header.premium-header.header-scrolled {
-  background: #EDEEF0 !important;
-  background-color: #EDEEF0 !important;
+  background: var(--pd-header) !important;
+  background-color: var(--pd-header) !important;
   background-image: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-body::before { background-color: #EDEEF0 !important; }
+body::before { background-color: var(--pd-header) !important; }
 html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
   position: relative !important;
   z-index: 12 !important;
   height: 20px !important;
-  margin: -44px 0 24px 0 !important;
+  margin: calc(var(--pd-space-44) * -1) 0 var(--pd-space-24) 0 !important;
   padding-left: 0.32em !important;
   text-align: center !important;
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0.32em !important;
+  font-size: var(--pd-text-sm) !important;
+  font-weight: var(--pd-weight-regular) !important;
+  letter-spacing: var(--pd-tracking-hint) !important;
   color: var(--pd-faint) !important;
   background: transparent !important;
   pointer-events: none !important;
@@ -2860,8 +2983,8 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-scroll-hint {
     /* pd-hint-safari: real iPhone safe-area pushes hero ~55px
        below emulator; subtract it so hint clears Safari bar. */
     margin: calc(-104px - env(safe-area-inset-top, 0px)) 0 calc(86px + env(safe-area-inset-top, 0px)) 0 !important;
-    font-size: 11.5px !important;
-    letter-spacing: 0.26em !important;
+    font-size: var(--pd-text-hint-mobile) !important;
+    letter-spacing: var(--pd-tracking-hint-mobile) !important;
     padding-left: 0.26em !important;
   }
 }
@@ -2888,15 +3011,15 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact.cf-footer {
 @media (min-width: 901px) and (max-width: 1200px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
-    font-size: 6.217vw !important;
-    line-height: 0.888 !important;
+    font-size: var(--pd-h1-fluid) !important;
+    line-height: var(--pd-leading-h1) !important;
   }
 }
 @media (min-width: 1201px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
-    font-size: 81.774px !important;
-    line-height: 0.888 !important;
+    font-size: var(--pd-h1-desktop) !important;
+    line-height: var(--pd-leading-h1) !important;
   }
 }
 
@@ -2912,9 +3035,9 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .her
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .btn-secondary-stacked *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn * {
-  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
-  font-size: 19px !important;
-  font-weight: 500 !important;
+  font-family: var(--pd-font-serif) !important;
+  font-size: var(--pd-cta-size) !important;
+  font-weight: var(--pd-weight-medium) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link,
 html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link *,
@@ -2922,7 +3045,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-story-chip,
 html body .v2-theme.pd-page.pd-page.pd-page .pd-story-chip *,
 html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy,
 html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy * {
-  font-family: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif !important;
+  font-family: var(--pd-font-serif) !important;
 }
 
 
@@ -2951,7 +3074,7 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy * {
       their swap transition. */
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row { margin-top: 58px !important; }
-  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-cap { margin-top: 16px !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-cap { margin-top: var(--pd-space-16) !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:first-child { width: 18.15px !important; height: 18.15px !important; transform: none !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:last-child { width: 12.1px !important; height: 12.1px !important; transform: none !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .tm-who,
@@ -2959,7 +3082,7 @@ html body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-copy * {
   html body .v2-theme.pd-page.pd-page.pd-page .hw-step .hw-num { transform: translateY(3.3px) !important; }
 }
 @media (min-width: 901px) {
-  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row { margin-top: -44px !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row { margin-top: calc(var(--pd-space-44) * -1) !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .hw-step .hw-num { transform: translateY(-3px) !important; }
 }
 html.rv-on body .v2-theme.pd-page.pd-page.pd-page .fq-item[data-arrive],
@@ -2972,7 +3095,7 @@ html.rv-on body .v2-theme.pd-page.pd-page.pd-page footer#contact .cf-alt[data-ar
 }
 html.rv-on body .v2-theme.pd-page.pd-page.pd-page .pd-story-item[data-arrive] {
   opacity: 1 !important;
-  transition: transform 1.8s ease-in-out !important;
+  transition: transform var(--pd-motion-chip) ease-in-out !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html.rv-on body .v2-theme.pd-page.pd-page.pd-page .pd-story-item[data-arrive] { transition: none !important; }
@@ -2983,11 +3106,11 @@ html.rv-on body .v2-theme.pd-page.pd-page.pd-page .pd-story-item[data-arrive] {
    script below flips theme-color and this class paints the
    bottom safe-area + overscroll ink. pd-contact-ink */
 html.pd-at-contact body::after {
-  background-color: #121316 !important;
+  background-color: var(--pd-ink) !important;
   background-image: none !important;
 }
 html.pd-at-contact body:has(.v2-theme.pd-page) {
-  background-color: #121316 !important;
+  background-color: var(--pd-ink) !important;
 }
 
 /* Iryna 2026-12-27 mobile black section order: caption
@@ -2996,7 +3119,7 @@ html.pd-at-contact body:has(.v2-theme.pd-page) {
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page .pd-about-grid { display: flex !important; flex-direction: column !important; }
   html body .v2-theme.pd-page.pd-page.pd-page .pd-about-video { order: -1 !important; display: flex !important; flex-direction: column !important; width: 100% !important; }
-  html body .v2-theme.pd-page.pd-page.pd-page .pd-stories-caption { order: -1 !important; text-align: center !important; margin: 0 0 16px 0 !important; align-self: center !important; }
+  html body .v2-theme.pd-page.pd-page.pd-page .pd-stories-caption { order: -1 !important; text-align: center !important; margin: 0 0 var(--pd-space-16) 0 !important; align-self: center !important; }
 }
 
 /* pd-batch-1227b: mobile signature rule hidden like desktop
@@ -3019,15 +3142,15 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-b
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
-  font-weight: 400 !important;
+  font-weight: var(--pd-weight-regular) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link * {
-  font-weight: 500 !important;
+  font-weight: var(--pd-weight-medium) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
-  font-weight: 300 !important;
+  font-weight: var(--pd-weight-light) !important;
 }
 
 /* Iryna 2026-12-27: button text still too bold, one more
@@ -3047,11 +3170,11 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-b
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
-  font-weight: 300 !important;
+  font-weight: var(--pd-weight-light) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .pd-case-link * {
-  font-weight: 400 !important;
+  font-weight: var(--pd-weight-regular) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
@@ -3060,7 +3183,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-c
 @media (min-width: 1201px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary * {
-    font-size: 19px !important;
+    font-size: var(--pd-cta-size) !important;
   }
 }
 
@@ -3070,9 +3193,9 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-c
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
   text-decoration-line: underline !important;
   text-decoration-style: solid !important;
-  text-decoration-color: #CD7F8A !important;
-  text-decoration-thickness: 1.5px !important;
-  text-underline-offset: 7px !important;
+  text-decoration-color: var(--pd-pink) !important;
+  text-decoration-thickness: var(--pd-cta-underline) !important;
+  text-underline-offset: var(--pd-cta-underline-offset) !important;
   text-decoration-skip-ink: none !important;
 }
 
@@ -3088,7 +3211,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#h
    pd-case-icons-mobile */
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .pd-case-link {
-    margin-top: 5px !important;
+    margin-top: var(--pd-space-5) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .pd-case-link svg:first-child {
     width: 19.965px !important;
@@ -3111,18 +3234,18 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section 
   padding-bottom: calc(var(--pd-section) * 2) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-mark {
-  color: #CD7F8A !important;
-  -webkit-text-fill-color: #CD7F8A !important;
+  color: var(--pd-pink) !important;
+  -webkit-text-fill-color: var(--pd-pink) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::before {
   content: "/ " !important;
-  color: #CD7F8A !important;
-  -webkit-text-fill-color: #CD7F8A !important;
+  color: var(--pd-pink) !important;
+  -webkit-text-fill-color: var(--pd-pink) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::after {
   content: " \\\\" !important;
-  color: #CD7F8A !important;
-  -webkit-text-fill-color: #CD7F8A !important;
+  color: var(--pd-pink) !important;
+  -webkit-text-fill-color: var(--pd-pink) !important;
 }
 
 /* Iryna 2026-12-27 batch pd-chips-how-primary:
@@ -3154,16 +3277,16 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section 
   }
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text {
-  font-weight: 600 !important;
+  font-weight: var(--pd-weight-semibold) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text .hw-grey {
-  font-weight: 500 !important;
+  font-weight: var(--pd-weight-medium) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn * {
-  font-weight: 400 !important;
+  font-weight: var(--pd-weight-regular) !important;
 }
 
 
@@ -3181,10 +3304,10 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#conta
       CTA2 size (19px). Scroll hint restored without
       the trailing dots (net height 0, no layout shift). */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text .hw-grey {
-  font-weight: 400 !important;
+  font-weight: var(--pd-weight-regular) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-mark {
-  margin-top: 12px !important;
+  margin-top: var(--pd-space-12) !important;
   margin-bottom: 3.5px !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-section .tm-name::before {
@@ -3194,7 +3317,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .tm-
   content: " /" !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary {
-  gap: 7px !important;
+  gap: var(--pd-cta-gap) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary svg.hero-cta-arrow {
   display: block !important;
@@ -3203,7 +3326,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #hom
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-alt,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
-  font-size: 19px !important;
+  font-size: var(--pd-cta-size) !important;
 }
 
 /* Iryna 2026-12-27 batch pd-cta-contact-process-caption:
@@ -3214,11 +3337,11 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page foot
    (15 -> 17 desktop, 14 -> 16 mobile). */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
   height: 48.2px !important;
-  padding: 0 28.84px !important;
+  padding: 0 var(--pd-cta-pad-x) !important;
   color: rgb(18, 19, 22) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn-in {
-  gap: 7px !important;
+  gap: var(--pd-cta-gap) !important;
   justify-content: center !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg.cf-arrow {
@@ -3228,22 +3351,22 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   flex-shrink: 0 !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories-caption {
-  font-size: 17px !important;
+  font-size: var(--pd-text-body) !important;
 }
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
     height: 52px !important;
-    padding: 0 31.08px !important;
+    padding: 0 var(--pd-cta-pad-x-mobile) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn svg.cf-arrow {
     width: 11px !important;
     height: 11px !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text {
-    font-size: 17px !important;
+    font-size: var(--pd-text-body) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories-caption {
-    font-size: 16px !important;
+    font-size: var(--pd-text-body-mobile) !important;
   }
 }
 
@@ -3269,13 +3392,13 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
    pd-cta2-hover */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked:hover .hero-cta-label,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked:focus-visible .hero-cta-label {
-  color: #CD7F8A !important;
-  -webkit-text-fill-color: #CD7F8A !important;
+  color: var(--pd-pink) !important;
+  -webkit-text-fill-color: var(--pd-pink) !important;
   text-decoration-line: underline !important;
   text-decoration-style: solid !important;
-  text-decoration-color: #CD7F8A !important;
-  text-decoration-thickness: 1.5px !important;
-  text-underline-offset: 7px !important;
+  text-decoration-color: var(--pd-pink) !important;
+  text-decoration-thickness: var(--pd-cta-underline) !important;
+  text-underline-offset: var(--pd-cta-underline-offset) !important;
   text-decoration-skip-ink: none !important;
 }
 
@@ -3297,16 +3420,16 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   transform: translate(-50%, -50%) !important;
   display: inline-flex !important;
   align-items: center !important;
-  padding: 4px 10px !important;
+  padding: var(--pd-space-4) var(--pd-space-10) !important;
   border: 1px solid var(--pd-ink-16) !important;
-  border-radius: 999px !important;
-  background: #ffffff !important;
+  border-radius: var(--pd-radius-pill) !important;
+  background: var(--pd-bg) !important;
   color: var(--pd-ink-95) !important;
   -webkit-text-fill-color: var(--pd-ink-95) !important;
   font-family: var(--font-body), 'Plus Jakarta Sans', sans-serif !important;
   font-size: var(--pd-text-xs) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.14em !important;
+  font-weight: var(--pd-weight-semibold) !important;
+  letter-spacing: var(--pd-eyebrow-tracking) !important;
   text-transform: uppercase !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
@@ -3318,7 +3441,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-copy * {
-  font-weight: 300 !important;
+  font-weight: var(--pd-weight-light) !important;
 }
 
 
@@ -3333,7 +3456,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
-    font-size: 14.175px !important;
+    font-size: var(--pd-text-chip) !important;
   }
 }
 
@@ -3348,7 +3471,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn * {
-  font-weight: 500 !important;
+  font-weight: var(--pd-weight-medium) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary .hero-cta-label,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary svg.hero-cta-arrow,
@@ -3376,10 +3499,10 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
    via negative section margins. pd-silver-hint-cases */
 @media (min-width: 901px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-scroll-hint {
-    margin: -36px 0 16px 0 !important;
+    margin: calc(var(--pd-space-36) * -1) 0 var(--pd-space-16) 0 !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-cases .ac-eyebrow-row {
-    margin-top: -16px !important;
+    margin-top: calc(var(--pd-space-16) * -1) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #how-it-works#how-it-works.hw-section {
     margin-top: -108px !important;
@@ -3390,10 +3513,10 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 }
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section {
-    margin-top: -44px !important;
+    margin-top: calc(var(--pd-space-44) * -1) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
-    margin-top: -64px !important;
+    margin-top: calc(var(--pd-space-64) * -1) !important;
   }
 }
 
@@ -3421,7 +3544,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 @media (min-width: 1201px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked * {
-    font-size: calc(19px / 0.88) !important;
+    font-size: calc(var(--pd-cta-size) / 0.88) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
     transform: translateY(4px) !important;
@@ -3437,8 +3560,8 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
    0 so layout below does not move. pd-hint-silver-live */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
-  color: #6E747D !important;
-  -webkit-text-fill-color: #6E747D !important;
+  color: var(--pd-silver) !important;
+  -webkit-text-fill-color: var(--pd-silver) !important;
 }
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-scroll-hint {
@@ -3461,7 +3584,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     margin-top: 0 !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section {
-    margin-top: 5px !important;
+    margin-top: var(--pd-space-5) !important;
   }
 }
 
@@ -3497,21 +3620,21 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
    pd-contact-about-chips-1228 pd-contact-reveal-chips-1228 */
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
-    padding-top: calc(var(--pd-section) + 20px) !important;
+    padding-top: calc(var(--pd-section) + var(--pd-space-20)) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
-    font-size: 14.175px !important;
+    font-size: var(--pd-text-chip) !important;
   }
 }
 @media (min-width: 901px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
-    padding-top: calc(var(--pd-section) + 20px) !important;
+    padding-top: calc(var(--pd-section) + var(--pd-space-20)) !important;
   }
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip {
-  padding-top: 12px !important;
-  padding-bottom: 8px !important;
+  padding-top: var(--pd-chip-pad-top) !important;
+  padding-bottom: var(--pd-chip-pad-bottom) !important;
 }
 
 /* Iryna 2026-12-28: primary button gradient white in the
@@ -3521,7 +3644,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
-  background: linear-gradient(90deg, #F3D9DC 0%, #ffffff 50%, #F3D9DC 100%) !important;
+  background: linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 50%, var(--pd-accent-mid) 100%) !important;
 }
 
 /* Iryna 2026-12-28: primary buttons white at rest (as in
@@ -3532,7 +3655,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
-  background: #ffffff !important;
+  background: var(--pd-bg) !important;
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary:hover,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary:active,
@@ -3543,7 +3666,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:hover,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:active,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:focus-visible {
-  background: linear-gradient(90deg, #F3D9DC 0%, #ffffff 100%) !important;
+  background: linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%) !important;
 }
 
 /* Iryna 2026-12-28: hero body letter-spacing a tiny
@@ -3555,7 +3678,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-desktop *,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-mobile,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-mobile * {
-  letter-spacing: -0.006em !important;
+  letter-spacing: var(--pd-tracking-hero-body) !important;
 }
 
 /* Iryna 2026-12-28: ABOUT ME (black) and CONTACT ME top
