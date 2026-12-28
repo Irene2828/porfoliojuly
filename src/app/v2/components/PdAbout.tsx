@@ -19,6 +19,16 @@ export default function PdAbout() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const chipsWrapRef = useRef<HTMLDivElement>(null);
+  const aboutVideoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = aboutVideoRef.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.1 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   const swapPausedRef = useRef(false);
   const remeasureRef = useRef<() => void>(() => {});
 
@@ -417,7 +427,7 @@ export default function PdAbout() {
           </div>
         </div>
         <div className="pd-about-video">
-          <video autoPlay muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
+          <video ref={aboutVideoRef} muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
             <source src="/assets/about-story-hq.webm" type="video/webm" />
             <source src="/assets/about-story-hq.mp4" type="video/mp4" />
           </video>

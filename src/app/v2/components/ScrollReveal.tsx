@@ -49,13 +49,10 @@ export default function ScrollReveal() {
        together when its first visible member enters, members
        staggered 80ms apart so label -> heading -> paragraph reads
        as one complementing arrival, not three separate fades. */
+    /* Hero copy/CTAs are above the fold: never gated behind
+       reveal (Antigravity P1, 2026-12-28) — first paint shows them. */
     const syncGroups: string[][] = pd
       ? [
-          [
-            '.pd-page #home .hero-statement',
-            '.pd-page #home .hero-frame-paragraph',
-            '.pd-page #home .hero-ctas-outside',
-          ],
           ['.pd-page .pd-cases .ac-eyebrow-row'],
           [
             '.pd-page .hw-section .hw-eyebrow',
@@ -79,7 +76,6 @@ export default function ScrollReveal() {
        by position in its row/list (capped) for a gentle cascade. */
     const itemSelectors: string[] = pd
       ? [
-          '.pd-page #home .pd-hero-media',
           '.pd-page .pd-cases .pd-track-item',
           '.pd-page .hw-section .hw-step',
           '.pd-page .fq-section .fq-item',

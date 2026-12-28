@@ -24,6 +24,16 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
      the same code correct for the desktop and mobile anchor sets.
      prefers-reduced-motion: no swap, words stay at their home anchors. */
   const wmRef = useRef<HTMLDivElement | null>(null);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const v = heroVideoRef.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }, { threshold: 0.1 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     if (!isFreelance && !isProductDesigner) return;
     const wrap = wmRef.current;
@@ -5525,7 +5535,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
                     </svg>
                   </a>
                 )}
-                <a href={isProductDesigner ? '#cases' : isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+                <a href={isProductDesigner ? '#selected-work' : isTools ? '#two-tools-one-app' : isFreelance ? '#how-it-works' : '#cases'} className="btn btn-secondary btn-secondary-stacked" style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
                   <span className="hero-cta-label">{isProductDesigner ? 'See my work' : isWebsites ? 'SEE RECENT PROJECTS' : isFreelance ? 'See how I work' : 'SEE WHAT I’VE BUILT'}</span>{isProductDesigner ? null : (
                     <>
                       {' '}
@@ -5574,7 +5584,7 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
       </div>
       {isProductDesigner ? (
         <div className="pd-hero-media">
-          <video autoPlay muted loop playsInline poster="/assets/hero-typing-sdr-white-v3-poster.jpg" aria-label="Illustrated Iryna typing at her laptop">
+          <video ref={heroVideoRef} muted loop playsInline preload="metadata" poster="/assets/hero-typing-sdr-white-v3-poster.jpg" aria-label="Illustrated Iryna typing at her laptop">
             <source src="/assets/hero-typing-sdr-white-v3.webm" type="video/webm" />
             <source src="/assets/hero-typing-sdr-white-v3.mp4" type="video/mp4" />
           </video>

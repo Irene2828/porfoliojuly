@@ -107,7 +107,8 @@
   /* Accents — peach is homepage, pink is product-designer */
   --ds-peach: #f2908f;
   --ds-peach-strong: #f795a9;
-  --ds-pink: #cd7f8a;
+  --ds-pink: #cd7f8a; /* large text/graphics only: 3.00:1 on white */
+  --ds-pink-strong: #a0636c; /* small pink text: 4.67:1 on white (AA) */
   --ds-pink-soft: #f9dfdd;
   --ds-pink-mid: #f3d9dc;
   --ds-pink-pale: #f5e0de;

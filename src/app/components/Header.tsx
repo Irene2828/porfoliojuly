@@ -14,6 +14,9 @@ export default function Header() {
   const brandTitle = pathname === '/product-designer'
     ? '/ Montreal · remote /'
     : '/ Montreal · Remote /';
+  const isPd = pathname === '/product-designer';
+  const casesHref = isPd ? '#selected-work' : '/#selected-work';
+  const contactHref = pathname === '/' || isPd ? '#contact-form' : '/#contact-form';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isCasesActive, setIsCasesActive] = useState(false);
@@ -228,10 +231,10 @@ export default function Header() {
 
         {/* Right side (Desktop): Nav links */}
         <nav className="header-nav header-nav-desktop" style={{ marginLeft: 'auto', marginRight: '0', justifyContent: 'flex-end', alignItems: 'center' }}>
-          <a href="/#selected-work" className={`nav-link${isCasesActive ? ' active' : ''}`}>CASES</a>
+          <a href={casesHref} className={`nav-link${isCasesActive ? ' active' : ''}`}>CASES</a>
           <a href="/#packages" className="nav-link">SERVICES</a>
           <a href="/about" className={`nav-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
-          <a href={pathname === '/' ? '#contact-form' : '/#contact-form'} className="nav-link">CONTACT</a>
+          <a href={contactHref} className="nav-link">CONTACT</a>
         </nav>
       </div>
 
@@ -262,8 +265,10 @@ export default function Header() {
           <div className="header-drawer-content" onClick={(e) => e.stopPropagation()}>
             <button className="drawer-close-btn" onClick={() => setIsMenuOpen(false)} aria-label="Close menu">&times;</button>
             <div className="drawer-nav-links">
+              <a href={casesHref} onClick={() => setIsMenuOpen(false)} className="drawer-link">CASES</a>
+              <a href="/#packages" onClick={() => setIsMenuOpen(false)} className="drawer-link">SERVICES</a>
               <a href="/about" onClick={() => setIsMenuOpen(false)} className={`drawer-link${pathname === '/about' ? ' active' : ''}`}>ABOUT</a>
-              <a href={pathname === '/' ? '#contact-form' : '/#contact-form'} onClick={() => setIsMenuOpen(false)} className="drawer-link">CONTACT</a>
+              <a href={contactHref} onClick={() => setIsMenuOpen(false)} className="drawer-link">CONTACT</a>
             </div>
           </div>
         </div>

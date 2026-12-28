@@ -2250,6 +2250,50 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             background-color: var(--ds-surface) !important;
             background-image: none !important;
           }
+          /* Antigravity P0/P1 fix 2026-12-28 — marker antigravity-p0p1-1228.
+             Tablet/small-desktop hero was calibrated only for 1440px and
+             clipped left below it; footer bottom bar was display:none;
+             small pink/brand text failed AA. Approved 1440px geometry,
+             white primary + hover gradient, silver/pink large headings
+             are untouched. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-bottom {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: var(--pd-space-16) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-num {
+            color: var(--ds-pink-strong) !important;
+            -webkit-text-fill-color: var(--ds-pink-strong) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page header.premium-header .header-brand-title,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page header.premium-header .mobile-brand-title {
+            color: var(--pd-ink-65) !important;
+            -webkit-text-fill-color: var(--pd-ink-65) !important;
+          }
+          @media (min-width: 901px) and (max-width: 1200px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content.hero-content {
+              margin-left: 0 !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              margin-left: 0 !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page header.premium-header .mobile-header-left,
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page header.premium-header .mobile-header-right {
+              width: auto !important;
+              max-width: max-content !important;
+            }
+          }
+          @media (min-width: 1201px) and (max-width: 1439px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-content.hero-content {
+              margin-left: calc(45.4% - 628px + (1440px - 100vw) * 0.409) !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary {
+              transform: translateX(calc((1440px - 100vw) * 0.43)) !important;
+            }
+          }
+
 `}</style>
         <Header />
         <main id="main-content">

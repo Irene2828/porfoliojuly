@@ -176,7 +176,7 @@ export default function PdCases() {
 
   const rowOne = CASES.map((_, i) => i).filter((i) => i !== featured);
 
-  const renderCase = (i: number, large: boolean, instance = i) => {
+  const renderCase = (i: number, large: boolean, instance = i, clone = false) => {
     const c = CASES[i];
     return (
       <div
@@ -184,6 +184,7 @@ export default function PdCases() {
         ref={(el) => { itemRefs.current[i] = el; }}
         className={`pd-case${large ? ' pd-case-large' : ''}`}
         style={{ order: i }}
+        aria-hidden={clone || undefined}
       >
         {c.resultHeadline ? (
           <div className="pd-result-card"><div className="pd-result-phrase">{c.resultHeadline}</div></div>
@@ -196,7 +197,7 @@ export default function PdCases() {
         <div className="ac-cap">
           <div className="ac-cap-name">{c.name}</div>
           <div className="ac-cap-result">{c.result}</div>
-          <a className="pd-case-link" href={c.href} aria-label={c.ariaLabel}>
+          <a className="pd-case-link" href={c.href} aria-label={c.ariaLabel} tabIndex={clone ? -1 : undefined} aria-hidden={clone || undefined}>
             <ReadIcon />
             <ArrowIcon />
           </a>
@@ -285,7 +286,11 @@ export default function PdCases() {
             padding: 0 0 0 32px;
             animation: pd-loop 55s linear infinite;
           }
-          .pd-track:hover { animation-play-state: paused; }
+          .pd-track:hover, .pd-track:focus-within { animation-play-state: paused; }
+          @media (prefers-reduced-motion: reduce) {
+            .pd-track { animation: none; }
+            .pd-rows { overflow-x: auto; }
+          }
           .pd-track-item { flex: none; }
           @keyframes pd-loop {
             from { transform: translateX(0); }
@@ -324,7 +329,7 @@ export default function PdCases() {
             Mobile keeps the stacked column. */}
         <div className="pd-track">
           {[0,1,2,3,0,1,2,3].map((i, k) => (
-            <div key={k} className="pd-track-item">{renderCase(i, true, k)}</div>
+            <div key={k} className="pd-track-item" aria-hidden={k >= 4 || undefined}>{renderCase(i, true, k, k >= 4)}</div>
           ))}
         </div>
       </div>
