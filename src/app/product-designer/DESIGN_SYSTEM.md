@@ -53,7 +53,13 @@ diff: only the five decisions moved. Future product-designer work happens
 Two families only. Serif = headlines + **every button**. Sans = body,
 nav, FAQ questions.
 
-- `--pd-font-serif`: Newsreader stack. `--pd-font-sans`: Plus Jakarta Sans stack.
+- `--pd-font-serif`: `var(--font-newsreader), Georgia, serif` — one
+  Newsreader source only (preloaded next/font). The literal family
+  also loads via the Google stylesheet and swapped a second time,
+  shaking hero headline/buttons on load (marker
+  `pd-hero-font-single-source-1228`, 2026-12-28); hero headline
+  and CTAs are pinned to the token. `--pd-font-sans`: Plus Jakarta
+  Sans stack.
 - Hero headline: `--pd-h1-desktop` 81.774px / `--pd-leading-h1` 0.888 at
   ≥1201px, `--pd-h1-fluid` 6.217vw in the band, ~40px mobile. Silver.
   Only the word "designer", no rotation.
@@ -223,10 +229,10 @@ once hid a 20px error; measure settled, always).
   sick). The video box extends 12% left of the arch box so the
   curtain crosses the arch edge. Plays only when visible, never
   under reduced motion (poster rests). Asset
-  `public/assets/pd-sea-arch-curtain-natural-2s-1228.mp4` (672x972,
-  only the last 2s of the generated motion, ping-pong looped to
-  4s so it settles and blows again without a jump, Iryna
-  2026-12-28) + poster JPG; the earlier layered SVG assets remain in
+  `public/assets/pd-sea-arch-curtain-natural-2s-slow-1228.mp4`
+  (672x972, only the last 2s of the generated motion slowed 2x
+  — it read twice too fast — ping-pong looped to 8s so it
+  settles and blows again without a jump, Iryna 2026-12-28) + poster JPG; the earlier layered SVG assets remain in
   `public/assets/` unused.
 
 ## Rules for future product-designer work

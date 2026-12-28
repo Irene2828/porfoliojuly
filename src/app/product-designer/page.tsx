@@ -168,7 +168,7 @@ export default function ProductDesignerPage() {
             --pd-error: var(--ds-error);
             /* Type — two families only. Serif carries headlines
                and every button; sans carries body, nav, FAQ. */
-            --pd-font-serif: var(--font-newsreader), Newsreader, "Source Serif 4", Georgia, serif;
+            --pd-font-serif: var(--font-newsreader), Georgia, serif; /* one Newsreader source only (preloaded next/font): the literal family also loaded via the Google stylesheet swapped a second time and shook headline/buttons on load (pd-hero-font-single-source-1228) */
             --pd-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --pd-text-xs: 11px;
             --pd-text-hint-mobile: 11.5px;
@@ -2547,12 +2547,27 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
              arch curve, bottom dissolves into the page. Plays
              only when visible, never under reduced motion
              (poster rests) — gate in HeroV2. */
+          /* Hero font single source 2026-12-28 — marker
+             pd-hero-font-single-source-1228. Iryna: headline and
+             buttons load shaky twice. They were set in literal
+             'Newsreader' (Google stylesheet, display=swap, six
+             families) while buttons used the preloaded next/font
+             Newsreader — two swaps at two moments. Hero headline,
+             body serif accents and CTAs now read only
+             --pd-font-serif = var(--font-newsreader) (preloaded,
+             metric-matched fallback), so text paints once. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-statement,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-statement *,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside * {
+            font-family: var(--pd-font-serif) !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
             border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
-            -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
-            mask-image: linear-gradient(to bottom, #000 82%, transparent 100%) !important;
+            -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%) !important;
+            mask-image: linear-gradient(to bottom, #000 66%, transparent 96%) !important;
           }
           @media (max-width: 900px) {
             /* Mobile: no arch (Iryna 2026-12-28, marker
