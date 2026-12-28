@@ -3557,6 +3557,25 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-mobile * {
   letter-spacing: -0.006em !important;
 }
+
+/* Iryna 2026-12-28: ABOUT ME (black) and CONTACT ME top
+   spacing = testimonial top spacing, exactly as the eye
+   sees it settled. Testimonial section top -> chip was
+   59px mobile / 99px desktop (wrap padding --pd-section
+   + 3px), while About/Contact sat at 44.4 / 84.4, a bit
+   smaller. Add the missing 14.59px to both; About section
+   top padding grows by the same 14.59px so the chip-to-
+   content gap below it does not shrink. Measure settled,
+   after reveal, not mid-rise. pd-eyebrow-top-equal-1228 */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories::before {
+  top: calc(var(--pd-section) + 14.59px) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories {
+  padding-top: calc(var(--pd-section) * 2 + 14.59px) !important;
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
+  padding-top: calc(var(--pd-section) + 34.61px) !important;
+}
 `}</style>
         <Header />
         <main id="main-content">
