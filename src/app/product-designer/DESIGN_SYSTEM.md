@@ -211,7 +211,7 @@ once hid a 20px error; measure settled, always).
   centred, above the Safari bar on mobile.
 - Sea arch window (Iryna 2026-12-28, markers `pd-sea-arch-1228`,
   `pd-sea-arch-video-1228`): quiet arched sea view behind the desk
-  scene, opacity `--pd-sea-arch-opacity` 0.46, desktop only
+  scene, opacity `--pd-sea-arch-opacity` 0.78 (raised from 0.46 — too faded, Iryna 2026-12-28), desktop only
   (mobile arch removed 2026-12-28, marker
   `pd-sea-arch-mobile-off-1228` — it floated beside the copy;
   clean mobile hero), ivory outline `--pd-sea-arch-line`, bottom
@@ -223,8 +223,10 @@ once hid a 20px error; measure settled, always).
   sick). The video box extends 12% left of the arch box so the
   curtain crosses the arch edge. Plays only when visible, never
   under reduced motion (poster rests). Asset
-  `public/assets/pd-sea-arch-curtain-natural-1228.mp4` (672x972,
-  8s loop) + poster JPG; the earlier layered SVG assets remain in
+  `public/assets/pd-sea-arch-curtain-natural-2s-1228.mp4` (672x972,
+  only the last 2s of the generated motion, ping-pong looped to
+  4s so it settles and blows again without a jump, Iryna
+  2026-12-28) + poster JPG; the earlier layered SVG assets remain in
   `public/assets/` unused.
 
 ## Rules for future product-designer work

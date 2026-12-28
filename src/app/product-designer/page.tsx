@@ -297,7 +297,7 @@ export default function ProductDesignerPage() {
                behind the desk. Opacity is the approved mockup
                value; the ivory line is the mockup arch outline,
                not a palette colour. Only curtain + waves move. */
-            --pd-sea-arch-opacity: 0.46;
+            --pd-sea-arch-opacity: 0.78; /* raised from 0.46, too faded (Iryna 2026-12-28) */
             --pd-sea-arch-line: rgba(226, 218, 205, 0.55);
             --pd-motion-sea-curtain: 9s;
             --pd-motion-sea-waves: 6s;

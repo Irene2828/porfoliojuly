@@ -5616,8 +5616,8 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
               Styling and tokens live in the product-designer
               page layer. */}
           <div className="pd-sea-arch" aria-hidden="true">
-            <video ref={archVideoRef} className="pd-sea-arch-video" muted loop playsInline preload="metadata" poster="/assets/pd-sea-arch-curtain-natural-1228-poster.jpg">
-              <source src="/assets/pd-sea-arch-curtain-natural-1228.mp4" type="video/mp4" />
+            <video ref={archVideoRef} className="pd-sea-arch-video" muted loop playsInline preload="metadata" poster="/assets/pd-sea-arch-curtain-natural-2s-1228-poster.jpg">
+              <source src="/assets/pd-sea-arch-curtain-natural-2s-1228.mp4" type="video/mp4" />
             </video>
           </div>
         </>
