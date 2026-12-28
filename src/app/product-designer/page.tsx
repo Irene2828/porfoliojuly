@@ -3480,22 +3480,38 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   }
 }
 
-/* Iryna 2026-12-28 mobile: CONTACT ME top spacing still
-   read smaller than ABOUT ME on her iPhone (pixel scan of
-   her screenshots: black top -> chip 24.7px vs 44.3px,
-   while the emulator measures both 44.4), so add the
-   device-measured 19.6px difference to the contact top
-   padding; story-chip text under the video +5% on mobile
-   too (13.5 -> 14.175px, same as desktop). Desktop
-   unchanged. pd-contact-about-chips-1228 */
+/* Iryna 2026-12-28: CONTACT ME top spacing read smaller
+   than ABOUT ME on her iPhone (pixel scan: black top ->
+   chip 24.7px vs 44.3px, while the emulator measured
+   both 44.4). Root cause: .cf-left carries data-arrive,
+   so before its reveal settles the eyebrow rect includes
+   the 20px rise; every earlier emulator gap was 20px
+   too generous. Settled truth: contact was 24.4 mobile /
+   64.4 desktop vs About 44.4 / 84.4. Add the missing
+   20px to the contact top padding at both widths;
+   story-chip text under the video +5% on mobile too
+   (13.5 -> 14.175px, same as desktop), and chip glyphs
+   sat ~2px above pill centre (Newsreader descender
+   space), so padding 10/10 -> 12/8 shifts text down 2px
+   with pill height unchanged.
+   pd-contact-about-chips-1228 pd-contact-reveal-chips-1228 */
 @media (max-width: 900px) {
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
-    padding-top: calc(var(--pd-section) + 19.6px) !important;
+    padding-top: calc(var(--pd-section) + 20px) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip,
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip * {
     font-size: 14.175px !important;
   }
+}
+@media (min-width: 901px) {
+  html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-wrap {
+    padding-top: calc(var(--pd-section) + 20px) !important;
+  }
+}
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip {
+  padding-top: 12px !important;
+  padding-bottom: 8px !important;
 }
 `}</style>
         <Header />
