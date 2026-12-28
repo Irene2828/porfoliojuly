@@ -1,14 +1,15 @@
-# Product Designer — Design System (locked v1, 2026-12-28)
+# Product Designer — Design System (locked v1.2, 2026-12-28)
 
 Iryna locked this page as the design system for the site: "visually I like
-our homepage a lot now" — so the lock changes **no pixels**. Every token
-below is the exact value already live on 2026-12-28. Locking means future
-product-designer work happens **inside** this system: tokens, not random
-values.
+our homepage a lot now". v1 locked the live values with no pixel change;
+v1.2 (her word, same day) applied the five flagged visual decisions and
+pruned the dead override layers, proven by an all-element computed-style
+diff: only the five decisions moved. Future product-designer work happens
+**inside** this system: tokens, not random values.
 
-- Tokens live in code: the `PRODUCT DESIGNER DESIGN SYSTEM — LOCKED v1`
+- Tokens live in code: the `PRODUCT DESIGNER DESIGN SYSTEM — LOCKED v1.2`
   block at the top of the `<style>` in `src/app/product-designer/page.tsx`
-  (marker `pd-design-system-lock-1228`). This file is the spec; the code
+  (marker `pd-design-system-v12-1228`). This file is the spec; the code
   block is the source of truth for values.
 - Scope: `/product-designer` only. The page is built from shared homepage
   components (`HeroV2`, `HowIWork`, `Faq`, `Testimonial`, `ClosingFooter`,
@@ -30,17 +31,20 @@ values.
 | `--pd-header` | `#EDEEF0` | flat header + top safe-area strip, both states |
 | `--pd-silver` | `#6E747D` | hero headline (4.71:1 on white) |
 | `--pd-pink` | `#CD7F8A` | How/Why headings, step icons+digits, CTA2 underline, signature slashes (3.00:1 — large text / graphics only) |
-| `--pd-accent` | `#c98a94` | testimonial quote pink (2.78:1 — large quote only) |
+| `--pd-accent` | `#CD7F8A` | same one pink as `--pd-pink` (quote, large only) |
 | `--pd-accent-mid` | `#F3D9DC` | primary-button hover/press gradient start |
-| `--pd-accent-soft/pale/line/wash/wash-soft` | `#F9DFDD` `#F5E0DE` `#E8C4C9` `#FAEEEF` `#FDF1EF` | pink washes, FAQ ground |
-| `--pd-muted` | `#6F675C` | small grey text (5.57:1) |
-| `--pd-faint` | `#8E8C8B` | large/decorative only (3.35:1) |
-| `--pd-on-dark` | `#C9C7C2` | text on black |
-| `--pd-line` | `#E4E4E1` | hairlines on light |
-| `--pd-success` / `--pd-error` | `#2E7D32` / `#C62828` | contact form status only |
+| `--pd-accent-soft/pale/line/wash-soft` | `#F9DFDD` `#F5E0DE` `#E8C4C9` `#FDF1EF` | pink washes, FAQ ground |
+| `--pd-muted` | `#5F6872` | small grey text, cool (5.66:1 — AA) |
+| `--pd-faint` | `#878D94` | large/decorative only, cool (3.35:1) — never small text |
+| `--pd-on-dark` | `#C7CCD2` | text on black (cool family) |
+| `--pd-on-dark-strong` | `#EEF0F2` | strongest text on black (was warm `#F4F1EC`) |
+| `--pd-line` | `#E3E5E7` | hairlines on light (cool family) |
+| `--pd-success` / `--pd-error` | `#8FC1A9` / `#E79AA5` | contact form status on black only (9.17:1 / 8.46:1 on ink; harmonised sage/rose, not stock Material) |
 
-Two pinks (`--pd-pink` vs `--pd-accent`) and several greys are **roles,
-not drift** — do not merge them without Iryna's word (see Known off).
+**One pink** since v1.2: `--pd-pink` and `--pd-accent` are both
+`#CD7F8A`; the washes are its tints. Greys are one cool family
+(silver / muted / faint / line / on-dark). Small text is always
+`--pd-muted` or darker — faint never carries small text.
 
 ## Type
 
@@ -71,7 +75,9 @@ one system: Newsreader, baseline-aligned, optical centre measured on
 glyphs (DESIGN_QA 4a), never box centres.
 
 - Size `--pd-cta-size` 19px for primary + secondary + contact. Primary
-  weight 500, secondary 300, same tracking `--pd-tracking-btn` 0.02em.
+  weight 500, secondary 300, same tracking `--pd-tracking-btn` 0.02em
+  and line-height 1 — hero, secondary and contact identical (v1.2;
+  contact was 0.15px tracking / 31.35px line-height).
   Desktop pair aligned by baseline (secondary counter-scaled 1/0.88
   inside the scaled hero — optical exception, commented in code).
 - Primary at rest: pure white `--pd-bg`, hairline border `--pd-ink-16`,
@@ -87,7 +93,8 @@ glyphs (DESIGN_QA 4a), never box centres.
 - `--pd-text-btn` 16px is the legacy base the icon-size math derives
   from. It is **not** the rendered CTA size. Do not "fix" one into the
   other; both are locked as named.
-- Case read links 14.5px/400, story chips `--pd-text-chip` 14.175px/300,
+- Case read links 14.5px/400 in `--pd-muted` (AA since v1.2; icons same
+  colour), scroll hint `--pd-muted`, story chips `--pd-text-chip` 14.175px/300,
   copy-email 19px/300 — same family, their own locked sizes.
 
 ## Eyebrow chip — one chip everywhere
@@ -177,31 +184,106 @@ once hid a 20px error; measure settled, always).
   specificity; that is why this layer keeps `!important`. Cleaning the
   shared layer is a homepage project, not a pd fix.
 
-## Known off — flagged 2026-12-28, not silently changed
+## Known off — after v1.2 (2026-12-28)
 
-Locking preserved pixels, so these are decisions for Iryna, not fixes
-smuggled into the lock:
+Resolved by Iryna's word in v1.2: contact tracking/line-height = hero;
+one pink; small faint text → muted (AA); warm greys cooled into the
+silver family; success/error harmonised for the black ground; dead
+override layers pruned (style block 3,596 → ~2,134 lines, 1,261 → 995
+`!important`; cascade losers, selectors matching nothing on this page,
+and dated history comments removed — history lives in git).
 
-1. **Contact primary tracking ≠ hero primary.** Hero label tracking
-   0.38px (0.02em); contact button 0.15px, line-height 31.35px vs 19px.
-   Same size/weight/family, different tracking. Aligning moves the
-   contact label by ~1px — her call.
-2. **Two pinks.** Headings/icons/underline `#CD7F8A` (3.00:1) vs quote
-   `#c98a94` (2.78:1). Both large-text only; neither passes for small text.
-3. **Small faint text.** Case read links and scroll hint use
-   `--pd-faint` (3.35:1) at 14.5px/11.5px — below AA for small text.
-   `--pd-muted` (5.57:1) is the small-text grey if she wants the fix.
-4. **Grey family is wide:** silver `#6E747D`, muted `#6F675C`, faint
-   `#8E8C8B`, plus `#8A8883`, `#717478`, `#4a4d52` in single roles, and
-   body text `#4A4A4F` from the shared layer. Each is tokenised/named;
-   narrowing the family is a visual decision.
-5. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
-   `#121316` — invisible side by side, but two inks on one page.
-6. **Dead override layers.** The style block accreted ~3,600 lines of
-   dated overrides; earlier rules (vertical button gradient, pink
-   headline, white header) are overridden, not removed. Removing them
-   is a refactor with a computed-style diff as proof — worth doing as
-   its own task, not inside a visual fix.
-7. **iPhone verdicts still open:** one-white, white below contact,
+Still open, honestly:
+
+1. **Shared components carry their own literals** and `!important`
+   layers (HeroV2 alone ~282KB). The pd layer overrides by specificity;
+   that is why this layer keeps `!important` and repeated-class
+   selectors. Cleaning the shared layer is a homepage project with its
+   own computed-diff proof, not a pd fix. Until then the honest claim
+   is **122 locked tokens**, not "no random values" site-wide.
+2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
+   `#121316` — invisible side by side, lives in shared components.
+3. **Grey family still has single-role steps** (`--pd-grey-88`,
+   `--pd-grey-4a`, shared body `#4A4A4F`), now all cool; narrowing
+   further is a visual decision.
+4. **iPhone verdicts still open:** one-white, white below contact,
    Contact/About equality and chip centring on her device. Emulator
    equality is not device proof.
+
+## v1.1 — audit fixes (2026-12-28, no live pixels changed)
+
+Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
+`AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
+full enterprise DS: no grid/columns, icon library or voice system yet.
+Claim softened: **122 locked tokens** (v1.2), not "no random values"
+site-wide, until the shared-component layer is cleaned.
+
+### Principles (page leads with these, process stays here)
+White first · Pink earns it · Serif acts, sans reads · Measure glyphs,
+never boxes · One chip everywhere · No dead ends.
+
+### Semantic aliases — name by job, not appearance
+New code uses the role name; appearance names stay as the locked values
+behind them until a rename refactor with computed-diff proof.
+
+| Role | Locked token | Use |
+|---|---|---|
+| `surface` | `--pd-bg` | light ground |
+| `text-primary` | `--pd-ink` | body ink, black sections |
+| `text-headline` | `--pd-silver` | hero headline only |
+| `text-heading-accent` | `--pd-pink` | How/Why, icons, underline — large/graphics only |
+| `text-quote` | `--pd-accent` = `--pd-pink` | testimonial quote — large only |
+| `text-small` | `--pd-muted` | small grey text (AA 5.66:1) |
+| `text-decorative` | `--pd-faint` | large/decorative only — never small text |
+| `action-hover` | `--pd-accent-mid` | primary gradient start |
+| `legacy-math-base` | `--pd-text-btn` 16px | **trap token**: icon math base, NOT button size (19px) |
+
+### Spacing — 4pt core, optical quarantine
+Core scale for all new work: **4 · 8 · 16 · 24 · 32 · 48 · 64 · 96**
+(section 56 mobile / 96 desktop, case gap 64, chip gap 24).
+Everything else live (2,5,7,10,12,14,20,28,36,40,44,52,72,88,128) is
+**optical exception**: usable only where already locked, never picked
+fresh. False-precision values (H1 81.774, chip 14.175, CTA pad-x
+28.84/31.08, gutter 6.1%, top→chip 59/99, eyebrow derivations
+14.59/34.61) live in this quarantine with their measured reasons —
+they are derivations, not scale steps. 10 defined-but-unused tokens:
+prune in the refactor, do not build on them.
+
+### States — every state designed
+- **Rest** white primary, hairline border. **Hover/press** pink→white
+  gradient. **Focus-visible** same gradient + 2px pink ring, 3px offset.
+- **Loading** label swaps to "Sending" + one pink dot pulsing 0.85s;
+  button stays pill, width may shrink, never a spinner library.
+- **Disabled** wash ground, headline-grey label, no gradient, no pointer.
+- **Error/success** text under the field, never colour alone.
+  Harmonised for the black contact ground in v1.2: sage `#8FC1A9`,
+  rose `#E79AA5`. Never use them on white (they are on-dark roles).
+- Forms: sans label 11px/600/0.14em, input 17px, bottom hairline only,
+  focus turns the line pink. Icons: glyph = text size, same colour as
+  text (DESIGN_QA 4a); arrow ↗ is the only CTA icon.
+- Motion named by job: UI 0.35s · editorial reveal 0.85s once ·
+  ambient chip swap 1.8s. Reduced motion disables all.
+
+### Do / Don't
+Do: white button pink on touch · serif baseline pair · pink large ·
+one chip · settled-state measurement. Don't: gradient at rest · sans
+button · pink/faint small text · new literal without a token · claim
+"fixed" from an emulator.
+
+### Still open
+Shared-component literal/`!important` cleanup (homepage project) ·
+warm component ink `#12110F` · iPhone verdicts (one-white, white
+below contact, Contact/About, chip centring).
+
+### Changelog
+- v1 2026-12-28 — lock, 124 tokens, no pixels changed.
+- v1.1 2026-12-28 — audit fixes: principles, semantic aliases, 4pt
+  core + optical quarantine, documented states/loader/forms/do-don't,
+  one-page rebuilt visual-first (no third font, true-size specimens,
+  equal swatch grid, pill-or-square radius, role-first colour names).
+- v1.2 2026-12-28 — Iryna approved all five visual calls + refactor:
+  small text muted (AA 5.66:1), contact tracking/line-height = hero,
+  cool grey family, one pink `#CD7F8A`, harmonised on-dark
+  success/error; dead layers pruned 3,596 → ~2,134 style lines with
+  all-element computed-diff proof (only the five decisions moved,
+  doc height unchanged at 390/1440).
