@@ -2204,16 +2204,10 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
   padding-top: var(--pd-chip-pad-top) !important;
   padding-bottom: var(--pd-chip-pad-bottom) !important;
 }
-/* Primary gradient at rest 2026-12-28 — marker
-   pd-primary-static-gradient-1228. Iryna: make the primary
-   button's static look the current hover look. Rest is now
-   the same pink-left to white-right gradient as hover /
-   press / focus-visible below, on hero, face and contact
-   primaries (one shared rule). Grey hairline border stays. */
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .prefooter-btn-primary,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-ctas-outside .face-cta,
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn {
-  background: linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%) !important;
+  background: var(--pd-bg) !important;
   letter-spacing: var(--pd-tracking-btn) !important;
   line-height: var(--pd-leading-none) !important;
 }
@@ -2445,6 +2439,23 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary:active,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary:focus-visible {
             border-color: var(--pd-ink-16) !important;
+          }
+          /* Desktop header nav hover 2026-12-28 — marker
+             pd-header-hover-1228. The shared v2 rule turns nav
+             text white on hover (built for the dark homepage
+             header); on this page's flat light header
+             (--pd-header) white was unreadable. Hover and
+             focus-visible here keep the ink and step the
+             weight 500 -> 600 (--pd-weight-semibold), so the
+             link reads bolder black. Underline unchanged;
+             homepage dark header keeps its white hover. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page header.premium-header .header-nav-desktop .nav-link:hover,
+            html body .v2-theme.pd-page.pd-page.pd-page header.premium-header .header-nav-desktop .nav-link:focus-visible {
+              color: var(--pd-ink) !important;
+              -webkit-text-fill-color: var(--pd-ink) !important;
+              font-weight: var(--pd-weight-semibold) !important;
+            }
           }
 `}</style>
         <Header />

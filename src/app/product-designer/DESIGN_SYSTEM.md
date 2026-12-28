@@ -33,7 +33,7 @@ diff: only the five decisions moved. Future product-designer work happens
 | `--pd-silver` | `#6E747D` | hero headline (4.71:1 on white) |
 | `--pd-pink` | `#CD7F8A` | How/Why headings, step icons+digits, CTA2 underline, signature slashes (3.00:1 — large text / graphics only) |
 | `--pd-accent` | `#CD7F8A` | same one pink as `--pd-pink` (quote, large only) |
-| `--pd-accent-mid` | `#F3D9DC` | primary-button gradient start (rest + hover/press) |
+| `--pd-accent-mid` | `#F3D9DC` | primary-button hover/press gradient start |
 | `--pd-accent-soft/pale/line/wash-soft` | `#F9DFDD` `#F5E0DE` `#E8C4C9` `#FDF1EF` | pink washes, FAQ ground |
 | `--pd-muted` | `#5F6872` | small grey text, cool (5.66:1 — AA) |
 | `--pd-faint` | `#878D94` | large/decorative only, cool (3.35:1) — never small text |
@@ -101,17 +101,15 @@ glyphs (DESIGN_QA 4a), never box centres.
   verified within 0.51px at 901–2560px). Rendered label size is
   the same 19px for both at every width — a translate override
   must never replace the counter-scale transform again.
-- Primary at rest: the pink→white gradient
-  `linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%)`
-  — pink left, white right (Iryna 2026-12-28, marker
-  `pd-primary-static-gradient-1228`: static look = the former
-  hover look; hero, face and contact primaries share the rule).
-  1px grey hairline border `--pd-ink-16` (pink border tried and
-  undone same day, marker `pd-primary-border-grey-1228` — grey
-  was better; pink underline stays on the secondary). The border
+- Primary at rest: pure white `--pd-bg`, 1px grey hairline border
+  `--pd-ink-16` (pink border tried and undone same day, Iryna
+  2026-12-28, marker `pd-primary-border-grey-1228` — grey was
+  better; pink stays only on the secondary underline). The border
   keeps `--pd-ink-16` through hover / press / focus-visible.
-  Pill `--pd-radius-pill`. Hover / press / focus-visible keep the
-  same gradient; focus-visible adds the pink ring.
+  Pill `--pd-radius-pill`.
+  Hover / press / focus-visible only:
+  `linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%)`
+  — pink left, white right. No gradient at rest, ever.
 - Padding-x `--pd-cta-pad-x` 28.84px desktop / `--pd-cta-pad-x-mobile`
   31.08px mobile; label-to-arrow gap `--pd-cta-gap` 7px; label optical
   drop `--pd-cta-optical` 2px. Rendered height 48.2px desktop / 52px mobile.
@@ -193,7 +191,11 @@ once hid a 20px error; measure settled, always).
 ## Header, hero, black sections
 
 - Header flat `--pd-header`, no gradient/shadow/divider/blur in either
-  state; nav Plus Jakarta Sans 12.5px/500, tracking 0.12em.
+  state; nav Plus Jakarta Sans 12.5px/500, tracking 0.12em. Desktop
+  nav hover/focus-visible: ink at `--pd-weight-semibold` 600, never
+  white — the shared v2 white hover belongs to the dark homepage
+  header and is unreadable on `--pd-header` (marker
+  `pd-header-hover-1228`).
 - Light sections literal `#ffffff`. Hero video background samples 255,
   filter none. One white is proven on Iryna's iPhone, not in an emulator.
 - Black sections `--pd-ink`; contact stays black to the page end,
@@ -285,7 +287,7 @@ behind them until a rename refactor with computed-diff proof.
 | `text-quote` | `--pd-accent` = `--pd-pink` | testimonial quote — large only |
 | `text-small` | `--pd-muted` | small grey text (AA 5.66:1) |
 | `text-decorative` | `--pd-faint` | large/decorative only — never small text |
-| `action` | `--pd-accent-mid` | primary gradient start, rest + hover |
+| `action-hover` | `--pd-accent-mid` | primary gradient start |
 | `legacy-math-base` | `--pd-text-btn` 16px | **trap token**: icon math base, NOT button size (19px) |
 
 ### Spacing — 4pt core, optical quarantine
@@ -300,9 +302,9 @@ they are derivations, not scale steps. 10 defined-but-unused tokens:
 prune in the refactor, do not build on them.
 
 ### States — every state designed
-- **Rest** pink→white gradient primary, grey `--pd-ink-16`
-  hairline border. **Hover/press** same gradient.
-  **Focus-visible** same gradient + 2px pink ring, 3px offset.
+- **Rest** white primary, grey `--pd-ink-16` hairline border.
+  **Hover/press** pink→white
+  gradient. **Focus-visible** same gradient + 2px pink ring, 3px offset.
 - **Loading** label swaps to "Sending" + one pink dot pulsing 0.85s;
   button stays pill, width may shrink, never a spinner library.
 - **Disabled** wash ground, headline-grey label, no gradient, no pointer.
@@ -316,8 +318,8 @@ prune in the refactor, do not build on them.
   ambient chip swap 1.8s. Reduced motion disables all.
 
 ### Do / Don't
-Do: gradient primary, grey hairline · serif baseline pair · pink
-large · one chip · settled-state measurement. Don't: pink border · sans
+Do: white button pink on touch · serif baseline pair · pink large ·
+one chip · settled-state measurement. Don't: gradient at rest · sans
 button · pink/faint small text · new literal without a token · claim
 "fixed" from an emulator.
 
@@ -382,8 +384,8 @@ below contact, Contact/About, chip centring).
   unchanged, marker `pd-primary-border-pink-1228`. Undone the
   same evening — grey was better; border back to `--pd-ink-16`,
   marker `pd-primary-border-grey-1228`.
-- 2026-12-28 — primary static gradient (Iryna): rest look =
-  former hover look, pink→white gradient on hero/face/contact
-  primaries, grey hairline border kept, marker
-  `pd-primary-static-gradient-1228`. Hover/press/focus keep the
-  same gradient; focus ring still distinguishes focus.
+- 2026-12-28 — desktop header nav hover/focus-visible (Iryna):
+  shared v2 rule turned nav text white on hover, unreadable on the
+  flat light `--pd-header`; now ink + weight 500 → 600
+  (`--pd-weight-semibold`), underline unchanged, homepage dark
+  header keeps white hover, marker `pd-header-hover-1228`.
