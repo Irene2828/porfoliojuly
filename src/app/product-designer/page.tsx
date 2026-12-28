@@ -2300,8 +2300,11 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           <HowIWork steps={PD_STEPS} intro={PD_INTRO} splitGrey />
 
           {/* The FAQ closing link is cut on this page only
-              (fix #16, Iryna 2026-12-09 18:50). */}
-          <Faq faqs={PD_FAQS} hideFootLink eyebrow="About Me" heading={<>Why work with me?</>} />
+              (fix #16, Iryna 2026-12-09 18:50). Eyebrow reads
+              QUESTIONS (Iryna 2026-12-28, marker
+              pd-faq-eyebrow-1228); ABOUT ME stays on the black
+              stories section below. */}
+          <Faq faqs={PD_FAQS} hideFootLink eyebrow="Questions" heading={<>Why work with me?</>} />
 
           {/* About section content replaced (fix #15, Iryna
               2026-12-09 17:37): the /about tagline and story chips

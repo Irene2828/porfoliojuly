@@ -101,7 +101,8 @@ glyphs (DESIGN_QA 4a), never box centres.
 
 ## Eyebrow chip — one chip everywhere
 
-CASE STUDIES / PROCESS / ABOUT ME / IN CLIENT'S WORDS / CONTACT ME are
+CASE STUDIES / PROCESS / QUESTIONS / ABOUT ME / IN CLIENT'S WORDS /
+CONTACT ME are
 the same chip: `--pd-text-xs` 11px, weight 600, tracking 0.14em,
 padding `--pd-eyebrow-pad-y` 4px / `--pd-eyebrow-pad-x` 10px, white pill,
 hairline border, rendered height ~23.2px. Gap under chip
@@ -297,3 +298,5 @@ below contact, Contact/About, chip centring).
 - 2026-12-28 — no footer (Iryna): page ends on the form — button,
   copy email, LinkedIn + back-to-top row only; bottom bar and
   copyright line removed site-wide in the shared component.
+- 2026-12-28 — FAQ eyebrow ABOUT ME → QUESTIONS (Iryna);
+  ABOUT ME remains the black stories section chip only.
