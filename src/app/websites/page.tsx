@@ -8,7 +8,6 @@ import ProcessSection from '../v2/components/ProcessSection';
 import BridalAiHomepageShowcase from '../v2/components/BridalAiHomepageShowcase';
 import PackagesSection from '../v2/components/PackagesSection';
 import FaqSection from '../v2/components/FaqSection';
-import Footer from '../components/Footer';
 import ClientWrapper from '../components/ClientWrapper';
 
 export const metadata: Metadata = {
@@ -65,7 +64,6 @@ export default function WebsitesPage() {
 
         <FaqSection variant="websites" />
 
-        <Footer variant="ticker" />
       </div>
     </ClientWrapper>
   );

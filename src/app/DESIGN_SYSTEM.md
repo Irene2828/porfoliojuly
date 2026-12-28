@@ -78,7 +78,9 @@ copy-email line, then one quiet row — LinkedIn icon + back-to-top
 arrow, 44px targets, centred on the form's axis. No footer bar, no
 hairline, no copyright line, no footer menu competing with the final
 CTA. The shared `ClosingFooter` component carries this ending for
-homepage, product-designer, about and lab.
+homepage, product-designer, about and lab. Tools and websites end on
+their black CTA section — no ticker footer either (removed
+2026-12-28, marker `no-ticker-footer-1228`).
 
 ## Rules for future work
 

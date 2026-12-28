@@ -4,7 +4,6 @@ import HeroV2 from '../v2/components/HeroV2';
 import PackagesSection from '../v2/components/PackagesSection';
 import FaqSection from '../v2/components/FaqSection';
 import EditorialStatement from '../v2/components/EditorialStatement';
-import Footer from '../components/Footer';
 import ClientWrapper from '../components/ClientWrapper';
 import ToolsPageSections from './ToolsPageSections';
 
@@ -28,7 +27,6 @@ export default function ToolsPage() {
         </div>
         <FaqSection variant="tools" />
         <EditorialStatement variant="tools" />
-        <Footer variant="ticker" />
       </div>
     </ClientWrapper>
   );
