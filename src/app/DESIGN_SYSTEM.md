@@ -69,13 +69,16 @@ swapping stacks can move fallback metrics.
 
 ## Buttons — one CTA system
 
-Primary is white at rest with a 1px grey hairline border
-(`--pd-ink-16`; pink border tried and undone 2026-12-28 —
-grey was better, marker `pd-primary-border-grey-1228`, pink
-stays on the secondary underline); the pink→white
-gradient (`--ds-pink-mid` → `--ds-surface`, left to right) appears
-only on hover / press / focus-visible. Secondary is text with a pink
-underline. Primary, secondary and contact share size, weight
+Primary carries the pink→white gradient at rest
+(`--ds-pink-mid` → `--ds-surface`, left to right; Iryna
+2026-12-28, marker `pd-primary-static-gradient-1228` — static
+look = former hover look, hero/face/contact primaries) with a
+1px grey hairline border (`--pd-ink-16`; pink border tried and
+undone 2026-12-28 — grey was better, marker
+`pd-primary-border-grey-1228`, pink underline stays on the
+secondary). Hover / press / focus-visible keep the same
+gradient; focus-visible adds the pink ring. Secondary is text
+with a pink underline. Primary, secondary and contact share size, weight
 (`--pd-weight-medium` 500; secondary unified 2026-12-28, marker
 `pd-cta-pair-weight-1228`), ink, tracking (`--pd-tracking-btn`
 0.015em since 2026-12-28) and line-height, baseline-aligned,
