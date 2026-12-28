@@ -2427,21 +2427,18 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               transform: translateY(2.3px) !important;
             }
           }
-          /* Hero primary border = secondary underline colour
-             2026-12-28 — marker pd-primary-border-pink-1228.
-             Iryna: the pill border reads the same pink as the
-             "See my work" underline. Both now use the one token
-             --pd-pink (#CD7F8A); the border was the grey hairline
-             --pd-ink-16. Width stays the 1px hairline, white
-             rest and the hover/press/focus gradient are
-             unchanged, and the border keeps the pink through
-             those states. Hero primary only — contact button
-             keeps its white border on the black ground. */
+          /* Hero primary border back to the grey hairline
+             2026-12-28 — marker pd-primary-border-grey-1228.
+             Iryna undid the pink border (pd-primary-border-
+             pink-1228): grey was better. Border is --pd-ink-16
+             again through rest/hover/press/focus; width, white
+             rest and the hover gradient unchanged. The pink
+             stays only on the secondary underline. */
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary:hover,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary:active,
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary:focus-visible {
-            border-color: var(--pd-pink) !important;
+            border-color: var(--pd-ink-16) !important;
           }
 `}</style>
         <Header />

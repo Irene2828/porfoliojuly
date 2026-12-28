@@ -65,9 +65,10 @@ swapping stacks can move fallback metrics.
 
 ## Buttons — one CTA system
 
-Primary is white at rest with a 1px pink border (`--ds-pink`,
-the same colour as the secondary underline — Iryna 2026-12-28,
-marker `pd-primary-border-pink-1228`); the pink→white
+Primary is white at rest with a 1px grey hairline border
+(`--pd-ink-16`; pink border tried and undone 2026-12-28 —
+grey was better, marker `pd-primary-border-grey-1228`, pink
+stays on the secondary underline); the pink→white
 gradient (`--ds-pink-mid` → `--ds-surface`, left to right) appears
 only on hover / press / focus-visible. Secondary is text with a pink
 underline. Primary, secondary and contact share size, weight
