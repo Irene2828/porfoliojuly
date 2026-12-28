@@ -31,6 +31,7 @@ diff: only the five decisions moved. Future product-designer work happens
 | `--pd-ink-95/90/80/65/38/28/16/14` | ink at alpha | label text 95, hairlines 16, borders |
 | `--pd-header` | `#EDEEF0` | flat header + top safe-area strip, both states |
 | `--pd-silver` | `#6E747D` | hero headline (4.71:1 on white) |
+| `--pd-cta-ink` | `#4A4D52` (= `--pd-grey-4a` / `--ds-grey-4a`) | hero CTA text only, grey-black in the silver family closer to black (8.49:1 on white, 6.37:1 on gradient pink start — AA; marker `pd-hero-cta-ink-1228`, 2026-12-28). Contact primary keeps `--pd-ink` |
 | `--pd-pink` | `#CD7F8A` | How/Why headings, step icons+digits, CTA2 underline, signature slashes (3.00:1 — large text / graphics only) |
 | `--pd-accent` | `#CD7F8A` | same one pink as `--pd-pink` (quote, large only) |
 | `--pd-accent-mid` | `#F3D9DC` | primary-button gradient start (rest + hover/press) |

@@ -150,6 +150,7 @@ export default function ProductDesignerPage() {
             --pd-grey-88: var(--ds-grey-88);
             --pd-grey-71: var(--pd-silver);
             --pd-grey-4a: var(--ds-grey-4a);
+            --pd-cta-ink: var(--pd-grey-4a); /* hero CTA text: grey-black, silver family closer to black (pd-hero-cta-ink-1228) */
             /*  Colour — one pink. --pd-pink / --pd-accent are the same
                var(--ds-pink) (3.00:1, large text and graphics only);
                tints below are its washes, not second pinks.  */
@@ -2563,6 +2564,23 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
               animation: none !important;
             }
+          }
+          /* Hero CTA text grey-black 2026-12-28 — marker
+             pd-hero-cta-ink-1228. Iryna: hero button text more
+             grey-black, in the headline silver family
+             (--pd-silver #6E747D) but closer to black. Hero pair
+             only (primary label + arrow, secondary label) reads
+             --pd-cta-ink = --pd-grey-4a #4A4D52: 8.49:1 on white,
+             6.37:1 on the gradient's pink start (AA). Contact
+             primary keeps --pd-ink; size, weight, baseline,
+             gradient and pink underline/hover are unchanged. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary *,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked * {
+            color: var(--pd-cta-ink) !important;
+            -webkit-text-fill-color: var(--pd-cta-ink) !important;
+            stroke: var(--pd-cta-ink) !important;
           }
 `}</style>
         <Header />
