@@ -2375,6 +2375,57 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               margin-top: calc((var(--pd-section) + 11.59px) * -1) !important;
             }
           }
+
+          /* Hero CTA left edge + equal text 2026-12-28 — marker
+             pd-hero-cta-align-1228. Measured live before: at
+             1201-1439px the Antigravity translateX override had
+             replaced the primary counter-scale, so its label
+             rendered 16.72px against the secondary 19px, and the
+             pill sat 12-25px right of the headline (34px at
+             2560px from the wide-screen translate band; 4.8px
+             left at 1440px). The pair row is now flex-start (it
+             was centred as a group), the legacy per-band
+             translate shifts are neutralised on this page, the
+             primary counter-scale is restored with a left
+             transform-origin, and the row margin puts the pill's
+             left edge on the headline line. Gap 54.4px declared
+             preserves the 17.6px visual gap (the counter-scaled
+             pill overflows its layout box by 30.3px rendered).
+             Verified by injection before shipping: pill left =
+             headline left within 0.51px at 901/1100/1200/1201/
+             1366/1439/1440/1600/1920/2560, both labels rendered
+             19px (21.62px in the zoom band), baseline within
+             0.07px up to 1440px. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              justify-content: flex-start !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .btn-secondary-stacked {
+              translate: none !important;
+            }
+          }
+          @media (min-width: 1201px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              margin-left: 14.5px !important;
+              gap: 54.4px !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary {
+              transform: scale(1.13636) !important;
+              transform-origin: left center !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+              transform: translateY(3.2px) !important;
+            }
+          }
+          @media (min-width: 1600px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              gap: 53.4px !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside > .btn-secondary-stacked .hero-cta-label {
+              transform: translateY(2.3px) !important;
+            }
+          }
 `}</style>
         <Header />
         <main id="main-content">

@@ -95,6 +95,12 @@ glyphs (DESIGN_QA 4a), never box centres.
   contact was 0.15px tracking / 31.35px line-height).
   Desktop pair aligned by baseline (secondary counter-scaled 1/0.88
   inside the scaled hero — optical exception, commented in code).
+  Pill left edge = headline left edge at every desktop width
+  (row flex-start, legacy translate bands neutralised, primary
+  counter-scale origin left; marker `pd-hero-cta-align-1228`,
+  verified within 0.51px at 901–2560px). Rendered label size is
+  the same 19px for both at every width — a translate override
+  must never replace the counter-scale transform again.
 - Primary at rest: pure white `--pd-bg`, hairline border `--pd-ink-16`,
   pill `--pd-radius-pill`. Hover / press / focus-visible only:
   `linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%)`
@@ -352,3 +358,7 @@ below contact, Contact/About, chip centring).
   `--pd-text-chip-desktop` = `--pd-text-chip` x 1.1 = 15.5925px
   at >=901px, marker `pd-chip-desktop-text-1228`; mobile keeps
   14.175px. Padding/optical centring unchanged.
+- 2026-12-28 — hero CTA left edge aligned to headline + equal
+  rendered text at all desktop widths (primary label was 16.72px
+  vs secondary 19px at 1201–1439px, pill off the headline line),
+  marker `pd-hero-cta-align-1228`.
