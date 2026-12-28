@@ -239,6 +239,11 @@ export default function ProductDesignerPage() {
                already live; a new step needs a reason. */
             --pd-section: clamp(56px, 7vw, 96px);
             --pd-case-gap: 64px;
+            /* Testimonial body measure, desktop only: 890px
+               widened 10% to 979px (Iryna, 2026-12-28, marker
+               pd-testimonial-measure-1228). Mobile keeps the
+               full column; the quote measure is separate. */
+            --pd-measure-testimonial-body: 979px;
             --pd-gutter: clamp(20px, 6.1vw, 107px);
             --pd-gutter-pct: 6.1%;
             --pd-space-2: 2px;
@@ -1808,7 +1813,7 @@ html body .v2-theme.pd-page .hw-step .hw-text{font-weight:var(--pd-weight-semibo
 html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text,html body .v2-theme.pd-page.pd-page .hw-step.hw-step .hw-text.hw-text *{font-size:var(--pd-text-body-lg)!important}
 html body .v2-theme.pd-page .hw-step .hw-text .hw-grey{font-weight:var(--pd-weight-medium)!important}
 html body .v2-theme.pd-page.pd-page .tm-section .tm-quote.tm-quote{max-width:1194px!important}
-html body .v2-theme.pd-page.pd-page .tm-section p.tm-body.tm-body{max-width:890px!important}
+html body .v2-theme.pd-page.pd-page .tm-section p.tm-body.tm-body{max-width:var(--pd-measure-testimonial-body)!important}
 html body .v2-theme.pd-page footer#contact .cf-h,html body .v2-theme.pd-page footer#contact .cf-h .cf-fix,html body .v2-theme.pd-page footer#contact .cf-h .cf-mid,html body .v2-theme.pd-page footer#contact .cf-h .cf-tail{font-size:clamp(36.8px,3.12vw,44.8px)!important}
 }
 @media(min-width:901px){html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-container *:not(.prefooter-btn-primary):not(.prefooter-btn-primary *){background:transparent!important;background-color:transparent!important}}

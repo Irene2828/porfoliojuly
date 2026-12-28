@@ -120,6 +120,9 @@ once hid a 20px error; measure settled, always).
 - `--pd-gutter` clamp(20px, 6.1vw, 107px) / `--pd-gutter-pct` 6.1%:
   hero text and buttons align to the header's left edge.
 - `--pd-case-gap` 64px between case cards.
+- `--pd-measure-testimonial-body` 979px: testimonial body line
+  width, desktop only (890px widened 10%, Iryna 2026-12-28, marker
+  `pd-testimonial-measure-1228`). Mobile keeps the full column.
 - Scale steps `--pd-space-2 … --pd-space-128` (2,4,5,7,8,10,12,14,16,20,
   24,28,32,36,40,44,48,52,56,64,72,88,96,128) are the padding/margin/gap
   values already live. New spacing picks a step; a new step needs a reason.
@@ -202,7 +205,7 @@ Still open, honestly:
    that is why this layer keeps `!important` and repeated-class
    selectors. Cleaning the shared layer is a homepage project with its
    own computed-diff proof, not a pd fix. Until then the honest claim
-   is **122 locked tokens**, not "no random values" site-wide.
+   is **123 locked tokens**, not "no random values" site-wide.
 2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
    `#121316` — invisible side by side, lives in shared components.
 3. **Grey family still has single-role steps** (`--pd-grey-88`,
@@ -217,7 +220,7 @@ Still open, honestly:
 Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
 `AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
 full enterprise DS: no grid/columns, icon library or voice system yet.
-Claim softened: **122 locked tokens** (v1.2), not "no random values"
+Claim softened: **123 locked tokens** (v1.2), not "no random values"
 site-wide, until the shared-component layer is cleaned.
 
 ### Principles (page leads with these, process stays here)
@@ -289,3 +292,5 @@ below contact, Contact/About, chip centring).
   success/error; dead layers pruned 3,596 → ~2,134 style lines with
   all-element computed-diff proof (only the five decisions moved,
   doc height unchanged at 390/1440).
+- 2026-12-28 — testimonial body measure 890px → 979px desktop
+  (+10%, Iryna), tokenised as `--pd-measure-testimonial-body`.
