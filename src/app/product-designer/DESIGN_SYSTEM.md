@@ -142,9 +142,8 @@ once hid a 20px error; measure settled, always).
   1440px, doubled 2026-12-28 (marker `pd-desktop-spacing-1228`).
   Space under the Why heading is half the FAQ head clamp on
   desktop, `clamp(15px, 2vw, 26px)`; mobile unchanged.
-- `--pd-measure-testimonial-body` 979px: testimonial body line
-  width, desktop only (890px widened 10%, Iryna 2026-12-28, marker
-  `pd-testimonial-measure-1228`). Mobile keeps the full column.
+- `--pd-measure-testimonial-body` 930px: testimonial body line
+  width, desktop only (890px widened 10% to 979px, then cut 5% to 930px, Iryna 2026-12-28, marker `pd-testimonial-measure-5-1228`). Mobile keeps the full column.
 - Black stories section, desktop: the caption ("Tap any chip…")
   top aligns with the ABOUT ME chip top — both at
   `--pd-section + 3px` from the section top (99px at 1440). The
@@ -324,7 +323,9 @@ below contact, Contact/About, chip centring).
   all-element computed-diff proof (only the five decisions moved,
   doc height unchanged at 390/1440).
 - 2026-12-28 — testimonial body measure 890px → 979px desktop
-  (+10%, Iryna), tokenised as `--pd-measure-testimonial-body`.
+  (+10%, Iryna), tokenised as `--pd-measure-testimonial-body`;
+  then 979px → 930px (−5%, Iryna, marker
+  `pd-testimonial-measure-5-1228`).
 - 2026-12-28 — no footer (Iryna): page ends on the form — button,
   copy email, LinkedIn + back-to-top row only; bottom bar and
   copyright line removed site-wide in the shared component.

@@ -247,10 +247,11 @@ export default function ProductDesignerPage() {
             --pd-section: clamp(56px, 7vw, 96px);
             --pd-case-gap: 64px;
             /* Testimonial body measure, desktop only: 890px
-               widened 10% to 979px (Iryna, 2026-12-28, marker
-               pd-testimonial-measure-1228). Mobile keeps the
-               full column; the quote measure is separate. */
-            --pd-measure-testimonial-body: 979px;
+               widened 10% to 979px, then cut 5% to 930px
+               (979 x 0.95, Iryna, 2026-12-28, marker
+               pd-testimonial-measure-5-1228). Mobile keeps
+               the full column; quote measure is separate. */
+            --pd-measure-testimonial-body: 930px;
             --pd-gutter: clamp(20px, 6.1vw, 107px);
             --pd-gutter-pct: 6.1%;
             --pd-space-2: 2px;
