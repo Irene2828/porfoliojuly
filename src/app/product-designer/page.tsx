@@ -3545,6 +3545,18 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-btn:focus-visible {
   background: linear-gradient(90deg, #F3D9DC 0%, #ffffff 100%) !important;
 }
+
+/* Iryna 2026-12-28: hero body letter-spacing a tiny
+   tiny bit more spacious, subtle only. Computed was
+   -0.176px at both widths; -0.006em lifts it by about
+   0.08px. Hero body only, headline and buttons keep
+   their tracking. pd-hero-body-tracking-1228 */
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-desktop,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-desktop *,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-mobile,
+html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home .hero-body-mobile * {
+  letter-spacing: -0.006em !important;
+}
 `}</style>
         <Header />
         <main id="main-content">
