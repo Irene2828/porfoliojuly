@@ -2562,6 +2562,33 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside * {
             font-family: var(--pd-font-serif) !important;
           }
+          /* Hero frame test 2026-12-28 — marker
+             pd-hero-frame-test-1228. Iryna: headline Plus Jakarta
+             Sans 200 grey-4a tracking -0.04em; button text same
+             font as header/headline; buttons 20% closer to body;
+             headline+body+buttons one frame centred in hero
+             height on desktop, equal space above/below (measured
+             1440x900: frame top 295.5, bottom space 295.1). */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-text .hero-statement .headline-line .pd-hl * {
+            font-family: var(--pd-font-sans) !important;
+            font-weight: 200 !important;
+            letter-spacing: -0.04em !important;
+            color: var(--pd-grey-4a) !important;
+            -webkit-text-fill-color: var(--pd-grey-4a) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside * {
+            font-family: var(--pd-font-sans) !important;
+          }
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .hero-name-group {
+              margin-top: 145px !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              transform: translate(-15px, -12px) !important;
+            }
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
