@@ -56,9 +56,14 @@ nav, FAQ questions.
 - Hero headline: `--pd-h1-desktop` 81.774px / `--pd-leading-h1` 0.888 at
   ≥1201px, `--pd-h1-fluid` 6.217vw in the band, ~40px mobile. Silver.
   Only the word "designer", no rotation.
-- Section headings (How/Why): `--pd-text-h2` clamp(46px, 3.9vw, 56px),
-  rendered 46.4px at 1440 / 28.8px mobile (`--pd-text-h2-mobile`),
-  weight 500, `--pd-pink`, tracking −0.02em (component value).
+- Section headings (How/Why): one shared token
+  `--pd-text-section-h` clamp(28.8px, 3.36vw, 46.4px) — 46.4px at
+  1440, 28.8px mobile — Newsreader, weight 500, `--pd-pink`,
+  tracking −0.02em, leading 1, applied to both headings and every
+  child span (2026-12-28, marker `pd-how-why-heading-1228`; before,
+  the `.hw-g` span in "How I work" rendered in Plus Jakarta Sans
+  and pushed its baseline down, so equal declared sizes looked
+  different).
 - Body: `--pd-text-body` 17px desktop / `--pd-text-body-mobile` 16px
   mobile, `--pd-leading-loose` 1.6. Mobile Process body and mobile FAQ
   question + answer all read at `--pd-text-body` 17px with
@@ -211,7 +216,7 @@ Still open, honestly:
    that is why this layer keeps `!important` and repeated-class
    selectors. Cleaning the shared layer is a homepage project with its
    own computed-diff proof, not a pd fix. Until then the honest claim
-   is **123 locked tokens**, not "no random values" site-wide.
+   is **124 locked tokens**, not "no random values" site-wide.
 2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
    `#121316` — invisible side by side, lives in shared components.
 3. **Grey family still has single-role steps** (`--pd-grey-88`,
@@ -226,7 +231,7 @@ Still open, honestly:
 Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
 `AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
 full enterprise DS: no grid/columns, icon library or voice system yet.
-Claim softened: **123 locked tokens** (v1.2), not "no random values"
+Claim softened: **124 locked tokens** (v1.2), not "no random values"
 site-wide, until the shared-component layer is cleaned.
 
 ### Principles (page leads with these, process stays here)
@@ -308,3 +313,6 @@ below contact, Contact/About, chip centring).
   `pd-faq-mobile-size-1228`; answer was 16px/25.6 at 390px.
 - 2026-12-28 — FAQ eyebrow ABOUT ME → QUESTIONS (Iryna);
   ABOUT ME remains the black stories section chip only.
+- 2026-12-28 — How/Why section headings unified on
+  `--pd-text-section-h` (family/size/weight/leading/tracking,
+  children included), marker `pd-how-why-heading-1228`.

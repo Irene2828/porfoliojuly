@@ -180,6 +180,7 @@ export default function ProductDesignerPage() {
             --pd-text-lead: 20px;
             --pd-text-h2-mobile: 28.8px;
             --pd-text-h2: clamp(46px, 3.9vw, 56px);
+            --pd-text-section-h: clamp(28.8px, 3.36vw, 46.4px);
             --pd-h1: 50.4px;
             --pd-h1-band: 42.96px;
             --pd-h1-desktop: 81.774px;
@@ -2297,6 +2298,26 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               font-size: var(--pd-text-body) !important;
               line-height: var(--pd-leading-looser) !important;
             }
+          }
+          /* How/Why headings one size 2026-12-28 — marker
+             pd-how-why-heading-1228. Measured live before: both
+             computed 46.4px desktop / 28.8px mobile, but the
+             .hw-g span inside "How I work" rendered in Plus
+             Jakarta Sans while "Why work with me?" is all
+             Newsreader, and the sans strut pushed the How
+             baseline down (box 54.4 vs 46.4 desktop, cap top
+             7px lower) — same declared size, different look.
+             Both headings and every child now share one token,
+             family, weight, leading and tracking. */
+          html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h,
+          html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,
+          html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h,
+          html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h * {
+            font-family: var(--pd-font-serif) !important;
+            font-size: var(--pd-text-section-h) !important;
+            font-weight: var(--pd-weight-medium) !important;
+            line-height: var(--pd-leading-none) !important;
+            letter-spacing: -0.02em !important;
           }
 `}</style>
         <Header />
