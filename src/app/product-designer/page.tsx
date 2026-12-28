@@ -2231,6 +2231,17 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
   color: var(--pd-muted) !important;
   -webkit-text-fill-color: var(--pd-muted) !important;
 }
+          /* Cool grey family reaches shared-component text too:
+             case results, How grey split, FAQ answers. */
+          html body .v2-theme.pd-page.pd-page.pd-page .ac-cap-result,
+          html body .v2-theme.pd-page.pd-page.pd-page .hw-text .hw-grey,
+          html body .v2-theme.pd-page.pd-page.pd-page .fq-a p {
+            color: var(--pd-muted) !important;
+            -webkit-text-fill-color: var(--pd-muted) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link:focus-visible {
+            outline-color: var(--pd-muted) !important;
+          }
           /* Safari canvas: literal white, last word — iOS samples
              html/body for its bars and overscroll. */
           html, body {
