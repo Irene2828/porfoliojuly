@@ -31,7 +31,7 @@ diff: only the five decisions moved. Future product-designer work happens
 | `--pd-ink-95/90/80/65/38/28/16/14` | ink at alpha | label text 95, hairlines 16, borders |
 | `--pd-header` | `#EDEEF0` | flat header + top safe-area strip, both states |
 | `--pd-silver` | `#6E747D` | hero headline (4.71:1 on white) |
-| `--pd-pink` | `#CD7F8A` | How/Why headings, step icons+digits, CTA2 underline, signature slashes (3.00:1 — large text / graphics only) |
+| `--pd-pink` | `#CD7F8A` | How/Why headings, step icons+digits, hero primary border + CTA2 underline (same colour, one token), signature slashes (3.00:1 — large text / graphics only) |
 | `--pd-accent` | `#CD7F8A` | same one pink as `--pd-pink` (quote, large only) |
 | `--pd-accent-mid` | `#F3D9DC` | primary-button hover/press gradient start |
 | `--pd-accent-soft/pale/line/wash-soft` | `#F9DFDD` `#F5E0DE` `#E8C4C9` `#FDF1EF` | pink washes, FAQ ground |
@@ -101,8 +101,12 @@ glyphs (DESIGN_QA 4a), never box centres.
   verified within 0.51px at 901–2560px). Rendered label size is
   the same 19px for both at every width — a translate override
   must never replace the counter-scale transform again.
-- Primary at rest: pure white `--pd-bg`, hairline border `--pd-ink-16`,
-  pill `--pd-radius-pill`. Hover / press / focus-visible only:
+- Primary at rest: pure white `--pd-bg`, 1px border `--pd-pink` —
+  the same pink as the secondary underline, one token for both
+  (Iryna 2026-12-28, marker `pd-primary-border-pink-1228`; was the
+  grey hairline `--pd-ink-16`). The border keeps `--pd-pink`
+  through hover / press / focus-visible. Pill `--pd-radius-pill`.
+  Hover / press / focus-visible only:
   `linear-gradient(90deg, var(--pd-accent-mid) 0%, var(--pd-bg) 100%)`
   — pink left, white right. No gradient at rest, ever.
 - Padding-x `--pd-cta-pad-x` 28.84px desktop / `--pd-cta-pad-x-mobile`
@@ -291,7 +295,8 @@ they are derivations, not scale steps. 10 defined-but-unused tokens:
 prune in the refactor, do not build on them.
 
 ### States — every state designed
-- **Rest** white primary, hairline border. **Hover/press** pink→white
+- **Rest** white primary, pink `--pd-pink` border (= secondary
+  underline colour). **Hover/press** pink→white
   gradient. **Focus-visible** same gradient + 2px pink ring, 3px offset.
 - **Loading** label swaps to "Sending" + one pink dot pulsing 0.85s;
   button stays pill, width may shrink, never a spinner library.
@@ -362,3 +367,7 @@ below contact, Contact/About, chip centring).
   rendered text at all desktop widths (primary label was 16.72px
   vs secondary 19px at 1201–1439px, pill off the headline line),
   marker `pd-hero-cta-align-1228`.
+- 2026-12-28 — hero primary border colour = secondary underline
+  colour (Iryna): both `--pd-pink` `#CD7F8A`, border was grey
+  `--pd-ink-16`; 1px width, white rest and hover gradient
+  unchanged, marker `pd-primary-border-pink-1228`.
