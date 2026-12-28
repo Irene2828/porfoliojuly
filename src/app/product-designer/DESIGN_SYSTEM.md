@@ -109,7 +109,10 @@ glyphs (DESIGN_QA 4a), never box centres.
   from. It is **not** the rendered CTA size. Do not "fix" one into the
   other; both are locked as named.
 - Case read links 14.5px/400 in `--pd-muted` (AA since v1.2; icons same
-  colour), scroll hint `--pd-muted`, story chips `--pd-text-chip` 14.175px/300,
+  colour), scroll hint `--pd-muted`, story chips `--pd-text-chip`
+  14.175px/300 mobile, `--pd-text-chip-desktop`
+  calc(14.175px x 1.1) = 15.5925px/300 desktop (>=901px,
+  +10% Iryna 2026-12-28, marker `pd-chip-desktop-text-1228`),
   copy-email 19px/300 — same family, their own locked sizes.
 
 ## Eyebrow chip — one chip everywhere
@@ -152,7 +155,9 @@ once hid a 20px error; measure settled, always).
 - Scale steps `--pd-space-2 … --pd-space-128` (2,4,5,7,8,10,12,14,16,20,
   24,28,32,36,40,44,48,52,56,64,72,88,96,128) are the padding/margin/gap
   values already live. New spacing picks a step; a new step needs a reason.
-- Story chips: height `--pd-chip-height` 36px, padding
+- Story chips: text `--pd-text-chip` 14.175px mobile /
+  `--pd-text-chip-desktop` 15.5925px desktop; height
+  `--pd-chip-height` 36px at the mobile size, padding
   `--pd-chip-pad-top` 12px / `--pd-chip-pad-bottom` 8px (glyphs optically
   centred; the asymmetry is the point — do not equalise).
 - Breakpoints (literal by necessity, CSS media queries cannot read
@@ -231,7 +236,7 @@ Still open, honestly:
    that is why this layer keeps `!important` and repeated-class
    selectors. Cleaning the shared layer is a homepage project with its
    own computed-diff proof, not a pd fix. Until then the honest claim
-   is **124 locked tokens**, not "no random values" site-wide.
+   is **125 locked tokens**, not "no random values" site-wide.
 2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
    `#121316` — invisible side by side, lives in shared components.
 3. **Grey family still has single-role steps** (`--pd-grey-88`,
@@ -246,7 +251,7 @@ Still open, honestly:
 Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
 `AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
 full enterprise DS: no grid/columns, icon library or voice system yet.
-Claim softened: **124 locked tokens** (v1.2), not "no random values"
+Claim softened: **125 locked tokens** (v1.2 + desktop chip token), not "no random values"
 site-wide, until the shared-component layer is cleaned.
 
 ### Principles (page leads with these, process stays here)
@@ -342,3 +347,7 @@ below contact, Contact/About, chip centring).
   gaps doubled (negative pulls removed, 107.8→215.8px and
   111→223px at 1440px), space under Why heading halved
   (52→26px), marker `pd-desktop-spacing-1228`. Mobile unchanged.
+- 2026-12-28 — desktop floating story-chip text +10% (Iryna):
+  `--pd-text-chip-desktop` = `--pd-text-chip` x 1.1 = 15.5925px
+  at >=901px, marker `pd-chip-desktop-text-1228`; mobile keeps
+  14.175px. Padding/optical centring unchanged.

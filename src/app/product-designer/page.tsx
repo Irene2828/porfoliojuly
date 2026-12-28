@@ -173,6 +173,12 @@ export default function ProductDesignerPage() {
             --pd-text-hint-mobile: 11.5px;
             --pd-text-sm: 13px;
             --pd-text-chip: 14.175px;
+            /* Desktop story-chip text +10% 2026-12-28 (Iryna,
+               marker pd-chip-desktop-text-1228): derived from the
+               mobile/base chip size, never a fresh literal.
+               14.175px x 1.1 = 15.5925px at >=901px; mobile
+               keeps --pd-text-chip. */
+            --pd-text-chip-desktop: calc(var(--pd-text-chip) * 1.1);
             --pd-text-body-mobile: 16px;
             --pd-text-body: 17px;
             --pd-text-body-lg: 18px;
@@ -2091,7 +2097,7 @@ html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-p
     transform: translateY(-50%) !important;
   }
   html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-story-chip {
-    font-size: var(--pd-text-chip) !important;
+    font-size: var(--pd-text-chip-desktop) !important;
   }
 }
 html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside .prefooter-btn-primary,

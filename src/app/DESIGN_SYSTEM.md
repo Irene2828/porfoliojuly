@@ -54,7 +54,8 @@ swapping stacks can move fallback metrics.
 ## Spacing, radius, motion
 
 - Spacing core is 4pt: `--ds-space-4/8/16/24/32/48/64/96`. Optical
-  exceptions (59/99 section rhythm, 81.774px headline, 14.175px chips,
+  exceptions (59/99 section rhythm, 81.774px headline, story chips
+  14.175px mobile / 15.5925px desktop,
   6.1% gutter) live in the page layer with the measured reason.
 - Radius is pill or square (`--ds-radius-pill`, `--ds-radius-square`).
 - Motion is named by job: `--ds-motion-ui` 0.35s,
