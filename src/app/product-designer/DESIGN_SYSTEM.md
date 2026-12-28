@@ -204,6 +204,18 @@ once hid a 20px error; measure settled, always).
   overscroll ink via theme-color flip at contact. No white strip below.
 - Scroll hint "keep scrolling while I keep building", no ellipsis,
   centred, above the Safari bar on mobile.
+- Sea arch window (Iryna 2026-12-28, marker `pd-sea-arch-1228`):
+  quiet arched sea view behind the desk scene, opacity
+  `--pd-sea-arch-opacity` 0.46 desktop / 0.5 mobile, ivory outline
+  `--pd-sea-arch-line`, bottom dissolved into the page. Only the
+  curtain layer (`--pd-motion-sea-curtain` 9s) and a whisper of
+  waves (`--pd-motion-sea-waves` 6s) move; arch, sea base, copy,
+  CTAs and the typing illustration stay still. Reduced motion
+  rests both layers. Assets are three layered files in
+  `public/assets/pd-sea-arch-*-1228.svg` (SVG wrappers carrying
+  WebP layers, because the GitHub connector pushes UTF-8 only;
+  swap for plain WebP when a binary upload route is used).
+  Photo supplied by Iryna; licensing is hers to confirm.
 
 ## Rules for future product-designer work
 
@@ -254,7 +266,7 @@ Still open, honestly:
    that is why this layer keeps `!important` and repeated-class
    selectors. Cleaning the shared layer is a homepage project with its
    own computed-diff proof, not a pd fix. Until then the honest claim
-   is **125 locked tokens**, not "no random values" site-wide.
+   is **130 locked tokens**, not "no random values" site-wide.
 2. **Warm ink in components:** How/FAQ text `#12110F` vs page ink
    `#121316` — invisible side by side, lives in shared components.
 3. **Grey family still has single-role steps** (`--pd-grey-88`,
@@ -269,7 +281,7 @@ Still open, honestly:
 Audit vs Carbon / Primer / Atlassian / Polaris / Apple HIG:
 `AUDIT-vs-top-2026-12-28.md`. This is a **visual system v1.1**, not a
 full enterprise DS: no grid/columns, icon library or voice system yet.
-Claim softened: **125 locked tokens** (v1.2 + desktop chip token), not "no random values"
+Claim softened: **130 locked tokens** (v1.2 + desktop chip token), not "no random values"
 site-wide, until the shared-component layer is cleaned.
 
 ### Principles (page leads with these, process stays here)
@@ -396,3 +408,6 @@ below contact, Contact/About, chip centring).
   primaries, grey hairline border kept, marker
   `pd-primary-static-gradient-1228`. Hover/press/focus keep the
   same gradient; focus ring still distinguishes focus.
+- 2026-12-28 — sea arch window (Iryna): arched sea view behind
+  the hero desk, curtain + waves only move, marker
+  `pd-sea-arch-1228`; five tokens added (130 locked).

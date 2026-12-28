@@ -286,6 +286,16 @@ export default function ProductDesignerPage() {
             --pd-motion-reveal: 0.85s;
             --pd-motion-chip: 1.8s;
             --pd-ease: cubic-bezier(0.16, 1, 0.3, 1);
+            /* Sea arch window (Iryna 2026-12-28, marker
+               pd-sea-arch-1228): barely-there arched sea view
+               behind the desk. Opacity is the approved mockup
+               value; the ivory line is the mockup arch outline,
+               not a palette colour. Only curtain + waves move. */
+            --pd-sea-arch-opacity: 0.46;
+            --pd-sea-arch-opacity-mobile: 0.5;
+            --pd-sea-arch-line: rgba(226, 218, 205, 0.55);
+            --pd-motion-sea-curtain: 9s;
+            --pd-motion-sea-waves: 6s;
           }
           .pd-page .hw-section { background: var(--pd-bg) !important; }
           @media (min-width: 1201px) {
@@ -2463,6 +2473,96 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               color: var(--pd-ink) !important;
               -webkit-text-fill-color: var(--pd-ink) !important;
               font-weight: var(--pd-weight-semibold) !important;
+            }
+          }
+          /* Sea arch window 2026-12-28 — marker pd-sea-arch-1228.
+             Iryna approved the animated mockup (v5): visually
+             everything stays, only the curtain moves and the
+             sea waves whisper; her hair is already wind-blown
+             in the typing video. Desktop geometry is the mockup
+             box (x1064 y76 w336 h486 at 1440x900) expressed in
+             vw so it tracks the illustration; mobile is the
+             mockup box (x285 y285 w105 h152 at 390x844) with a
+             tighter crop so the sea fills the arch. The arch
+             sits over the video's white ground, under copy and
+             CTAs, pointer-events none, bottom dissolved into
+             the page. Layers: static base (curtain area softened
+             so the moving layer IS the curtain), waves, curtain.
+             Reduced motion rests both layers. */
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch {
+            position: absolute !important;
+            top: 76px !important;
+            right: min(2.78vw, 48px) !important;
+            width: min(23.33vw, 336px) !important;
+            aspect-ratio: 336 / 486 !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+            overflow: hidden !important;
+            border: 1px solid var(--pd-sea-arch-line) !important;
+            border-radius: 50% 50% 0 0 / 34.6% 34.6% 0 0 !important;
+            opacity: var(--pd-sea-arch-opacity) !important;
+            -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
+            mask-image: linear-gradient(to bottom, #000 78%, transparent 100%) !important;
+            background: transparent !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            object-fit: cover !important;
+            display: block !important;
+            background: transparent !important;
+            pointer-events: none !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-curtain {
+            transform-origin: 12% 0 !important;
+            will-change: transform;
+            animation: pdSeaCurtain var(--pd-motion-sea-curtain) ease-in-out infinite !important;
+          }
+          html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
+            will-change: transform;
+            animation: pdSeaWaves var(--pd-motion-sea-waves) ease-in-out infinite alternate !important;
+          }
+          @keyframes pdSeaCurtain {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) skewX(0deg); }
+            35% { transform: translate3d(-4.8%, 1.2%, 0) rotate(-1.6deg) skewX(-3deg); }
+            70% { transform: translate3d(1.8%, -0.4%, 0) rotate(0.6deg) skewX(1deg); }
+          }
+          @keyframes pdSeaWaves {
+            from { transform: translate3d(-2%, 0.2%, 0) scale(1.03); }
+            to { transform: translate3d(2%, -0.2%, 0) scale(1.03); }
+          }
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch {
+              top: 221px !important;
+              right: 0 !important;
+              width: min(27vw, 118px) !important;
+              opacity: var(--pd-sea-arch-opacity-mobile) !important;
+            }
+            /* Tighter crop: the sea fills the small arch and the
+               curtain stays a top-left whisper, as in the mockup. */
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch img {
+              width: 128% !important;
+              height: 128% !important;
+              left: -16% !important;
+              top: -10% !important;
+            }
+            /* The CTA row's white ground (load-bearing for the
+               one-white fix) would paint a white block over the
+               arch behind the pill; transparent here only, the
+               page ground under it is the same white. */
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside.hero-ctas-outside {
+              background: transparent !important;
+              background-color: transparent !important;
+              background-image: none !important;
+            }
+          }
+          @media (prefers-reduced-motion: reduce) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-curtain,
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch-waves {
+              animation: none !important;
             }
           }
 `}</style>

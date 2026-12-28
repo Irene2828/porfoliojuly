@@ -5583,15 +5583,28 @@ export default function HeroV2({ variant = 'client' }: { variant?: 'client' | 'h
         ) : null}
       </div>
       {isProductDesigner ? (
-        <div className="pd-hero-media">
-          <video ref={heroVideoRef} muted loop playsInline preload="metadata" poster="/assets/hero-typing-sdr-white-v3-poster.jpg" aria-label="Illustrated Iryna typing at her laptop">
-            <source src="/assets/hero-typing-sdr-white-v3.webm" type="video/webm" />
-            <source src="/assets/hero-typing-sdr-white-v3.mp4" type="video/mp4" />
-          </video>
-          <div className="pd-hero-white-overlay" aria-hidden="true"></div>
-          <div className="pd-hero-fade-left" aria-hidden="true"></div>
-          <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
-        </div>
+        <>
+          <div className="pd-hero-media">
+            <video ref={heroVideoRef} muted loop playsInline preload="metadata" poster="/assets/hero-typing-sdr-white-v3-poster.jpg" aria-label="Illustrated Iryna typing at her laptop">
+              <source src="/assets/hero-typing-sdr-white-v3.webm" type="video/webm" />
+              <source src="/assets/hero-typing-sdr-white-v3.mp4" type="video/mp4" />
+            </video>
+            <div className="pd-hero-white-overlay" aria-hidden="true"></div>
+            <div className="pd-hero-fade-left" aria-hidden="true"></div>
+            <div className="pd-hero-fade-bottom" aria-hidden="true"></div>
+          </div>
+          {/* Sea arch window (Iryna 2026-12-28, marker
+              pd-sea-arch-1228): quiet arched sea view behind the
+              desk scene. Only the curtain layer and a whisper of
+              waves move; the arch, sea base, headline, buttons
+              and the typing illustration stay still. Styling and
+              tokens live in the product-designer page layer. */}
+          <div className="pd-sea-arch" aria-hidden="true">
+            <img className="pd-sea-arch-base" src="/assets/pd-sea-arch-base-1228.svg" alt="" decoding="async" />
+            <img className="pd-sea-arch-waves" src="/assets/pd-sea-arch-waves-1228.svg" alt="" decoding="async" />
+            <img className="pd-sea-arch-curtain" src="/assets/pd-sea-arch-curtain-1228.svg" alt="" decoding="async" />
+          </div>
+        </>
       ) : null}
       <div className="hero-bottom-hairline-line"></div>
     </section>
