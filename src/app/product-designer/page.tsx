@@ -2629,6 +2629,40 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               transform: translate(-15px, -12px) !important;
             }
           }
+          /* Buttons + section headings 2026-12-28 — marker
+             pd-hero-buttons-headings-1228. Iryna: button text
+             same size as hero body (17px; secondary counter-
+             scaled 17/0.88 so both render 17), primary one touch
+             bolder (600), secondary one touch less bold (300);
+             section headings in the new headline style — Jakarta
+             200, grey-4a, tracking -0.04em, current sizes kept.
+             Contact heading on black keeps a light colour for
+             contrast. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .prefooter-btn-primary * {
+            font-size: 17px !important;
+            font-weight: 600 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked * {
+            font-weight: 300 !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section h2.hw-h,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section h2.fq-h,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page section.fq-section h2.fq-h * {
+            font-family: var(--pd-font-sans) !important;
+            font-weight: 200 !important;
+            letter-spacing: -0.04em !important;
+            color: var(--pd-grey-4a) !important;
+            -webkit-text-fill-color: var(--pd-grey-4a) !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-h,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page footer#contact .cf-h * {
+            font-family: var(--pd-font-sans) !important;
+            font-weight: 200 !important;
+            letter-spacing: -0.04em !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;

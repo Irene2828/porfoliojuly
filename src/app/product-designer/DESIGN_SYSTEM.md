@@ -455,3 +455,9 @@ below contact, Contact/About, chip centring).
   Jakarta preloaded via next/font (`--font-jakarta`, layout) and
   hero entrance animations off on this page — hero paints once,
   no 2-3 laggy loads. Contact button stays Newsreader.
+- Buttons/headings (Iryna 2026-12-28, `pd-hero-buttons-headings-1228`):
+  hero button text 17px = hero body size, primary weight 600,
+  secondary weight 300. Section headings (How I work, Why work
+  with me, contact) Jakarta 200 tracking -0.04em at current
+  sizes; light-section headings grey-4a, contact on black keeps
+  light colour.
