@@ -2689,6 +2689,30 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               font-size: 16px !important;
             }
           }
+          /* Arch lower + quote font 2026-12-29 — marker
+             pd-arch-lower-quote-1229. Iryna: arch window 10%
+             lower on desktop (top 76 -> 125px, ~10% of its
+             height), further from header, closer to the sitting
+             visual, and layered under her: multiply blend puts
+             the pale window behind the dark figure lines of the
+             typing video while staying visible on its white
+             ground. Highlighted quote takes the section-heading
+             font: Jakarta 200, grey-4a, tracking -0.04em, size
+             unchanged. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch {
+              top: 125px !important;
+              mix-blend-mode: multiply !important;
+            }
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page .tm-section .tm-quote,
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page .tm-section .tm-quote * {
+            font-family: var(--pd-font-sans) !important;
+            font-weight: 200 !important;
+            letter-spacing: -0.04em !important;
+            color: var(--pd-grey-4a) !important;
+            -webkit-text-fill-color: var(--pd-grey-4a) !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
