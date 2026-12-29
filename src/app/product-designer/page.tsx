@@ -2757,11 +2757,11 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
              --fq-muted, undefined on this page, so they painted
              transparent. Pink bars, perfectly centred (drawn
              bars at 50%/50% translate), pink circle border. */
-          html body .v2-theme.pd-page .fq-section .fq-toggle {
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .fq-section .fq-toggle.fq-toggle {
             border-color: var(--pd-pink) !important;
             position: relative !important;
           }
-          html body .v2-theme.pd-page .fq-section .fq-bar {
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page .fq-section .fq-bar.fq-bar {
             background: var(--pd-pink) !important;
             position: absolute !important;
             left: 50% !important;
