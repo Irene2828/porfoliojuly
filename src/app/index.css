@@ -2330,3 +2330,14 @@ html body .hero-statement, html body .hero-statement *,
 html body .cf-h, html body .cf-h * {
   font-family: 'Newsreader', 'Source Serif 4', Georgia, serif !important;
 }
+
+/* /product-designer section headings in the hero headline style
+   (Iryna 2026-12-28): Jakarta 200. This lives here because the
+   .v2-theme section h2 weight-500 rule above sits in this
+   stylesheet and outranks the page's styled-jsx overrides. */
+html body .v2-theme.pd-page section.hw-section h2.hw-h,
+html body .v2-theme.pd-page section.hw-section h2.hw-h *,
+html body .v2-theme.pd-page section.fq-section h2.fq-h,
+html body .v2-theme.pd-page section.fq-section h2.fq-h * {
+  font-weight: 200 !important;
+}
