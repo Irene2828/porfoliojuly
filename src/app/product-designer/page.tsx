@@ -2678,7 +2678,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
-              transform: translateY(-2px) !important;
+              transform: translateY(0px) !important;
             }
           }
           @media (max-width: 900px) {
