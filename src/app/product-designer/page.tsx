@@ -2740,6 +2740,18 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               margin-top: 0 !important;
             }
           }
+          /* Mobile step text = FAQ text 2026-12-29 — marker
+             pd-hw-fq-mobile-text-1229. Measured live mobile 390:
+             step lead .hw-text 17px/28.05/600 matches FAQ
+             question .fq-q exactly; step grey .hw-grey rendered
+             17.6px/29.04/400 vs FAQ answer .fq-a p 17px/28.05/400.
+             Grey span now matches the answer size on mobile. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text .hw-grey {
+              font-size: var(--pd-text-body) !important;
+              line-height: 1.65 !important;
+            }
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
