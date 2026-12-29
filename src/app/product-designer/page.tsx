@@ -2745,6 +2745,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
                  Static video column lifts caption to section top
                  centred under chip. Marker pd-about-hint-top-1229. */
               position: static !important;
+              transform: none !important; /* reveal translateY also creates containing block */
             }
             html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories {
               position: relative !important;
