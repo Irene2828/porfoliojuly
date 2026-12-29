@@ -2713,6 +2713,33 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             color: var(--pd-grey-4a) !important;
             -webkit-text-fill-color: var(--pd-grey-4a) !important;
           }
+          /* About chip + caption centred desktop 2026-12-29 —
+             marker pd-about-centred-1229. Iryna: eyebrow chip
+             centred, "Tap any chip..." centred under it on
+             desktop. Chip is .pd-stories::before (was left
+             6.1%); caption lifted out of the video column to
+             section centre under the chip; video column margin
+             reset so video/chips keep their row. Mobile as is. */
+          @media (min-width: 901px) {
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories::before {
+              left: 50% !important;
+              transform: translate(-50%, -50%) !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories .pd-stories-caption {
+              position: absolute !important;
+              top: calc(var(--pd-section) + 44px) !important;
+              left: 50% !important;
+              transform: translateX(-50%) !important;
+              width: max-content !important;
+              max-width: 90% !important;
+              margin: 0 !important;
+              text-align: center !important;
+              z-index: 5 !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-about-video {
+              margin-top: 0 !important;
+            }
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
