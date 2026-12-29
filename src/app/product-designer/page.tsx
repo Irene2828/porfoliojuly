@@ -2738,6 +2738,16 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             }
             html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-about-video {
               margin-top: 0 !important;
+              /* Caption containing block must be the section, not
+                 the video column: measured 2026-12-29 caption
+                 centre x1033, top section+366 (middle), because
+                 absolute resolved against .pd-about-video.
+                 Static video column lifts caption to section top
+                 centred under chip. Marker pd-about-hint-top-1229. */
+              position: static !important;
+            }
+            html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .pd-stories {
+              position: relative !important;
             }
           }
           /* Mobile step text = FAQ text 2026-12-29 — marker
