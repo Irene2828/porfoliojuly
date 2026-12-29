@@ -2752,6 +2752,22 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               line-height: 1.65 !important;
             }
           }
+          /* FAQ plus icon 2026-12-29 — marker pd-fq-plus-1229.
+             Iryna: circle looked empty white. Bars used
+             --fq-muted, undefined on this page, so they painted
+             transparent. Pink bars, perfectly centred (drawn
+             bars at 50%/50% translate), pink circle border. */
+          html body .v2-theme.pd-page .fq-section .fq-toggle {
+            border-color: var(--pd-pink) !important;
+            position: relative !important;
+          }
+          html body .v2-theme.pd-page .fq-section .fq-bar {
+            background: var(--pd-pink) !important;
+            position: absolute !important;
+            left: 50% !important;
+            top: 50% !important;
+            transform: translate(-50%, -50%) !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
