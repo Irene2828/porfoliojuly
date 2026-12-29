@@ -2355,11 +2355,13 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           html body .v2-theme.pd-page.pd-page.pd-page section.hw-section h2.hw-h *,
           html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h,
           html body .v2-theme.pd-page.pd-page.pd-page section.fq-section h2.fq-h * {
-            font-family: var(--pd-font-serif) !important;
+            font-family: var(--pd-font-sans) !important;
             font-size: var(--pd-text-section-h) !important;
-            font-weight: var(--pd-weight-medium) !important;
+            font-weight: 200 !important;
             line-height: var(--pd-leading-none) !important;
-            letter-spacing: -0.02em !important;
+            letter-spacing: -0.04em !important;
+            color: var(--pd-grey-4a) !important;
+            -webkit-text-fill-color: var(--pd-grey-4a) !important;
           }
           /* Hero CTA pair one style 2026-12-28 — marker
              pd-cta-pair-weight-1228. Measured live before: both
@@ -2676,7 +2678,7 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
           }
           @media (min-width: 901px) {
             html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page #home#home#home.hero-freelance.hero-pd .hero-ctas-outside .btn-secondary-stacked .hero-cta-label {
-              transform: translateY(-2.6px) !important;
+              transform: translateY(-1.2px) !important;
             }
           }
           @media (max-width: 900px) {
