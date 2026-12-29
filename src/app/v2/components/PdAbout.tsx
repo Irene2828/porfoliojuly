@@ -430,8 +430,8 @@ export default function PdAbout() {
             Tap any chip to read <span className="pd-tagline-pink">short stories that made me - <em>me</em></span>
           </p>
           <video ref={aboutVideoRef} muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
-            <source src="/assets/about-story-hq-darkhair3-1229.webm" type="video/webm" />
-            <source src="/assets/about-story-hq-darkhair3-1229.mp4" type="video/mp4" />
+            <source src="/assets/about-story-hq-final4-1229.webm" type="video/webm" />
+            <source src="/assets/about-story-hq-final4-1229.mp4" type="video/mp4" />
           </video>
         </div>
       </div>
