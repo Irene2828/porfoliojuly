@@ -2768,6 +2768,17 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
             top: 50% !important;
             transform: translate(-50%, -50%) !important;
           }
+          /* How I work = FAQ tracking 2026-12-29 — marker
+             pd-hw-fq-tracking-1229. Measured live: mobile bold
+             hw -0.187px vs fq-q +0.085px (0.005em), body hw-grey
+             -0.187px vs fq-a -0.176px; desktop hw normal vs
+             fq-q 0.005em, fq-a -0.176px. FAQ is reference. */
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text {
+            letter-spacing: 0.005em !important;
+          }
+          html body .v2-theme.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page.pd-page .hw-step .hw-text .hw-grey {
+            letter-spacing: -0.176px !important;
+          }
           html body .v2-theme.pd-page #home#home.hero-freelance.hero-pd .pd-sea-arch .pd-sea-arch-video {
             left: -12% !important;
             width: 112% !important;
