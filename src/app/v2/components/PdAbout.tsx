@@ -427,7 +427,7 @@ export default function PdAbout() {
         </div>
         <div className="pd-about-video">
           <p className="pd-stories-caption">
-            Tap any chip to read <span className="pd-tagline-pink">short stories that made me - <em>me</em></span>
+            Tap any chip to read <span className="pd-tagline-pink">short stories <span className="pd-caption-row2">that made me - <em>me</em></span></span>
           </p>
           <video ref={aboutVideoRef} muted loop playsInline preload="metadata" aria-label="Illustrated story of Iryna's life, from childhood blocks to building digital products">
             <source src="/assets/about-story-hq-final6-1229.webm" type="video/webm" />

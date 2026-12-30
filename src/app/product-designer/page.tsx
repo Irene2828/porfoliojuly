@@ -2751,6 +2751,16 @@ html body .v2-theme.pd-page.pd-page.pd-page .pd-case-link * {
               position: relative !important;
             }
           }
+          /* Mobile caption wrap 2026-12-30 — marker
+             pd-caption-wrap-1230. Iryna: "me - me" orphaned on
+             row 2 small screens, move one more word there.
+             Row 2 = "that made me - me" on mobile only;
+             desktop inline, centred under chip unchanged. */
+          @media (max-width: 900px) {
+            html body .v2-theme.pd-page.pd-page.pd-page .pd-stories-caption .pd-caption-row2 {
+              display: block !important;
+            }
+          }
           /* Mobile step text = FAQ text 2026-12-29 — marker
              pd-hw-fq-mobile-text-1229. Measured live mobile 390:
              step lead .hw-text 17px/28.05/600 matches FAQ
